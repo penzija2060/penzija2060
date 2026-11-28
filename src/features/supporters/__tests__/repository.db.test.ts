@@ -14,6 +14,7 @@ import {
   createPledge,
   deleteByManageToken,
   lastAssignedNumber,
+  PLEDGE_CONSENT_VERSION,
   purgeExpiredPending,
   supporterByManageToken,
 } from "../repository.server";
@@ -156,6 +157,30 @@ describe("what is stored", () => {
     expect(must(row).confirmExpiresAt.getTime()).toBe(now.getTime() + 7 * DAY_MS);
     expect(token).toMatch(/^[0-9a-f]{64}$/);
     expect(JSON.stringify(row)).not.toContain(token);
+  });
+
+  test("a resend keeps the page the person first joined from, and updates the language and consent version", async () => {
+    await createPledge(
+      db,
+      env,
+      { email: "a@example.com", language: "mk", source: "/presmetaj" },
+      now,
+    );
+    // As if the row was written under an older consent text.
+    await db.update(supporters).set({ consentVersion: "older" });
+    const second = await createPledge(
+      db,
+      env,
+      { email: "a@example.com", language: "en", source: "/recept/3" },
+      now,
+    );
+    expect(second.outcome).toBe("resent");
+    const [row] = await db.select().from(supporters);
+    expect(row).toMatchObject({
+      source: "/presmetaj",
+      language: "en",
+      consentVersion: PLEDGE_CONSENT_VERSION,
+    });
   });
 
   test("a resend resets the 7 days from the new pledge", async () => {

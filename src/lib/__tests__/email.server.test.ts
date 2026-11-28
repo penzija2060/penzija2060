@@ -76,7 +76,7 @@ describe("in production", () => {
     expect(log).not.toHaveBeenCalled();
   });
 
-  test("a rejection from Resend throws an error that names the failure, not the address", async () => {
+  test("a rejection from Resend throws an error named after the failure, not quoting the address", async () => {
     stubEnv({
       NODE_ENV: "production",
       RESEND_API_KEY: "re_test",
@@ -88,7 +88,11 @@ describe("in production", () => {
     });
     const error = await sendEmail(message).catch((caught: unknown) => caught);
     expect(error).toBeInstanceOf(Error);
-    expect((error as Error).message).toBe("Resend rejected the email: validation_error");
+    expect((error as Error).name).toBe("validation_error");
+    expect((error as Error).message).toBe("Resend rejected the email");
+    expect(JSON.stringify([(error as Error).name, (error as Error).message])).not.toContain(
+      "reader.person",
+    );
   });
 });
 

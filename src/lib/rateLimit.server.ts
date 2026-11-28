@@ -7,7 +7,6 @@ import { normaliseEmail } from "./emailAddress";
 import { hmac } from "./hash";
 
 const CLEAN_EVERY = 50;
-const KEEP_EXPIRED_MS = 24 * 60 * 60 * 1000;
 
 // Counts calls in this isolate; every 50th also cleans up. Approximate on purpose: Workers recycle
 // isolates, and a row left over for a while is harmless (it carries only an HMAC and a count).
@@ -51,13 +50,12 @@ export async function checkRateLimit(
   return { allowed: false, retryAfterSeconds: Math.max(1, wait) };
 }
 
-// Rows whose window ended more than a day ago. Best effort: a failed cleanup must not fail the
-// request that happened to trigger it.
+// Rows whose window has ended, so a row lives at most its own window (the privacy page says up to
+// a day, and the longest window is a day). Best effort: a failed cleanup must not fail the request
+// that happened to trigger it.
 async function deleteExpiredLimits(db: AnyDb, now: Date): Promise<void> {
   try {
-    await db
-      .delete(rateLimits)
-      .where(lt(rateLimits.resetAt, new Date(now.getTime() - KEEP_EXPIRED_MS)));
+    await db.delete(rateLimits).where(lt(rateLimits.resetAt, now));
   } catch (error) {
     console.error("rate limit cleanup failed:", error instanceof Error ? error.name : "unknown");
   }

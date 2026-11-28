@@ -1,4 +1,4 @@
-import { setResponseHeaders, StatusError } from "expo-server";
+import { deferTask, setResponseHeaders, StatusError } from "expo-server";
 
 import type { AnyDb } from "@/db/atomic.server";
 import { localizedHref } from "@/i18n/route";
@@ -23,6 +23,10 @@ export type ApiDeps = {
   db: () => AnyDb;
   now: () => Date;
   send: (email: OutgoingEmail) => Promise<void>;
+  // Runs `task` without making the response wait for it. In production it is `deferTask`, which
+  // needs the request scope, so `liveDeps()` is called inside the handler. Tests run the task and
+  // collect its promise.
+  background: (task: () => Promise<void>) => void;
   siteOrigin: (request: Request) => string;
 };
 
@@ -33,6 +37,7 @@ export function liveDeps(): ApiDeps {
     db: requireDb,
     now: () => new Date(),
     send: sendEmail,
+    background: (task) => deferTask(task),
     siteOrigin: (request) => siteOrigin(request, env),
   };
 }
@@ -114,21 +119,24 @@ export async function handlePledge(request: Request, deps: ApiDeps): Promise<Res
     { email, language, source: cleanSource(body.source) },
     now,
   );
-  // Only a created or resent pledge sends anything, and only after the row is stored.
+  // Only a created or resent pledge sends anything, and only after the row is stored. The send
+  // runs after the answer: waiting for it (or reporting its failure) would make a new address
+  // answer slower, or differently, than one that is already confirmed, and so reveal which are.
   if (result.confirmToken) {
     const path = localizedHref("/potvrdi", language);
     const link = `${deps.siteOrigin(request)}${path}?t=${result.confirmToken}`;
-    try {
-      await deps.send({ to: email, ...confirmationEmail(language, link) });
-    } catch (error) {
-      if (error instanceof StatusError) throw error;
-      // The message names the failure, never the address or the link.
-      console.error(
-        "confirmation email failed:",
-        error instanceof Error ? error.message : "unknown",
-      );
-      return json({ ok: false, problem: "email_failed" }, 502);
-    }
+    const message = confirmationEmail(language, link);
+    deps.background(async () => {
+      try {
+        await deps.send({ to: email, ...message });
+      } catch (error) {
+        // The error's name only: never the address, the link or the provider's message.
+        console.error(
+          "confirmation email failed:",
+          error instanceof Error ? error.name : "unknown",
+        );
+      }
+    });
   }
   return json({ ok: true, message: pledgeOutcomeMessage(result.outcome, language) });
 }
@@ -168,7 +176,7 @@ export async function handleUnsubscribe(request: Request, deps: ApiDeps): Promis
     try {
       await deps.send({ to: deleted.email, ...deletedEmail(deleted.language) });
     } catch (error) {
-      console.error("deletion email failed:", error instanceof Error ? error.message : "unknown");
+      console.error("deletion email failed:", error instanceof Error ? error.name : "unknown");
     }
   }
   return json({ ok: true });

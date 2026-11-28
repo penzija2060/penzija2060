@@ -29,7 +29,8 @@ export type PledgeResult = { outcome: PledgeOutcome; confirmToken?: string };
 
 /**
  * Stores a pending pledge, or settles a repeat one. A pending address gets a NEW confirm token and
- * a fresh 7 days (the old link stops working); a confirmed address changes nothing and sends
+ * a fresh 7 days (the old link stops working; its language and consent version are updated, its
+ * source page is kept); a confirmed address changes nothing and sends
  * nothing; a deleted one no longer carries its address, so it is a new pledge. The unique
  * `email_hmac` makes simultaneous pledges for one address resolve to one row.
  */
@@ -82,24 +83,30 @@ type Settle = {
 // taken, else replace the token of a pending row, else the row is confirmed. The loop only repeats
 // if the row disappears between the statements (purged, or deleted).
 async function settlePledge(db: AnyDb, pledge: Settle): Promise<PledgeResult> {
-  const fields = {
+  // What a resend replaces: the token and its 7 days, the language of the email now being sent and
+  // the consent text just agreed to. The `source` stays the page where the person first joined.
+  const resendFields = {
     confirmTokenHash: pledge.confirmTokenHash,
     confirmExpiresAt: pledge.confirmExpiresAt,
     language: pledge.language,
-    source: pledge.source,
     consentVersion: PLEDGE_CONSENT_VERSION,
   };
   for (let attempt = 0; attempt < 3; attempt += 1) {
     const inserted = await db
       .insert(supporters)
-      .values({ ...fields, email: pledge.address, emailHmac: pledge.addressHmac })
+      .values({
+        ...resendFields,
+        source: pledge.source,
+        email: pledge.address,
+        emailHmac: pledge.addressHmac,
+      })
       .onConflictDoNothing({ target: supporters.emailHmac })
       .returning({ id: supporters.id });
     if (inserted.length > 0) return { outcome: "created", confirmToken: pledge.confirmToken };
 
     const resent = await db
       .update(supporters)
-      .set(fields)
+      .set(resendFields)
       .where(and(eq(supporters.emailHmac, pledge.addressHmac), eq(supporters.status, "pending")))
       .returning({ id: supporters.id });
     if (resent.length > 0) return { outcome: "resent", confirmToken: pledge.confirmToken };

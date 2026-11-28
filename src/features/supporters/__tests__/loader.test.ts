@@ -21,9 +21,18 @@ describe("joinFormData in sample mode", () => {
     stubEnv();
     expect(await joinFormData()).toEqual({
       nextNumber: 1248,
-      emailAvailable: true,
+      emailAvailable: false,
       emailSenderIsTest: true,
     });
+  });
+
+  test("the form is available once a database is configured, and replaced without one", async () => {
+    // Development without DATABASE_URL is sample mode: there is nowhere to store a pledge.
+    stubEnv();
+    expect((await joinFormData()).emailAvailable).toBe(false);
+    // SAMPLE_DATA=1 forces sample mode even with a database configured.
+    stubEnv({ DATABASE_URL: "postgres://user:pass@db.example.test/db", SAMPLE_DATA: "1" });
+    expect((await joinFormData()).emailAvailable).toBe(false);
   });
 
   test("carries the Viber link only when it is configured", async () => {

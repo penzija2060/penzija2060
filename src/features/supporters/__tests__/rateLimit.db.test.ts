@@ -59,14 +59,17 @@ test("keys are independent", async () => {
   expect(await checkRateLimit(db, "b", 3, 60, now)).toMatchObject({ allowed: true });
 });
 
-test("every 50th call deletes rows that expired more than a day ago", async () => {
-  await checkRateLimit(db, "stale", 3, 60, new Date(now.getTime() - 2 * 86400e3));
-  await checkRateLimit(db, "recent", 3, 60, new Date(now.getTime() - 3_600e3));
-  // The calls so far plus these reach a multiple of 50 exactly once.
+test("every 50th call deletes the rows whose window has ended, and only those", async () => {
+  // A row lives at most its own window: no extra keep period after it ends.
+  await checkRateLimit(db, "ended", 3, 60, new Date(now.getTime() - 120_000));
+  await checkRateLimit(db, "ended-just-now", 3, 60, new Date(now.getTime() - 60_001));
+  await checkRateLimit(db, "live", 3, 3_600, new Date(now.getTime() - 30_000));
+  // These calls plus the ones before reach a multiple of 50 at least once, with `now` last.
   for (let n = 0; n < 50; n += 1) await checkRateLimit(db, `fresh-${n}`, 3, 60, now);
   const keys = (await db.select({ key: rateLimits.key }).from(rateLimits)).map((row) => row.key);
-  expect(keys).not.toContain("stale");
-  expect(keys).toContain("recent");
+  expect(keys).not.toContain("ended");
+  expect(keys).not.toContain("ended-just-now");
+  expect(keys).toContain("live");
   const [total] = await db.select({ total: count() }).from(rateLimits);
   expect(must(total).total).toBe(51);
 });

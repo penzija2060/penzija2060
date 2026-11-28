@@ -38,7 +38,7 @@ function logInsteadOfSending({ subject, text }: OutgoingEmail): void {
 /**
  * Sends one email through Resend. Fails closed: in production without a key or a sender it throws
  * a 503. Outside production without a key it logs the subject and the link path (no token) and
- * resolves. A rejection from Resend throws an error that names the failure, never the address.
+ * resolves. A rejection from Resend throws an error named after the failure, never the address.
  */
 export async function sendEmail(message: OutgoingEmail): Promise<void> {
   const env = serverEnv();
@@ -54,5 +54,7 @@ export async function sendEmail(message: OutgoingEmail): Promise<void> {
     html: message.html,
     text: message.text,
   });
-  if (error) throw new Error(`Resend rejected the email: ${error.name}`);
+  // The failure is named by Resend's error name (`validation_error`, ...), which is all a log needs;
+  // its message can quote the address.
+  if (error) throw Object.assign(new Error("Resend rejected the email"), { name: error.name });
 }

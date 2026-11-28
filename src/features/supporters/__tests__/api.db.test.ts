@@ -25,6 +25,8 @@ type Sent = { to: string; subject: string; html: string; text: string };
 let db: AnyDb;
 let close: () => Promise<void>;
 let sent: Sent[];
+// The promises of the tasks the handler handed to `background`, which production defers.
+let tasks: Promise<void>[];
 let dbCalls: number;
 let consoleError: jest.SpyInstance;
 let at: Date;
@@ -38,6 +40,7 @@ const depsWith = (env: Partial<ServerEnv> = {}, send?: ApiDeps["send"]): ApiDeps
   },
   now: () => at,
   send: send ?? (async (email) => void sent.push(email)),
+  background: (task) => void tasks.push(task()),
   siteOrigin: () => ORIGIN,
 });
 
@@ -54,15 +57,23 @@ const post = (path: string, body: unknown, headers: Record<string, string | null
   });
 };
 
-const pledge = (
+// Lets the deferred sends finish, as the runtime does after the response.
+const settled = () => Promise.all(tasks.splice(0));
+
+const pledgeRequest = (
+  body: Record<string, unknown>,
+  headers: Record<string, string | null> = {},
+) => post("/api/pledge", { language: "mk", source: "/", website: "", ...body }, headers);
+
+const pledge = async (
   body: Record<string, unknown>,
   headers: Record<string, string | null> = {},
   deps = depsWith(),
-) =>
-  handlePledge(
-    post("/api/pledge", { language: "mk", source: "/", website: "", ...body }, headers),
-    deps,
-  );
+) => {
+  const response = await handlePledge(pledgeRequest(body, headers), deps);
+  await settled();
+  return response;
+};
 
 // The token inside the link of the last email sent.
 const lastLink = () => {
@@ -74,6 +85,7 @@ const lastLink = () => {
 beforeEach(async () => {
   ({ db, close } = await testDb());
   sent = [];
+  tasks = [];
   dbCalls = 0;
   at = now;
   jest.mocked(setResponseHeaders).mockClear();
@@ -159,6 +171,62 @@ describe("POST /api/pledge", () => {
     }
   });
 
+  test("and the same when the sender rejects every email: no 502, no other body", async () => {
+    const working = await pledge({ email: "ok@example.com" });
+    const expected = { status: working.status, body: await working.clone().json() };
+
+    // A sender that records the email and then fails, so the confirm link is still readable.
+    const rejecting = depsWith({}, async (email) => {
+      sent.push(email);
+      throw Object.assign(new Error("Resend rejected the email"), { name: "validation_error" });
+    });
+    const created = await pledge({ email: "down@example.com" }, {}, rejecting);
+    const resent = await pledge({ email: "down@example.com" }, {}, rejecting);
+    const token = must(lastLink().searchParams.get("t"));
+    await handleConfirm(post("/api/potvrdi", { t: token }), depsWith());
+    const already = await pledge({ email: "down@example.com" }, {}, rejecting);
+
+    for (const response of [created, resent, already]) {
+      expect(response.status).toBe(expected.status);
+      expect(await response.clone().json()).toEqual(expected.body);
+    }
+    // The failures are logged by name only: no address, no link, no token, no provider message.
+    const logged = JSON.stringify(consoleError.mock.calls);
+    expect(logged).toContain("validation_error");
+    expect(logged).not.toContain("down@example.com");
+    expect(logged).not.toContain("example.com");
+    expect(logged).not.toMatch(/[0-9a-f]{64}/);
+    expect(logged).not.toContain("potvrdi");
+  });
+
+  test("the answer does not wait for the send, which runs after it", async () => {
+    // A sender that never finishes: if the handler awaited it, this would hang.
+    const hanging = depsWith({}, () => new Promise<void>(() => undefined));
+    const response = await handlePledge(pledgeRequest({ email: "a@example.com" }), hanging);
+    expect(response.status).toBe(200);
+    expect(sent).toHaveLength(0);
+    expect(await supporterRowCount(db)).toBe(1);
+  });
+
+  test("the send is handed to `background` only for a created or resent pledge", async () => {
+    await pledge({ email: "a@example.com" });
+    const queued: Promise<void>[] = [];
+    const counting = {
+      ...depsWith(),
+      background: (task: () => Promise<void>) => void queued.push(task()),
+    };
+    await handlePledge(pledgeRequest({ email: "a@example.com" }), counting);
+    expect(queued).toHaveLength(1);
+    const token = must(lastLink().searchParams.get("t"));
+    await Promise.all(queued);
+    await handleConfirm(post("/api/potvrdi", { t: token }), depsWith());
+    queued.length = 0;
+    await handlePledge(pledgeRequest({ email: "a@example.com" }), counting);
+    expect(queued).toHaveLength(0);
+    await handlePledge(pledgeRequest({ email: "bot@example.com", website: "spam" }), counting);
+    expect(queued).toHaveLength(0);
+  });
+
   test("a filled honeypot gets the normal answer and stores and sends nothing", async () => {
     const normal = await pledge({ email: "a@example.com" });
     const trapped = await pledge({ email: "b@example.com", website: "https://spam.test" });
@@ -230,18 +298,16 @@ describe("POST /api/pledge", () => {
     }
   });
 
-  test("a failed email send is a 502 that logs no address and no token, and a retry can resend", async () => {
+  test("a failed send is retried by pledging again, which sends a new link", async () => {
     const failing = depsWith({}, async () => {
-      throw new Error("Resend rejected the email: validation_error");
+      throw Object.assign(new Error("Resend rejected the email"), { name: "validation_error" });
     });
-    const response = await pledge({ email: "secret.person@example.com" }, {}, failing);
-    expect(response.status).toBe(502);
-    const logged = JSON.stringify(consoleError.mock.calls);
-    expect(logged).not.toContain("secret.person");
-    expect(logged).not.toMatch(/[0-9a-f]{64}/);
-    const retry = await pledge({ email: "secret.person@example.com" });
-    expect(retry.status).toBe(200);
+    expect((await pledge({ email: "retry@example.com" }, {}, failing)).status).toBe(200);
+    expect(sent).toHaveLength(0);
+    expect((await pledge({ email: "retry@example.com" })).status).toBe(200);
     expect(sent).toHaveLength(1);
+    const [row] = await db.select().from(supporters);
+    expect(row).toMatchObject({ status: "pending" });
   });
 
   test("fails closed: sample mode answers 503 and stores nothing", async () => {

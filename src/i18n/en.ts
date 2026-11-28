@@ -389,7 +389,7 @@ export const en = {
         "You asked to join the supporters of Пензија 2060. Open the page below and press the button on it; only then are you counted.",
       confirmLink: "Open the confirmation page",
       confirmIgnore:
-        "If you did not ask for this, do nothing: a pledge that is not confirmed expires by itself after 7 days and leaves no trace.",
+        "If you did not ask for this, do nothing: a pledge that is not confirmed expires by itself after 7 days and leaves no trace.",
       deletedSubject: "Your pledge is deleted",
     },
     welcome: {

@@ -18,7 +18,8 @@ export async function joinFormData(): Promise<JoinFormData> {
     : await lastAssignedNumber(requireDb());
   return {
     nextNumber: nextNumber(last),
-    emailAvailable: emailConfigured(env),
+    // Sample mode has no database to store a pledge in, so the form is replaced, never faked.
+    emailAvailable: !env.sampleMode && emailConfigured(env),
     emailSenderIsTest: env.emailSenderIsTest,
     ...(env.viberUrl ? { viberUrl: env.viberUrl } : {}),
   };
