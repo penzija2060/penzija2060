@@ -32,7 +32,12 @@ const read = (value: string | undefined): string | undefined => {
  */
 export function serverEnv(): ServerEnv {
   const env = process.env;
-  const production = env.NODE_ENV === "production";
+  // Written as the literal `process.env.NODE_ENV`, never through the `env` alias: Metro and
+  // babel-preset-expo replace only that exact member chain when `pnpm export:web` builds the
+  // server bundle, and a Cloudflare Worker may not set NODE_ENV at run time. Through an alias the
+  // check would read an unset variable on the deployed site, `production` would be false, and the
+  // site would fail open (sample data, the public development keys, no 503).
+  const production = process.env.NODE_ENV === "production";
   const databaseUrl = read(env.DATABASE_URL);
   const emailFrom =
     read(env.EMAIL_FROM) ?? (production ? "" : "Пензија 2060 <onboarding@resend.dev>");
@@ -58,8 +63,19 @@ export function serverEnv(): ServerEnv {
  */
 export function requireDb(): Db {
   const { databaseUrl, emailHmacKey, rateLimitSalt, production } = serverEnv();
-  if (production && (!databaseUrl || !emailHmacKey || !rateLimitSalt)) {
-    throw new StatusError(503);
+  if (production) {
+    const missing = [
+      ["DATABASE_URL", databaseUrl],
+      ["EMAIL_HMAC_KEY", emailHmacKey],
+      ["RATE_LIMIT_SALT", rateLimitSalt],
+    ]
+      .filter(([, value]) => !value)
+      .map(([name]) => name);
+    if (missing.length > 0) {
+      // Names only, never values: a misconfigured deploy has to be diagnosable from the logs.
+      console.error(`requireDb: missing environment variables: ${missing.join(", ")}`);
+      throw new StatusError(503);
+    }
   }
   if (!databaseUrl) {
     throw new Error(

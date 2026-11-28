@@ -53,12 +53,20 @@ const sampleMp = (n: number, party: string): Mp => ({
   active: true,
 });
 
+const sampleEndorsements: Endorsement[] = [
+  sampleEndorsement(1, "Здружение Пример", "zdruzenie-primer", "Здружение (пример)"),
+  sampleEndorsement(2, "Институт за примери", "institut-za-primeri", "Институт (пример)"),
+];
+
 export const sampleData = {
-  counts: { supporters: 1247, lastNumber: 1247, organisations: 0, mpsFor: 0 },
-  endorsements: [
-    sampleEndorsement(1, "Здружение Пример", "zdruzenie-primer", "Здружение (пример)"),
-    sampleEndorsement(2, "Институт за примери", "institut-za-primeri", "Институт (пример)"),
-  ],
+  // Organisations are the approved endorsements, so the count follows the list.
+  counts: {
+    supporters: 1247,
+    lastNumber: 1247,
+    organisations: sampleEndorsements.length,
+    mpsFor: 0,
+  },
+  endorsements: sampleEndorsements,
   roadmap,
   mps: [sampleMp(1, "Партија А"), sampleMp(2, "Партија Б"), sampleMp(3, "Партија А")],
 };

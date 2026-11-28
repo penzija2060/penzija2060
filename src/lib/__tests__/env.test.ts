@@ -1,3 +1,6 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
+
 import { StatusError } from "expo-server";
 
 import { requireDb, serverEnv } from "../env.server";
@@ -18,8 +21,25 @@ function thrownBy(fn: () => unknown): unknown {
   return undefined;
 }
 
+let consoleError: jest.SpyInstance;
+
+beforeEach(() => {
+  consoleError = jest.spyOn(console, "error").mockImplementation(() => undefined);
+});
+
 afterEach(() => {
   process.env = ORIGINAL_ENV;
+  consoleError.mockRestore();
+});
+
+describe("env.server source", () => {
+  it("reads NODE_ENV as the literal process.env.NODE_ENV, which the export inlines", () => {
+    // Behaviour tests cannot see this: an alias (`const env = process.env; env.NODE_ENV`) works in
+    // Jest but is left to run time in the server bundle, where NODE_ENV may be unset.
+    const source = readFileSync(path.join(__dirname, "..", "env.server.ts"), "utf8");
+    expect(source).toContain('process.env.NODE_ENV === "production"');
+    expect(source).not.toMatch(/(?<!process\.)\benv\.NODE_ENV/);
+  });
 });
 
 describe("serverEnv in production", () => {
@@ -38,6 +58,30 @@ describe("serverEnv in production", () => {
       RATE_LIMIT_SALT: "s",
     });
     expect(thrownBy(requireDb)).toMatchObject({ status: 503 });
+  });
+
+  it("logs the names of the missing variables, never a value", () => {
+    stubEnv({
+      NODE_ENV: "production",
+      DATABASE_URL: "postgres://user:secret-password@localhost/db",
+      RATE_LIMIT_SALT: "secret-salt",
+    });
+    expect(thrownBy(requireDb)).toMatchObject({ status: 503 });
+    expect(consoleError).toHaveBeenCalledTimes(1);
+    const logged = String(consoleError.mock.calls[0]?.[0]);
+    expect(logged).toContain("EMAIL_HMAC_KEY");
+    expect(logged).not.toContain("DATABASE_URL");
+    expect(logged).not.toContain("RATE_LIMIT_SALT");
+    expect(logged).not.toContain("secret-password");
+    expect(logged).not.toContain("secret-salt");
+  });
+
+  it("logs every missing name when nothing is set", () => {
+    stubEnv({ NODE_ENV: "production" });
+    expect(thrownBy(requireDb)).toMatchObject({ status: 503 });
+    expect(String(consoleError.mock.calls[0]?.[0])).toContain(
+      "DATABASE_URL, EMAIL_HMAC_KEY, RATE_LIMIT_SALT",
+    );
   });
 
   it("requireDb answers 503 without RATE_LIMIT_SALT", () => {

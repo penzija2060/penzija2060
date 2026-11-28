@@ -39,7 +39,7 @@ describe("supporters schema", () => {
     try {
       await seedSupporter(db, { emailHmac: "same-hmac" });
       await expect(seedSupporter(db, { emailHmac: "same-hmac" })).rejects.toMatchObject({
-        cause: { message: expect.stringContaining("unique") },
+        cause: { constraint: "supporters_email_hmac_unique" },
       });
       expect(await supporterRowCount(db)).toBe(1);
     } finally {
