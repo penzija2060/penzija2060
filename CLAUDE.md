@@ -54,7 +54,7 @@ Read first: the design spec `docs/superpowers/specs/2026-11-28-penzija-2060-desi
 - **Review page:** `login` and `logout` are actions of `POST /api/review`; sessions are random tokens stored hashed, in a 30-day HttpOnly, SameSite=Lax, Secure cookie.
 - **MP positions** are in four categories (за, против, делумно, без одговор), never merged; every one except "no reply" needs a source URL and a date, and the history is kept. **Endorsements** need the submitter's consent to publish and a recorded verification method before approval.
 - **Retention** (stated on the privacy page): pending pledges 7 days, confirmed until deletion, the retired number indefinitely, rate-limit rows up to a day, review sessions 30 days. A mechanism deletes the expired rows. Both outbound destinations are named on the page: Neon (Frankfurt) and Resend; nothing else is called from the server.
-- **URL inputs win.** On `/presmetaj` a shared link's inputs are never overwritten by the visitor's stored inputs.
+- **URL inputs win, and are display-only.** On `/presmetaj` a shared link's inputs are never overwritten by the visitor's stored inputs, and never overwrite them: they are only shown until the visitor's first edit, which writes the store and (on `/presmetaj`) the address, after a short debounce so a dragged slider does not hit the browser's `replaceState` limit.
 - **Share images are pre-rendered PNGs** under `public/share/` (satori and resvg run only in scripts, never at request time).
 - Two deployment environments, `preview` (a Neon preview branch, the test email sender) and `production`, because the build always runs as production and the site fails closed without its variables.
 

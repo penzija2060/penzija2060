@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
-import { Platform, View } from "react-native";
+import { View } from "react-native";
 import { StyleSheet } from "react-native-unistyles";
 
 import { compare, type Inputs } from "../model";
 import { useCalculatorStore } from "../store";
-import { paramsFromInputs, resolveInputs } from "../utils/params";
+import { createAddressWriter } from "../utils/address";
+import { resolveInputs } from "../utils/params";
 import AssumptionsList from "./AssumptionsList";
 import CalculatorInputs from "./CalculatorInputs";
 import Difference from "./Difference";
@@ -24,17 +25,6 @@ type Props = {
   // Sits under the calculator, set off by a rule (the join form on the home page).
   children?: ReactNode;
 };
-
-// The address keeps the router's history state, which it uses to find its way back.
-function followWithAddress(inputs: Inputs) {
-  if (Platform.OS !== "web") return;
-  const { pathname, hash } = window.location;
-  window.history.replaceState(
-    window.history.state,
-    "",
-    `${pathname}?${paramsFromInputs(inputs)}${hash}`,
-  );
-}
 
 // The calculator: inputs, the two pensions, the difference. A shared link's inputs are only shown
 // (spec 13.8): they replace nothing the visitor stored, and the store is written only when the
@@ -63,6 +53,8 @@ export default function CalculatorPanel({
     [edited, fromUrl, initial, resolved, storedInputs],
   );
   const comparison = useMemo(() => compare(inputs), [inputs]);
+  // On the calculator's own page the address follows the inputs, a moment after they settle.
+  const [address] = useState(createAddressWriter);
 
   useEffect(() => {
     let cancelled = false;
@@ -80,10 +72,14 @@ export default function CalculatorPanel({
     };
   }, []);
 
+  // A pending address update is written when the panel goes away (the writer drops it if the page
+  // has already moved on).
+  useEffect(() => address.flush, [address]);
+
   const change = (next: Inputs) => {
     setEdited(true);
     setInputs(next);
-    if (standalone) followWithAddress(next);
+    if (standalone) address.write(next);
   };
 
   return (
