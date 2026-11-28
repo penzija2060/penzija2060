@@ -41,14 +41,14 @@ export const SOURCES: Source[] = [
   // Statutes, regulators, statistics.
   primary(
     "zpio-art-120",
-    "Министерство за труд и социјална политика",
+    "Министерство за социјална политика, демографија и млади (поранешно МТСП)",
     "Закон за пензиското и инвалидското осигурување, член 120: 6% од бруто-платата во вториот столб (преку страницата на Министерството за системот)",
     "Law on Pension and Disability Insurance, Article 120: 6% of gross pay to the second pillar (via the Ministry's page on the system)",
     MTSP_SYSTEM,
   ),
   primary(
     "mtsp-system",
-    "Министерство за труд и социјална политика",
+    "Министерство за социјална политика, демографија и млади (поранешно МТСП)",
     "Системот на пензиското и инвалидското осигурување: старосна граница 64/62, најмалку 15 години стаж, членство во вториот столб (стапките на страницата се застарени)",
     "The pension and disability insurance system: retirement age 64/62, at least 15 years of service, second-pillar membership (the rates on the page are outdated)",
     MTSP_SYSTEM,
@@ -288,8 +288,8 @@ export const SOURCES: Source[] = [
   press(
     "vecer-2026-09-15",
     "Вечер",
-    "Министерот за труд: повеќе фондови и докупување стаж, вториот столб не се укинува, 15.09.2026",
-    "The labour minister: multi-funds and buying service, the second pillar is not abolished, 15.09.2026",
+    "Министерот за социјална политика, демографија и млади: повеќе фондови и докупување стаж, вториот столб не се укинува, 15.09.2026",
+    "The minister for social policy, demography and youth: multi-funds and buying service, the second pillar is not abolished, 15.09.2026",
     "https://vecer.mk/makedonija/postabilni-penzii-i-poveke-optsii-za-osigurenitsite-vtoriot-stolb-ne-se-ukinuva-se-podgotvuvaat-multifondovi-i-dokupuvanje-stazh",
   ),
   press(

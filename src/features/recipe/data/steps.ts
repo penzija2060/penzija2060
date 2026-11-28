@@ -538,27 +538,19 @@ export const STEPS: Step[] = [
         sourceIds: ["dzr-piom-2024"],
       },
       {
-        label: t(
-          "Најстари неуплатени придонеси на 28.02.2026",
-          "Oldest unpaid contributions on 28.02.2026",
-        ),
-        value: t("Задоцнети осум месеци", "Eight months late"),
-        sourceIds: ["dzr-piom-2024"],
-      },
-      {
         label: t("Препорака на ММФ, член IV 2025", "IMF recommendation, 2025 Article IV"),
         value: t("Навремени трансфери кон вториот столб", "Timely transfers to the second pillar"),
         sourceIds: ["imf-art4-2025"],
       },
     ],
     why: t(
-      "Парите што чекаат во ПИОМ не се инвестирани; за нив не тече принос. Два месеца чекање на секоја уплата, четириесет години по ред, е како секоја уплата да е направена со два месеца задоцнување. Поединечно е мало; збирно, за сите членови, е дел од целиот столб што никогаш не бил вложен. Доцнењето не е нечија злонамерност; ревизијата бележи просек од околу два месеца, а на 28.02.2026 и уплати задоцнети по осум месеци, без да наведе причина.",
-      "Money waiting at PIOM is not invested; it earns no return. Two months of waiting on every contribution, forty years in a row, is as if every contribution had been paid two months late. Each is small; together, for every member, it is a share of the whole pillar that was never invested. The delay is nobody's ill will; the audit records an average of about two months, and contributions eight months late as of 28.02.2026, and names no cause.",
+      "Парите што чекаат во ПИОМ не се инвестирани; за нив не тече принос. Два месеца чекање на секоја уплата, четириесет години по ред, е како секоја уплата да е направена со два месеца задоцнување. Поединечно е мало; збирно, за сите членови, е дел од целиот столб што никогаш не бил вложен. Доцнењето не е нечија злонамерност; ревизијата бележи просек од околу два месеца во 2024, без да наведе причина.",
+      "Money waiting at PIOM is not invested; it earns no return. Two months of waiting on every contribution, forty years in a row, is as if every contribution had been paid two months late. Each is small; together, for every member, it is a share of the whole pillar that was never invested. The delay is nobody's ill will; the audit records an average of about two months in 2024 and names no cause.",
     ),
     instead: {
       rule: t(
-        "Уплата на денот на платата, директно на личната сметка, без посредник што самиот има дефицит; задоцнувањето е долг кон работникот, со камата.",
-        "Payment on payday, straight to the personal account, with no intermediary that runs a deficit of its own; a delay is a debt to the worker, with interest.",
+        "Уплата на денот на платата, директно во фондот, на личната сметка; задоцнувањето е долг кон работникот, со камата.",
+        "Payment on payday, straight into the fund, to the personal account; a delay is a debt to the worker, with interest.",
       ),
       countries: [
         {
@@ -955,8 +947,8 @@ export const STEPS: Step[] = [
       },
     ],
     why: t(
-      "Девет чекори го направија системот скап и слаб; десеттиот го прави неповратен. Кога се посегнува по сметките, тоа се прави со разумни зборови: привремена пауза, пренасочување кон првиот столб, заштита од лоши приноси. Притисокот ќе расте: дефицитот расте, првите големи генерации доаѓаат, а на сметките има повеќе отколку што еден буџет може да одолее. Затоа барањето е едноставно и прво по ред: шесте проценти фиксирани во закон, со забрана за посегање. Не затоа што некој е злонамерен, туку затоа што искушението е структурно.",
-      "Nine steps made the system expensive and weak; the tenth makes it irreversible. When accounts are reached for, it is done with reasonable words: a temporary pause, a redirection to the first pillar, protection from poor returns. The pressure will grow: the deficit is rising, the first large generations are coming, and there is more in the accounts than a budget can resist. That is why the demand is simple and comes first: the six percent fixed in law, with a ban on reaching for it. Not because anyone is ill-intentioned, but because the temptation is structural.",
+      "Девет чекори го направија системот скап и слаб; десеттиот го прави неповратен. Опциите што Владата ги наведе на 30.10.2026 звучат разумно: пауза, пренасочување, намалување, доброволност, национализација како најмалку посакувана. Притисокот ќе расте: дефицитот расте, првите големи генерации доаѓаат, а на сметките има повеќе отколку што еден буџет може да одолее. Затоа барањето е едноставно и прво по ред: шесте проценти фиксирани во закон, со забрана за посегање. Не затоа што некој е злонамерен, туку затоа што искушението е структурно.",
+      "Nine steps made the system expensive and weak; the tenth makes it irreversible. The options the Government named on 30.10.2026 sound reasonable: a pause, redirection, reduction, making it voluntary, nationalisation as the least preferred. The pressure will grow: the deficit is rising, the first large generations are coming, and there is more in the accounts than a budget can resist. That is why the demand is simple and comes first: the six percent fixed in law, with a ban on reaching for it. Not because anyone is ill-intentioned, but because the temptation is structural.",
     ),
     instead: {
       rule: t(

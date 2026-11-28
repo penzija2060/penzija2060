@@ -8,8 +8,8 @@ export const CHANGELOG: ChangelogEntry[] = [
   {
     date: "2026-11-28",
     text: {
-      mk: "Бројките на калкулаторот во првите скици (20.700 и ≈ 89.000) беа привремени; моделот дава околу 17.900\u00A0ден. месечно и околу 41.700\u00A0ден. трошок од влезната провизија за почетните вредности (30 години, 72.500\u00A0ден.).",
-      en: "The calculator figures in the first mocks (20,700 and ≈ 89,000) were placeholders; the model gives about 17,900\u00A0MKD a month and an entry-fee cost of about 41,700\u00A0MKD for the default inputs (age 30, 72,500\u00A0MKD).",
+      mk: "Бројките на калкулаторот во првите скици (20.700 и ≈ 89.000) беа привремени: по Пензија 2060 моделот дава околу 17.900 ден. месечно (наместо 20.700), а само влезната провизија чини околу 41.700 ден. (наместо 89.000), за почетните вредности (30 години, 72.500 ден.).",
+      en: "The calculator figures in the first mocks (20,700 and ≈ 89,000) were placeholders: under Пензија 2060 the model gives about 17,900 MKD a month (instead of 20,700), and the entry fee alone costs about 41,700 MKD (instead of 89,000), for the default inputs (age 30, 72,500 MKD).",
     },
   },
   {
