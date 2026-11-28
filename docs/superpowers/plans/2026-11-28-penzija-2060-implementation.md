@@ -94,7 +94,7 @@ test("spacing scale and column", () => {
 
 - [ ] **Step 5: Run the test to verify it fails**
 
-Run: `pnpm test -- --selectProjects app --testPathPattern theme`  Expected: FAIL, module `@/theme/theme` not found.
+Run: `pnpm test --selectProjects app --testPathPattern theme`  Expected: FAIL, module `@/theme/theme` not found.
 
 - [ ] **Step 6: Write `src/theme/theme.ts`**
 
@@ -142,7 +142,7 @@ test("a chip always renders its label text", () => {
 
 - [ ] **Step 3: Run the test to verify it fails**
 
-Run: `pnpm test -- --testPathPattern chip`  Expected: FAIL, `Chip` not found.
+Run: `pnpm test --testPathPattern chip`  Expected: FAIL, `Chip` not found.
 
 - [ ] **Step 4: Port and adapt the components**
 
@@ -178,7 +178,7 @@ git add -A && git commit -m "feat(ui): self-hosted fonts and the Камен-deri
 
 - [ ] **Step 2: Run the tests to verify they fail**
 
-Run: `pnpm test -- --testPathPattern src/i18n`  Expected: FAIL.
+Run: `pnpm test --testPathPattern src/i18n`  Expected: FAIL.
 
 - [ ] **Step 3: Implement**
 
@@ -240,7 +240,7 @@ test("allocation dominates, delay is small but positive", () => {
 
 - [ ] **Step 2: Run the tests to verify they fail**
 
-Run: `pnpm test -- --testPathPattern calculator`  Expected: FAIL.
+Run: `pnpm test --testPathPattern calculator`  Expected: FAIL.
 
 - [ ] **Step 3: Implement**
 
@@ -248,7 +248,7 @@ Run: `pnpm test -- --testPathPattern calculator`  Expected: FAIL.
 
 - [ ] **Step 4: Run the tests**
 
-Run: `pnpm test -- --testPathPattern calculator`  Expected: PASS. Then `pnpm check`.
+Run: `pnpm test --testPathPattern calculator`  Expected: PASS. Then `pnpm check`.
 
 - [ ] **Step 5: Commit**
 
@@ -283,7 +283,7 @@ test("roadmap seed has 21 items with unique keys", () => { expect(ROADMAP_SEED).
 
 - [ ] **Step 2: Run to verify it fails**
 
-Run: `pnpm test -- --testPathPattern content`  Expected: FAIL.
+Run: `pnpm test --testPathPattern content`  Expected: FAIL.
 
 - [ ] **Step 3: Write the content**
 
@@ -315,7 +315,7 @@ git add -A && git commit -m "content: ten steps, sources registry, assumptions, 
 
 - [ ] **Step 2: Run to verify they fail**
 
-Run: `pnpm test -- --testPathPattern 'params|resolve'`  Expected: FAIL.
+Run: `pnpm test --testPathPattern 'params|resolve'`  Expected: FAIL.
 
 - [ ] **Step 3: Implement**
 
@@ -348,7 +348,7 @@ git add -A && git commit -m "feat(calculator): inputs, result bars, assumptions 
 
 - [ ] **Step 2: Run to verify they fail**
 
-Run: `pnpm test -- --testPathPattern 'schema.db|env'`  Expected: FAIL.
+Run: `pnpm test --testPathPattern 'schema.db|env'`  Expected: FAIL.
 
 - [ ] **Step 3: Implement**
 
@@ -442,7 +442,7 @@ test("expired pending rows are purged, confirmed rows are not", async () => {
 
 - [ ] **Step 2: Run to verify they fail**
 
-Run: `pnpm test -- --testPathPattern supporters`  Expected: FAIL.
+Run: `pnpm test --testPathPattern supporters`  Expected: FAIL.
 
 - [ ] **Step 3: Implement**
 
@@ -474,7 +474,7 @@ git add -A && git commit -m "feat(join): double opt-in pledge with a POST confir
 
 - [ ] **Step 2: Run to verify it fails**
 
-Run: `pnpm test -- --testPathPattern counts`  Expected: FAIL.
+Run: `pnpm test --testPathPattern counts`  Expected: FAIL.
 
 - [ ] **Step 3: Build the screen**
 
@@ -506,7 +506,7 @@ git add -A && git commit -m "feat(home): calculator-first hero, the ten steps, �
 
 - [ ] **Step 2: Run to verify they fail**
 
-Run: `pnpm test -- --testPathPattern 'recipe|notFound'`  Expected: FAIL.
+Run: `pnpm test --testPathPattern 'recipe|notFound'`  Expected: FAIL.
 
 - [ ] **Step 3: Implement**
 
@@ -538,7 +538,7 @@ git add -A && git commit -m "feat(recipe): one page per step with facts, persona
 
 - [ ] **Step 2: Run to verify they fail**
 
-Run: `pnpm test -- --testPathPattern roadmap`  Expected: FAIL.
+Run: `pnpm test --testPathPattern roadmap`  Expected: FAIL.
 
 - [ ] **Step 3: Implement**
 
@@ -570,7 +570,7 @@ git add -A && git commit -m "feat(path): milestones and demands from the databas
 
 - [ ] **Step 2: Run to verify they fail**
 
-Run: `pnpm test -- --testPathPattern allies`  Expected: FAIL.
+Run: `pnpm test --testPathPattern allies`  Expected: FAIL.
 
 - [ ] **Step 3: Implement**
 
@@ -602,7 +602,7 @@ git add -A && git commit -m "feat(allies): the agreement, the organisation wall,
 
 - [ ] **Step 2: Run to verify they fail**
 
-Run: `pnpm test -- --testPathPattern 'mps|csv'`  Expected: FAIL.
+Run: `pnpm test --testPathPattern 'mps|csv'`  Expected: FAIL.
 
 - [ ] **Step 3: Implement and compile the data**
 
@@ -634,7 +634,7 @@ git add -A && git commit -m "feat(mps): the 120 MPs with sourced positions, four
 
 - [ ] **Step 2: Run to verify it fails**
 
-Run: `pnpm test -- --testPathPattern usage`  Expected: FAIL.
+Run: `pnpm test --testPathPattern usage`  Expected: FAIL.
 
 - [ ] **Step 3: Implement**
 
@@ -666,7 +666,7 @@ git add -A && git commit -m "feat(about): about, privacy and sources pages with 
 
 - [ ] **Step 2: Run to verify it fails**
 
-Run: `pnpm test -- --testPathPattern sitemap`  Expected: FAIL.
+Run: `pnpm test --testPathPattern sitemap`  Expected: FAIL.
 
 - [ ] **Step 3: Implement**
 
@@ -698,7 +698,7 @@ git add -A && git commit -m "feat(share): pre-rendered step and OG cards, the su
 
 - [ ] **Step 2: Run to verify they fail**
 
-Run: `pnpm test -- --testPathPattern review`  Expected: FAIL.
+Run: `pnpm test --testPathPattern review`  Expected: FAIL.
 
 - [ ] **Step 3: Implement**
 
@@ -726,7 +726,7 @@ With `node:fs`, list every `*.tsx` under `src/app` excluding `_layout.tsx`, `+*.
 
 - [ ] **Step 2: Run to verify it fails**
 
-Run: `pnpm test -- --testPathPattern routes`  Expected: FAIL for any missing twin.
+Run: `pnpm test --testPathPattern routes`  Expected: FAIL for any missing twin.
 
 - [ ] **Step 3: Create the missing twins and fix English copy**
 
@@ -754,7 +754,7 @@ Implement `contrastRatio(fg, bg)` (WCAG relative luminance) in the test and asse
 
 - [ ] **Step 2: Run the test**
 
-Run: `pnpm test -- --testPathPattern contrast`. Expected: PASS for every pair; if a pair fails, darken that tone's `ink` until it passes and record the new value in the spec's section 6.
+Run: `pnpm test --testPathPattern contrast`. Expected: PASS for every pair; if a pair fails, darken that tone's `ink` until it passes and record the new value in the spec's section 6.
 
 - [ ] **Step 3: Implement the rest**
 
