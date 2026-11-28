@@ -1,14 +1,29 @@
 import "@/bootstrap";
 
-import { Link } from "expo-router";
+import { Link, type Href } from "expo-router";
+import type { GenerateMetadataFunction } from "expo-server";
+import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 import { StyleSheet } from "react-native-unistyles";
 
-// A plain placeholder until the strings go through i18n and the page gets the shared chrome.
+import DocumentTitle from "@/components/layout/DocumentTitle";
+import { useLanguage } from "@/i18n/provider";
+import { languageFromRequest, localizedHref } from "@/i18n/route";
+import { notFoundMetadata, siteTitle } from "@/lib/metadata";
+
+// In the language of the URL that was not found (/en/anything is English).
+export const generateMetadata: GenerateMetadataFunction = (request) =>
+  notFoundMetadata(languageFromRequest(request));
+
+// A plain placeholder until the page gets the shared chrome.
 export default function NotFound() {
+  const { t } = useTranslation();
+  const language = useLanguage();
+
   return (
     <View style={styles.screen}>
-      <Link href="/">Назад на почетната</Link>
+      <DocumentTitle title={siteTitle(t("notFound.title"), language)} />
+      <Link href={localizedHref("/", language) as Href}>{t("notFound.home")}</Link>
     </View>
   );
 }

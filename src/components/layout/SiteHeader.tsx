@@ -1,40 +1,39 @@
 import { Link, type Href } from "expo-router";
-import type { ReactNode } from "react";
+import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 import { StyleSheet } from "react-native-unistyles";
 
 import Text from "@/components/ui/Text";
 import Wordmark from "@/components/ui/Wordmark";
+import { useLanguage } from "@/i18n/provider";
+import { localizedHref } from "@/i18n/route";
+import { NAV } from "@/navigation/nav";
 
-export type NavLink = { href: Href; label: string };
+import LanguageToggle from "./LanguageToggle";
 
-// The wordmark on the left, the links on the right (wrapping on phones). The links and the
-// language toggle come from the caller, so the header holds no text of its own: Task 3 passes the
-// translated links and `LanguageToggle`.
-export default function SiteHeader({
-  links = [],
-  languageToggle,
-}: {
-  links?: NavLink[];
-  languageToggle?: ReactNode;
-}) {
+// The wordmark on the left, the links and the language toggle on the right (wrapping on phones).
+// Routes are typed, and a localized path is a plain string, hence the `Href` casts.
+export default function SiteHeader() {
+  const { t } = useTranslation();
+  const language = useLanguage();
+
   return (
     <View style={styles.bar}>
       <View style={styles.inner}>
-        <Link href="/">
+        <Link href={localizedHref("/", language) as Href} aria-label={t("nav.home")}>
           <View style={styles.home}>
             <Wordmark />
           </View>
         </Link>
-        <View role="navigation" style={styles.nav}>
-          {links.map(({ href, label }) => (
-            <Link key={label} href={href}>
+        <View role="navigation" aria-label={t("nav.label")} style={styles.nav}>
+          {NAV.map(({ key, href }) => (
+            <Link key={key} href={localizedHref(href, language) as Href}>
               <View style={styles.link}>
-                <Text variant="label">{label}</Text>
+                <Text variant="label">{t(`nav.${key}`)}</Text>
               </View>
             </Link>
           ))}
-          {languageToggle}
+          <LanguageToggle />
         </View>
       </View>
     </View>

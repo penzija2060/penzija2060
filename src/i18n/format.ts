@@ -1,0 +1,51 @@
+import { useTranslation } from "react-i18next";
+
+import { en } from "./en";
+import { defaultLanguage, isLanguage, languages, type Language } from "./languages";
+import { mk } from "./mk";
+
+type Separators = { group: string; decimal: string };
+
+// Not Intl: Chrome ships no `mk` number data and silently falls back to en-US.
+export function formatNumber(value: number, { group, decimal }: Separators, fractionDigits = 0) {
+  const [integer, fraction] = value.toFixed(fractionDigits).split(".");
+  const sign = integer.startsWith("-") ? "-" : "";
+  const grouped = integer.replace("-", "").replace(/\B(?=(\d{3})+(?!\d))/g, group);
+  return fraction ? `${sign}${grouped}${decimal}${fraction}` : `${sign}${grouped}`;
+}
+
+// ISO date (yyyy-mm-dd) → dd.mm.yyyy, the format used on Macedonian documents in both languages.
+export const formatDate = (iso: string) => {
+  const [year, month, day] = iso.slice(0, 10).split("-");
+  return `${day}.${month}.${year}`;
+};
+
+const unitWords = { mk: mk.common.years, en: en.common.years };
+
+// Macedonian takes the singular after 1, 21, 31 … but not 11 (CLDR); English only after 1. Not
+// Intl.PluralRules, for the same reason as the numbers above.
+const isOne = (value: number, language: Language) =>
+  language === "mk" ? value % 10 === 1 && value % 100 !== 11 : value === 1;
+
+// "1 година", "21 година", "11 години", "2 years": the number and its unit are glued with a
+// no-break space so a line never ends between them.
+export function years(value: number, language: Language) {
+  const words = unitWords[language];
+  const number = formatNumber(value, languages[language].separators);
+  return `${number} ${isOne(value, language) ? words.one : words.other}`;
+}
+
+export function useFormat() {
+  const { t, i18n } = useTranslation();
+  const language = isLanguage(i18n.language) ? i18n.language : defaultLanguage;
+  const { separators } = languages[language];
+
+  return {
+    number: (value: number, fractionDigits = 0) => formatNumber(value, separators, fractionDigits),
+    percent: (share: number, fractionDigits = 0) =>
+      `${formatNumber(share * 100, separators, fractionDigits)}%`,
+    denars: (value: number) => t("common.denars", { value: formatNumber(value, separators) }),
+    date: formatDate,
+    years: (value: number) => years(value, language),
+  };
+}

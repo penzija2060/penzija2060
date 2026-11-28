@@ -1,5 +1,6 @@
 import * as Clipboard from "expo-clipboard";
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Pressable } from "react-native";
 import { StyleSheet, useUnistyles } from "react-native-unistyles";
 
@@ -8,19 +9,10 @@ import Text from "./Text";
 
 const CONFIRM_MS = 2_000;
 
-// The three texts come from the caller's i18n: `label` is for screen readers, `text` is the
-// visible "Копирај" (or e.g. "цитирај"), `copiedText` replaces it for two seconds after a copy.
-export default function CopyButton({
-  value,
-  label,
-  text,
-  copiedText,
-}: {
-  value: string;
-  label: string;
-  text: string;
-  copiedText: string;
-}) {
+// Copies `value`. The label is "Копирај" / "Copy" and reads "Копирано" / "Copied" for two seconds
+// after a copy; the button's accessible name is its visible text.
+export default function CopyButton({ value }: { value: string }) {
+  const { t } = useTranslation();
   const { theme } = useUnistyles();
   const [copied, setCopied] = useState(false);
 
@@ -33,7 +25,6 @@ export default function CopyButton({
   return (
     <Pressable
       role="button"
-      aria-label={label}
       onPress={() => void Clipboard.setStringAsync(value).then(() => setCopied(true))}
       style={styles.button}
     >
@@ -43,7 +34,7 @@ export default function CopyButton({
         size={14}
         strokeWidth={2.2}
       />
-      <Text style={styles.label}>{copied ? copiedText : text}</Text>
+      <Text style={styles.label}>{copied ? t("common.copied") : t("common.copy")}</Text>
     </Pressable>
   );
 }

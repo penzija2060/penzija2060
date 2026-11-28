@@ -1,35 +1,36 @@
-import { Link } from "expo-router";
+import { Link, type Href } from "expo-router";
+import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 import { StyleSheet } from "react-native-unistyles";
 
 import Text from "@/components/ui/Text";
+import { useLanguage } from "@/i18n/provider";
+import { localizedHref } from "@/i18n/route";
+import { FOOTER } from "@/navigation/nav";
 
-import type { NavLink } from "./SiteHeader";
+// One caption line and the footer links, which wrap within the screen. The links are the `FOOTER`
+// constant (Task 14 fills it); the list is left out while it is empty.
+export default function SiteFooter() {
+  const { t } = useTranslation();
+  const language = useLanguage();
 
-// One caption line and links that wrap within the screen. Both come from the caller; Task 14
-// fills them in.
-export default function SiteFooter({
-  caption,
-  links = [],
-}: {
-  caption?: string;
-  links?: NavLink[];
-}) {
   return (
     <View style={styles.bar}>
       <View style={styles.inner}>
-        {caption ? <Text variant="caption">{caption}</Text> : null}
-        <View role="list" style={styles.links}>
-          {links.map(({ href, label }) => (
-            <View role="listitem" key={label}>
-              <Link href={href}>
-                <View style={styles.linkBox}>
-                  <Text variant="caption">{label}</Text>
-                </View>
-              </Link>
-            </View>
-          ))}
-        </View>
+        <Text variant="caption">{t("footer.about")}</Text>
+        {FOOTER.length > 0 ? (
+          <View role="list" style={styles.links}>
+            {FOOTER.map(({ label, href }) => (
+              <View role="listitem" key={href}>
+                <Link href={localizedHref(href, language) as Href}>
+                  <View style={styles.linkBox}>
+                    <Text variant="caption">{t(label)}</Text>
+                  </View>
+                </Link>
+              </View>
+            ))}
+          </View>
+        ) : null}
       </View>
     </View>
   );

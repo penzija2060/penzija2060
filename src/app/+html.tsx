@@ -4,6 +4,7 @@ import { ScrollViewStyleReset, useServerDocumentContext } from "expo-router/html
 import type { PropsWithChildren } from "react";
 import { getServerUnistyles, resetServerUnistyles } from "react-native-unistyles/server";
 
+import { routeLanguage } from "@/i18n/route";
 import { keyframesCss } from "@/theme/keyframes";
 import { lightTheme } from "@/theme/theme";
 
@@ -29,12 +30,16 @@ function ServerStyles() {
 }
 
 // Server rendering hands the document its scripts, styles and <Head> tags through
-// useServerDocumentContext; without headNodes/bodyNodes the page ships no client JS.
-export default function Root({ children }: PropsWithChildren) {
+// useServerDocumentContext; without headNodes/bodyNodes the page ships no client JS. It also
+// passes the request's `pathname`, which is how every /en page gets lang="en" in its HTML.
+export default function Root({
+  children,
+  pathname,
+}: PropsWithChildren<{ pathname?: string; params?: Record<string, string> }>) {
   const { htmlAttributes, bodyAttributes, headNodes, bodyNodes } = useServerDocumentContext();
 
   return (
-    <html lang="mk" {...htmlAttributes} suppressHydrationWarning>
+    <html lang={routeLanguage(pathname ?? "/")} {...htmlAttributes} suppressHydrationWarning>
       <head>
         <meta charSet="utf-8" />
         <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
