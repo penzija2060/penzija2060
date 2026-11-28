@@ -1,0 +1,373 @@
+import { setResponseHeaders, StatusError } from "expo-server";
+
+import type { AnyDb } from "@/db/atomic.server";
+import { rateLimits, supporters } from "@/db/schema";
+import { serverEnv, type ServerEnv } from "@/lib/env.server";
+import { sha256 } from "@/lib/hash";
+import { seedSupporter, supporterRowCount } from "@/test/fixtures";
+import { must } from "@/test/must";
+import { testDb } from "@/test/pglite";
+
+import { handleConfirm, handlePledge, handleUnsubscribe, type ApiDeps } from "../api.server";
+import { supporterByManageToken } from "../repository.server";
+
+jest.mock("expo-server", () => ({
+  ...jest.requireActual("expo-server"),
+  setResponseHeaders: jest.fn(),
+}));
+
+const ORIGIN = "https://site.test";
+const now = new Date("2026-12-01T10:00:00.000Z");
+const DAY_MS = 86400e3;
+
+type Sent = { to: string; subject: string; html: string; text: string };
+
+let db: AnyDb;
+let close: () => Promise<void>;
+let sent: Sent[];
+let dbCalls: number;
+let consoleError: jest.SpyInstance;
+let at: Date;
+
+const depsWith = (env: Partial<ServerEnv> = {}, send?: ApiDeps["send"]): ApiDeps => ({
+  // The test environment has no DATABASE_URL, which `serverEnv()` reads as sample mode.
+  env: { ...serverEnv(), sampleMode: false, ...env },
+  db: () => {
+    dbCalls += 1;
+    return db;
+  },
+  now: () => at,
+  send: send ?? (async (email) => void sent.push(email)),
+  siteOrigin: () => ORIGIN,
+});
+
+const post = (path: string, body: unknown, headers: Record<string, string | null> = {}) => {
+  const all: Record<string, string> = { "content-type": "application/json", origin: ORIGIN };
+  for (const [name, value] of Object.entries(headers)) {
+    if (value === null) delete all[name];
+    else all[name] = value;
+  }
+  return new Request(`${ORIGIN}${path}`, {
+    method: "POST",
+    headers: all,
+    body: JSON.stringify(body),
+  });
+};
+
+const pledge = (
+  body: Record<string, unknown>,
+  headers: Record<string, string | null> = {},
+  deps = depsWith(),
+) =>
+  handlePledge(
+    post("/api/pledge", { language: "mk", source: "/", website: "", ...body }, headers),
+    deps,
+  );
+
+// The token inside the link of the last email sent.
+const lastLink = () => {
+  const text = must(sent.at(-1), "an email").text;
+  const link = must(text.match(/https?:\/\/\S+/), "a link in the email")[0];
+  return new URL(link);
+};
+
+beforeEach(async () => {
+  ({ db, close } = await testDb());
+  sent = [];
+  dbCalls = 0;
+  at = now;
+  jest.mocked(setResponseHeaders).mockClear();
+  consoleError = jest.spyOn(console, "error").mockImplementation(() => undefined);
+});
+afterEach(async () => {
+  consoleError.mockRestore();
+  await close();
+});
+
+describe("every write route checks the origin first", () => {
+  const routes = [
+    ["pledge", (request: Request) => handlePledge(request, depsWith()), { email: "a@example.com" }],
+    ["potvrdi", (request: Request) => handleConfirm(request, depsWith()), { t: "00".repeat(32) }],
+    [
+      "odjavi",
+      (request: Request) => handleUnsubscribe(request, depsWith()),
+      { m: "00".repeat(32) },
+    ],
+  ] as const;
+
+  test.each(routes)(
+    "%s answers 403 without an Origin header or from another site, and touches nothing",
+    async (name, handle, body) => {
+      const path = `/api/${name}`;
+      for (const origin of [null, "https://evil.test", "http://site.test", `${ORIGIN}.evil.test`]) {
+        const response = await handle(post(path, body, { origin }));
+        expect(response.status).toBe(403);
+      }
+      expect(dbCalls).toBe(0);
+      expect(sent).toHaveLength(0);
+      expect(await supporterRowCount(db)).toBe(0);
+    },
+  );
+});
+
+describe("POST /api/pledge", () => {
+  test("stores a pending pledge and sends one email whose link carries the token", async () => {
+    const response = await pledge({ email: " Person@Example.COM " });
+    expect(response.status).toBe(200);
+    expect(response.headers.get("cache-control")).toBe("no-store");
+    const body = await response.json();
+    expect(body).toMatchObject({ ok: true });
+    expect(typeof body.message).toBe("string");
+
+    expect(sent).toHaveLength(1);
+    expect(sent[0]).toMatchObject({ to: "person@example.com" });
+    const link = lastLink();
+    expect(`${link.origin}${link.pathname}`).toBe(`${ORIGIN}/potvrdi`);
+    const token = must(link.searchParams.get("t"));
+    expect(token).toMatch(/^[0-9a-f]{64}$/);
+    const [row] = await db.select().from(supporters);
+    expect(row).toMatchObject({
+      status: "pending",
+      number: null,
+      confirmTokenHash: await sha256(token),
+    });
+    // The token is in the email only: not in the response, not in the table.
+    expect(JSON.stringify(body)).not.toContain(token);
+    expect(JSON.stringify(row)).not.toContain(token);
+  });
+
+  test("an English pledge gets an English email and an /en link", async () => {
+    await pledge({ email: "a@example.com", language: "en", source: "/en/presmetaj?vozrast=45#x" });
+    expect(lastLink().pathname).toBe("/en/potvrdi");
+    expect(must(sent[0]).subject).toContain("Confirm your pledge");
+    const [row] = await db.select().from(supporters);
+    // The page is stored in Macedonian form, without its query or hash.
+    expect(row).toMatchObject({ language: "en", source: "/presmetaj" });
+  });
+
+  test("the answer is the same for a new, a repeated and an already confirmed address", async () => {
+    const created = await pledge({ email: "a@example.com" });
+    const resent = await pledge({ email: "a@example.com" });
+    const token = must(lastLink().searchParams.get("t"));
+    await handleConfirm(post("/api/potvrdi", { t: token }), depsWith());
+    const already = await pledge({ email: "A@example.com" });
+
+    expect(sent).toHaveLength(2);
+    for (const response of [resent, already]) {
+      expect(response.status).toBe(created.status);
+      expect(await response.clone().json()).toEqual(await created.clone().json());
+    }
+  });
+
+  test("a filled honeypot gets the normal answer and stores and sends nothing", async () => {
+    const normal = await pledge({ email: "a@example.com" });
+    const trapped = await pledge({ email: "b@example.com", website: "https://spam.test" });
+    expect(trapped.status).toBe(200);
+    expect(await trapped.json()).toEqual(await normal.json());
+    expect(sent).toHaveLength(1);
+    expect(await supporterRowCount(db)).toBe(1);
+  });
+
+  test.each([
+    {},
+    { email: "" },
+    { email: "nobody" },
+    { email: "a@b" },
+    { email: 42 },
+    { email: "a b@example.com" },
+  ])("rejects %j as not an email", async (body) => {
+    const response = await pledge(body);
+    expect(response.status).toBe(400);
+    expect(await supporterRowCount(db)).toBe(0);
+    expect(sent).toHaveLength(0);
+  });
+
+  test("rejects a body that is not a JSON object", async () => {
+    for (const raw of ["not json", "[]", "null", "x".repeat(5000)]) {
+      const request = new Request(`${ORIGIN}/api/pledge`, {
+        method: "POST",
+        headers: { origin: ORIGIN, "content-type": "application/json" },
+        body: raw,
+      });
+      expect((await handlePledge(request, depsWith())).status).toBe(400);
+    }
+  });
+
+  test("three pledges for one address a day; the fourth is 429 with Retry-After", async () => {
+    for (let n = 0; n < 3; n += 1)
+      expect((await pledge({ email: "a@example.com" })).status).toBe(200);
+    const fourth = await pledge({ email: "A@example.com" });
+    expect(fourth.status).toBe(429);
+    expect(setResponseHeaders).toHaveBeenCalledWith({ "Retry-After": String(DAY_MS / 1000) });
+    expect(sent).toHaveLength(3);
+    // Another address is not affected.
+    expect((await pledge({ email: "b@example.com" })).status).toBe(200);
+  });
+
+  test("ten pledges an hour from one client; the eleventh is 429, a new hour is allowed", async () => {
+    const ip = { "cf-connecting-ip": "203.0.113.7" };
+    for (let n = 0; n < 10; n += 1) {
+      expect((await pledge({ email: `p${n}@example.com` }, ip)).status).toBe(200);
+    }
+    const eleventh = await pledge({ email: "p10@example.com" }, ip);
+    expect(eleventh.status).toBe(429);
+    expect(setResponseHeaders).toHaveBeenCalledWith({ "Retry-After": "3600" });
+    // Another client, and the same client an hour later.
+    expect(
+      (await pledge({ email: "q@example.com" }, { "cf-connecting-ip": "203.0.113.8" })).status,
+    ).toBe(200);
+    at = new Date(now.getTime() + 3601e3);
+    expect((await pledge({ email: "p10@example.com" }, ip)).status).toBe(200);
+  });
+
+  test("the rate limit stores HMACs, never the address or the IP", async () => {
+    await pledge({ email: "a@example.com" }, { "cf-connecting-ip": "203.0.113.7" });
+    const rows = await db.select().from(rateLimits);
+    expect(rows).toHaveLength(2);
+    for (const row of rows) {
+      expect(row.key).toMatch(/^[0-9a-f]{64}$/);
+      expect(row.key).not.toBe(await sha256("a@example.com"));
+    }
+  });
+
+  test("a failed email send is a 502 that logs no address and no token, and a retry can resend", async () => {
+    const failing = depsWith({}, async () => {
+      throw new Error("Resend rejected the email: validation_error");
+    });
+    const response = await pledge({ email: "secret.person@example.com" }, {}, failing);
+    expect(response.status).toBe(502);
+    const logged = JSON.stringify(consoleError.mock.calls);
+    expect(logged).not.toContain("secret.person");
+    expect(logged).not.toMatch(/[0-9a-f]{64}/);
+    const retry = await pledge({ email: "secret.person@example.com" });
+    expect(retry.status).toBe(200);
+    expect(sent).toHaveLength(1);
+  });
+
+  test("fails closed: sample mode answers 503 and stores nothing", async () => {
+    const response = await pledge({ email: "a@example.com" }, {}, depsWith({ sampleMode: true }));
+    expect(response.status).toBe(503);
+    expect(sent).toHaveLength(0);
+    expect(await supporterRowCount(db)).toBe(0);
+  });
+
+  test("fails closed: production without an email key throws a 503 before storing anything", async () => {
+    const production = depsWith({ production: true, resendApiKey: undefined, sampleMode: false });
+    await expect(pledge({ email: "a@example.com" }, {}, production)).rejects.toMatchObject({
+      status: 503,
+    });
+    await expect(pledge({ email: "a@example.com" }, {}, production)).rejects.toBeInstanceOf(
+      StatusError,
+    );
+    expect(await supporterRowCount(db)).toBe(0);
+    // With a key and a sender it works.
+    const configured = depsWith({
+      production: true,
+      resendApiKey: "re_test",
+      emailFrom: "Пензија 2060 <prijavi@example.test>",
+      sampleMode: false,
+    });
+    expect((await pledge({ email: "a@example.com" }, {}, configured)).status).toBe(200);
+  });
+});
+
+describe("the whole flow", () => {
+  test("pledge → confirm button → welcome → delete", async () => {
+    await pledge({ email: "a@example.com" });
+    const token = must(lastLink().searchParams.get("t"));
+
+    // Opening the link is a GET of the page; only this POST confirms.
+    expect(await supporterRowCount(db)).toBe(1);
+    const confirmed = await handleConfirm(post("/api/potvrdi", { t: token }), depsWith());
+    expect(confirmed.status).toBe(200);
+    const { ok, redirect } = await confirmed.json();
+    expect(ok).toBe(true);
+    const welcome = new URL(redirect, ORIGIN);
+    expect(welcome.pathname).toBe("/dobredojde");
+    const manageToken = must(welcome.searchParams.get("m"));
+    expect(await supporterByManageToken(db, manageToken)).toMatchObject({ number: 1 });
+
+    // The same link again: still number 1, a fresh manage token, the old one is dead.
+    const again = await (
+      await handleConfirm(post("/api/potvrdi", { t: token }), depsWith())
+    ).json();
+    const manageAgain = must(new URL(again.redirect, ORIGIN).searchParams.get("m"));
+    expect(manageAgain).not.toBe(manageToken);
+    expect(await supporterByManageToken(db, manageToken)).toBeNull();
+    expect(await supporterByManageToken(db, manageAgain)).toMatchObject({ number: 1 });
+
+    // Deleting: the old token cannot, the current one can, once.
+    const stale = await handleUnsubscribe(post("/api/odjavi", { m: manageToken }), depsWith());
+    expect(await stale.json()).toEqual({ ok: false, reason: "invalid" });
+    sent = [];
+    const deleted = await handleUnsubscribe(post("/api/odjavi", { m: manageAgain }), depsWith());
+    expect(await deleted.json()).toEqual({ ok: true });
+    expect(sent).toHaveLength(1);
+    expect(sent[0]).toMatchObject({ to: "a@example.com" });
+    expect(must(sent[0]).subject).toContain("избришано");
+    const [row] = await db.select().from(supporters);
+    expect(row).toMatchObject({
+      email: null,
+      emailHmac: null,
+      manageTokenHash: null,
+      status: "deleted",
+      number: 1,
+    });
+    const second = await handleUnsubscribe(post("/api/odjavi", { m: manageAgain }), depsWith());
+    expect(await second.json()).toEqual({ ok: false, reason: "invalid" });
+    expect(sent).toHaveLength(1);
+  });
+
+  test("an English pledge is sent to the English welcome page", async () => {
+    await pledge({ email: "a@example.com", language: "en" });
+    const token = must(lastLink().searchParams.get("t"));
+    const { redirect } = await (
+      await handleConfirm(post("/api/potvrdi", { t: token }), depsWith())
+    ).json();
+    expect(redirect).toMatch(/^\/en\/dobredojde\?m=[0-9a-f]{64}$/);
+  });
+
+  test("confirming reports an unknown, malformed and expired token, and never confirms", async () => {
+    await pledge({ email: "a@example.com" });
+    const token = must(lastLink().searchParams.get("t"));
+    for (const t of ["00".repeat(32), "short", "", 7, null]) {
+      const response = await handleConfirm(post("/api/potvrdi", { t }), depsWith());
+      expect(await response.json()).toEqual({ ok: false, reason: "invalid" });
+    }
+    at = new Date(now.getTime() + 8 * DAY_MS);
+    const expired = await handleConfirm(post("/api/potvrdi", { t: token }), depsWith());
+    expect(await expired.json()).toEqual({ ok: false, reason: "expired" });
+    const [row] = await db.select().from(supporters);
+    expect(row).toMatchObject({ status: "pending", number: null });
+  });
+
+  test("a failed deletion email never undoes the deletion", async () => {
+    await pledge({ email: "a@example.com" });
+    const token = must(lastLink().searchParams.get("t"));
+    const { redirect } = await (
+      await handleConfirm(post("/api/potvrdi", { t: token }), depsWith())
+    ).json();
+    const manageToken = must(new URL(redirect, ORIGIN).searchParams.get("m"));
+    const failing = depsWith({}, async () => {
+      throw new StatusError(503);
+    });
+    const response = await handleUnsubscribe(post("/api/odjavi", { m: manageToken }), failing);
+    expect(await response.json()).toEqual({ ok: true });
+    const [row] = await db.select().from(supporters);
+    expect(row).toMatchObject({ status: "deleted", email: null });
+  });
+
+  test("a pending pledge's token cannot delete anything, and the routes ignore other people's rows", async () => {
+    const other = await seedSupporter(db, {
+      status: "confirmed",
+      number: 5,
+      manageTokenHash: await sha256("known"),
+    });
+    await pledge({ email: "a@example.com" });
+    const token = must(lastLink().searchParams.get("t"));
+    const response = await handleUnsubscribe(post("/api/odjavi", { m: token }), depsWith());
+    expect(await response.json()).toEqual({ ok: false, reason: "invalid" });
+    expect(await supporterRowCount(db)).toBe(2);
+    expect(other.status).toBe("confirmed");
+  });
+});

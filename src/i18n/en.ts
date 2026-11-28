@@ -383,6 +383,15 @@ export const en = {
       "Preview: confirmation emails are sent from a test sender and reach only the maintainer's address.",
     error: "The pledge could not be sent. Try again in a minute.",
     rateLimited: "Too many attempts. Try again later.",
+    emailInvalid: "That does not look like an email address. Check it and try again.",
+    email: {
+      confirmIntro:
+        "You asked to join the supporters of Пензија 2060. Open the page below and press the button on it; only then are you counted.",
+      confirmLink: "Open the confirmation page",
+      confirmIgnore:
+        "If you did not ask for this, do nothing: a pledge that is not confirmed expires by itself after 7 days and leaves no trace.",
+      deletedSubject: "Your pledge is deleted",
+    },
     welcome: {
       title: "Your email is confirmed",
       number: "You are supporter number {{number}}.",
