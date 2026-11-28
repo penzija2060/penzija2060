@@ -133,6 +133,8 @@ export const en = {
     sharedNotice: "This link carries its own inputs; your stored values are not applied.",
     ageRange: "20 to 63",
     salaryRange: "0 to 300,000 MKD",
+    ageSlider: "Your age, slider",
+    salarySlider: "Gross monthly salary, slider",
   },
   recipe: {
     title: "The recipe",

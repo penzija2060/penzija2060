@@ -21,15 +21,16 @@ export type Comparison = {
   delayCost: number;
 };
 
-export const DEFAULT_INPUTS: Inputs = { age: 30, salary: 72500 };
+export const DEFAULT_INPUTS: Readonly<Inputs> = { age: 30, salary: 72500 };
 
 const MONTHS_PER_YEAR = 12;
 
 // The limits of the form: spec section 8 (age 20-63), and a salary ceiling well above the sliders.
-const MIN_AGE = 20;
-const MAX_AGE = RETIREMENT_AGE - 1;
-const MIN_SALARY = 0;
-const MAX_SALARY = 300000;
+// The inputs' `min` and `max` read them too, so the form and the model never disagree.
+export const AGE_MIN = 20;
+export const AGE_MAX = RETIREMENT_AGE - 1;
+export const SALARY_MIN = 0;
+export const SALARY_MAX = 300000;
 
 function clamp(value: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, value));
@@ -43,10 +44,10 @@ function isFiniteNumber(value: unknown): value is number {
 // (age also rounded to a whole year). A numeric string is not a number: parse it first.
 export function clampInputs(raw: { age?: unknown; salary?: unknown }): Inputs {
   const age = isFiniteNumber(raw.age)
-    ? Math.round(clamp(raw.age, MIN_AGE, MAX_AGE))
+    ? Math.round(clamp(raw.age, AGE_MIN, AGE_MAX))
     : DEFAULT_INPUTS.age;
   const salary = isFiniteNumber(raw.salary)
-    ? clamp(raw.salary, MIN_SALARY, MAX_SALARY)
+    ? clamp(raw.salary, SALARY_MIN, SALARY_MAX)
     : DEFAULT_INPUTS.salary;
   return { age, salary };
 }

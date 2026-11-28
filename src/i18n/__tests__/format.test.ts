@@ -1,4 +1,4 @@
-import { formatDate, formatNumber, years } from "../format";
+import { formatDate, formatNumber, years, yearsWord } from "../format";
 import { languages } from "../languages";
 
 const mk = languages.mk.separators;
@@ -43,5 +43,14 @@ describe("years", () => {
     expect(years(1, "en")).toBe(`1${NBSP}year`);
     expect(years(2, "en")).toBe(`2${NBSP}years`);
     expect(years(21, "en")).toBe(`21${NBSP}years`);
+  });
+});
+
+describe("yearsWord", () => {
+  it("is the unit alone, in the same form years() picks", () => {
+    expect(yearsWord(21, "mk")).toBe("година");
+    expect(yearsWord(45, "mk")).toBe("години");
+    expect(yearsWord(1, "en")).toBe("year");
+    expect(yearsWord(45, "en")).toBe("years");
   });
 });

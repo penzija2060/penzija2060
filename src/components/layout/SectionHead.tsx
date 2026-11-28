@@ -7,16 +7,18 @@ import Text from "@/components/ui/Text";
 
 type Props = {
   title: string;
+  // A page's own title is its h1; a section within a page is an h2.
+  level?: "h1" | "h2";
   lead?: string;
   // Sits on the right, wrapping under the copy on phones (a score, a switch).
   aside?: ReactNode;
 };
 
-export default function SectionHead({ title, lead, aside }: Props) {
+export default function SectionHead({ title, level = "h2", lead, aside }: Props) {
   return (
     <View style={styles.head}>
       <View style={styles.copy}>
-        <Heading level="h2">{title}</Heading>
+        <Heading level={level}>{title}</Heading>
         {lead ? <Text style={styles.lead}>{lead}</Text> : null}
       </View>
       {aside}

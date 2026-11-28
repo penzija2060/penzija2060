@@ -46,3 +46,14 @@ test("allocation dominates, delay is small but positive", () => {
   expect(c.delayCost).toBeGreaterThan(4000);
   expect(c.delayCost).toBeLessThan(9000);
 });
+
+test("the default inputs give the pinned reference values", () => {
+  // The model's exact outputs, verified independently (a Python replica of the formulas).
+  const c = compare(DEFAULT_INPUTS);
+  expect(c.today).toBeCloseTo(12490.41, 0);
+  expect(c.blueprint).toBeCloseTo(17929.03, 0);
+  expect(c.difference).toBeCloseTo(5438.62, 0);
+  expect(c.entryFeeCost).toBeCloseTo(41689.76, 0);
+  expect(c.allocationCost).toBeCloseTo(847244.29, 0);
+  expect(c.delayCost).toBeCloseTo(6367.44, 0);
+});

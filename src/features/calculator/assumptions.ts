@@ -56,7 +56,7 @@ export const REAL_RETURNS = {
   globalEquity: 0.05,
   globalBonds: 0.015,
   deposits: 0.005,
-};
+} as const;
 
 // A way of investing and paying for it. `annualReturn(age)` is the expected real return per year
 // at that age, already net of the scenario's asset fee. `entryFee` is the share of each

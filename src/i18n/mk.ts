@@ -132,6 +132,8 @@ export const mk: Translation = {
     sharedNotice: "Овој линк носи свои бројки; твоите зачувани вредности не се применуваат.",
     ageRange: "од 20 до 63",
     salaryRange: "од 0 до 300.000 ден.",
+    ageSlider: "Твоја возраст, лизгач",
+    salarySlider: "Бруто месечна плата, лизгач",
   },
   recipe: {
     title: "Рецептот",

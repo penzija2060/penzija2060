@@ -27,12 +27,17 @@ const unitWords = { mk: mk.common.years, en: en.common.years };
 const isOne = (value: number, language: Language) =>
   language === "mk" ? value % 10 === 1 && value % 100 !== 11 : value === 1;
 
+// The unit alone ("година", "години", "years"), for a field that shows the number on its own.
+export function yearsWord(value: number, language: Language) {
+  const words = unitWords[language];
+  return isOne(value, language) ? words.one : words.other;
+}
+
 // "1 година", "21 година", "11 години", "2 years": the number and its unit are glued with a
 // no-break space so a line never ends between them.
 export function years(value: number, language: Language) {
-  const words = unitWords[language];
   const number = formatNumber(value, languages[language].separators);
-  return `${number} ${isOne(value, language) ? words.one : words.other}`;
+  return `${number} ${yearsWord(value, language)}`;
 }
 
 export function useFormat() {
@@ -47,5 +52,6 @@ export function useFormat() {
     denars: (value: number) => t("common.denars", { value: formatNumber(value, separators) }),
     date: formatDate,
     years: (value: number) => years(value, language),
+    yearsWord: (value: number) => yearsWord(value, language),
   };
 }
