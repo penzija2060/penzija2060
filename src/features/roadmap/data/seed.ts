@@ -14,6 +14,8 @@ type Common = {
   order: number;
   title: LocalizedText;
   text: LocalizedText;
+  // Registry ids behind the text; the seed script resolves them to the row's source URL.
+  sourceIds: string[];
 };
 
 export type MilestoneSeed = Common & {
@@ -36,6 +38,7 @@ const milestone = (
   status: MilestoneStatus,
   title: LocalizedText,
   text: LocalizedText,
+  sourceIds: string[] = [],
   target?: number,
 ): MilestoneSeed => ({
   key: `milestone-${order}`,
@@ -45,6 +48,7 @@ const milestone = (
   status,
   title,
   text,
+  sourceIds,
   ...(target === undefined ? {} : { target, progress: 0 }),
 });
 
@@ -54,7 +58,17 @@ const demand = (
   status: DemandStatus,
   title: LocalizedText,
   text: LocalizedText,
-): DemandSeed => ({ key: `demand-${order}`, kind: "demand", lane, order, status, title, text });
+  sourceIds: string[] = [],
+): DemandSeed => ({
+  key: `demand-${order}`,
+  kind: "demand",
+  lane,
+  order,
+  status,
+  title,
+  text,
+  sourceIds,
+});
 
 export const ROADMAP_SEED: RoadmapSeedItem[] = [
   // Milestones, "now": winter 2026/27, while the laws are in the Assembly.
@@ -72,11 +86,12 @@ export const ROADMAP_SEED: RoadmapSeedItem[] = [
     2,
     "now",
     "current",
-    t("1.000 поддржувачи со број", "1,000 supporters with a number"),
+    t("1.000\u00A0поддржувачи со број", "1,000\u00A0supporters with a number"),
     t(
       "Секој со свој број, потврден преку е-пошта. Следна цел: 10.000.",
       "Each with their own number, confirmed by email. Next target: 10,000.",
     ),
+    [],
     1000,
   ),
   milestone(
@@ -88,27 +103,30 @@ export const ROADMAP_SEED: RoadmapSeedItem[] = [
       "Нашите пет барања, со бројки, поднесени во јавната расправа. Рокот за коментари се проверува.",
       "Our five demands, with numbers, filed in the public consultation. The comment deadline is being checked.",
     ),
+    ["ener-2026-11-22", "trn-2026-11-22"],
   ),
   milestone(
     4,
     "now",
     "next",
-    t("10 организации го потпишаа договорот", "10 organisations signed the agreement"),
+    t("10\u00A0организации го потпишаа договорот", "10\u00A0organisations signed the agreement"),
     t(
       "Прво: економисти, пензионерски здруженија, младински организации.",
       "First: economists, pensioners' associations, youth organisations.",
     ),
+    [],
     10,
   ),
   milestone(
     5,
     "now",
     "next",
-    t("61 од 120 пратеници се изјасниле", "61 of 120 MPs on record"),
+    t("61 од 120\u00A0пратеници се изјасниле", "61 of 120\u00A0MPs on record"),
     t(
       "Писмо до секој пратеник; одговорите јавни во табелата.",
       "A letter to every MP; the answers public in the table.",
     ),
+    [],
     61,
   ),
   milestone(
@@ -146,11 +164,15 @@ export const ROADMAP_SEED: RoadmapSeedItem[] = [
     9,
     "later",
     "later",
-    t("Граѓанска иницијатива: 10.000 потписи", "A citizens' initiative: 10,000 signatures"),
     t(
-      "По член 71 од Уставот. Потписите се даваат лично, во рок од 3 месеци. Собранието одлучува во 30 дена.",
-      "Under Article 71 of the Constitution. Signatures are given in person, within 3 months. The Assembly decides within 30 days.",
+      "Граѓанска иницијатива: 10.000\u00A0потписи",
+      "A citizens' initiative: 10,000\u00A0signatures",
     ),
+    t(
+      "По член 71 од Уставот. Потписите се даваат лично, во рок од 3\u00A0месеци. Собранието одлучува во 30\u00A0дена.",
+      "Under Article 71 of the Constitution. Signatures are given in person, within 3\u00A0months. The Assembly decides within 30\u00A0days.",
+    ),
+    ["constitution-wipolex", "law-referendum-2005"],
     10000,
   ),
   milestone(
@@ -165,6 +187,7 @@ export const ROADMAP_SEED: RoadmapSeedItem[] = [
       "2030 и понатаму. Мерката за успех: заменска стапка, не ветувања.",
       "2030 and beyond. The measure of success: the replacement rate, not promises.",
     ),
+    ["publikum-2026"],
   ),
   // Demands, "now": the five things the open laws can still take in.
   demand(
@@ -173,9 +196,10 @@ export const ROADMAP_SEED: RoadmapSeedItem[] = [
     "none",
     t("6% запишани во закон, не во подзаконски акт", "6% written into the law, not into a by-law"),
     t(
-      "Членот 120 ги гарантира 6%; нацртот на ЕНЕР го брише.",
-      "Article 120 guarantees the 6%; the ENER draft deletes it.",
+      "Членот 120 ги гарантира 6%; нацртот на ЕНЕР (22.11.2026) го брише.",
+      "Article 120 guarantees the 6%; the ENER draft (22.11.2026) deletes it.",
     ),
+    ["zpio-art-120", "ener-2026-11-22", "trn-2026-11-22"],
   ),
   demand(
     2,
@@ -183,9 +207,10 @@ export const ROADMAP_SEED: RoadmapSeedItem[] = [
     "draft",
     t("Уплата на денот на платата, не по два месеца", "Payment on payday, not two months later"),
     t(
-      "Нацртот на ЕНЕР: УЈП префрла следниот работен ден, ПИОМ ги подмирува заостанатите во три месеци.",
-      "The ENER draft: the Public Revenue Office transfers the next working day; PIOM settles arrears within three months.",
+      "Нацртот на ЕНЕР: УЈП префрла следниот работен ден, ПИОМ ги подмирува заостанатите во три месеци. ДЗР: околу два месеца доцнење денес.",
+      "The ENER draft: the Public Revenue Office transfers the next working day; PIOM settles arrears within three months. State Audit Office: about two months late today.",
     ),
+    ["ener-2026-11-22", "trn-2026-11-22", "dzr-piom-2024"],
   ),
   demand(
     3,
@@ -196,9 +221,10 @@ export const ROADMAP_SEED: RoadmapSeedItem[] = [
       "A hard fee cap, the entry fee at zero",
     ),
     t(
-      "Нацртот во Собранието: пониски лимити, без бројка; влезната провизија останува.",
-      "The Assembly draft: lower caps, no figure; the entry fee stays.",
+      "Нацртите во Собранието (10.2026, пренесено од Фактор и Телма): пониски лимити, без бројка; влезната провизија останува.",
+      "The Assembly drafts (10.2026, as reported by Faktor and Telma): lower caps, no figure; the entry fee stays.",
     ),
+    ["faktor-2026-10-20", "telma-2026-10-16"],
   ),
   demand(
     4,
@@ -209,9 +235,10 @@ export const ROADMAP_SEED: RoadmapSeedItem[] = [
       "Funds by generation: more equities for the young",
     ),
     t(
-      "Нацртот во Собранието: три фонда според возраст, преоден период две години.",
-      "The Assembly draft: three funds by age, a two-year transition.",
+      "Министерот (15.09.2026) и нацртите во Собранието (10.2026): три фонда според возраст, преоден период две години.",
+      "The minister (15.09.2026) and the Assembly drafts (10.2026): three funds by age, a two-year transition.",
     ),
+    ["vecer-2026-09-15", "faktor-2026-10-20", "telma-2026-10-16"],
   ),
   demand(
     5,
@@ -222,9 +249,10 @@ export const ROADMAP_SEED: RoadmapSeedItem[] = [
       "A public pension calculator with open assumptions",
     ),
     t(
-      "Овде, на оваа страница: моделот и претпоставките се отворени.",
-      "Here, on this site: the model and its assumptions are open.",
+      "Овде, на оваа страница: моделот и претпоставките се отворени. Светска банка побара таков калкулатор во декември 2024.",
+      "Here, on this site: the model and its assumptions are open. The World Bank asked for one in December 2024.",
     ),
+    ["wb-pfr-2024"],
   ),
   // Demands, "later": the blueprint for 2030-2060, every one a proposal.
   demand(

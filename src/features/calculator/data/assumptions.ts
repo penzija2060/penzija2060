@@ -27,8 +27,9 @@ export type Assumption = { id: string; text: LocalizedText; sourceIds: string[] 
 
 const NBSP = " ";
 
-// The funds' realised real return since 2006, to 31.12.2025 (mapas-q4-2025): the comparison point
-// for the model's return assumptions, not an input to them.
+// The funds' realised real return since 2006: about 2.3% a year (to 31.12.2025 per the MAPAS Q4-2025
+// report; 2.27% to 30.09.2026 per the companies' MAPAS-based figures, reported by 360 степени).
+// The comparison point for the model's return assumptions, not an input to them.
 const HISTORICAL_REAL_RETURN = 0.023;
 
 const num = (value: number, language: Language, digits = 0) =>
@@ -88,7 +89,7 @@ export const ASSUMPTIONS: Assumption[] = [
         ? `Реални приноси над инфлација, годишно: домашни државни обврзници ${pct(REAL_RETURNS.domesticBonds, l)}, глобални акции ${pct(REAL_RETURNS.globalEquity, l)}, глобални обврзници ${pct(REAL_RETURNS.globalBonds, l)}, депозити ${pct(REAL_RETURNS.deposits, l)}. Претпоставки на моделот, не факти. За споредба: задолжителните фондови остварија околу ${pct(HISTORICAL_REAL_RETURN, l)} реално годишно од 2006 до 31.12.2025 (МАПАС); моделот за денешната структура дава околу ${pct(TODAY_NET_RETURN, l)} нето, конзервативно.`
         : `Real returns above inflation, per year: domestic government bonds ${pct(REAL_RETURNS.domesticBonds, l)}, global equities ${pct(REAL_RETURNS.globalEquity, l)}, global bonds ${pct(REAL_RETURNS.globalBonds, l)}, deposits ${pct(REAL_RETURNS.deposits, l)}. The model's assumptions, not facts. For comparison: the mandatory funds earned about ${pct(HISTORICAL_REAL_RETURN, l)} a year in real terms from 2006 to 31.12.2025 (MAPAS); the model gives today's mix about ${pct(TODAY_NET_RETURN, l)} net, on the conservative side.`,
     ),
-    sourceIds: ["mapas-q4-2025"],
+    sourceIds: ["mapas-q4-2025", "360stepeni-2026-11-27"],
   },
   {
     id: "todayWeights",

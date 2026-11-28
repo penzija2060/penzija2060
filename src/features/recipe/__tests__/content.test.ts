@@ -1,3 +1,6 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+
 import { must } from "@/test/must";
 
 import { CHANGELOG } from "@/features/about/data/changelog";
@@ -48,7 +51,7 @@ test("every step has three to five facts, a summary and two countries", () => {
   expect(new Set(STEPS.map((s) => s.slug)).size).toBe(10);
 });
 
-test("every fact, summary, instead-rule, assumption, preset and law card cites a known source", () => {
+test("every fact, summary, instead-rule, assumption, preset, law card and seed item cites a known source", () => {
   const ids = [
     ...STEPS.flatMap((s) => [
       ...s.facts.flatMap((f) => f.sourceIds),
@@ -58,6 +61,7 @@ test("every fact, summary, instead-rule, assumption, preset and law card cites a
     ...ASSUMPTIONS.flatMap((a) => a.sourceIds),
     ...PRESETS.flatMap((p) => p.sourceIds),
     ...LAW_STEPS.flatMap((l) => l.sourceIds),
+    ...ROADMAP_SEED.flatMap((i) => i.sourceIds),
   ];
   expect(ids.filter((id) => !sourceById(id))).toEqual([]);
   // Every fact row carries at least one source; a number without a source is not published.
@@ -66,11 +70,30 @@ test("every fact, summary, instead-rule, assumption, preset and law card cites a
   ).toEqual([]);
 });
 
-test("every source has an ISO date, an https url and a unique id", () => {
+// External documents link with https; our own documents (the spec, the blueprint) use their path in
+// the public repository, which must exist.
+test("every registered source is cited at least once", () => {
+  const cited = new Set([
+    ...STEPS.flatMap((s) => [
+      ...s.facts.flatMap((f) => f.sourceIds),
+      ...s.summarySourceIds,
+      ...s.instead.sourceIds,
+    ]),
+    ...ASSUMPTIONS.flatMap((a) => a.sourceIds),
+    ...PRESETS.flatMap((p) => p.sourceIds),
+    ...LAW_STEPS.flatMap((l) => l.sourceIds),
+    ...ROADMAP_SEED.flatMap((i) => i.sourceIds),
+  ]);
+  expect(SOURCES.filter((s) => !cited.has(s.id)).map((s) => s.id)).toEqual([]);
+});
+
+test("every source has an ISO date, an https url or an existing repository path, and a unique id", () => {
   for (const s of SOURCES) {
     expect(s.checkedOn).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-    expect(s.url).toMatch(/^https:\/\//);
+    expect(s.url).toMatch(/^(https:\/\/|docs\/)/);
+    if (s.url.startsWith("docs/")) expect(existsSync(join(process.cwd(), s.url))).toBe(true);
   }
+  expect(SOURCES.filter((s) => s.kind === "press" && s.url.startsWith("docs/"))).toEqual([]);
   expect(new Set(SOURCES.map((s) => s.id)).size).toBe(SOURCES.length);
   expect(sourceById("no-such-source")).toBeUndefined();
 });

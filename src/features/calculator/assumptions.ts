@@ -5,9 +5,11 @@
 //                   63-64% per fund), the 2025 contribution fee (1.70%), returns since 2006
 //   mapas-ar-2024   MAPAS annual report 2024: the fee tables (history to 2024, the 2.00% cap, the
 //                   0.030%/month asset-fee cap since 2019), the end-2024 allocation, 17.16% of GDP
-//   spec-glide-path the ideal-pension blueprint of 27.11.2026 as one document: section 5.2 (the
-//                   equity glide path), Layer 1 (fee governance: 0% entry, 0.05%-0.25% a year),
-//                   Layer 2 (pay-out), section 2 (countries), section 4.1 (the existing system)
+//   spec-glide-path the site's design spec (docs/superpowers/specs/2026-11-28-penzija-2060-design.md),
+//                   section 8: the glide path (90% to 40, -2.2 pp a year to 35% at 65), the fees
+//                   (0.15%, no entry fee), the pay-out (193 months) and the return assumptions. The
+//                   glide path and the fee range originate in the ideal-pension blueprint
+//                   (blueprint-2026-11-27, sections 5.2 and Layer 1), which the recipe cites.
 //   dzr-piom-2024   State Audit Office (ДЗР), adverse opinion on PIOM 2024: 2,592,918,000 MKD
 //                   undistributed on 27 Feb 2026, about two months late on average
 //   zpio-art-120    the Law on Pension and Disability Insurance, Art. 120(1): 6% to the second pillar

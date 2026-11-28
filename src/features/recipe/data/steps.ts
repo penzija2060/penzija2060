@@ -3,9 +3,9 @@ import type { LocalizedText } from "@/i18n/languages";
 import type { Step } from "./types";
 
 // The recipe: ten ways to ruin a pension system, nine of them taken. Dry, mechanisms only, never
-// people or motives. Every value in a fact row is backed by a registry id (sources.ts); the prose
-// repeats only numbers that a row of the same step already carries. The maintainer reviews every
-// sentence before launch.
+// people or motives. Every value in a fact row is backed by a registry id (sources.ts); press is
+// named in the label as "пренесено од" / "as reported by"; the prose repeats only numbers that a
+// row of the same step already carries. The maintainer reviews every sentence before launch.
 const t = (mk: string, en: string): LocalizedText => ({ mk, en });
 
 export const STEPS: Step[] = [
@@ -24,27 +24,17 @@ export const STEPS: Step[] = [
       "21,2% во 2008, 18% во 2010. Пензиите што се ветуваа останаа исти.",
       "21.2% in 2008, 18% in 2010. The pensions that were promised stayed the same.",
     ),
-    summarySourceIds: ["ujp-rates-2026", "financethink-ps61"],
+    summarySourceIds: ["ujp-rates-2019", "financethink-ps61"],
     done: true,
     since: "2009",
     facts: [
       {
-        label: t(
-          "Стапка на придонес за пензиско осигурување до 2008",
-          "Pension contribution rate until 2008",
+        label: t("Стапка на придонес за пензиско осигурување", "Pension contribution rate"),
+        value: t(
+          "21,2% до 2008; 19% во 2009; 18% од 2010 до 2018; 18,4% во 2019; 18,8% од 2020 до јуни 2026",
+          "21.2% until 2008; 19% in 2009; 18% from 2010 to 2018; 18.4% in 2019; 18.8% from 2020 to June 2026",
         ),
-        value: t("21,2%", "21.2%"),
-        sourceIds: ["ujp-rates-2026", "financethink-ps61"],
-      },
-      {
-        label: t("Стапка во 2009, па од 2010 до 2018", "Rate in 2009, then from 2010 to 2018"),
-        value: t("19%, потоа 18%", "19%, then 18%"),
-        sourceIds: ["ujp-rates-2026", "financethink-ps61"],
-      },
-      {
-        label: t("Стапка од 2020 до јуни 2026", "Rate from 2020 to June 2026"),
-        value: t("18,8%", "18.8%"),
-        sourceIds: ["ujp-rates-2026", "financethink-ps61"],
+        sourceIds: ["ujp-rates-2019", "financethink-ps61", "gazette-148-2026"],
       },
       {
         label: t(
@@ -55,7 +45,7 @@ export const STEPS: Step[] = [
           "19,9%: прераспределба од осигурувањето за невработеност (1,2% → 0,1%); вкупните придонеси остануваат 28%",
           "19.9%: reallocated from unemployment insurance (1.2% → 0.1%); total contributions stay at 28%",
         ),
-        sourceIds: ["ujp-rates-2026"],
+        sourceIds: ["gazette-148-2026"],
       },
       {
         label: t(
@@ -66,6 +56,25 @@ export const STEPS: Step[] = [
           "3,1% од БДП во 2007, 4,7% во 2017, 5,2% (54,4 милијарди ден.) во 2025",
           "3.1% of GDP in 2007, 4.7% in 2017, 5.2% (54.4 billion MKD) in 2025",
         ),
+        sourceIds: ["financethink-ps61"],
+      },
+      {
+        label: t(
+          "Трансфер од буџетот кон ПИОМ во 2025 (завршна сметка, пренесено од Фактор)",
+          "Budget transfer to PIOM in 2025 (final account, as reported by Faktor)",
+        ),
+        value: t(
+          "53,86 милијарди ден., 40,36% од приходите на Фондот; придонесите покриваат 58%",
+          "53.86 billion MKD, 40.36% of the Fund's revenue; contributions cover 58%",
+        ),
+        sourceIds: ["faktor-2026-11-23"],
+      },
+      {
+        label: t(
+          "Расходи за пензии како дел од економијата",
+          "Pension spending as a share of the economy",
+        ),
+        value: t("Од 9,7% на 12,7% од БДП", "From 9.7% to 12.7% of GDP"),
         sourceIds: ["financethink-ps61"],
       },
     ],
@@ -96,10 +105,10 @@ export const STEPS: Step[] = [
       ],
       draftStatus: "none",
       draftNote: t(
-        "Нема правило во ниту еден нацрт. Стапката 19,9% важи само до декември 2026 и е прераспределба, не зголемување; студијата на Finance Think за Фискалниот совет моделира 20% до 2030.",
-        "No rule in any draft. The 19.9% rate applies only until December 2026 and is a reallocation, not an increase; the Finance Think study for the Fiscal Council models 20% by 2030.",
+        "Нема правило во ниту еден нацрт. Стапката 19,9% важи само до декември 2026 и е прераспределба, не зголемување; пакетот на Фискалниот совет (05.10.2026) предлага 20% до 2030 со индексација врзана со правило.",
+        "No rule in any draft. The 19.9% rate applies only until December 2026 and is a reallocation, not an increase; the Fiscal Council package (05.10.2026) proposes 20% by 2030 with rule-bound indexation.",
       ),
-      sourceIds: ["ujp-rates-2026", "financethink-ps61"],
+      sourceIds: ["gazette-148-2026", "financethink-ps61", "fiscal-council-2026"],
     },
   },
   {
@@ -114,15 +123,18 @@ export const STEPS: Step[] = [
       "Indexation is the rule by which pensions follow prices and wages (Article 37 of the Law on Pension and Disability Insurance). A linear increase is the same amount for everyone, adopted by decision, outside that rule.",
     ),
     summary: t(
-      "Линеарни зголемувања во 2024 и 2025, надвор од формулата. Критика од ЕУ и ММФ.",
-      "Linear increases in 2024 and 2025, outside the formula. Criticised by the EU and the IMF.",
+      "Четири линеарни зголемувања 2024–26, надвор од член 37. Критика од ЕУ и ММФ.",
+      "Four linear increases in 2024–26, outside Article 37. Criticised by the EU and the IMF.",
     ),
-    summarySourceIds: ["eu-report-2025", "imf-art4-2025"],
+    summarySourceIds: ["novamakedonija-2026-11-15", "eu-report-2025", "imf-art4-2025"],
     done: true,
     since: "2024",
     facts: [
       {
-        label: t("Зголемувања надвор од индексацијата", "Increases outside indexation"),
+        label: t(
+          "Зголемувања надвор од индексацијата (Европска комисија)",
+          "Increases outside indexation (European Commission)",
+        ),
         value: t(
           "Септември 2024 и март 2025: линеарно, а не по индексација; буџетот за 2025 предвидува нови",
           "September 2024 and March 2025: linear rather than by indexation; the 2025 budget plans further ones",
@@ -130,12 +142,15 @@ export const STEPS: Step[] = [
         sourceIds: ["eu-report-2025"],
       },
       {
-        label: t("Оцена на Finance Think", "Finance Think's assessment"),
-        value: t(
-          "Повторливи ад хок и линеарни номинални зголемувања надвор од циклусот на индексација",
-          "Recurring ad hoc and linear nominal increases outside the indexation cycle",
+        label: t(
+          "Четири линеарни зголемувања 2024–2026 (отчет на ПИОМ, пренесено од Нова Македонија)",
+          "Four linear increases 2024–2026 (PIOM's report, as reported by Nova Makedonija)",
         ),
-        sourceIds: ["financethink-ps61"],
+        value: t(
+          "Септември 2024, март 2025, септември 2025, март 2026: вкупно 7.000 ден. за секој пензионер",
+          "September 2024, March 2025, September 2025, March 2026: 7,000 MKD in total for every pensioner",
+        ),
+        sourceIds: ["novamakedonija-2026-11-15"],
       },
       {
         label: t("Препорака на ММФ, член IV 2025", "IMF recommendation, 2025 Article IV"),
@@ -146,24 +161,18 @@ export const STEPS: Step[] = [
         sourceIds: ["imf-art4-2025"],
       },
       {
-        label: t(
-          "Трансфери од буџетот кон пензискиот фонд, 2024",
-          "Budget transfers to the pension fund, 2024",
-        ),
+        label: t("Пензии во септември 2026 (ПИОМ)", "Pensions in September 2026 (PIOM)"),
         value: t(
-          "Пораст за 1 процентен поен, на 11% од БДП",
-          "Up 1 percentage point, to 11% of GDP",
+          "Просечна пензија 28.935 ден.; 98.888 пензионери (28%) на минималната од 21.515 ден., која беше 7.783 ден. во 2016",
+          "Average pension 28,935 MKD; 98,888 pensioners (28%) on the minimum of 21,515 MKD, which was 7,783 MKD in 2016",
         ),
-        sourceIds: ["eu-report-2025"],
+        sourceIds: ["piom-stats-2026-09", "vecer-2026-10-05"],
       },
       {
-        label: t(
-          "Што препорачува Finance Think наместо тоа",
-          "What Finance Think recommends instead",
-        ),
+        label: t("Оцена и предлог на Finance Think", "Finance Think's assessment and proposal"),
         value: t(
-          "Гарантиран минимум врзан за праг на егзистенција, не административно утврден под со дискрециски зголемувања",
-          "A minimum guarantee tied to a subsistence threshold, not an administratively set floor with discretionary increases",
+          "Повторливи ад хок и линеарни зголемувања надвор од циклусот на индексација; наместо тоа, гарантиран минимум врзан за праг на егзистенција",
+          "Recurring ad hoc and linear increases outside the indexation cycle; instead, a minimum guarantee tied to a subsistence threshold",
         ),
         sourceIds: ["financethink-ps61"],
       },
@@ -195,10 +204,10 @@ export const STEPS: Step[] = [
       ],
       draftStatus: "none",
       draftNote: t(
-        "Ниту еден нацрт не содржи правило што ги исклучува зголемувањата надвор од формулата; Finance Think предлага индексација врзана со правило и автоматски праг за преиспитување.",
-        "No draft contains a rule that rules out increases outside the formula; Finance Think proposes rule-bound indexation with an automatic review trigger.",
+        "Во септември 2026 пензиите повторно се усогласени по формулата (+3%, пренесено од Телма); Уставниот суд ја затвори постапката за линеарните зголемувања без мнозинство (03.2026, пренесено од Рацин). Правило што ги исклучува идните одлуки надвор од формулата нема во ниту еден нацрт; Finance Think предлага индексација врзана со правило и автоматски праг за преиспитување.",
+        "In September 2026 pensions were again adjusted by the formula (+3%, as reported by Telma); the Constitutional Court closed its review of the linear increases without a majority (03.2026, as reported by Racin). No draft contains a rule that rules out future decisions outside the formula; Finance Think proposes rule-bound indexation with an automatic review trigger.",
       ),
-      sourceIds: ["financethink-ps61"],
+      sourceIds: ["telma-2026-09-24", "racin-2026-03", "financethink-ps61"],
     },
   },
   {
@@ -221,20 +230,12 @@ export const STEPS: Step[] = [
     since: "2006",
     facts: [
       {
-        label: t(
-          "Влезна провизија при стартот на вториот столб, 2006",
-          "Entry fee at the start of the second pillar, 2006",
+        label: t("Влезна провизија од секоја уплата", "Entry fee on every contribution"),
+        value: t(
+          "8,50% при стартот (2006); 1,70% денес (2025)",
+          "8.50% at the start (2006); 1.70% today (2025)",
         ),
-        value: t("8,50%", "8.50%"),
-        sourceIds: ["mapas-ar-2024"],
-      },
-      {
-        label: t(
-          "Влезна провизија денес, од секоја уплата (2025)",
-          "Entry fee today, on every contribution (2025)",
-        ),
-        value: t("1,70%", "1.70%"),
-        sourceIds: ["mapas-q4-2025"],
+        sourceIds: ["mapas-ar-2024", "mapas-q4-2025"],
       },
       {
         label: t(
@@ -262,6 +263,17 @@ export const STEPS: Step[] = [
           "816 million MKD, two thirds from the asset fee",
         ),
         sourceIds: ["mapas-ar-2024"],
+      },
+      {
+        label: t(
+          "За споредба: Косово, јавниот фонд Trusti",
+          "For comparison: Kosovo's public fund Trusti",
+        ),
+        value: t(
+          "Провизии 0,30% + 0,047%; околу 3,6 милијарди евра за 909.000 членови",
+          "Fees 0.30% + 0.047%; about 3.6 billion euros for 909,000 members",
+        ),
+        sourceIds: ["trusti-fees"],
       },
     ],
     why: t(
@@ -291,10 +303,10 @@ export const STEPS: Step[] = [
       ],
       draftStatus: "partial",
       draftNote: t(
-        "Нацртот во Собранието (10.2026) предвидува пониски лимити на провизиите, без бројка. Влезната провизија останува.",
-        "The draft in the Assembly (10.2026) provides for lower fee caps, with no figure. The entry fee stays.",
+        "Нацртите во Собранието (10.2026, пренесено од Фактор и Телма) предвидуваат пониски лимити на провизиите, без бројка; влезната провизија останува. Евалуацијата на Фискалниот совет и ЈИЕУ (10.2026) моделира постепено намалување до 0,70% од уплатите и 0,18% од средствата до 2075.",
+        "The drafts in the Assembly (10.2026, as reported by Faktor and Telma) provide for lower fee caps, with no figure; the entry fee stays. The Fiscal Council and SEEU evaluation (10.2026) models a gradual glide to 0.70% of contributions and 0.18% of assets by 2075.",
       ),
-      sourceIds: ["sobranie-drafts-2026-10"],
+      sourceIds: ["faktor-2026-10-20", "telma-2026-10-16", "fiscal-council-2026"],
     },
     cost: "entryFee",
   },
@@ -340,11 +352,25 @@ export const STEPS: Step[] = [
       },
       {
         label: t(
-          "Структурен дефицит на пензискиот систем што го покрива буџетот, 2025",
-          "Structural pension deficit covered by the budget, 2025",
+          "Реален принос на задолжителните фондови од 2006 (МАПАС; друштвата, пренесено од 360 степени и Bloomberg Adria)",
+          "Real return of the mandatory funds since 2006 (MAPAS; the companies, as reported by 360 степени and Bloomberg Adria)",
         ),
-        value: t("54,4 милијарди ден., 5,2% од БДП", "54.4 billion MKD, 5.2% of GDP"),
-        sourceIds: ["financethink-ps61"],
+        value: t(
+          "Околу 2,3% годишно над инфлација: 5,52% номинално / 2,29% реално (Сава) и 5,71% / 2,48% (КБ Прво) до 31.12.2025; 5,48% / 2,27% за системот до 30.09.2026; последните седум години −0,28% реално",
+          "About 2.3% a year above inflation: 5.52% nominal / 2.29% real (Sava) and 5.71% / 2.48% (KB Prvo) to 31.12.2025; 5.48% / 2.27% system-wide to 30.09.2026; the last seven years −0.28% real",
+        ),
+        sourceIds: ["mapas-q4-2025", "360stepeni-2026-11-27", "bloombergadria-2026-11-26"],
+      },
+      {
+        label: t(
+          "Предлог на дванаесет меѓународни експерти (писмо од 03.08.2026, пренесено од Плусинфо)",
+          "Proposal of twelve international experts (letter of 03.08.2026, as reported by Plusinfo)",
+        ),
+        value: t(
+          "Делот во домашни обврзници да се претвори во сметки со условни придонеси по примерот на Полска (2014); заштеда од околу 2% од БДП годишно транзициски трошок",
+          "Convert the domestic-bond share into notional accounts on the Polish model (2014); a saving of about 2% of GDP a year in transition cost",
+        ),
+        sourceIds: ["plusinfo-2026-09-21"],
       },
     ],
     why: t(
@@ -374,10 +400,10 @@ export const STEPS: Step[] = [
       ],
       draftStatus: "draft",
       draftNote: t(
-        "Нацртот во Собранието (10.2026) дозволува странски акции до 60%, 45% и 15% според типот на фондот; лимит за домашни обврзници нема.",
-        "The draft in the Assembly (10.2026) allows foreign equities up to 60%, 45% and 15% by fund type; there is no cap on domestic bonds.",
+        "Нацртите во Собранието (10.2026, пренесено од Фактор и Телма) дозволуваат странски акции до 60%, 45% и 15% според типот на фондот; лимит за домашни обврзници нема.",
+        "The drafts in the Assembly (10.2026, as reported by Faktor and Telma) allow foreign equities up to 60%, 45% and 15% by fund type; there is no cap on domestic bonds.",
       ),
-      sourceIds: ["sobranie-drafts-2026-10"],
+      sourceIds: ["faktor-2026-10-20", "telma-2026-10-16"],
     },
     cost: "allocation",
   },
@@ -457,10 +483,10 @@ export const STEPS: Step[] = [
       ],
       draftStatus: "draft",
       draftNote: t(
-        "Нацртот во Собранието (10.2026) воведува повеќе фондови (растечки, балансиран, конзервативен) според возраст, со преоден период од две години.",
-        "The draft in the Assembly (10.2026) introduces multi-funds (growth, balanced, conservative) by age, with a two-year transition.",
+        "Министерот најави повеќе фондови по возраст (15.09.2026, пренесено од Вечер); нацртите во Собранието (10.2026, Фактор, Телма) воведуваат три фонда (растечки, балансиран, конзервативен) според возраст, со преоден период од две години.",
+        "The minister announced multi-funds by age (15.09.2026, as reported by Vecer); the drafts in the Assembly (10.2026, Faktor, Telma) introduce three funds (growth, balanced, conservative) by age, with a two-year transition.",
       ),
-      sourceIds: ["sobranie-drafts-2026-10"],
+      sourceIds: ["vecer-2026-09-15", "faktor-2026-10-20", "telma-2026-10-16"],
     },
     cost: "allocation",
   },
@@ -533,10 +559,10 @@ export const STEPS: Step[] = [
       ],
       draftStatus: "draft",
       draftNote: t(
-        "Нацртот на ЕНЕР (22.11.2026): УЈП ги префрла придонесите следниот работен ден; ПИОМ ги подмирува заостанатите во рок од три месеци или плаќа надомест. Стапува во сила на 1 јули 2027.",
-        "The ENER draft (22.11.2026): the Public Revenue Office transfers contributions the next working day; PIOM settles arrears within three months or pays compensation. In force from 1 July 2027.",
+        "Нацртот на ЕНЕР (22.11.2026, пренесено од ТРН): УЈП ги префрла придонесите следниот работен ден; ПИОМ ги подмирува заостанатите во рок од три месеци или плаќа надомест. Стапува во сила на 1 јули 2027.",
+        "The ENER draft (22.11.2026, as reported by TRN): the Public Revenue Office transfers contributions the next working day; PIOM settles arrears within three months or pays compensation. In force from 1 July 2027.",
       ),
-      sourceIds: ["ener-2026-11-22"],
+      sourceIds: ["ener-2026-11-22", "trn-2026-11-22"],
     },
     cost: "delay",
   },
@@ -555,17 +581,20 @@ export const STEPS: Step[] = [
       "2019: цели генерации вратени во ПИОМ. 2026: членот 120 се брише.",
       "2019: whole generations moved back to PIOM. 2026: Article 120 is being deleted.",
     ),
-    summarySourceIds: ["spec-glide-path", "ener-2026-11-22"],
+    summarySourceIds: ["gazette-245-2018", "ener-2026-11-22"],
     done: true,
     since: "2019",
     facts: [
       {
-        label: t("Измена од 1 јануари 2019", "Change from 1 January 2019"),
-        value: t(
-          "Осигурениците родени пред 1967 и првпат вработени по 2003 се вратени во првиот столб",
-          "Members born before 1967 and first employed after 2003 were moved back to the first pillar",
+        label: t(
+          "Измена од 1 јануари 2019 (Службен весник 245/2018)",
+          "Change from 1 January 2019 (Official Gazette 245/2018)",
         ),
-        sourceIds: ["spec-glide-path"],
+        value: t(
+          "Осигурениците родени пред 1967 и првпат вработени по 2003 се вратени во првиот столб; доброволните членови можеа да излезат до 30.09.2019, а молчењето значеше излез. Уставниот суд ја потврди измената (У.бр.97/2019, 09.12.2020)",
+          "Members born before 1967 and first employed after 2003 were moved back to the first pillar; voluntary members could leave until 30.09.2019, and silence meant leaving. The Constitutional Court upheld the change (U.br.97/2019, 09.12.2020)",
+        ),
+        sourceIds: ["gazette-245-2018", "ustaven-sud-97-2019"],
       },
       {
         label: t(
@@ -579,12 +608,15 @@ export const STEPS: Step[] = [
         sourceIds: ["zpio-art-120"],
       },
       {
-        label: t("Нацрт-закон на ЕНЕР, 22.11.2026", "ENER draft law, 22.11.2026"),
+        label: t(
+          "Нацрт-закон на ЕНЕР, 22.11.2026 (пренесено од ТРН)",
+          "ENER draft law, 22.11.2026 (as reported by TRN)",
+        ),
         value: t(
           "Го брише членот 120, членот што ги гарантира 6% во законот за пензии",
           "Deletes Article 120, the article that fixes the 6% in the pension law",
         ),
-        sourceIds: ["ener-2026-11-22"],
+        sourceIds: ["ener-2026-11-22", "trn-2026-11-22"],
       },
       {
         label: t(
@@ -633,10 +665,10 @@ export const STEPS: Step[] = [
       ],
       draftStatus: "none",
       draftNote: t(
-        "Нацртот на ЕНЕР (22.11.2026) го брише членот 120. Нашето барање е спротивното: 6% запишани во закон, не во подзаконски акт.",
-        "The ENER draft (22.11.2026) deletes Article 120. Our demand is the opposite: 6% written into the law, not into a by-law.",
+        "Нацртот на ЕНЕР (22.11.2026) го брише членот 120. Што нацртот не прави: не ги одзема заштедите (проверка на Вистиномер). Нашето барање е спротивното од бришењето: 6% запишани во закон, не во подзаконски акт.",
+        "The ENER draft (22.11.2026) deletes Article 120. What the draft does not do: it does not take the savings away (a Vistinomer fact-check). Our demand is the opposite of the deletion: 6% written into the law, not into a by-law.",
       ),
-      sourceIds: ["ener-2026-11-22"],
+      sourceIds: ["ener-2026-11-22", "trn-2026-11-22", "vistinomer-2026-11"],
     },
   },
   {
@@ -654,7 +686,7 @@ export const STEPS: Step[] = [
       "64/62 непроменето. Најниска граница во ЕУ и Западен Балкан. Данска ја индексира автоматски.",
       "64/62, unchanged. The lowest in the EU and the Western Balkans. Denmark indexes it automatically.",
     ),
-    summarySourceIds: ["mtsp-system", "wb-pfr-2024", "spec-glide-path"],
+    summarySourceIds: ["mtsp-system", "wb-pfr-2024", "blueprint-2026-11-27"],
     done: true,
     facts: [
       {
@@ -674,31 +706,31 @@ export const STEPS: Step[] = [
         sourceIds: ["wb-pfr-2024"],
       },
       {
-        label: t(
-          "Осигуреници на еден пензионер (Finance Think)",
-          "Contributors per pensioner (Finance Think)",
-        ),
+        label: t("Осигуреници на еден пензионер", "Contributors per pensioner"),
         value: t(
-          "1,75 во 2025; 1,50 во 2030; 1,29 во 2035; под 1,0 околу 2046",
-          "1.75 in 2025; 1.50 in 2030; 1.29 in 2035; below 1.0 around 2046",
+          "Finance Think: 1,75 во 2025, 1,50 во 2030, 1,29 во 2035, под 1,0 околу 2046; Светска банка: околу 1,04 до 2060–2070",
+          "Finance Think: 1.75 in 2025, 1.50 in 2030, 1.29 in 2035, below 1.0 around 2046; World Bank: about 1.04 by 2060–2070",
         ),
-        sourceIds: ["financethink-ps61"],
+        sourceIds: ["financethink-ps61", "wb-pfr-2024"],
       },
       {
-        label: t("Проекција на Светска банка", "World Bank projection"),
-        value: t(
-          "Околу 1,04 осигуреници на еден пензионер до 2060–2070",
-          "About 1.04 contributors per pensioner by 2060–2070",
+        label: t(
+          "Стареење на населението (ревизија на ДЗР)",
+          "Ageing of the population (State Audit Office)",
         ),
-        sourceIds: ["wb-pfr-2024"],
+        value: t(
+          "Лица над 65 години: 19,1% во 2025, 32,6% во 2050; работоспособното население помало за 470.000 до 2055",
+          "People over 65: 19.1% in 2025, 32.6% in 2050; the working-age population 470,000 smaller by 2055",
+        ),
+        sourceIds: ["dzr-ageing-2026"],
       },
       {
         label: t("Препорака на ММФ, 2025 и 2026", "IMF recommendation, 2025 and 2026"),
         value: t(
-          "Постепено зголемување и изедначување на старосната граница за жени",
-          "Gradually raise and equalise the retirement age for women",
+          "Постепено зголемување и изедначување на старосната граница за жени; пензиското финансирање додава 5,3% од БДП на јавниот долг до 2041",
+          "Gradually raise and equalise the retirement age for women; pension financing adds 5.3% of GDP to public debt by 2041",
         ),
-        sourceIds: ["imf-art4-2025", "imf-cr-2026"],
+        sourceIds: ["imf-art4-2025", "imf-art4-2026", "imf-cr-2026"],
       },
     ],
     why: t(
@@ -731,7 +763,7 @@ export const STEPS: Step[] = [
         "Нема одлука ниту нацрт. Светска банка и ММФ препорачуваат зголемување и изедначување на границата; ниту еден нацрт не го предвидува.",
         "No decision and no draft. The World Bank and the IMF recommend raising and equalising the age; no draft provides for it.",
       ),
-      sourceIds: ["wb-pfr-2024", "imf-cr-2026"],
+      sourceIds: ["wb-pfr-2024", "imf-art4-2026", "imf-cr-2026"],
     },
   },
   {
@@ -743,40 +775,65 @@ export const STEPS: Step[] = [
       "The pay-out phase: the rules by which what was saved becomes a monthly pension for life. Without it, the account is a sum, not a pension.",
     ),
     summary: t(
-      "Ниту еден ануитет на пазарот. Првите генерации со два столба се пензионираат за неколку години.",
-      "Not one annuity on the market. The first two-pillar generations retire in a few years.",
+      "Ниту еден ануитет на пазарот, ниту еден пред 2029. 147 пензионери од вториот столб, сите на програмирана исплата.",
+      "Not one annuity on the market, none before 2029. 147 second-pillar pensioners, all on programmed withdrawal.",
     ),
-    summarySourceIds: ["wb-pfr-2024"],
+    summarySourceIds: ["aso-annuities-2026", "vecer-2026-09-15"],
     done: true,
     facts: [
+      {
+        label: t("Опции за исплата по закон (МАПАС)", "Pay-out options under the law (MAPAS)"),
+        value: t(
+          "Програмирани повлекувања или доживотен ануитет; во пракса само програмирани, бидејќи ануитет никој не нуди",
+          "Programmed withdrawals or a lifetime annuity; in practice only programmed, because nobody offers an annuity",
+        ),
+        sourceIds: ["mapas-faq-payout", "aso-annuities-2026"],
+      },
       {
         label: t(
           "Пензионери од вториот столб до крајот на 2022 (Светска банка)",
           "Second-pillar pensioners by the end of 2022 (World Bank)",
         ),
-        value: t("Само 30", "Only 30"),
-        sourceIds: ["wb-pfr-2024"],
-      },
-      {
-        label: t("Доживотен ануитет понуден на пазарот", "Lifetime annuity offered on the market"),
         value: t(
-          "Ниту еден; Светска банка препорачува дизајн на исплатата",
-          "None; the World Bank recommends a pay-out design",
+          "Само 30; ниту еден ануитет понуден; препорака за дизајн на исплатата",
+          "Only 30; no annuity offered; a pay-out design recommended",
         ),
         sourceIds: ["wb-pfr-2024"],
       },
       {
         label: t(
-          "Членови што еден ден ќе треба да ја примат заштедата како пензија",
-          "Members who will one day need their savings paid out as a pension",
+          "Ануитети на пазарот (Агенција за супервизија на осигурување, 11.2026)",
+          "Annuities on the market (Insurance Supervision Agency, 11.2026)",
         ),
-        value: t("647.541", "647,541"),
-        sourceIds: ["mapas-2026-11-26"],
+        value: t(
+          "Ниту еден осигурител не нуди; ниту еден не се очекува пред 2029",
+          "No insurer offers one; none is expected before 2029",
+        ),
+        sourceIds: ["aso-annuities-2026"],
+      },
+      {
+        label: t(
+          "Првите пензионери од вториот столб (министерот, 15.09.2026, пренесено од Вечер)",
+          "The first second-pillar pensioners (the minister, 15.09.2026, as reported by Vecer)",
+        ),
+        value: t(
+          "147 лица, просечна пензија 9.878 ден.; 113 од нив дополнети до минималната",
+          "147 people, average pension 9,878 MKD; 113 of them topped up to the minimum",
+        ),
+        sourceIds: ["vecer-2026-09-15"],
+      },
+      {
+        label: t(
+          "Бран на пензионери со два столба (пренесено од Публикум)",
+          "A wave of two-pillar pensioners (as reported by Publikum)",
+        ),
+        value: t("Од 2029/30 натаму", "From 2029/30 onward"),
+        sourceIds: ["publikum-2026"],
       },
     ],
     why: t(
-      "Дваесет години се градеше фазата на штедење, и ниту еден ден фазата на исплата. Ануитет на пазарот нема, па сè што е заштедено се дели на месеци по формула, без осигурување за оние што ќе живеат подолго од просекот. Тоа е спротивното од пензија: ризикот од долг живот го носи секој сам. Проблемот не е видлив додека пензионерите од вториот столб се малку; ќе стане видлив кога ќе дојдат првите големи генерации, за неколку години, со штедење што веќе не може да се поправи.",
-      "For twenty years the saving phase was built, and the pay-out phase not for a day. There is no annuity on the market, so whatever was saved is divided into months by formula, with no insurance for those who live longer than average. That is the opposite of a pension: each person carries the risk of a long life alone. The problem is invisible while second-pillar pensioners are few; it becomes visible when the first large generations arrive, in a few years, with savings that can no longer be fixed.",
+      "Дваесет години се градеше фазата на штедење, и ниту еден ден фазата на исплата. Законот дозволува ануитет, но никој не го нуди, па сè што е заштедено се дели на месеци по формула, без осигурување за оние што ќе живеат подолго од просекот. Тоа е спротивното од пензија: ризикот од долг живот го носи секој сам. Проблемот не е видлив додека пензионерите од вториот столб се 147; ќе стане видлив од 2029/30, кога ќе дојдат првите големи генерации, со штедење што веќе не може да се поправи.",
+      "For twenty years the saving phase was built, and the pay-out phase not for a day. The law allows an annuity, but nobody offers one, so whatever was saved is divided into months by formula, with no insurance for those who live longer than average. That is the opposite of a pension: each person carries the risk of a long life alone. The problem is invisible while second-pillar pensioners number 147; it becomes visible from 2029/30, when the first large generations arrive, with savings that can no longer be fixed.",
     ),
     instead: {
       rule: t(
@@ -801,10 +858,10 @@ export const STEPS: Step[] = [
       ],
       draftStatus: "none",
       draftNote: t(
-        "Ниту еден нацрт не уредува исплата; Светска банка побара дизајн на исплатата уште во декември 2024.",
-        "No draft regulates the pay-out; the World Bank asked for a pay-out design back in December 2024.",
+        "Ниту еден нацрт не уредува исплата; Светска банка побара дизајн на исплатата уште во декември 2024, а Агенцијата за супервизија на осигурување не очекува ануитет пред 2029.",
+        "No draft regulates the pay-out; the World Bank asked for a pay-out design back in December 2024, and the Insurance Supervision Agency expects no annuity before 2029.",
       ),
-      sourceIds: ["wb-pfr-2024"],
+      sourceIds: ["wb-pfr-2024", "aso-annuities-2026"],
     },
   },
   {
@@ -816,10 +873,10 @@ export const STEPS: Step[] = [
       "When the budget runs a deficit and billions sit in individual accounts, every government in a crisis sees the same solution: to ‘borrow’, redirect or nationalise them. This is the one step Macedonia has not yet taken.",
     ),
     summary: t(
-      "Уште не. Но нацртот го брише членот што ги гарантира 6%. Ова е чекорот што го спречуваме.",
-      "Not yet. But the draft deletes the article that guarantees the 6%. This is the step we are here to prevent.",
+      "Уште не. Но е на маса: „пауза“, „пренасочување“, „национализација“. Ова е чекорот што го спречуваме.",
+      "Not yet. But it is on the table: ‘pause’, ‘redirection’, ‘nationalisation’. This is the step we are here to prevent.",
     ),
-    summarySourceIds: ["ener-2026-11-22"],
+    summarySourceIds: ["a1on-2026-10-30", "360stepeni-2026-10-30"],
     done: false,
     facts: [
       {
@@ -834,31 +891,48 @@ export const STEPS: Step[] = [
         sourceIds: ["mapas-2026-11-26"],
       },
       {
-        label: t("Нацрт-закон на ЕНЕР, 22.11.2026", "ENER draft law, 22.11.2026"),
+        label: t(
+          "Нацрт-закон на ЕНЕР, 22.11.2026 (пренесено од ТРН)",
+          "ENER draft law, 22.11.2026 (as reported by TRN)",
+        ),
         value: t(
           "Го брише членот 120, законската гаранција за 6%",
           "Deletes Article 120, the statutory guarantee of the 6%",
         ),
-        sourceIds: ["ener-2026-11-22"],
+        sourceIds: ["ener-2026-11-22", "trn-2026-11-22"],
       },
       {
         label: t(
-          "Дефицит на пензискиот систем без реформа (Finance Think)",
-          "Pension deficit without reform (Finance Think)",
+          "Опциите на Владата за вториот столб, 29–30.10.2026 (пренесено од А1он и 360 степени)",
+          "The Government's options for the second pillar, 29–30.10.2026 (as reported by A1on and 360 степени)",
         ),
         value: t(
-          "Расте до околу 6,6% од БДП во средината на 2030-тите",
-          "Rises to about 6.6% of GDP by the mid-2030s",
+          "Пауза, пренасочување, намалување, доброволност или национализација („најмалку посакувана“); Македонија е единствена со непроменет втор столб, според министерката за финансии",
+          "Pause, redirection, reduction, making it voluntary or nationalisation (‘least preferred’); Macedonia is the only country with an unchanged second pillar, per the Finance Minister",
         ),
-        sourceIds: ["financethink-ps61"],
+        sourceIds: ["a1on-2026-10-30", "360stepeni-2026-10-30"],
       },
       {
         label: t(
-          "Заштеда што реформите може да ја донесат до 2035 (Finance Think)",
-          "Savings reforms could bring by 2035 (Finance Think)",
+          "Мисија на ММФ за вториот столб, ноември 2026 (пренесено од Рацин)",
+          "IMF mission on the second pillar, November 2026 (as reported by Racin)",
         ),
-        value: t("Околу 5,5 милијарди евра", "About 5.5 billion euros"),
-        sourceIds: ["financethink-ps61"],
+        value: t(
+          "Анализа на вториот столб по барање на Владата",
+          "An analysis of the second pillar at the Government's request",
+        ),
+        sourceIds: ["racin-2026-10-15"],
+      },
+      {
+        label: t(
+          "Дефицит без реформа и цената на одложувањето",
+          "The deficit without reform and the cost of delay",
+        ),
+        value: t(
+          "Finance Think и Фискалниот совет: до околу 6,6% од БДП во средината на 2030-тите; реформите штедат околу 5,5 милијарди евра до 2035. ММФ: пензиското финансирање додава 5,3% од БДП на долгот до 2041",
+          "Finance Think and the Fiscal Council: to about 6.6% of GDP by the mid-2030s; reforms save about 5.5 billion euros by 2035. IMF: pension financing adds 5.3% of GDP to debt by 2041",
+        ),
+        sourceIds: ["financethink-ps61", "fiscal-council-2026", "imf-art4-2026"],
       },
     ],
     why: t(
@@ -888,10 +962,10 @@ export const STEPS: Step[] = [
       ],
       draftStatus: "none",
       draftNote: t(
-        "Нацртот на ЕНЕР (22.11.2026) оди во спротивна насока: ја брише гаранцијата од законот. Забрана за посегање нема во ниту еден нацрт.",
-        "The ENER draft (22.11.2026) goes the other way: it deletes the guarantee from the law. No draft contains a ban on reaching for the accounts.",
+        "Нацртот на ЕНЕР (22.11.2026) оди во спротивна насока: ја брише гаранцијата од законот, а Владата ги разгледува сите опции (30.10.2026). Забрана за посегање нема во ниту еден нацрт.",
+        "The ENER draft (22.11.2026) goes the other way: it deletes the guarantee from the law, while the Government reviews every option (30.10.2026). No draft contains a ban on reaching for the accounts.",
       ),
-      sourceIds: ["ener-2026-11-22"],
+      sourceIds: ["ener-2026-11-22", "trn-2026-11-22", "a1on-2026-10-30"],
     },
   },
 ];
