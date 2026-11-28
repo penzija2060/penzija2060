@@ -193,11 +193,14 @@ export const ROADMAP_SEED: RoadmapSeedItem[] = [
   demand(
     1,
     "now",
-    "none",
-    t("6% запишани во закон, не во подзаконски акт", "6% written into the law, not into a by-law"),
+    "draft",
     t(
-      "Членот 120 ги гарантира 6%; нацртот на ЕНЕР (22.11.2026) го брише.",
-      "Article 120 guarantees the 6%; the ENER draft (22.11.2026) deletes it.",
+      "6% фиксирани во закон, не во одлука на Влада",
+      "6% fixed in law, not in a government decision",
+    ),
+    t(
+      "Нацртот од 22.11.2026 го брише членот 120; министерот вели дека стапката се пренесува во нов член 52-а од Законот за придонеси. Бараме процентот да остане фиксиран во закон.",
+      "The draft of 22.11.2026 deletes Article 120; the minister says the rate moves to a new Article 52-a of the Law on Contributions. We ask that the percentage stay fixed in law.",
     ),
     ["zpio-art-120", "ener-2026-11-22", "trn-2026-11-22"],
   ),

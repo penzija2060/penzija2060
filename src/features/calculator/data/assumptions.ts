@@ -68,10 +68,10 @@ export const ASSUMPTIONS: Assumption[] = [
     id: "payoutMonths",
     text: text((l) =>
       l === "mk"
-        ? `Исплата: заштедата се дели на ${PAYOUT_MONTHS}${NBSP}месеци, околу 16${NBSP}години заеднички фонд за долговечност при 1% реален принос. Претпоставка на моделот, не прогноза; зад неа не стои таблица на смртност.`
-        : `Pay-out: the balance is spread over ${PAYOUT_MONTHS}${NBSP}months, about 16${NBSP}years of pooled pay-out at a 1% real return. The model's assumption, not a forecast; no life table stands behind it.`,
+        ? `Исплата: заштедата се дели на ${PAYOUT_MONTHS}${NBSP}месеци, околу 16${NBSP}години заеднички фонд за долговечност при 1% реален принос. Претпоставка на моделот (дизајн, дел 8), не прогноза; зад неа не стои таблица на смртност.`
+        : `Pay-out: the balance is spread over ${PAYOUT_MONTHS}${NBSP}months, about 16${NBSP}years of pooled pay-out at a 1% real return. The model's assumption (design document, section 8), not a forecast; no life table stands behind it.`,
     ),
-    sourceIds: [],
+    sourceIds: ["spec-glide-path"],
   },
   {
     id: "transferDelayMonths",
@@ -125,7 +125,7 @@ export const ASSUMPTIONS: Assumption[] = [
         ? `Пензија 2060: провизија на средствата ${pct(BLUEPRINT_ASSET_FEE, l, 2)} годишно, средината на опсегот 0,05–0,25% што нацртот го поставува за евтин пасивен фонд.`
         : `Пензија 2060: an asset fee of ${pct(BLUEPRINT_ASSET_FEE, l, 2)} a year, the midpoint of the 0.05–0.25% range the blueprint sets for a low-cost passive fund.`,
     ),
-    sourceIds: ["spec-glide-path"],
+    sourceIds: ["spec-glide-path", "blueprint-2026-11-27"],
   },
   {
     id: "blueprintEntryFee",
@@ -143,7 +143,7 @@ export const ASSUMPTIONS: Assumption[] = [
         ? `Пензија 2060: ${pct(GLIDE_START_EQUITY_SHARE, l, 0)} акции до ${GLIDE_START_AGE}${NBSP}години, потоа −${num(GLIDE_STEP_PER_YEAR * 100, l, 1)} процентни поени годишно до ${pct(GLIDE_END_EQUITY_SHARE, l, 0)} на ${GLIDE_END_AGE} (крива по возраст од нацртот, дел 5.2).`
         : `Пензија 2060: ${pct(GLIDE_START_EQUITY_SHARE, l, 0)} equities to age ${GLIDE_START_AGE}, then −${num(GLIDE_STEP_PER_YEAR * 100, l, 1)} percentage points a year to ${pct(GLIDE_END_EQUITY_SHARE, l, 0)} at ${GLIDE_END_AGE} (the blueprint's glide path, section 5.2).`,
     ),
-    sourceIds: ["spec-glide-path"],
+    sourceIds: ["spec-glide-path", "blueprint-2026-11-27"],
   },
   {
     id: "constantSalary",

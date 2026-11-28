@@ -34,7 +34,7 @@ export const LAW_STEPS: LawStep[] = [
     sourceIds: ["law-referendum-2005", "constitution-wipolex"],
   },
   {
-    articles: t("чл. 70–71", "Art. 70–71"),
+    articles: t("чл. 69–71", "Art. 69–71"),
     title: t("10.000 потписи, лично, во 3 месеци", "10,000 signatures, in person, within 3 months"),
     text: t(
       "пред службено лице, со ЕМБГ, на пропишан образец",
@@ -51,10 +51,7 @@ export const LAW_STEPS: LawStep[] = [
   {
     articles: t("чл. 73", "Art. 73"),
     title: t("Собранието одлучува во 30 дена", "The Assembly decides within 30 days"),
-    text: t(
-      "и ги известува граѓаните преку медиумите",
-      "and informs the citizens through the media",
-    ),
+    text: t("и ги известува граѓаните", "and informs the citizens"),
     sourceIds: ["law-referendum-2005", "constitution-wipolex"],
   },
 ];

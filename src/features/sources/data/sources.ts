@@ -147,8 +147,8 @@ export const SOURCES: Source[] = [
   primary(
     "aso-annuities-2026",
     "Агенција за супервизија на осигурување",
-    "Труд за ануитетите и исплатата од вториот столб (Филип Филиповски), 11.2026",
-    "Paper on annuities and the second-pillar pay-out (Filip Filipovski), 11.2026",
+    "Труд на АСО за ануитетите и исплатата од вториот столб, 11.2026",
+    "ASO paper on annuities and the second-pillar pay-out, 11.2026",
     "https://aso.mk/wp-content/uploads/2026/11/filip-filipovski-trud.pdf",
   ),
   // Studies and international reviews.
@@ -288,8 +288,8 @@ export const SOURCES: Source[] = [
   press(
     "vecer-2026-09-15",
     "Вечер",
-    "Министерот Велковски: повеќе фондови и докупување стаж, вториот столб не се укинува, 15.09.2026",
-    "Minister Velkovski: multi-funds and buying service, the second pillar is not abolished, 15.09.2026",
+    "Министерот за труд: повеќе фондови и докупување стаж, вториот столб не се укинува, 15.09.2026",
+    "The labour minister: multi-funds and buying service, the second pillar is not abolished, 15.09.2026",
     "https://vecer.mk/makedonija/postabilni-penzii-i-poveke-optsii-za-osigurenitsite-vtoriot-stolb-ne-se-ukinuva-se-podgotvuvaat-multifondovi-i-dokupuvanje-stazh",
   ),
   press(

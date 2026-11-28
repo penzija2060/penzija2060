@@ -84,3 +84,8 @@ Press and statements (secondary; cite as "reported by")
 - Minimum and average pension ten-year view, Vecer 05.10.2026: https://vecer.mk/makedonija/9e96a44a-9b18-41ac-97f2-0182d23584b3-1
 - Second-pillar retiree wave from 2029/30, Publikum: https://www.publikum.mk/bran-na-penzioneri-od-vtoriot-penziski-stolb/
 - Second pillar at a crossroads (2026 transfer plan), Nova Makedonija 14.10.2026: https://novamakedonija.com.mk/makedonija/politika/vtoriot-penziski-stolb-na-raskrsnica/
+
+## Additions from the Task 5 fact-check (2026-11-28)
+- EU Commission 2025 report, the Commission's own download URL, verified in the reference list of IMF Country Report 26/124 (sources/imf2026.pdf): https://enlargement.ec.europa.eu/document/download/267b368e-6b55-4a42-bb72-6395593de4da_en?filename=north-macedonia-report-2025.pdf
+- Finance Think PS61 (verified in the PDF): contributors-to-pensioners ratio 1.75 in 2025 -> 1.50 by 2030 -> 1.29 by 2035 -> below 1.0 around 2046 (status quo); reform scenario: phased increase of the contribution rate from 18.8% to 20.0% over 2026-2030.
+- State Audit Office, PIOM 2024 press release (verified in the PDF): transfers to the second pillar averaged about two months late, and some contributions were eight months late as of 28.02.2026; the release names no cause.

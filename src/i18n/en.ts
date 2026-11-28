@@ -207,7 +207,7 @@ export const en = {
     verification:
       "We verify through an official email or a public statement before publishing. Political parties are not shown on the wall; MPs have their own table.",
     orgsTitle: "Organisations",
-    orgsSlots: "10 places for the first",
+    orgsSlots: "10 places for the first",
     slotFirst: "First organisation",
     slotSecond: "Second place",
     slotThird: "Third place",
@@ -242,7 +242,7 @@ export const en = {
   mps: {
     title: "MPs",
     intro:
-      "We sent each of the 120 MPs the same question: do you support the five demands? The answers, with dates, are here. No reply is also an answer.",
+      "We sent each of the 120 MPs the same question: do you support the five demands? The answers, with dates, are here. No reply is also an answer.",
     tally: {
       for: "for the five demands",
       against: "against",
@@ -265,7 +265,7 @@ export const en = {
     more: "… {{count}} more",
     askTitle: "Ask your MP",
     askIntro:
-      "A template letter and the address of the contact office in your town. 46 offices, data from pratenici.mk.",
+      "A template letter and the address of the contact office in your town. 46 offices, data from pratenici.mk.",
     findYourMp: "Find your MP",
     letterTitle: "The letter",
     copyLetter: "Copy the letter",
@@ -278,9 +278,9 @@ export const en = {
     title: "About us. For now, about me.",
     lead: "Пензија 2060 was started by Mihajlo Simevski, a programmer who works in Skopje, in November 2026, after he calculated his own second-pillar pension and did not like the number. It is not a party, not a pension company, and takes no money from either.",
     fundingTitle: "How we are funded",
-    fundingAmount: "0 denars",
+    fundingAmount: "0 denars",
     fundingText:
-      "So far: 0 denars. Hosting is free, the work is voluntary. If we ever receive a donation, we will publish it here, with amount and date, before we spend it.",
+      "So far: 0 denars. Hosting is free, the work is voluntary. If we ever receive a donation, we will publish it here, with amount and date, before we spend it.",
     emailTitle: "What we do with your email",
     emailText:
       "We keep it to write to you when something matters: a new step on the path, an answer from an MP, an action. We give it to nobody. No third-party analytics, no tracking. You can delete yourself with one click.",

@@ -176,11 +176,11 @@ test("assumptions describe every constant of the model, once", () => {
 
 test("the agreement is five sentences and the changelog starts with this week's corrections", () => {
   expect(AGREEMENT).toHaveLength(5);
-  expect(CHANGELOG.slice(0, 3).map((c) => c.date)).toEqual([
-    "2026-11-28",
-    "2026-11-27",
-    "2026-11-27",
-  ]);
+  expect(CHANGELOG).toHaveLength(5);
+  const dates = CHANGELOG.map((c) => c.date);
+  expect(dates[0]).toBe("2026-11-28");
+  expect([...dates].sort().reverse()).toEqual(dates);
+  expect(dates.filter((d) => d === "2026-11-27")).toHaveLength(3);
 });
 
 test("the fixed home and calculator strings", () => {

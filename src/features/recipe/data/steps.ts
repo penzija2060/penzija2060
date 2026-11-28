@@ -74,13 +74,13 @@ export const STEPS: Step[] = [
           "Расходи за пензии како дел од економијата",
           "Pension spending as a share of the economy",
         ),
-        value: t("Од 9,7% на 12,7% од БДП", "From 9.7% to 12.7% of GDP"),
+        value: t("9,7% од БДП во 2007, 12,7% во 2025", "9.7% of GDP in 2007, 12.7% in 2025"),
         sourceIds: ["financethink-ps61"],
       },
     ],
     why: t(
-      "Придонесот и ветувањето се две страни на истата сметка. Кога придонесот се намалува, а формулата за пензија останува иста, разликата не исчезнува: се сели во буџетот и ја плаќаат сите даночни обврзници, вклучително и оние што уште немаат право на пензија. Намалувањето од 2009 и 2010 се случи во криза; што и да биле причините, системот оттогаш троши повеќе отколку што собира, секоја година. Ниту една влада потоа не ја врати стапката, ниту ги намали ветувањата.",
-      "The contribution and the promise are two sides of one account. When the contribution is cut and the pension formula stays the same, the difference does not disappear: it moves into the budget, paid by every taxpayer, including those with no pension right yet. The cut of 2009 and 2010 came during a crisis; whatever the reasons, the system has spent more than it collects every year since. No government afterwards restored the rate, nor reduced the promises.",
+      "Придонесот и ветувањето се две страни на истата сметка. Кога придонесот се намалува, а формулата за пензија останува иста, разликата не исчезнува: се сели во буџетот и ја плаќаат сите даночни обврзници, вклучително и оние што уште немаат право на пензија. Намалувањето од 2009 и 2010 се случи во криза; што и да биле причините, системот оттогаш троши повеќе отколку што собира, секоја година. Стапката никогаш не се врати на 21,2%.",
+      "The contribution and the promise are two sides of one account. When the contribution is cut and the pension formula stays the same, the difference does not disappear: it moves into the budget, paid by every taxpayer, including those with no pension right yet. The cut of 2009 and 2010 came during a crisis; whatever the reasons, the system has spent more than it collects every year since. The rate never returned to 21.2%.",
     ),
     instead: {
       rule: t(
@@ -163,8 +163,8 @@ export const STEPS: Step[] = [
       {
         label: t("Пензии во септември 2026 (ПИОМ)", "Pensions in September 2026 (PIOM)"),
         value: t(
-          "Просечна пензија 28.935 ден.; 98.888 пензионери (28%) на минималната од 21.515 ден., која беше 7.783 ден. во 2016",
-          "Average pension 28,935 MKD; 98,888 pensioners (28%) on the minimum of 21,515 MKD, which was 7,783 MKD in 2016",
+          "Просечна пензија 28.935 ден.; 98.888 пензионери (28%) на минималната од 21.515 ден. (група III, пензионирани по 2002), која беше 7.783 ден. во 2016",
+          "Average pension 28,935 MKD; 98,888 pensioners (28%) on the minimum of 21,515 MKD (Group III, retired after 2002), which was 7,783 MKD in 2016",
         ),
         sourceIds: ["piom-stats-2026-09", "vecer-2026-10-05"],
       },
@@ -306,7 +306,12 @@ export const STEPS: Step[] = [
         "Нацртите во Собранието (10.2026, пренесено од Фактор и Телма) предвидуваат пониски лимити на провизиите, без бројка; влезната провизија останува. Евалуацијата на Фискалниот совет и ЈИЕУ (10.2026) моделира постепено намалување до 0,70% од уплатите и 0,18% од средствата до 2075.",
         "The drafts in the Assembly (10.2026, as reported by Faktor and Telma) provide for lower fee caps, with no figure; the entry fee stays. The Fiscal Council and SEEU evaluation (10.2026) models a gradual glide to 0.70% of contributions and 0.18% of assets by 2075.",
       ),
-      sourceIds: ["faktor-2026-10-20", "telma-2026-10-16", "fiscal-council-2026"],
+      sourceIds: [
+        "blueprint-2026-11-27",
+        "faktor-2026-10-20",
+        "telma-2026-10-16",
+        "fiscal-council-2026",
+      ],
     },
     cost: "entryFee",
   },
@@ -322,8 +327,8 @@ export const STEPS: Step[] = [
       "A government bond is a loan from citizens to the budget. When pension savings sit in domestic bonds, the future pension depends on the same budget that cannot pay today's pensions.",
     ),
     summary: t(
-      "65% од вториот столб. Државата позајмува од нас и плаќа провизија за тоа.",
-      "65% of the second pillar. The state borrows from us and pays a fee for it.",
+      "65% од вториот столб во обврзници на државата. Државата позајмува од нашите заштеди; провизиите ги плаќаме ние.",
+      "65% of the second pillar in the state's bonds. The state borrows from our savings; we pay the fees.",
     ),
     summarySourceIds: ["mapas-ar-2024"],
     done: true,
@@ -374,8 +379,8 @@ export const STEPS: Step[] = [
       },
     ],
     why: t(
-      "Две третини од заштедите за старост им се позајмени на државата, која со тие пари, меѓу другото, ги покрива денешните пензии. Ризикот не е распределен: иста економија, иста демографија, ист буџет во двата столба. Ако 2060 е тешка година за буџетот, ќе биде тешка и за обврзниците во кои е вториот столб. А за позајмувањето од сопствените граѓани државата плаќа и провизија на друштвата. Диверзификацијата е единствениот бесплатен ручек во финансиите, и токму него го нема.",
-      "Two thirds of the savings for old age are lent to the state, which uses the money, among other things, to cover today's pensions. The risk is not spread: same economy, same demography, same budget in both pillars. If 2060 is a hard year for the budget, it will be a hard year for the bonds the second pillar holds. And for borrowing from its own citizens the state also pays the companies a fee. Diversification is the one free lunch in finance, and it is the one thing missing.",
+      "Две третини од заштедите за старост им се позајмени на државата, која со тие пари, меѓу другото, ги покрива денешните пензии. Ризикот не е распределен: иста економија, иста демографија, ист буџет во двата столба. Ако 2060 е тешка година за буџетот, ќе биде тешка и за обврзниците во кои е вториот столб. А провизиите на заштедите што седат претежно во тие обврзници ги плаќаат членовите. Диверзификацијата е единствениот бесплатен ручек во финансиите, и токму него го нема.",
+      "Two thirds of the savings for old age are lent to the state, which uses the money, among other things, to cover today's pensions. The risk is not spread: same economy, same demography, same budget in both pillars. If 2060 is a hard year for the budget, it will be a hard year for the bonds the second pillar holds. And the fees on savings held mostly in those bonds are paid by the members. Diversification is the one free lunch in finance, and it is the one thing missing.",
     ),
     instead: {
       rule: t(
@@ -441,8 +446,8 @@ export const STEPS: Step[] = [
       },
       {
         label: t(
-          "Странски инвестициски фондови и акции, крај на 2024",
-          "Foreign investment funds and equities, end of 2024",
+          "Странски инвестициски фондови, странски и домашни акции, крај на 2024",
+          "Foreign investment funds, foreign and domestic equities, end of 2024",
         ),
         value: t("Околу 31% од средствата", "About 31% of the assets"),
         sourceIds: ["mapas-ar-2024"],
@@ -486,7 +491,13 @@ export const STEPS: Step[] = [
         "Министерот најави повеќе фондови по возраст (15.09.2026, пренесено од Вечер); нацртите во Собранието (10.2026, Фактор, Телма) воведуваат три фонда (растечки, балансиран, конзервативен) според возраст, со преоден период од две години.",
         "The minister announced multi-funds by age (15.09.2026, as reported by Vecer); the drafts in the Assembly (10.2026, Faktor, Telma) introduce three funds (growth, balanced, conservative) by age, with a two-year transition.",
       ),
-      sourceIds: ["vecer-2026-09-15", "faktor-2026-10-20", "telma-2026-10-16"],
+      sourceIds: [
+        "spec-glide-path",
+        "blueprint-2026-11-27",
+        "vecer-2026-09-15",
+        "faktor-2026-10-20",
+        "telma-2026-10-16",
+      ],
     },
     cost: "allocation",
   },
@@ -527,14 +538,22 @@ export const STEPS: Step[] = [
         sourceIds: ["dzr-piom-2024"],
       },
       {
+        label: t(
+          "Најстари неуплатени придонеси на 28.02.2026",
+          "Oldest unpaid contributions on 28.02.2026",
+        ),
+        value: t("Задоцнети осум месеци", "Eight months late"),
+        sourceIds: ["dzr-piom-2024"],
+      },
+      {
         label: t("Препорака на ММФ, член IV 2025", "IMF recommendation, 2025 Article IV"),
         value: t("Навремени трансфери кон вториот столб", "Timely transfers to the second pillar"),
         sourceIds: ["imf-art4-2025"],
       },
     ],
     why: t(
-      "Парите што чекаат во ПИОМ не се инвестирани; за нив не тече принос. Два месеца чекање на секоја уплата, четириесет години по ред, е како секоја уплата да е направена со два месеца задоцнување. Поединечно е мало; збирно, за сите членови, е дел од целиот столб што никогаш не бил вложен. Доцнењето не е нечија злонамерност; тоа е последица на тоа што парите патуваат низ институција чиј основен проблем е што самата нема доволно пари.",
-      "Money waiting at PIOM is not invested; it earns no return. Two months of waiting on every contribution, forty years in a row, is as if every contribution had been paid two months late. Each is small; together, for every member, it is a share of the whole pillar that was never invested. The delay is nobody's ill will; it is what happens when the money travels through an institution whose own problem is that it does not have enough money.",
+      "Парите што чекаат во ПИОМ не се инвестирани; за нив не тече принос. Два месеца чекање на секоја уплата, четириесет години по ред, е како секоја уплата да е направена со два месеца задоцнување. Поединечно е мало; збирно, за сите членови, е дел од целиот столб што никогаш не бил вложен. Доцнењето не е нечија злонамерност; ревизијата бележи просек од околу два месеца, а на 28.02.2026 и уплати задоцнети по осум месеци, без да наведе причина.",
+      "Money waiting at PIOM is not invested; it earns no return. Two months of waiting on every contribution, forty years in a row, is as if every contribution had been paid two months late. Each is small; together, for every member, it is a share of the whole pillar that was never invested. The delay is nobody's ill will; the audit records an average of about two months, and contributions eight months late as of 28.02.2026, and names no cause.",
     ),
     instead: {
       rule: t(
@@ -613,8 +632,8 @@ export const STEPS: Step[] = [
           "ENER draft law, 22.11.2026 (as reported by TRN)",
         ),
         value: t(
-          "Го брише членот 120, членот што ги гарантира 6% во законот за пензии",
-          "Deletes Article 120, the article that fixes the 6% in the pension law",
+          "Го брише членот 120; министерот вели дека стапката се пренесува во нов член 52-а од Законот за придонеси",
+          "Deletes Article 120; the minister says the rate moves to a new Article 52-a of the Law on Contributions",
         ),
         sourceIds: ["ener-2026-11-22", "trn-2026-11-22"],
       },
@@ -639,8 +658,8 @@ export const STEPS: Step[] = [
       },
     ],
     why: t(
-      "Штедењето за пензија има смисла само ако правилата траат колку и штедењето. Во 2019 цели генерации беа префрлени назад во првиот столб, со нивните сметки; аргументот беше дека така е подобро за нив, и за буџетот. Во 2026 нацртот го брише членот што ги гарантира шесте проценти во законот за пензии. Секоја од овие одлуки има своја причина. Заедно, тие му кажуваат на секој член на фондот дека правилата важат додека не затребаат парите.",
-      "Saving for a pension makes sense only if the rules last as long as the saving. In 2019 whole generations were moved back to the first pillar, accounts included; the argument was that it was better for them, and for the budget. In 2026 the draft deletes the article that fixes the six percent in the pension law. Each of these decisions has a reason. Together they tell every fund member that the rules hold until the money is needed.",
+      "Штедењето за пензија има смисла само ако правилата траат колку и штедењето. Во 2019 цели генерации беа префрлени назад во првиот столб, со нивните сметки. Во 2026 нацртот го брише членот 120 и, според министерот, ја сели стапката во Законот за придонеси. Секоја од овие одлуки има своја причина. Заедно, тие го менуваат договорот на кој се потпира четириесетгодишно штедење.",
+      "Saving for a pension makes sense only if the rules last as long as the saving. In 2019 whole generations were moved back to the first pillar, accounts included. In 2026 the draft deletes Article 120 and, per the minister, moves the rate to the Law on Contributions. Each of these decisions has a reason. Together they change the contract that forty years of saving rests on.",
     ),
     instead: {
       rule: t(
@@ -663,10 +682,10 @@ export const STEPS: Step[] = [
           ),
         },
       ],
-      draftStatus: "none",
+      draftStatus: "draft",
       draftNote: t(
-        "Нацртот на ЕНЕР (22.11.2026) го брише членот 120. Што нацртот не прави: не ги одзема заштедите (проверка на Вистиномер). Нашето барање е спротивното од бришењето: 6% запишани во закон, не во подзаконски акт.",
-        "The ENER draft (22.11.2026) deletes Article 120. What the draft does not do: it does not take the savings away (a Vistinomer fact-check). Our demand is the opposite of the deletion: 6% written into the law, not into a by-law.",
+        "Нацртот од 22.11.2026 го брише членот 120; министерот вели дека стапката се пренесува во нов член 52-а од Законот за придонеси. Бараме процентот да остане фиксиран во закон, не во одлука на Влада. Што нацртот не прави: не ги одзема заштедите (проверка на Вистиномер).",
+        "The draft of 22.11.2026 deletes Article 120; the minister says the rate moves to a new Article 52-a of the Law on Contributions. We ask that the percentage stay fixed in law, not in a government decision. What the draft does not do: it does not take the savings away (a Vistinomer fact-check).",
       ),
       sourceIds: ["ener-2026-11-22", "trn-2026-11-22", "vistinomer-2026-11"],
     },
@@ -719,7 +738,7 @@ export const STEPS: Step[] = [
           "Ageing of the population (State Audit Office)",
         ),
         value: t(
-          "Лица над 65 години: 19,1% во 2025, 32,6% во 2050; работоспособното население помало за 470.000 до 2055",
+          "Лица над 65 години: 19,1% во 2025, 32,6% во 2050; работоспособното население помало за 470.000 до 2055",
           "People over 65: 19.1% in 2025, 32.6% in 2050; the working-age population 470,000 smaller by 2055",
         ),
         sourceIds: ["dzr-ageing-2026"],
@@ -817,8 +836,8 @@ export const STEPS: Step[] = [
           "The first second-pillar pensioners (the minister, 15.09.2026, as reported by Vecer)",
         ),
         value: t(
-          "147 лица, просечна пензија 9.878 ден.; 113 од нив дополнети до минималната",
-          "147 people, average pension 9,878 MKD; 113 of them topped up to the minimum",
+          "147 лица, просечна пензија 9.878 ден.; 113 од нив дополнети до минималната",
+          "147 people, average pension 9,878 MKD; 113 of them topped up to the minimum",
         ),
         sourceIds: ["vecer-2026-09-15"],
       },
@@ -832,8 +851,8 @@ export const STEPS: Step[] = [
       },
     ],
     why: t(
-      "Дваесет години се градеше фазата на штедење, и ниту еден ден фазата на исплата. Законот дозволува ануитет, но никој не го нуди, па сè што е заштедено се дели на месеци по формула, без осигурување за оние што ќе живеат подолго од просекот. Тоа е спротивното од пензија: ризикот од долг живот го носи секој сам. Проблемот не е видлив додека пензионерите од вториот столб се 147; ќе стане видлив од 2029/30, кога ќе дојдат првите големи генерации, со штедење што веќе не може да се поправи.",
-      "For twenty years the saving phase was built, and the pay-out phase not for a day. The law allows an annuity, but nobody offers one, so whatever was saved is divided into months by formula, with no insurance for those who live longer than average. That is the opposite of a pension: each person carries the risk of a long life alone. The problem is invisible while second-pillar pensioners number 147; it becomes visible from 2029/30, when the first large generations arrive, with savings that can no longer be fixed.",
+      "Дваесет години се градеше фазата на штедење. Законот од 2012 дозволува ануитет или програмирани повлекувања, но ниту еден осигурител не нуди ануитет, па сè што е заштедено се дели на месеци по формула, без осигурување за оние што ќе живеат подолго од просекот. Тоа е спротивното од пензија: ризикот од долг живот го носи секој сам. Проблемот не е видлив додека пензионерите од вториот столб се 147; ќе стане видлив од 2029/30, кога ќе дојдат првите големи генерации, со штедење што веќе не може да се поправи.",
+      "For twenty years the saving phase was built. The 2012 law allows an annuity or programmed withdrawals, but no insurer offers an annuity, so whatever was saved is divided into months by formula, with no insurance for those who live longer than average. That is the opposite of a pension: each person carries the risk of a long life alone. The problem is invisible while second-pillar pensioners number 147; it becomes visible from 2029/30, when the first large generations arrive, with savings that can no longer be fixed.",
     ),
     instead: {
       rule: t(
@@ -896,8 +915,8 @@ export const STEPS: Step[] = [
           "ENER draft law, 22.11.2026 (as reported by TRN)",
         ),
         value: t(
-          "Го брише членот 120, законската гаранција за 6%",
-          "Deletes Article 120, the statutory guarantee of the 6%",
+          "Го брише членот 120; стапката, според министерот, се пренесува во Законот за придонеси (член 52-а)",
+          "Deletes Article 120; the rate, per the minister, moves to the Law on Contributions (Article 52-a)",
         ),
         sourceIds: ["ener-2026-11-22", "trn-2026-11-22"],
       },
@@ -936,8 +955,8 @@ export const STEPS: Step[] = [
       },
     ],
     why: t(
-      "Девет чекори го направија системот скап и слаб; десеттиот го прави неповратен. Секаде каде што се посегнало по сметките, се направило со разумни зборови: привремена пауза, пренасочување кон првиот столб, заштита од лоши приноси. И секаде каде што се случило, парите не се вратиле. Притисокот ќе расте: дефицитот расте, првите големи генерации доаѓаат, а на сметките има повеќе отколку што еден буџет може да одолее. Затоа барањето е едноставно и прво по ред: шесте проценти запишани во закон, со забрана за посегање. Не затоа што некој е злонамерен, туку затоа што искушението е структурно.",
-      "Nine steps made the system expensive and weak; the tenth makes it irreversible. Wherever accounts have been reached for, it was done with reasonable words: a temporary pause, a redirection to the first pillar, protection from poor returns. And wherever it happened, the money did not come back. The pressure will grow: the deficit is rising, the first large generations are coming, and there is more in the accounts than a budget can resist. That is why the demand is simple and comes first: the six percent written into law, with a ban on reaching for it. Not because anyone is ill-intentioned, but because the temptation is structural.",
+      "Девет чекори го направија системот скап и слаб; десеттиот го прави неповратен. Кога се посегнува по сметките, тоа се прави со разумни зборови: привремена пауза, пренасочување кон првиот столб, заштита од лоши приноси. Притисокот ќе расте: дефицитот расте, првите големи генерации доаѓаат, а на сметките има повеќе отколку што еден буџет може да одолее. Затоа барањето е едноставно и прво по ред: шесте проценти фиксирани во закон, со забрана за посегање. Не затоа што некој е злонамерен, туку затоа што искушението е структурно.",
+      "Nine steps made the system expensive and weak; the tenth makes it irreversible. When accounts are reached for, it is done with reasonable words: a temporary pause, a redirection to the first pillar, protection from poor returns. The pressure will grow: the deficit is rising, the first large generations are coming, and there is more in the accounts than a budget can resist. That is why the demand is simple and comes first: the six percent fixed in law, with a ban on reaching for it. Not because anyone is ill-intentioned, but because the temptation is structural.",
     ),
     instead: {
       rule: t(
@@ -962,8 +981,8 @@ export const STEPS: Step[] = [
       ],
       draftStatus: "none",
       draftNote: t(
-        "Нацртот на ЕНЕР (22.11.2026) оди во спротивна насока: ја брише гаранцијата од законот, а Владата ги разгледува сите опции (30.10.2026). Забрана за посегање нема во ниту еден нацрт.",
-        "The ENER draft (22.11.2026) goes the other way: it deletes the guarantee from the law, while the Government reviews every option (30.10.2026). No draft contains a ban on reaching for the accounts.",
+        "Нацртот на ЕНЕР (22.11.2026) го брише членот 120 и, според министерот, ја сели стапката во Законот за придонеси, а Владата ги разгледува сите опции (30.10.2026). Забрана за посегање нема во ниту еден нацрт.",
+        "The ENER draft (22.11.2026) deletes Article 120 and, per the minister, moves the rate to the Law on Contributions, while the Government reviews every option (30.10.2026). No draft contains a ban on reaching for the accounts.",
       ),
       sourceIds: ["ener-2026-11-22", "trn-2026-11-22", "a1on-2026-10-30"],
     },

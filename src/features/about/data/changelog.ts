@@ -8,6 +8,13 @@ export const CHANGELOG: ChangelogEntry[] = [
   {
     date: "2026-11-28",
     text: {
+      mk: "Бројките на калкулаторот во првите скици (20.700 и ≈ 89.000) беа привремени; моделот дава околу 17.900\u00A0ден. месечно и околу 41.700\u00A0ден. трошок од влезната провизија за почетните вредности (30 години, 72.500\u00A0ден.).",
+      en: "The calculator figures in the first mocks (20,700 and ≈ 89,000) were placeholders; the model gives about 17,900\u00A0MKD a month and an entry-fee cost of about 41,700\u00A0MKD for the default inputs (age 30, 72,500\u00A0MKD).",
+    },
+  },
+  {
+    date: "2026-11-28",
+    text: {
       mk: "Чекор 1 преформулиран: „но не и ветувањата“ наместо „кога е добро“. Намалувањето на придонесите од 2009–10 беше во криза, не во добри години.",
       en: "Step 1 reworded: ‘but not the promises’ instead of ‘when times are good’. The 2009–10 contribution cut happened during the crisis, not in good years.",
     },
@@ -24,6 +31,13 @@ export const CHANGELOG: ChangelogEntry[] = [
     text: {
       mk: "Стапката 19,9% важи само јули–декември 2026 и е прераспределба од осигурувањето за невработеност, не зголемување на вкупните придонеси.",
       en: "The 19.9% rate applies only from July to December 2026 and is a reallocation from unemployment insurance, not an increase in total contributions.",
+    },
+  },
+  {
+    date: "2026-11-27",
+    text: {
+      mk: "Просечната бруто-плата во 2006 била 23.037\u00A0ден. (Државен завод за статистика), не 24.000 како во првата верзија на нацртот.",
+      en: "The average gross wage in 2006 was 23,037\u00A0MKD (State Statistical Office), not 24,000 as in the first version of the blueprint.",
     },
   },
 ];
