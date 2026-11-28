@@ -10,8 +10,6 @@ type Props = {
   children: ReactNode;
 };
 
-const HALF_GAP = { xs: 8, md: 10, lg: 12 } as const;
-
 const mapValues = <T, R>(record: Partial<Record<keyof Responsive, T>>, map: (value: T) => R) =>
   Object.fromEntries(
     Object.entries(record).flatMap(([key, value]) =>
@@ -33,12 +31,13 @@ const styles = StyleSheet.create((theme) => ({
   grid: {
     flexDirection: "row",
     flexWrap: "wrap",
-    rowGap: theme.layout.gap,
-    marginHorizontal: mapValues(HALF_GAP, (gap) => -gap),
+    // Between cards: 16 in both directions (spec section 6).
+    rowGap: theme.space.s4,
+    marginHorizontal: -theme.space.s2,
   },
   cell: (columns: Responsive, fillLastRow: boolean) => ({
     width: mapValues(columns, (count) => `${100 / count}%` as const),
     flexGrow: fillLastRow ? 1 : 0,
-    paddingHorizontal: HALF_GAP,
+    paddingHorizontal: theme.space.s2,
   }),
 }));

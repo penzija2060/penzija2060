@@ -14,6 +14,7 @@ import Text from "@/components/ui/Text";
 import { useFormat } from "@/i18n/format";
 import { useLanguage } from "@/i18n/provider";
 import { localizedHref } from "@/i18n/route";
+import { MAPAS_FUND_CHECK } from "@/lib/links";
 
 import ExternalButton from "./ExternalButton";
 
@@ -23,9 +24,6 @@ type Props = {
   // Set when the maintainer has configured the Viber community link.
   viberUrl?: string;
 };
-
-// The fund-membership check on the MAPAS site (it asks for the personal ID number there, not here).
-const MAPAS_FUND_CHECK = "https://mapas.mk/proverka-i-raspredelba-na-osigurenik/";
 
 type Step = { key: string; title: string; text: string; action?: ReactNode };
 

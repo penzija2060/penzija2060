@@ -1,0 +1,61 @@
+import { useTranslation } from "react-i18next";
+import { Text as NativeText, View } from "react-native";
+import { StyleSheet } from "react-native-unistyles";
+
+import Text from "@/components/ui/Text";
+import { useFormat } from "@/i18n/format";
+
+import { ENER_DRAFT_DATE } from "../data/home";
+
+// A character no translation contains, standing where the date goes so the sentence can be split
+// around it and the date set in mono (dates are, wherever they appear).
+const DATE_MARKER = "";
+
+// The copper chip above the headline: a dot and "Draft law on ENER · 22.11.2026 · consultation
+// open". The dot is decoration; the chip carries its meaning in words.
+export default function Kicker() {
+  const { t } = useTranslation();
+  const { date } = useFormat();
+  const [before = "", after = ""] = t("home.kicker", { date: DATE_MARKER }).split(DATE_MARKER);
+
+  return (
+    <View style={styles.chip}>
+      <View aria-hidden style={styles.dot} />
+      <Text style={styles.label}>
+        {before}
+        <NativeText style={styles.date}>{date(ENER_DRAFT_DATE)}</NativeText>
+        {after}
+      </Text>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create((theme) => ({
+  chip: {
+    alignSelf: "flex-start",
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 10,
+    minHeight: 30,
+    paddingLeft: theme.space.s2,
+    paddingRight: theme.space.s3,
+    paddingVertical: theme.space.s1,
+    borderRadius: theme.radius.pill,
+    backgroundColor: theme.tones.mid.surface,
+  },
+  dot: {
+    width: 8,
+    height: 8,
+    borderRadius: theme.radius.xs,
+    backgroundColor: theme.tones.mid.mark,
+  },
+  label: {
+    flexShrink: 1,
+    ...theme.typography.small,
+    fontWeight: "700",
+    color: theme.tones.mid.ink,
+  },
+  date: {
+    fontFamily: theme.fonts.mono,
+  },
+}));

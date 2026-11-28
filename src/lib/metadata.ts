@@ -59,6 +59,14 @@ export function pageMetadata({ path, ...page }: PageMetadata & { path: string })
   };
 }
 
+// The default 1200×630 card (a pre-rendered PNG in public/share), as an absolute URL on
+// the request's own origin. Without a request (the CLI pre-renders some paths with none) there is
+// no origin to build it on, so the page goes without a card.
+export function shareImage(language: Language, request?: { url: string }): string | undefined {
+  if (!request) return undefined;
+  return new URL(language === "en" ? "/share/og-en.png" : "/share/og.png", request.url).href;
+}
+
 // A detail page whose record does not exist, or the catch-all route. Expo answers every matched
 // page route with HTTP 200 and offers loaders no way to change it, so the page tells search
 // engines not to index it instead (what they need to treat it as "not found").

@@ -5,12 +5,21 @@ import { StyleSheet } from "react-native-unistyles";
 import SiteFooter from "./SiteFooter";
 import SiteHeader from "./SiteHeader";
 
+type Props = {
+  children: ReactNode;
+  // A band across the whole width between the header and the column (the home page's hero, whose
+  // ghost year sits at the edge of the page, not of the column). The column then starts one
+  // section gap below it, like every section after it.
+  banner?: ReactNode;
+};
+
 // Header, a centred content column and the footer, scrolling as one page.
-export default function Page({ children }: { children: ReactNode }) {
+export default function Page({ children, banner }: Props) {
   return (
     <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
       <SiteHeader />
-      <View style={styles.content}>{children}</View>
+      {banner}
+      <View style={styles.content(banner !== undefined)}>{children}</View>
       <SiteFooter />
     </ScrollView>
   );
@@ -25,14 +34,14 @@ const styles = StyleSheet.create((theme, runtime) => ({
     minHeight: "100%",
     paddingTop: runtime.insets.top,
   },
-  content: {
+  content: (hasBanner: boolean) => ({
     flexGrow: 1,
     width: "100%",
     maxWidth: theme.layout.maxWidth,
     alignSelf: "center",
     paddingHorizontal: theme.layout.gutter,
-    paddingTop: { xs: theme.space.s5, md: theme.space.s7 },
+    paddingTop: hasBanner ? theme.layout.section : { xs: theme.space.s5, md: theme.space.s7 },
     paddingBottom: theme.layout.section,
     gap: theme.layout.section,
-  },
+  }),
 }));

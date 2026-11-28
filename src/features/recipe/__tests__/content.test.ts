@@ -193,7 +193,8 @@ test("the fixed home and calculator strings", () => {
   expect(mk.home.kicker).toBe("Нацрт-закон на ЕНЕР · {{date}} · расправа отворена");
   expect(mk.home.recipeTitle).toBe("Десет начини да се уништи пензиски систем.");
   expect(mk.home.recipeTitleSecond).toBe("Македонија ги направи девет.");
-  expect(mk.home.supportersFirst).toBe("{{count}} од првите 100");
+  // The count and "од" are glued with a no-break space (U+00A0), like every number and its unit.
+  expect(mk.home.supportersFirst).toBe("{{count}}\u00A0од првите 100");
   expect(mk.calculator.illustrative).toBe("Илустративен месечен износ, не прогноза");
   expect(en.calculator.illustrative).toBe("An illustrative monthly amount, not a forecast");
 });

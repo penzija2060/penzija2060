@@ -1,28 +1,30 @@
 import "@/bootstrap";
 
-import { Text, View } from "react-native";
-import { StyleSheet } from "react-native-unistyles";
+import { useLoaderData } from "expo-router";
+import type { GenerateMetadataFunction } from "expo-server";
 
-// Placeholder until the home page (calculator first) is built.
+import DocumentTitle from "@/components/layout/DocumentTitle";
+import HomeScreen from "@/features/home/components/HomeScreen";
+import { homeLoader } from "@/features/home/loader";
+import { useLanguage } from "@/i18n/provider";
+import { languageFromRequest } from "@/i18n/route";
+import { pageMetadata, shareImage, siteTitle } from "@/lib/metadata";
+
+export const generateMetadata: GenerateMetadataFunction = (request) => {
+  const language = languageFromRequest(request);
+  return pageMetadata({ language, path: "/", image: shareImage(language, request) });
+};
+
+export const loader = homeLoader;
+
 export default function Home() {
+  const language = useLanguage();
+  const data = useLoaderData<typeof loader>();
+
   return (
-    <View style={styles.screen}>
-      <Text style={styles.title}>Пензија 2060</Text>
-    </View>
+    <>
+      <DocumentTitle title={siteTitle(undefined, language)} />
+      <HomeScreen data={data} />
+    </>
   );
 }
-
-const styles = StyleSheet.create((theme) => ({
-  screen: {
-    flex: 1,
-    alignItems: "center",
-    justifyContent: "center",
-    padding: theme.space.s5,
-  },
-  title: {
-    fontFamily: theme.fonts.body,
-    fontWeight: "800",
-    color: theme.colors.ink,
-    ...theme.typography.h1,
-  },
-}));
