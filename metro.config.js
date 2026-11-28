@@ -2,6 +2,7 @@
 // files of the review spreadsheets. Without this, every change in them makes the dev server rebuild.
 const path = require("node:path");
 const { getDefaultConfig } = require("expo/metro-config");
+const { withUnistylesConfig } = require("react-native-unistyles/metro");
 
 const IGNORED = ["dist", "review"];
 const escape = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -12,4 +13,6 @@ config.resolver.blockList = [
   ...IGNORED.map((dir) => new RegExp(`^${escape(path.join(__dirname, dir))}[/\\\\]`)),
 ];
 
-module.exports = config;
+// Unistyles' Metro integration (replaces its deprecated Babel plugin): every `react-native` import,
+// also from node_modules, resolves to Unistyles components.
+module.exports = withUnistylesConfig(config);

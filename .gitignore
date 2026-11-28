@@ -30,9 +30,6 @@ yarn-error.*
 .DS_Store
 *.pem
 
-# local env files
-.env*.local
-
 # typescript
 *.tsbuildinfo
 
@@ -40,8 +37,10 @@ yarn-error.*
 /ios
 /android
 
-# env
+# env files: all of them except the committed example
 .env
+.env.*
+!.env.example
 
 # source PDFs of the research (26 MB; the URLs are listed on /izvori)
 /docs/research/sources/

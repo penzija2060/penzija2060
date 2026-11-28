@@ -6,7 +6,7 @@ Read first: the design spec `docs/superpowers/specs/2026-11-28-penzija-2060-desi
 
 ## Ground rules for the content (read first)
 
-- **The country is "Македонија" (English: "Macedonia"), never "Северна" / "North".** This applies to all our own text: UI, letters, cards, docs. Names copied from sources stay exactly as the source writes them.
+- **The country is "Македонија" (English: "Macedonia"), never "Северна" / "North".** This applies to all our own text: UI, letters, cards, docs. Names copied from sources stay exactly as the source writes them. Research notes under docs/research/ quote sources as written; the country rule applies to our own text.
 - **The maintainer is "програмер што работи во Скопје"**, never "од Скопје".
 - **Every published number carries a source and a date.** Numbers the UI computes (calculator results, supporter counts) carry their assumptions or their query instead. No unsourced number, no zero that reads as failure.
 - **Dry, never mocking.** The recipe blames mechanisms, never people or motives. Munger is never mentioned. "Ниту еден не бил злонамерен" stays.
@@ -70,6 +70,7 @@ Read first: the design spec `docs/superpowers/specs/2026-11-28-penzija-2060-desi
 ## Styling, i18n, conventions
 
 - Unistyles 3 with tokens from `src/theme/theme.ts`; never RN `StyleSheet`, never hardcoded colours or spacing. The only exception is `scripts/share/cards.tsx` (satori), which uses plain style objects with the same token values. Breakpoints `{ xs, sm, md, lg, xl }` = 0/561/721/1025/1360; web-only CSS under `_web`.
+- Unistyles runs through its Metro integration (`withUnistylesConfig` in `metro.config.js`; `babel.config.js` has no Unistyles plugin), so every `react-native` import, including from `node_modules`, resolves to Unistyles components. Without the Babel transform `styles.useVariants({ ... })` no longer changes the stylesheet in place: use its return value (`const variantStyles = styles.useVariants({ variant })`, then `variantStyles.text`), or the variant silently does not apply on web.
 - In a dynamic style function, don't mix a plain value and a breakpoint object in one property (`cond ? 16 : { xs: 16 }` fails to type); use breakpoint objects in both branches.
 - In a column layout, never put `flexBasis: 0` at `xs` (React Native Web sets `min-height: 0` and the item collapses); make basis and grow responsive.
 - Never pass a Unistyles style to a component from `node_modules` (e.g. expo-router `Link`): the raw object leaks into the HTML and breaks hydration. Style a `View` inside or around it.

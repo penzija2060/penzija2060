@@ -7,7 +7,7 @@ export const breakpoints = {
 } as const;
 
 type Breakpoint = keyof typeof breakpoints;
-type Responsive = Partial<Record<Breakpoint, number>>;
+export type Responsive = Partial<Record<Breakpoint, number>>;
 
 const scaled = (sizes: Responsive, lineHeightRatio: number) => ({
   fontSize: sizes,
@@ -78,6 +78,8 @@ export const lightTheme = {
     sm: 12,
     md: 16,
     lg: 20,
+    // The large white panels that hold a page's sections (spec section 6).
+    panel: 24,
     xl: 28,
     pill: 999,
   },

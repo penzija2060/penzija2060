@@ -4,14 +4,18 @@ import { ScrollViewStyleReset, useServerDocumentContext } from "expo-router/html
 import type { PropsWithChildren } from "react";
 import { getServerUnistyles, resetServerUnistyles } from "react-native-unistyles/server";
 
+import { keyframesCss } from "@/theme/keyframes";
 import { lightTheme } from "@/theme/theme";
 
 // Self-hosted (pnpm fonts), so visitors' browsers never contact a third party.
 const FONTS_CSS = "/fonts/fonts.css";
-// Filled in when the font files exist (Task 2: pnpm fonts).
-const PRELOAD: string[] = [];
+// The two Cyrillic files every page needs first: body text (400) and headings (800).
+const PRELOAD = [
+  "/fonts/onest-cyrillic-400-normal.woff2",
+  "/fonts/onest-cyrillic-800-normal.woff2",
+];
 
-const baseCss = `body { background-color: ${lightTheme.colors.background}; -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; }`;
+const baseCss = `body { background-color: ${lightTheme.colors.background}; -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; }\n${keyframesCss}`;
 
 // The CSS Unistyles collected while the page rendered, so the server HTML arrives styled instead
 // of flashing unstyled until the JavaScript runs. It must render after `children` (styles are

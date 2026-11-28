@@ -5,6 +5,7 @@ module.exports = {
     {
       displayName: "app",
       preset: "jest-expo",
+      setupFiles: ["<rootDir>/jest.setup.ts"],
       moduleNameMapper,
       testPathIgnorePatterns: ["/node_modules/", "\\.db\\.test\\.ts$", "/src/test/__tests__/"],
     },
