@@ -14,9 +14,11 @@ import { useLanguage } from "@/i18n/provider";
 import { localizedHref } from "@/i18n/route";
 
 import { ASSUMPTIONS } from "../data/assumptions";
+import { PRESETS } from "../data/presets";
 
 // The anchor the footer links to (`/presmetaj#pretpostavki`).
 const ANCHOR = "pretpostavki";
+const NBSP = "\u00a0";
 
 // Every number the calculator rests on. By default a closed <details> under the result; `full` is
 // the page's own section, always open, with each entry's sources linked to the registry.
@@ -64,6 +66,30 @@ function Items({ full }: { full: boolean }) {
         >
           <Text style={full ? styles.text : styles.itemText}>{localize(assumption.text)}</Text>
           {full ? <Sources ids={assumption.sourceIds} /> : null}
+        </View>
+      ))}
+      {full ? <Presets /> : null}
+    </View>
+  );
+}
+
+// The three salaries the chips offer, each with its source. A round-number example has none, and
+// its label says "example".
+function Presets() {
+  const { t } = useTranslation();
+  const localize = useLocalize();
+
+  return (
+    <View role="listitem" style={[styles.entry, styles.divided]}>
+      <Text variant="label">{t("calculator.presetsLabel")}</Text>
+      {PRESETS.map((preset) => (
+        <View key={preset.key} style={styles.preset}>
+          <Text style={styles.text}>
+            {localize(preset.label)}
+            {NBSP}
+            {t("calculator.salaryUnit")}
+          </Text>
+          {preset.sourceIds.length > 0 ? <Sources ids={preset.sourceIds} /> : null}
         </View>
       ))}
     </View>
@@ -134,6 +160,9 @@ const styles = StyleSheet.create((theme) => ({
   },
   text: {
     color: theme.colors.body,
+  },
+  preset: {
+    gap: theme.space.s1,
   },
   sources: {
     gap: theme.space.s2,

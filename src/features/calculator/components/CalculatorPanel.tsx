@@ -1,75 +1,115 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
-import { View } from "react-native";
+import { Platform, View } from "react-native";
 import { StyleSheet } from "react-native-unistyles";
 
 import { compare, type Inputs } from "../model";
 import { useCalculatorStore } from "../store";
-import { resolveInputs } from "../utils/params";
+import { paramsFromInputs, resolveInputs } from "../utils/params";
 import AssumptionsList from "./AssumptionsList";
 import CalculatorInputs from "./CalculatorInputs";
 import Difference from "./Difference";
 import ResultBars from "./ResultBars";
+import ShareRow from "./ShareRow";
 
 type Props = {
   // What the server rendered: the shared link's inputs, or the defaults.
   initial: Inputs;
-  // Whether `initial` came from the address.
+  // Whether `initial` came from the address. When it did not, `initial` is the defaults.
   fromUrl: boolean;
   // The home page's panel: one column at every width, with the assumptions folded under the result.
   compact?: boolean;
+  // The calculator's own page: the address follows the inputs (so the language toggle and a copied
+  // link carry them) and a link to the calculation is offered under the panel.
+  standalone?: boolean;
   // Sits under the calculator, set off by a rule (the join form on the home page).
   children?: ReactNode;
 };
 
-// The calculator: inputs, the two pensions, the difference. It renders `initial` until the page's
-// script has loaded the visitor's stored inputs; a shared link then keeps its own inputs (spec 13.8)
-// and anything else takes the stored ones.
-export default function CalculatorPanel({ initial, fromUrl, compact = false, children }: Props) {
+// The address keeps the router's history state, which it uses to find its way back.
+function followWithAddress(inputs: Inputs) {
+  if (Platform.OS !== "web") return;
+  const { pathname, hash } = window.location;
+  window.history.replaceState(
+    window.history.state,
+    "",
+    `${pathname}?${paramsFromInputs(inputs)}${hash}`,
+  );
+}
+
+// The calculator: inputs, the two pensions, the difference. A shared link's inputs are only shown
+// (spec 13.8): they replace nothing the visitor stored, and the store is written only when the
+// visitor changes a number. Until the page's script has loaded the stored inputs, it renders
+// `initial`, so the server HTML and the first client render are the same.
+export default function CalculatorPanel({
+  initial,
+  fromUrl,
+  compact = false,
+  standalone = false,
+  children,
+}: Props) {
   const storedInputs = useCalculatorStore((state) => state.inputs);
   const setInputs = useCalculatorStore((state) => state.set);
-  // False for the server HTML and the first client render, so both are the same HTML.
+  // False for the server HTML and the first client render.
   const [resolved, setResolved] = useState(false);
-  const inputs = resolved && storedInputs ? storedInputs : initial;
-  // The effect depends on the two numbers, not on the object the loader hands over.
-  const { age: initialAge, salary: initialSalary } = initial;
+  // True from the visitor's first change: from then on the numbers on show are their own.
+  const [edited, setEdited] = useState(false);
+
+  const inputs = useMemo(
+    () =>
+      resolveInputs({
+        url: fromUrl && !edited ? initial : null,
+        stored: edited || resolved ? storedInputs : null,
+      }),
+    [edited, fromUrl, initial, resolved, storedInputs],
+  );
+  const comparison = useMemo(() => compare(inputs), [inputs]);
 
   useEffect(() => {
     let cancelled = false;
-    // `resolved` keeps the stored inputs out of sight until a shared link has had its say.
-    void Promise.resolve(useCalculatorStore.persist.rehydrate()).then(() => {
-      if (cancelled) return;
-      const url = fromUrl ? { age: initialAge, salary: initialSalary } : null;
-      const stored = useCalculatorStore.getState().inputs;
-      // With neither, the store stays empty: the defaults are not the visitor's numbers, and step
-      // pages show a personal cost only for numbers the visitor has chosen.
-      if (url || stored) setInputs(resolveInputs({ url, stored }));
-      setResolved(true);
-    });
+    void (async () => {
+      try {
+        await useCalculatorStore.persist.rehydrate();
+      } catch {
+        // Blocked or full storage: the calculator still works, without the stored inputs.
+      } finally {
+        if (!cancelled) setResolved(true);
+      }
+    })();
     return () => {
       cancelled = true;
     };
-  }, [fromUrl, initialAge, initialSalary, setInputs]);
+  }, []);
 
-  const comparison = useMemo(() => compare(inputs), [inputs]);
+  const change = (next: Inputs) => {
+    setEdited(true);
+    setInputs(next);
+    if (standalone) followWithAddress(next);
+  };
 
   return (
-    <View style={styles.panel}>
-      <View style={styles.body(compact)}>
-        <View style={styles.column(compact)}>
-          <CalculatorInputs inputs={inputs} onChange={setInputs} />
+    <View style={styles.root}>
+      <View style={styles.panel}>
+        <View style={styles.body(compact)}>
+          <View style={styles.column(compact)}>
+            <CalculatorInputs inputs={inputs} onChange={change} />
+          </View>
+          <View style={styles.column(compact)}>
+            <ResultBars today={comparison.today} blueprint={comparison.blueprint} />
+            <Difference difference={comparison.difference} entryFeeCost={comparison.entryFeeCost} />
+            {compact ? <AssumptionsList /> : null}
+          </View>
         </View>
-        <View style={styles.column(compact)}>
-          <ResultBars today={comparison.today} blueprint={comparison.blueprint} />
-          <Difference difference={comparison.difference} entryFeeCost={comparison.entryFeeCost} />
-          {compact ? <AssumptionsList /> : null}
-        </View>
+        {children ? <View style={styles.extra}>{children}</View> : null}
       </View>
-      {children ? <View style={styles.extra}>{children}</View> : null}
+      {standalone ? <ShareRow inputs={inputs} sharedLink={fromUrl && !edited} /> : null}
     </View>
   );
 }
 
 const styles = StyleSheet.create((theme) => ({
+  root: {
+    gap: theme.space.s5,
+  },
   panel: {
     ...theme.surfaces.card,
     borderRadius: theme.radius.panel,
