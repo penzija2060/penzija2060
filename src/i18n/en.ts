@@ -77,7 +77,7 @@ export const en = {
     organisationsSlots: "{{count}} places",
     organisationsSlotsFor: "for organisations",
     mpsValue: "{{count}} of 120",
-    mpsLabel: "MPs on record",
+    mpsLabel: "MPs on record in favour of the five demands",
     recipeTitle: "Ten ways to ruin a pension system.",
     recipeTitleSecond: "Macedonia has taken nine.",
     recipeIntro:
@@ -102,7 +102,7 @@ export const en = {
     alliesSlotsText: "for the first organisations to sign the agreement",
     alliesOrganisationsText: "with a signed agreement",
     alliesReadAgreement: "Read the agreement →",
-    alliesMpsLabel: "MPs on record. Ask yours.",
+    alliesMpsLabel: "MPs on record in favour of the five demands. Ask yours.",
     alliesTable: "Table by party →",
     founder: {
       title: "One person started this. It needs a few more.",

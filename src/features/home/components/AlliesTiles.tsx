@@ -8,7 +8,7 @@ import Grid from "@/components/layout/Grid";
 import SectionHead from "@/components/layout/SectionHead";
 import Text from "@/components/ui/Text";
 import { nextNumber } from "@/features/supporters/utils/counts";
-import { useFormat } from "@/i18n/format";
+import { NBSP, useFormat } from "@/i18n/format";
 import { useLanguage } from "@/i18n/provider";
 import { localizedHref } from "@/i18n/route";
 
@@ -76,7 +76,7 @@ function Tile({ value, label, cta }: { value: string; label: string; cta: ReactN
     <View style={styles.tile}>
       <Text style={styles.figure}>
         {figure}
-        {rest ? <Text style={styles.unit}>{` ${rest}`}</Text> : null}
+        {rest ? <Text style={styles.unit}>{`${NBSP}${rest}`}</Text> : null}
       </Text>
       <Text variant="caption">{label}</Text>
       {cta}

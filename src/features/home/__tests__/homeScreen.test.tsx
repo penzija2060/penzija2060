@@ -5,6 +5,7 @@ import "@/bootstrap";
 import { ROADMAP_SEED } from "@/features/roadmap/data/seed";
 import { toRoadmapItem } from "@/features/roadmap/utils/items";
 import { sampleData } from "@/features/sample/sample.server";
+import { must } from "@/test/must";
 import LanguageProvider from "@/i18n/provider";
 
 import HomeScreen from "../components/HomeScreen";
@@ -95,6 +96,45 @@ describe("the counts once they have started", () => {
     expect(texts(/^1\sорганизација$/)).toHaveLength(2);
     expect(texts(/^10\sместа$/)).toHaveLength(0);
     expect(texts(/^7\sод\s120$/)).toHaveLength(2);
+  });
+});
+
+describe("numbers and the words after them", () => {
+  // The text pieces a Text node was given, with the elements between them left out.
+  const pieces = (node: { props: { children?: unknown } }) =>
+    [node.props.children].flat().filter((child): child is string => typeof child === "string");
+
+  it("keeps the strip's count and its noun together with a no-break space", async () => {
+    await renderHome(
+      "/",
+      data({
+        counts: { supporters: 1247, lastNumber: 1247, organisations: 0, mpsFor: 0, mpsTotal: 120 },
+      }),
+    );
+
+    const [strip] = texts(/^1\.247\sподдржувачи$/);
+    expect(pieces(must(strip, "the strip's supporters text"))).toContain("\u00A0поддржувачи");
+  });
+
+  it("keeps a tile's figure and its unit together too", async () => {
+    await renderHome("/", data());
+
+    const unit = texts(/^места$/).find((node) => pieces(node).includes("\u00A0места"));
+    expect(unit).toBeDefined();
+  });
+});
+
+describe("the MPs count", () => {
+  it("says it counts the MPs in favour, in the strip and in the tile", async () => {
+    await renderHome("/", data());
+
+    expect(texts(/пратеници се изјасниле за петте барања/)).toHaveLength(2);
+  });
+
+  it("says so in English", async () => {
+    await renderHome("/en", data({ language: "en" }));
+
+    expect(texts(/MPs on record in favour of the five demands/)).toHaveLength(2);
   });
 });
 

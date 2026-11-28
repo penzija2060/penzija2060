@@ -6,6 +6,10 @@ import { mk } from "./mk";
 
 type Separators = { group: string; decimal: string };
 
+// Glues a number to its unit (or a split-apart count back to its words) so a line never breaks
+// between them.
+export const NBSP = "\u00A0";
+
 // Not Intl: Chrome ships no `mk` number data and silently falls back to en-US.
 export function formatNumber(value: number, { group, decimal }: Separators, fractionDigits = 0) {
   const [integer, fraction] = value.toFixed(fractionDigits).split(".");

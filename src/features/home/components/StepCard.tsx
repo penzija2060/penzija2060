@@ -9,8 +9,12 @@ import Text from "@/components/ui/Text";
 import { useHover } from "@/hooks/useHover";
 import type { Step } from "@/features/recipe/data/types";
 import { sourceById } from "@/features/sources/data/sources";
+import { shortCitation } from "@/features/sources/utils/citation";
 import { useLanguage } from "@/i18n/provider";
 import { localizedHref } from "@/i18n/route";
+import { scaleSizes, tracking } from "@/theme/responsive";
+
+const TITLE_SIZE = { xs: 20, md: 20, lg: 20 } as const;
 
 // One of the ten steps: its number, what it is, whether Macedonia has taken it, the one line that
 // shows it and where that line comes from. The whole card leads to the step's page. Taken steps are
@@ -20,9 +24,11 @@ export default function StepCard({ step }: { step: Step }) {
   const { t } = useTranslation();
   const language = useLanguage();
   const { hovered, hoverProps } = useHover();
+  // The card has room for a citation, not a title: each source by its short form.
   const sources = step.summarySourceIds
-    .map((id) => sourceById(id)?.title[language])
-    .filter((title): title is string => title !== undefined)
+    .map((id) => sourceById(id))
+    .filter((source) => source !== undefined)
+    .map((source) => shortCitation(source, language))
     .join(" · ");
 
   return (
@@ -86,9 +92,12 @@ const styles = StyleSheet.create((theme) => ({
     gap: theme.space.s2,
   },
   // 20 px at every width, as in the mock (the h3 token grows to 24 on desktop, too big for a card).
+  // Unistyles merges breakpoint objects key by key, so every breakpoint the heading sets (xs and
+  // lg for its size, line height and letter-spacing) is set here too.
   title: {
-    fontSize: { xs: 20 },
-    lineHeight: { xs: 25 },
+    fontSize: TITLE_SIZE,
+    lineHeight: scaleSizes(TITLE_SIZE, 1.25),
+    letterSpacing: tracking(TITLE_SIZE, -0.02),
   },
   summary: {
     color: theme.colors.body,

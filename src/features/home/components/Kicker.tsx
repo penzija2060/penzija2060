@@ -9,7 +9,7 @@ import { ENER_DRAFT_DATE } from "../data/home";
 
 // A character no translation contains, standing where the date goes so the sentence can be split
 // around it and the date set in mono (dates are, wherever they appear).
-const DATE_MARKER = "";
+const DATE_MARKER = "\uE000";
 
 // The copper chip above the headline: a dot and "Draft law on ENER · 22.11.2026 · consultation
 // open". The dot is decoration; the chip carries its meaning in words.

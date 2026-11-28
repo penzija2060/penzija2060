@@ -76,7 +76,7 @@ export const mk: Translation = {
     organisationsSlots: "{{count}} места",
     organisationsSlotsFor: "за организации",
     mpsValue: "{{count}} од 120",
-    mpsLabel: "пратеници се изјасниле",
+    mpsLabel: "пратеници се изјасниле за петте барања",
     recipeTitle: "Десет начини да се уништи пензиски систем.",
     recipeTitleSecond: "Македонија ги направи девет.",
     recipeIntro:
@@ -101,7 +101,7 @@ export const mk: Translation = {
     alliesSlotsText: "за првите организации што ќе го потпишат договорот",
     alliesOrganisationsText: "со потпишан договор",
     alliesReadAgreement: "Прочитај го договорот →",
-    alliesMpsLabel: "пратеници се изјасниле. Прашај го твојот.",
+    alliesMpsLabel: "пратеници се изјасниле за петте барања. Прашај го твојот.",
     alliesTable: "Табела по партија →",
     founder: {
       title: "Ова го започна еден човек. Треба уште неколку.",

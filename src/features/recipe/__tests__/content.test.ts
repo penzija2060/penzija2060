@@ -72,6 +72,19 @@ test("every fact, summary, instead-rule, assumption, preset, law card and seed i
 
 // External documents link with https; our own documents (the spec, the blueprint) use their path in
 // the public repository, which must exist.
+test("every source a step card cites has a short citation in both languages, of about 60 characters at most", () => {
+  const ids = [...new Set(STEPS.flatMap((s) => s.summarySourceIds))];
+  expect(ids.length).toBeGreaterThan(0);
+  for (const id of ids) {
+    const short = must(sourceById(id), id).short;
+    for (const language of ["mk", "en"] as const) {
+      const citation = must(short?.[language], `${id} short (${language})`);
+      expect(citation.trim()).not.toBe("");
+      expect(citation.length).toBeLessThanOrEqual(60);
+    }
+  }
+});
+
 test("every registered source is cited at least once", () => {
   const cited = new Set([
     ...STEPS.flatMap((s) => [

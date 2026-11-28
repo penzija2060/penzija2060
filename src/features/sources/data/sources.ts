@@ -12,6 +12,10 @@ export type Source = {
   publisher: string;
   url: string;
   checkedOn: string;
+  // A citation of about 60 characters at most ("Finance Think, PS61, 05.10.2026"), for the place
+  // where a source is named in a line: the step cards. Where there is none, a card names the
+  // publisher; pages that have room cite the full title.
+  short?: LocalizedText;
 };
 
 const CHECKED = "2026-11-27";
@@ -37,7 +41,7 @@ const press = (id: string, publisher: string, mk: string, en: string, url: strin
 const MTSP_SYSTEM =
   "https://www.mtsp.gov.mk/mk-MK/penzisko-i-invalidsko-osiguruvanje/sistem-na-penziskoto-i-invalidskoto-osiguruvanje-na-rsm";
 
-export const SOURCES: Source[] = [
+const REGISTRY: Source[] = [
   // Statutes, regulators, statistics.
   primary(
     "zpio-art-120",
@@ -370,5 +374,57 @@ export const SOURCES: Source[] = [
     "https://www.publikum.mk/bran-na-penzioneri-od-vtoriot-penziski-stolb/",
   ),
 ];
+
+// Short citations (see `Source.short`) for every source a step card cites, in the registry's own
+// terms: outlet or body, the document in a few words, its date. The maintainer's content review
+// fills in the rest.
+const c = (mk: string, en: string): LocalizedText => ({ mk, en });
+
+const SHORT: Record<string, LocalizedText> = {
+  "ujp-rates-2019": c(
+    "УЈП, стапки на придонеси, 31.12.2019",
+    "Public Revenue Office, contribution rates, 31.12.2019",
+  ),
+  "financethink-ps61": c("Finance Think, PS61, 05.10.2026", "Finance Think, PS61, 05.10.2026"),
+  "novamakedonija-2026-11-15": c("Нова Македонија, 15.11.2026", "Nova Makedonija, 15.11.2026"),
+  "eu-report-2025": c(
+    "ЕК, извештај за Македонија, 04.11.2025",
+    "European Commission, Macedonia report, 04.11.2025",
+  ),
+  "imf-art4-2025": c("ММФ, член IV, 26.02.2025", "IMF, Article IV, 26.02.2025"),
+  "mapas-ar-2024": c("МАПАС, годишен извештај 2024", "MAPAS, annual report 2024"),
+  "mapas-q4-2025": c(
+    "МАПАС, квартален извештај, 31.12.2025",
+    "MAPAS, quarterly report, 31.12.2025",
+  ),
+  "mapas-2026-11-26": c("МАПАС, 26.11.2026", "MAPAS, 26.11.2026"),
+  "dzr-piom-2024": c(
+    "ДЗР, ревизија на ПИОМ, 23.06.2026",
+    "State Audit Office, PIOM audit, 23.06.2026",
+  ),
+  "gazette-245-2018": c("Сл. весник 245/2018", "Official Gazette 245/2018"),
+  "ener-2026-11-22": c("ЕНЕР, 22.11.2026", "ENER, 22.11.2026"),
+  "mtsp-system": c(
+    "Министерство за социјална политика, системот на ПИО",
+    "Ministry of Social Policy, the pension system",
+  ),
+  "wb-pfr-2024": c(
+    "Светска банка, преглед на јавни финансии, 13.12.2024",
+    "World Bank, Public Finance Review, 13.12.2024",
+  ),
+  "blueprint-2026-11-27": c(
+    "Пензија 2060, нацрт, 27.11.2026",
+    "Пензија 2060, blueprint, 27.11.2026",
+  ),
+  "aso-annuities-2026": c("АСО, ануитети, 11.2026", "ASO, annuities, 11.2026"),
+  "vecer-2026-09-15": c("Вечер, 15.09.2026", "Vecer, 15.09.2026"),
+  "a1on-2026-10-30": c("А1он, 30.10.2026", "A1on, 30.10.2026"),
+  "360stepeni-2026-10-30": c("360 степени, 30.10.2026", "360 степени, 30.10.2026"),
+};
+
+export const SOURCES: Source[] = REGISTRY.map((source) => {
+  const short = SHORT[source.id];
+  return short ? { ...source, short } : source;
+});
 
 export const sourceById = (id: string): Source | undefined => SOURCES.find((s) => s.id === id);

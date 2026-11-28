@@ -9,6 +9,7 @@ Read first: the design spec `docs/superpowers/specs/2026-11-28-penzija-2060-desi
 - **The country is "Македонија" (English: "Macedonia"), never "Северна" / "North".** This applies to all our own text: UI, letters, cards, docs. Names copied from sources stay exactly as the source writes them. Research notes under docs/research/ quote sources as written; the country rule applies to our own text.
 - **The maintainer is "програмер што работи во Скопје"**, never "од Скопје".
 - **Every published number carries a source and a date.** Numbers the UI computes (calculator results, supporter counts) carry their assumptions or their query instead. No unsourced number, no zero that reads as failure.
+- **A source is cited two ways.** Pages cite its full `title`; the step cards cite `short ?? publisher` (`Source.short`, a citation of about 60 characters at most in each language, required for every id in a step's `summarySourceIds`).
 - **Dry, never mocking.** The recipe blames mechanisms, never people or motives. Munger is never mentioned. "Ниту еден не бил злонамерен" stays.
 - **Never partisan or industry-funded.** No party colours; parties are listed alphabetically in neutral grey and never ranked; no pension-company logos; the agreement for organisations excludes political parties.
 - **No dark patterns.** No fake urgency, no pre-checked boxes, no counter that includes unconfirmed emails.

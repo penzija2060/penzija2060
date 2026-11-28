@@ -3,7 +3,7 @@ import { View } from "react-native";
 import { StyleSheet } from "react-native-unistyles";
 
 import Text from "@/components/ui/Text";
-import { useFormat } from "@/i18n/format";
+import { NBSP, useFormat } from "@/i18n/format";
 import { useLanguage } from "@/i18n/provider";
 
 import { ORGANISATION_SLOTS } from "../data/home";
@@ -55,7 +55,7 @@ export default function DataStrip({ counts, isSample }: Props) {
             <Text variant="caption" style={styles.strong}>
               {strong}
             </Text>
-            {` ${text}`}
+            {`${NBSP}${text}`}
           </Text>
         ))}
       </View>
