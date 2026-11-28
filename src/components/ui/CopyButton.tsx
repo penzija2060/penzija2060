@@ -9,9 +9,10 @@ import Text from "./Text";
 
 const CONFIRM_MS = 2_000;
 
-// Copies `value`. The label is "Копирај" / "Copy" and reads "Копирано" / "Copied" for two seconds
-// after a copy; the button's accessible name is its visible text.
-export default function CopyButton({ value }: { value: string }) {
+// Copies `value`. The label is "Копирај" / "Copy" (or the `label` given, "Копирај линк") and reads
+// "Копирано" / "Copied" for two seconds after a copy; the button's accessible name is its visible
+// text.
+export default function CopyButton({ value, label }: { value: string; label?: string }) {
   const { t } = useTranslation();
   const { theme } = useUnistyles();
   const [copied, setCopied] = useState(false);
@@ -34,7 +35,7 @@ export default function CopyButton({ value }: { value: string }) {
         size={14}
         strokeWidth={2.2}
       />
-      <Text style={styles.label}>{copied ? t("common.copied") : t("common.copy")}</Text>
+      <Text style={styles.label}>{copied ? t("common.copied") : (label ?? t("common.copy"))}</Text>
     </Pressable>
   );
 }

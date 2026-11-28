@@ -161,6 +161,7 @@ export const mk: Translation = {
     },
     costChange: "Смени ги бројките",
     costNote: "Изведено од отворениот модел, со сè друго непроменето; не е прогноза.",
+    costInputs: "Пресметано за возраст од {{age}} и бруто-плата од {{salary}} месечно.",
     insteadTitle: "Наместо тоа",
     draftLabel: "Во нацртите на владата",
     draftStatus: {

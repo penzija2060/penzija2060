@@ -161,6 +161,7 @@ export const en = {
     },
     costChange: "Change the numbers",
     costNote: "Derived from the open model by holding everything else constant; not a forecast.",
+    costInputs: "Calculated for age {{age}} and a gross salary of {{salary}} a month.",
     insteadTitle: "Instead",
     draftLabel: "In the government's drafts",
     draftStatus: {
