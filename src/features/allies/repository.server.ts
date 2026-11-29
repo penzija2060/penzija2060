@@ -118,14 +118,15 @@ export function pendingEndorsements(db: AnyDb): Promise<Endorsement[]> {
     .orderBy(asc(endorsements.createdAt), asc(endorsements.id));
 }
 
-// An organisation that is, or says it is, a political party is never on the wall (the agreement
-// excludes them): a reviewer can only reject it, with the reason "party".
+// A name that is, or says it is, a political party is never on the page, whether it signs as an
+// organisation or as a person (the agreement excludes parties): a reviewer can only reject it, with
+// the reason "party".
 const PARTY_NAME = /партија|party|сојуз на партии/i;
 
 /**
  * Approves or rejects a pending endorsement, and records who decided and when. Approving needs the
- * way it was verified; rejecting needs a reason from `REJECT_REASONS`; an organisation named like a
- * party can only be rejected with the reason "party". Throws for an unknown id and for a row that
+ * way it was verified; rejecting needs a reason from `REJECT_REASONS`; a name that looks like a
+ * political party (either kind) can only be rejected with the reason "party". Throws for an unknown id and for a row that
  * is already decided (a decision is final, also when two reviewers press at once).
  */
 export async function decideEndorsement(db: AnyDb, input: DecideInput): Promise<void> {
@@ -147,13 +148,13 @@ export async function decideEndorsement(db: AnyDb, input: DecideInput): Promise<
   }
 
   const [row] = await db
-    .select({ kind: endorsements.kind, name: endorsements.name, status: endorsements.status })
+    .select({ name: endorsements.name, status: endorsements.status })
     .from(endorsements)
     .where(eq(endorsements.id, id));
   if (!row) throw new Error("decideEndorsement: endorsement not found");
   if (row.status !== "pending") throw new Error("decideEndorsement: already decided");
 
-  if (row.kind === "organisation" && PARTY_NAME.test(row.name)) {
+  if (PARTY_NAME.test(row.name)) {
     if (decision === "approved") {
       throw new Error(
         "decideEndorsement: a political party is never approved (reject it as party)",

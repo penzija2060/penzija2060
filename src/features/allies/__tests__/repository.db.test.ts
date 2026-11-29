@@ -320,6 +320,33 @@ describe("decideEndorsement", () => {
     },
   );
 
+  it.each(["organisation", "person"] as const)(
+    "never approves a %s named like a political party either: no party appears anywhere on the page",
+    async (kind) => {
+      const created = await createEndorsement(db, input({ kind, name: "Партија за пензионери" }));
+
+      await expect(approve(created.id)).rejects.toThrow(/party/i);
+      await expect(
+        decideEndorsement(db, {
+          id: created.id,
+          decision: "rejected",
+          reviewer: "r",
+          reason: "unverified",
+        }),
+      ).rejects.toThrow(/party/i);
+      expect((await rowById(created.id)).status).toBe("pending");
+      expect(await approvedEndorsements(db, kind)).toEqual([]);
+
+      await decideEndorsement(db, {
+        id: created.id,
+        decision: "rejected",
+        reviewer: "reviewer-1",
+        reason: "party",
+      });
+      expect(await rowById(created.id)).toMatchObject({ status: "rejected", reason: "party" });
+    },
+  );
+
   it("throws for an unknown id", async () => {
     await expect(approve(9999)).rejects.toThrow(/not found/i);
   });

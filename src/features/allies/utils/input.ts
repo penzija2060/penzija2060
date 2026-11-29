@@ -16,15 +16,15 @@ export type ParsedEndorsement =
   | { ok: true; value: EndorsementInput }
   | { ok: false; error: EndorseError };
 
+// Control characters and invisible format characters (NUL, tab, bidi overrides, zero-width).
+const HIDDEN_CHARACTER = /[\p{Cc}\p{Cf}]/u;
+
 const fail = (error: EndorseError): ParsedEndorsement => ({ ok: false, error });
 
 // Control and invisible format characters (a zero-width space, a line break) become spaces, then
 // runs of spaces become one: a name is one line.
 const clean = (text: string) =>
-  text
-    .replace(/[\p{Cc}\p{Cf}]/gu, " ")
-    .replace(/\s+/g, " ")
-    .trim();
+  text.replace(new RegExp(HIDDEN_CHARACTER, "gu"), " ").replace(/\s+/g, " ").trim();
 
 // Counted in characters as people count them, not in UTF-16 units.
 const length = (text: string) => [...text].length;
@@ -75,7 +75,13 @@ export function parseEndorsement(body: Record<string, unknown>): ParsedEndorseme
     return fail("allies.form.quoteInvalid");
   }
 
-  if (typeof body.contactEmail !== "string" || !isValidEmail(body.contactEmail)) {
+  // The address is stored as typed (lower-cased), not run through `clean`, so a control or invisible
+  // format character (NUL, a bidi override, a zero-width space) in it is refused, not removed.
+  if (
+    typeof body.contactEmail !== "string" ||
+    HIDDEN_CHARACTER.test(body.contactEmail.trim()) ||
+    !isValidEmail(body.contactEmail)
+  ) {
     return fail("allies.form.emailInvalid");
   }
   if (body.publishConsentVersion !== AGREEMENT_CONSENT_VERSION) {

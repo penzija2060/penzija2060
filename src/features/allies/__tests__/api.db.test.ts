@@ -240,6 +240,17 @@ describe("POST /api/endorse: validation", () => {
     ["a missing address", { contactEmail: undefined }, "allies.form.emailInvalid"],
     ["an address that is not one", { contactEmail: "nobody" }, "allies.form.emailInvalid"],
     ["an address with a space", { contactEmail: "a b@example.test" }, "allies.form.emailInvalid"],
+    ["an address with a NUL", { contactEmail: "a\u0000@example.test" }, "allies.form.emailInvalid"],
+    [
+      "an address with a bidi override",
+      { contactEmail: "a\u202E@example.test" },
+      "allies.form.emailInvalid",
+    ],
+    [
+      "an address with a zero-width space",
+      { contactEmail: "a\u200B@example.test" },
+      "allies.form.emailInvalid",
+    ],
     ["no consent version", { publishConsentVersion: undefined }, "allies.form.consentInvalid"],
     ["an empty consent version", { publishConsentVersion: "" }, "allies.form.consentInvalid"],
     [
