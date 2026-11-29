@@ -28,11 +28,18 @@ jest.mock("expo-router", () => {
       children,
       href,
       "aria-label": label,
+      "aria-current": current,
     }: {
       children: unknown;
       href: string;
       "aria-label"?: string;
-    }) => createElement(View, { role: "link", testID: href, "aria-label": label }, children),
+      "aria-current"?: string;
+    }) =>
+      createElement(
+        View,
+        { role: "link", testID: href, "aria-label": label, "aria-current": current },
+        children,
+      ),
   };
 });
 
@@ -120,6 +127,17 @@ describe("the personal cost", () => {
     await renderStep(3, "/recept/3", { inputs: link, fromUrl: true });
     expect(screen.getByText(costText(3, link, "mk"))).toBeTruthy();
     expect(useCalculatorStore.getState().inputs).toEqual(visitor);
+  });
+});
+
+describe("the step navigation", () => {
+  it("marks the page you are on, and only that link, as the current one", async () => {
+    await renderStep(3, "/recept/3");
+    const nav = screen.getAllByLabelText(/^Чекор \d+$/);
+
+    expect(nav.filter((link) => link.props["aria-current"] === "page")).toHaveLength(1);
+    expect(must(nav[2]).props["aria-current"]).toBe("page");
+    expect(must(nav[2]).props["aria-label"]).toBe("Чекор 3");
   });
 });
 

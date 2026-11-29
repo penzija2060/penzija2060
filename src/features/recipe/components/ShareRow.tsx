@@ -22,7 +22,7 @@ const IMAGE_STYLE = {
 const LINK_STYLE = { textDecoration: "none" } as const;
 
 // "Подели го овој чекор": the step's card (a pre-rendered PNG), a button that copies the page's
-// address and two links that download the card. The card's file may not exist yet (it is rendered
+// address and a link that downloads the card. The card's file may not exist yet (it is rendered
 // by `pnpm share:render`); the frame keeps its size and the image falls back to its text.
 export default function ShareRow({ step }: { step: Step }) {
   const { t } = useTranslation();
@@ -52,20 +52,19 @@ export default function ShareRow({ step }: { step: Step }) {
         </View>
         <View style={styles.actions}>
           <CopyButton
+            size="md"
             label={t("recipe.copyLink")}
             value={`${origin}${localizedHref(`/recept/${step.n}`, language)}`}
           />
           {Platform.OS === "web"
-            ? [t("recipe.imageInstagram"), t("recipe.imageFacebook")].map((label) =>
-                createElement(
-                  "a",
-                  { key: label, href: image, download: "", style: LINK_STYLE },
-                  <View style={styles.download}>
-                    <Text variant="label" style={styles.downloadLabel}>
-                      {label}
-                    </Text>
-                  </View>,
-                ),
+            ? createElement(
+                "a",
+                { href: image, download: "", style: LINK_STYLE },
+                <View style={styles.download}>
+                  <Text variant="label" style={styles.downloadLabel}>
+                    {t("recipe.downloadImage")}
+                  </Text>
+                </View>,
               )
             : null}
         </View>

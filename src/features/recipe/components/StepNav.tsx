@@ -23,6 +23,7 @@ export default function StepNav({ current }: { current: number }) {
           key={step.n}
           href={localizedHref(`/recept/${step.n}`, language) as Href}
           aria-label={t("recipe.stepLabel", { n: step.n })}
+          aria-current={step.n === current ? "page" : undefined}
         >
           <View style={styles.dot(step.done, step.n === current)}>
             <Text style={styles.number(step.done)}>{step.n}</Text>
