@@ -59,19 +59,36 @@ export default function PersonalCost({ step, initial, fromUrl }: Props) {
     [fromUrl, initial, resolved, storedInputs],
   );
   const comparison = useMemo(() => compare(inputs), [inputs]);
+  // What the server's HTML showed: the shared link's numbers, or the defaults. If the visitor's own
+  // numbers cost nothing here (no salary), the card stays where it was, hidden, with these in it,
+  // so nothing below it moves.
+  const served = useMemo(
+    () => resolveInputs({ url: fromUrl ? initial : null, stored: null }),
+    [fromUrl, initial],
+  );
+  const servedComparison = useMemo(() => compare(served), [served]);
   const cost = personalCost(step, comparison);
-  if (step.cost === undefined || cost === null || cost <= 0) return null;
+  const live = cost !== null && cost > 0;
+  const shown = live
+    ? { cost, inputs }
+    : { cost: personalCost(step, servedComparison), inputs: served };
+  if (step.cost === undefined || shown.cost === null || shown.cost <= 0) return null;
 
   // A shared link's numbers stay in the link to the calculator, so what is on screen is what opens.
-  const calculator = fromUrl ? shareHref(inputs, language) : localizedHref("/presmetaj", language);
+  const calculator = fromUrl
+    ? shareHref(shown.inputs, language)
+    : localizedHref("/presmetaj", language);
 
   return (
-    <View style={styles.card}>
+    <View style={styles.card(live)} aria-hidden={!live}>
       <Text variant="caption">{t("recipe.costTitle")}</Text>
-      <Text style={styles.amount}>{`≈${NBSP}${denars(cost)}`}</Text>
+      <Text style={styles.amount}>{`≈${NBSP}${denars(shown.cost)}`}</Text>
       <Text variant="caption">{t(`recipe.cost.${step.cost}`)}</Text>
       <Text variant="small">
-        {t("recipe.costInputs", { age: years(inputs.age), salary: denars(inputs.salary) })}
+        {t("recipe.costInputs", {
+          age: years(shown.inputs.age),
+          salary: denars(shown.inputs.salary),
+        })}
       </Text>
       <Text variant="small">{t("recipe.costNote")}</Text>
       <Link href={calculator as Href}>
@@ -86,11 +103,12 @@ export default function PersonalCost({ step, initial, fromUrl }: Props) {
 }
 
 const styles = StyleSheet.create((theme) => ({
-  card: {
+  card: (live: boolean) => ({
     ...theme.surfaces.card,
     padding: theme.layout.pad,
     gap: theme.space.s2,
-  },
+    _web: live ? {} : { visibility: "hidden" },
+  }),
   amount: {
     ...theme.typography.stat,
     fontWeight: "800",

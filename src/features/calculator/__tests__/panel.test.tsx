@@ -5,6 +5,7 @@ import type { ComponentProps } from "react";
 import "@/bootstrap";
 import LanguageProvider from "@/i18n/provider";
 import { persistStorage } from "@/lib/storage";
+import { must } from "@/test/must";
 
 import CalculatorPanel from "../components/CalculatorPanel";
 import { DEFAULT_INPUTS } from "../model";
@@ -103,6 +104,28 @@ describe("no link", () => {
     expect(shown(AGE)).toBe("40");
     await fireEvent.changeText(screen.getByLabelText(AGE), "55");
     expect(useCalculatorStore.getState().inputs).toEqual({ age: 55, salary: 60000 });
+  });
+});
+
+describe("the difference", () => {
+  const AMOUNT = /^\+[\d,]+ MKD$/;
+
+  it("keeps its room, hidden, when the visitor's numbers have no difference to show", async () => {
+    await renderPanel();
+    // What the server's HTML showed for the defaults.
+    const served = must(screen.getByText(AMOUNT).children[0]);
+    expect(typeof served).toBe("string");
+    await screen.unmount();
+
+    await seedStorage({ age: 40, salary: 0 });
+    await renderPanel();
+    expect(screen.queryByText(AMOUNT)).toBeNull();
+    expect(screen.getByText(AMOUNT, { includeHiddenElements: true }).children[0]).toBe(served);
+  });
+
+  it("shows no box when the server's own numbers have no difference either", async () => {
+    await renderPanel({ initial: { age: 40, salary: 0 }, fromUrl: true });
+    expect(screen.queryByText(AMOUNT, { includeHiddenElements: true })).toBeNull();
   });
 });
 

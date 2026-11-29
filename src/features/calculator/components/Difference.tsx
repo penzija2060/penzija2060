@@ -9,10 +9,17 @@ import { TODAY_ENTRY_FEE } from "../assumptions";
 
 const NBSP = " ";
 
-type Props = {
+type Amounts = {
   // Both are amounts in MKD: the monthly difference, and the savings lost to the entry fee alone.
   difference: number;
   entryFeeCost: number;
+};
+
+type Props = Amounts & {
+  // What the server's HTML showed (a shared link's numbers, or the defaults). When the visitor's
+  // own numbers have no difference to show (no salary), the box stays where it was, hidden, with
+  // these amounts in it, so nothing below it moves.
+  served: Amounts;
 };
 
 type TextStyle = TextProps["style"];
@@ -43,23 +50,25 @@ function WithAmount({
 
 // What the difference is worth, on the "good" tone, with the entry fee alone under it, and the
 // reminder under both that the figures are an illustration.
-export default function Difference({ difference, entryFeeCost }: Props) {
+export default function Difference({ difference, entryFeeCost, served }: Props) {
   const { t } = useTranslation();
   const { denars, percent } = useFormat();
-  const month = `+${denars(difference)}`;
-  const lost = `≈${NBSP}${denars(entryFeeCost)}`;
+  const live = difference > 0;
+  const shown = live ? { difference, entryFeeCost } : served;
+  const month = `+${denars(shown.difference)}`;
+  const lost = `≈${NBSP}${denars(shown.entryFeeCost)}`;
 
   return (
     <View style={styles.difference}>
-      {difference > 0 ? (
-        <View style={styles.box}>
+      {shown.difference > 0 ? (
+        <View style={styles.box(live)} aria-hidden={!live}>
           <WithAmount
             sentence={t("calculator.difference", { amount: month })}
             amount={month}
             style={styles.sentence}
             amountStyle={styles.amount}
           />
-          {entryFeeCost > 0 ? (
+          {shown.entryFeeCost > 0 ? (
             <WithAmount
               sentence={t("calculator.entryFeeLine", {
                 fee: percent(TODAY_ENTRY_FEE, 1),
@@ -81,13 +90,14 @@ const styles = StyleSheet.create((theme) => ({
   difference: {
     gap: theme.space.s2,
   },
-  box: {
+  box: (live: boolean) => ({
     gap: theme.space.s2,
     paddingVertical: theme.space.s4,
     paddingHorizontal: theme.space.s4,
     borderRadius: theme.radius.md,
     backgroundColor: theme.tones.good.surface,
-  },
+    _web: live ? {} : { visibility: "hidden" },
+  }),
   sentence: {
     color: theme.tones.good.ink,
   },

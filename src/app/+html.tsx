@@ -16,7 +16,15 @@ const PRELOAD = [
   "/fonts/onest-cyrillic-800-normal.woff2",
 ];
 
-const baseCss = `body { background-color: ${lightTheme.colors.background}; -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; }\n${keyframesCss}`;
+// The page's content stays hidden until the Unistyles sheet has arrived. That sheet can only be
+// written once the page has rendered, so it comes after the content in the HTML; a browser that
+// paints the content as it streams in would show it unstyled and then move all of it when the
+// sheet lands. Hidden content is not painted and cannot shift; `REVEAL` follows the sheet. Both
+// are CSS in the document itself, so nothing waits for JavaScript.
+const GATE = "#root { visibility: hidden; }";
+const REVEAL = "#root { visibility: visible; }";
+
+const baseCss = `body { background-color: ${lightTheme.colors.background}; -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; }\n${GATE}\n${keyframesCss}`;
 
 // The CSS Unistyles collected while the page rendered, so the server HTML arrives styled instead
 // of flashing unstyled until the JavaScript runs. It must render after `children` (styles are
@@ -26,7 +34,12 @@ const baseCss = `body { background-color: ${lightTheme.colors.background}; -webk
 function ServerStyles() {
   const styles = getServerUnistyles({ includeRNWStyles: false });
   resetServerUnistyles();
-  return styles;
+  return (
+    <>
+      {styles}
+      <style dangerouslySetInnerHTML={{ __html: REVEAL }} />
+    </>
+  );
 }
 
 // Server rendering hands the document its scripts, styles and <Head> tags through
@@ -39,7 +52,16 @@ export default function Root({
   const { htmlAttributes, bodyAttributes, headNodes, bodyNodes } = useServerDocumentContext();
 
   return (
-    <html lang={routeLanguage(pathname ?? "/")} {...htmlAttributes} suppressHydrationWarning>
+    <html
+      lang={routeLanguage(pathname ?? "/")}
+      // The theme's name, which is what Unistyles puts on <html> once the page's JavaScript runs.
+      // Its tokens are CSS variables under `:root.light` and under `prefers-color-scheme: light`;
+      // without the class a visitor whose system is in dark mode gets a page with no colours,
+      // fonts or sizes until the script has loaded, and then every element moves.
+      className="light"
+      {...htmlAttributes}
+      suppressHydrationWarning
+    >
       <head>
         <meta charSet="utf-8" />
         <meta httpEquiv="X-UA-Compatible" content="IE=edge" />

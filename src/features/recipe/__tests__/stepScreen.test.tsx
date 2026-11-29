@@ -130,6 +130,27 @@ describe("the personal cost", () => {
   });
 });
 
+describe("the personal cost, when the visitor's numbers cost nothing", () => {
+  it("keeps the card's room, hidden, so nothing below it moves", async () => {
+    // No salary, no cost: but the server's HTML showed the card for the defaults.
+    await persistStorage?.setItem(STORAGE_KEY, {
+      state: { inputs: { age: 40, salary: 0 } },
+      version: 1,
+    });
+    await renderStep(3);
+
+    const served = costText(3, DEFAULT_INPUTS, "mk");
+    expect(screen.queryByText(served)).toBeNull();
+    expect(screen.getByText(served, { includeHiddenElements: true })).toBeTruthy();
+  });
+
+  it("shows no card at all when the server's own numbers cost nothing either", async () => {
+    await renderStep(3, "/recept/3", { inputs: { age: 40, salary: 0 }, fromUrl: true });
+
+    expect(screen.queryByText(/^≈/, { includeHiddenElements: true })).toBeNull();
+  });
+});
+
 describe("the step navigation", () => {
   it("marks the page you are on, and only that link, as the current one", async () => {
     await renderStep(3, "/recept/3");

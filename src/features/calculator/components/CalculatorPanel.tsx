@@ -53,6 +53,12 @@ export default function CalculatorPanel({
     [edited, fromUrl, initial, resolved, storedInputs],
   );
   const comparison = useMemo(() => compare(inputs), [inputs]);
+  // What the server rendered, which `Difference` keeps room for when the visitor's own numbers have
+  // nothing to show there.
+  const served = useMemo(
+    () => compare(resolveInputs({ url: fromUrl ? initial : null, stored: null })),
+    [fromUrl, initial],
+  );
   // On the calculator's own page the address follows the inputs, a moment after they settle.
   const [address] = useState(createAddressWriter);
 
@@ -91,7 +97,11 @@ export default function CalculatorPanel({
           </View>
           <View style={styles.column(compact)}>
             <ResultBars today={comparison.today} blueprint={comparison.blueprint} />
-            <Difference difference={comparison.difference} entryFeeCost={comparison.entryFeeCost} />
+            <Difference
+              difference={comparison.difference}
+              entryFeeCost={comparison.entryFeeCost}
+              served={served}
+            />
             {compact ? <AssumptionsList /> : null}
           </View>
         </View>

@@ -83,12 +83,17 @@ export const lightTheme = {
     xl: 28,
     pill: 999,
   },
+  // Web font stacks: the family, then its metric-matched fallback face (`<Family> Fallback`, in
+  // public/fonts/fonts.css, written by scripts/fonts.ts), which takes the web font's place until
+  // the file arrives and occupies the same space, so the swap moves nothing; then the system fonts
+  // for a browser that lacks the fallback's `local()` font. The site is web only; this file is
+  // also read by Node scripts, so it does not branch on `Platform`.
   fonts: {
-    body: "Onest, 'Helvetica Neue', Arial, sans-serif",
-    mono: "'JetBrains Mono', ui-monospace, monospace",
+    body: "Onest, 'Onest Fallback', 'Helvetica Neue', Arial, sans-serif",
+    mono: "'JetBrains Mono', 'JetBrains Mono Fallback', ui-monospace, monospace",
     // Only for the brand number: "2060" in the wordmark, "Не во 2060.", the ghost year, the
     // supporter number and the 9/10 score.
-    display: "Unbounded, Onest, sans-serif",
+    display: "Unbounded, 'Unbounded Fallback', Onest, 'Onest Fallback', sans-serif",
   },
   layout: {
     maxWidth: 1240,
