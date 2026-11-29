@@ -46,4 +46,23 @@ describe("useConcealed", () => {
     await rerender({ swapping: true });
     expect(result.current).toBe(false);
   });
+
+  it("never hides where there are no animation frames to wait for", async () => {
+    const original = globalThis.requestAnimationFrame;
+    Object.defineProperty(globalThis, "requestAnimationFrame", {
+      value: undefined,
+      configurable: true,
+      writable: true,
+    });
+    try {
+      const { result } = await renderHook(() => useConcealed(true));
+      expect(result.current).toBe(false);
+    } finally {
+      Object.defineProperty(globalThis, "requestAnimationFrame", {
+        value: original,
+        configurable: true,
+        writable: true,
+      });
+    }
+  });
 });

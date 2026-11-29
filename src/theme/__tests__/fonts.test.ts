@@ -4,9 +4,10 @@ import { join } from "node:path";
 import { fontPreloads } from "@/theme/fontPreloads";
 import { lightTheme } from "@/theme/theme";
 
-// public/fonts/fonts.css is written by scripts/fonts.ts (pnpm fonts) and committed. Every web font
-// the theme names needs its metric-matched fallback face there, or the swap to the real font moves
-// the page (docs: "Rendering model", no layout shift).
+// public/fonts/fonts.css is written by scripts/fonts.ts (pnpm fonts) and committed. The faces are
+// `font-display: optional`, so a font that is late is never swapped in; what a slow first visit
+// shows is the fallback, and every web font the theme names needs its scaled fallback face there,
+// so that text takes about the room the real font would (CLAUDE.md, "No layout shift").
 const css = readFileSync(join(process.cwd(), "public/fonts/fonts.css"), "utf8");
 const faces = css.match(/@font-face \{[^}]*\}/g) ?? [];
 

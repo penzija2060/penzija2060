@@ -114,6 +114,7 @@ export default function CalculatorPanel({
               blueprint={comparison.blueprint}
               served={served}
               concealed={concealed}
+              flowing={edited}
             />
             <Difference
               difference={comparison.difference}

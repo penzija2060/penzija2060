@@ -18,11 +18,21 @@ type Props = {
   served: { today: number; blueprint: number };
   // The figures are hidden for now, keeping their room (see `useConcealed`).
   concealed?: boolean;
+  // The visitor has changed a number themselves: figures flow as text again (a longer one wraps the
+  // caption row instead of running past the card). Their own input is not a layout shift; the slot
+  // is only for the swap of stored numbers for the server's, which nobody asked for.
+  flowing?: boolean;
 };
 
 // Two monthly pensions as labelled bars: today's rules (grey) and Пензија 2060 (teal). The
 // blueprint bar is the full width, today's is its share of it.
-export default function ResultBars({ today, blueprint, served, concealed = false }: Props) {
+export default function ResultBars({
+  today,
+  blueprint,
+  served,
+  concealed = false,
+  flowing = false,
+}: Props) {
   const { t } = useTranslation();
   const hasPension = blueprint > 0;
   const todayShare = hasPension ? Math.min(100, Math.max(MIN_SHARE, (100 * today) / blueprint)) : 0;
@@ -35,6 +45,7 @@ export default function ResultBars({ today, blueprint, served, concealed = false
         value={today}
         served={served.today}
         concealed={concealed}
+        flowing={flowing}
         share={todayShare}
         tone="today"
       />
@@ -43,6 +54,7 @@ export default function ResultBars({ today, blueprint, served, concealed = false
         value={blueprint}
         served={served.blueprint}
         concealed={concealed}
+        flowing={flowing}
         share={hasPension ? 100 : 0}
         tone="blueprint"
       />
@@ -73,11 +85,13 @@ function Bar({
   share,
   tone,
   concealed,
+  flowing,
 }: {
   label: string;
   value: number;
   served: number;
   concealed: boolean;
+  flowing: boolean;
   share: number;
   tone: "today" | "blueprint";
 }) {
@@ -87,17 +101,21 @@ function Bar({
     <View style={styles.bar}>
       <View style={styles.caption}>
         <Text style={styles.label}>{label}</Text>
-        {/* The slot is as wide as the figure the server rendered (a hidden copy of it); the figure
-            on show starts at the slot's start edge, so a longer or shorter number moves nothing
-            else on the row, not even the figure's own start. */}
-        <View style={styles.slot}>
-          <View aria-hidden style={styles.reserved}>
-            <Figure value={served} />
+        {flowing ? (
+          <Figure value={value} />
+        ) : (
+          // The slot is as wide as the figure the server rendered (a hidden copy of it); the figure
+          // on show starts at the slot's start edge, so a longer or shorter number moves nothing
+          // else on the row, not even the figure's own start.
+          <View style={styles.slot}>
+            <View aria-hidden style={styles.reserved}>
+              <Figure value={served} />
+            </View>
+            <View style={styles.shown(concealed)}>
+              <Figure value={value} />
+            </View>
           </View>
-          <View style={styles.shown(concealed)}>
-            <Figure value={value} />
-          </View>
-        </View>
+        )}
       </View>
       <View style={styles.track}>
         <View style={[styles.fill(tone, !reducedMotion), { width: `${share}%` }]} aria-hidden />
