@@ -187,6 +187,7 @@ export const en = {
     nowSubtitle: "Winter 2026/27 · while the laws are in the Assembly",
     laterTitle: "Later",
     laterSubtitle: "2027–2035 · the window for reform closes around 2035",
+    demandsTitle: "The demands, and where each one stands",
     milestoneStatus: { done: "done", current: "in progress", next: "next", later: "later" },
     demandStatus: {
       none: "none",

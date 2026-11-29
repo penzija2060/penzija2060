@@ -187,6 +187,7 @@ export const mk: Translation = {
     nowSubtitle: "Зима 2026/27 · додека законите се во Собрание",
     laterTitle: "Потоа",
     laterSubtitle: "2027–2035 · прозорецот за реформа се затвора околу 2035",
+    demandsTitle: "Барањата и каде е секое од нив",
     milestoneStatus: { done: "направено", current: "во тек", next: "следно", later: "подоцна" },
     demandStatus: {
       none: "нема",

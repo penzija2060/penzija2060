@@ -1,4 +1,5 @@
-import type { LocalizedText } from "@/i18n/languages";
+import type { JoinFormData } from "@/features/supporters/types";
+import type { Language, LocalizedText } from "@/i18n/languages";
 
 import type { DemandStatus, Lane, MilestoneStatus } from "./data/seed";
 
@@ -22,7 +23,35 @@ export type RoadmapItem = {
   sourceUrl?: string;
 };
 
-const DEMAND_STATUSES: readonly string[] = ["none", "draft", "partial", "here", "proposal"];
+// The statuses each kind may have, in the order a reviewer reads them.
+export const MILESTONE_STATUSES = [
+  "done",
+  "current",
+  "next",
+  "later",
+] as const satisfies readonly MilestoneStatus[];
+export const DEMAND_STATUSES = [
+  "none",
+  "draft",
+  "partial",
+  "here",
+  "proposal",
+] as const satisfies readonly DemandStatus[];
 
 export const isDemandStatus = (status: string): status is DemandStatus =>
-  DEMAND_STATUSES.includes(status);
+  (DEMAND_STATUSES as readonly string[]).includes(status);
+
+export const isMilestoneStatus = (status: string): status is MilestoneStatus =>
+  (MILESTONE_STATUSES as readonly string[]).includes(status);
+
+// The roadmap page's loader data: plain JSON, in the server HTML and handed to the client as it is.
+// `updatedAt` is the latest status change (null while the table is empty); `isSample` marks
+// development data, whose numbers are placeholders.
+export type PathData = {
+  language: Language;
+  milestones: RoadmapItem[];
+  demands: RoadmapItem[];
+  updatedAt: string | null;
+  isSample: boolean;
+  join: JoinFormData;
+};
