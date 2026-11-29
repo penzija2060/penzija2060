@@ -222,6 +222,7 @@ export const en = {
     expertsTitle: "Experts and public figures",
     yourName: "Your name",
     signedOn: "signed {{date}}",
+    quote: "“{{text}}”",
     form: {
       title: "Sign the agreement",
       kind: "Signing as",
@@ -238,6 +239,18 @@ export const en = {
       submit: "Sign",
       submitted: "Thank you. We will verify the signature and publish it, with a date.",
       error: "Could not send. Try again in a minute.",
+      sending: "Sending…",
+      websiteHint: "Starting with https://",
+      consentHint: "The button works once you tick the box.",
+      nameInvalid: "Enter a name of 2 to 120 characters.",
+      titleInvalid: "The title or sector can be at most 120 characters.",
+      websiteInvalid: "Enter a full web address that starts with https://, or leave it empty.",
+      quoteInvalid: "The sentence can be at most 280 characters.",
+      emailInvalid: "Enter a valid email address.",
+      consentInvalid: "The text you agreed to has changed. Reload the page and tick the box again.",
+      rateLimited: "Too many signatures from this connection. Try again in an hour.",
+      unavailable:
+        "Signing is not available here: this page shows sample data, and there is no database to keep a signature in.",
     },
     rejectReasons: {
       party: "a political party",

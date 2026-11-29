@@ -5,6 +5,7 @@ import { localizedHref } from "@/i18n/route";
 import { emailConfigured, sendEmail, type OutgoingEmail } from "@/lib/email.server";
 import { isValidEmail, normaliseEmail } from "@/lib/emailAddress";
 import { requireDb, serverEnv, type ServerEnv } from "@/lib/env.server";
+import { json, readBody } from "@/lib/http.server";
 import { isSameOrigin, siteOrigin } from "@/lib/origin.server";
 import { checkRateLimit, clientKey, rateLimitEmailKey } from "@/lib/rateLimit.server";
 import { TOKEN_PATTERN } from "@/lib/token.server";
@@ -44,25 +45,8 @@ export function liveDeps(): ApiDeps {
 
 const CLIENT_LIMIT = { count: 10, windowSeconds: 60 * 60 };
 const EMAIL_LIMIT = { count: 3, windowSeconds: 24 * 60 * 60 };
-const MAX_BODY_CHARS = 4_096;
-
-const json = (body: unknown, status = 200) =>
-  Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
 
 const forbidden = () => json({ ok: false, problem: "origin" }, 403);
-
-async function readBody(request: Request): Promise<Record<string, unknown> | null> {
-  try {
-    const text = await request.text();
-    if (text.length > MAX_BODY_CHARS) return null;
-    const body: unknown = JSON.parse(text);
-    return body !== null && typeof body === "object" && !Array.isArray(body)
-      ? (body as Record<string, unknown>)
-      : null;
-  } catch {
-    return null;
-  }
-}
 
 // Sample data has no database to write to: joining is unavailable, never faked.
 const unavailable = () => json({ ok: false, problem: "unavailable" }, 503);

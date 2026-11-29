@@ -25,9 +25,16 @@ const roadmap: RoadmapItem[] = ROADMAP_SEED.map((item, index) => ({
   updatedAt: SAMPLE_DATE,
 }));
 
-const sampleEndorsement = (id: number, name: string, slug: string, title: string): Endorsement => ({
+const sampleEndorsement = (
+  id: number,
+  kind: Endorsement["kind"],
+  name: string,
+  slug: string,
+  title: string,
+  signedAt: Date,
+): Endorsement => ({
   id,
-  kind: "organisation",
+  kind,
   name,
   slug,
   title,
@@ -38,11 +45,11 @@ const sampleEndorsement = (id: number, name: string, slug: string, title: string
   publishConsentVersion: "sample",
   status: "approved",
   reason: null,
-  signedAt: SAMPLE_DATE,
+  signedAt,
   verifiedHow: "sample",
   verifiedBy: "sample",
-  createdAt: SAMPLE_DATE,
-  decidedAt: SAMPLE_DATE,
+  createdAt: signedAt,
+  decidedAt: signedAt,
 });
 
 const sampleMp = (n: number, party: string): Mp => ({
@@ -54,16 +61,46 @@ const sampleMp = (n: number, party: string): Mp => ({
 });
 
 const sampleEndorsements: Endorsement[] = [
-  sampleEndorsement(1, "Здружение Пример", "zdruzenie-primer", "Здружение (пример)"),
-  sampleEndorsement(2, "Институт за примери", "institut-za-primeri", "Институт (пример)"),
+  sampleEndorsement(
+    1,
+    "organisation",
+    "Здружение Пример",
+    "zdruzenie-primer",
+    "Здружение (пример)",
+    SAMPLE_DATE,
+  ),
+  sampleEndorsement(
+    2,
+    "organisation",
+    "Институт за примери",
+    "institut-za-primeri",
+    "Институт (пример)",
+    new Date("2026-01-15T00:00:00.000Z"),
+  ),
+  sampleEndorsement(
+    3,
+    "person",
+    "Име Презиме 1",
+    "ime-prezime-1",
+    "економист (пример)",
+    new Date("2026-02-01T00:00:00.000Z"),
+  ),
+  sampleEndorsement(
+    4,
+    "person",
+    "Име Презиме 2",
+    "ime-prezime-2",
+    "правник (пример)",
+    new Date("2026-02-10T00:00:00.000Z"),
+  ),
 ];
 
 export const sampleData = {
-  // Organisations are the approved endorsements, so the count follows the list.
+  // Organisations are the approved endorsements of that kind, so the count follows the list.
   counts: {
     supporters: 1247,
     lastNumber: 1247,
-    organisations: sampleEndorsements.length,
+    organisations: sampleEndorsements.filter((row) => row.kind === "organisation").length,
     mpsFor: 0,
   },
   endorsements: sampleEndorsements,
