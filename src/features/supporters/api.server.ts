@@ -5,14 +5,14 @@ import { localizedHref } from "@/i18n/route";
 import { emailConfigured, sendEmail, type OutgoingEmail } from "@/lib/email.server";
 import { isValidEmail, normaliseEmail } from "@/lib/emailAddress";
 import { requireDb, serverEnv, type ServerEnv } from "@/lib/env.server";
-import { json, readBody } from "@/lib/http.server";
+import { errorLabel, json, readBody } from "@/lib/http.server";
 import { isSameOrigin, siteOrigin } from "@/lib/origin.server";
 import { checkRateLimit, clientKey, rateLimitEmailKey } from "@/lib/rateLimit.server";
 import { TOKEN_PATTERN } from "@/lib/token.server";
 
 import { confirmationEmail, deletedEmail } from "./email";
 import { confirmPledge, createPledge, deleteByManageToken } from "./repository.server";
-import { cleanSource, parseLanguage } from "./utils/input";
+import { cleanSource, isUnknownLanguage, parseLanguage } from "./utils/input";
 import { pledgeOutcomeMessage } from "./utils/state";
 
 // The three write routes (`/api/pledge`, `/api/potvrdi`, `/api/odjavi`). The route files only hand
@@ -48,6 +48,14 @@ const EMAIL_LIMIT = { count: 3, windowSeconds: 24 * 60 * 60 };
 
 const forbidden = () => json({ ok: false, problem: "origin" }, 403);
 
+// An unexpected failure (the database, mostly) is never a success and never says why. What is
+// logged is `errorLabel` (a name and a Postgres code): drizzle's own message holds the bound
+// parameters, here an address or a token hash.
+const failed = (what: string, error: unknown) => {
+  console.error(`${what} failed:`, errorLabel(error));
+  return json({ ok: false, problem: "error" }, 500);
+};
+
 // Sample data has no database to write to: joining is unavailable, never faked.
 const unavailable = () => json({ ok: false, problem: "unavailable" }, 503);
 
@@ -62,6 +70,8 @@ export async function handlePledge(request: Request, deps: ApiDeps): Promise<Res
 
   const body = await readBody(request);
   if (!body) return json({ ok: false, problem: "body" }, 400);
+  // Before anything else runs: an unknown language is a client bug, never a default.
+  if (isUnknownLanguage(body.language)) return json({ ok: false, problem: "language" }, 400);
   const language = parseLanguage(body.language);
   const message = pledgeOutcomeMessage("created", language);
 
@@ -74,55 +84,60 @@ export async function handlePledge(request: Request, deps: ApiDeps): Promise<Res
   }
   const email = normaliseEmail(body.email);
 
-  const now = deps.now();
-  const day = now.toISOString().slice(0, 10);
-  const byClient = await checkRateLimit(
-    db,
-    await clientKey(request, env.rateLimitSalt, day),
-    CLIENT_LIMIT.count,
-    CLIENT_LIMIT.windowSeconds,
-    now,
-  );
-  const byEmail = byClient.allowed
-    ? await checkRateLimit(
-        db,
-        await rateLimitEmailKey(env.rateLimitSalt, email),
-        EMAIL_LIMIT.count,
-        EMAIL_LIMIT.windowSeconds,
-        now,
-      )
-    : byClient;
-  if (!byEmail.allowed) {
-    setResponseHeaders({ "Retry-After": String(byEmail.retryAfterSeconds) });
-    return json({ ok: false, problem: "rate_limited" }, 429);
-  }
+  try {
+    const now = deps.now();
+    const day = now.toISOString().slice(0, 10);
+    const byClient = await checkRateLimit(
+      db,
+      await clientKey(request, env.rateLimitSalt, day),
+      CLIENT_LIMIT.count,
+      CLIENT_LIMIT.windowSeconds,
+      now,
+    );
+    const byEmail = byClient.allowed
+      ? await checkRateLimit(
+          db,
+          await rateLimitEmailKey(env.rateLimitSalt, email),
+          EMAIL_LIMIT.count,
+          EMAIL_LIMIT.windowSeconds,
+          now,
+        )
+      : byClient;
+    if (!byEmail.allowed) {
+      setResponseHeaders({ "Retry-After": String(byEmail.retryAfterSeconds) });
+      return json({ ok: false, problem: "rate_limited" }, 429);
+    }
 
-  const result = await createPledge(
-    db,
-    env,
-    { email, language, source: cleanSource(body.source) },
-    now,
-  );
-  // Only a created or resent pledge sends anything, and only after the row is stored. The send
-  // runs after the answer: waiting for it (or reporting its failure) would make a new address
-  // answer slower, or differently, than one that is already confirmed, and so reveal which are.
-  if (result.confirmToken) {
-    const path = localizedHref("/potvrdi", language);
-    const link = `${deps.siteOrigin(request)}${path}?t=${result.confirmToken}`;
-    const message = confirmationEmail(language, link);
-    deps.background(async () => {
-      try {
-        await deps.send({ to: email, ...message });
-      } catch (error) {
-        // The error's name only: never the address, the link or the provider's message.
-        console.error(
-          "confirmation email failed:",
-          error instanceof Error ? error.name : "unknown",
-        );
-      }
-    });
+    const result = await createPledge(
+      db,
+      env,
+      { email, language, source: cleanSource(body.source) },
+      now,
+    );
+    // Only a created or resent pledge sends anything, and only after the row is stored. The send
+    // runs after the answer: waiting for it (or reporting its failure) would make a new address
+    // answer slower, or differently, than one that is already confirmed, and so reveal which are.
+    if (result.confirmToken) {
+      const path = localizedHref("/potvrdi", language);
+      const link = `${deps.siteOrigin(request)}${path}?t=${result.confirmToken}`;
+      const message = confirmationEmail(language, link);
+      deps.background(async () => {
+        try {
+          await deps.send({ to: email, ...message });
+        } catch (error) {
+          // The error's name only: never the address, the link or the provider's message.
+          console.error(
+            "confirmation email failed:",
+            error instanceof Error ? error.name : "unknown",
+          );
+        }
+      });
+    }
+    return json({ ok: true, message: pledgeOutcomeMessage(result.outcome, language) });
+  } catch (error) {
+    if (error instanceof StatusError) throw error;
+    return failed("pledge", error);
   }
-  return json({ ok: true, message: pledgeOutcomeMessage(result.outcome, language) });
 }
 
 // The page at /potvrdi only shows a button (mail scanners fetch links); this POST is what
@@ -137,10 +152,14 @@ export async function handleConfirm(request: Request, deps: ApiDeps): Promise<Re
   if (typeof body.t !== "string" || !TOKEN_PATTERN.test(body.t)) {
     return json({ ok: false, reason: "invalid" });
   }
-  const result = await confirmPledge(db, body.t, deps.now());
-  if (!result.ok) return json({ ok: false, reason: result.reason });
-  const welcome = localizedHref("/dobredojde", result.language);
-  return json({ ok: true, redirect: `${welcome}?m=${result.manageToken}` });
+  try {
+    const result = await confirmPledge(db, body.t, deps.now());
+    if (!result.ok) return json({ ok: false, reason: result.reason });
+    const welcome = localizedHref("/dobredojde", result.language);
+    return json({ ok: true, redirect: `${welcome}?m=${result.manageToken}` });
+  } catch (error) {
+    return failed("confirmation", error);
+  }
 }
 
 // Deletion is a right, so the confirmation email is best effort: a failed send never undoes it.
@@ -154,7 +173,12 @@ export async function handleUnsubscribe(request: Request, deps: ApiDeps): Promis
   if (typeof body.m !== "string" || !TOKEN_PATTERN.test(body.m)) {
     return json({ ok: false, reason: "invalid" });
   }
-  const deleted = await deleteByManageToken(db, body.m, deps.now());
+  let deleted: Awaited<ReturnType<typeof deleteByManageToken>>;
+  try {
+    deleted = await deleteByManageToken(db, body.m, deps.now());
+  } catch (error) {
+    return failed("deletion", error);
+  }
   if (!deleted) return json({ ok: false, reason: "invalid" });
   if (deleted.email) {
     try {

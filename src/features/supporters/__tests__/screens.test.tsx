@@ -98,6 +98,18 @@ describe("ConfirmScreen", () => {
     expect(screen.queryByText("Потврди")).toBeNull();
   });
 
+  it("says it could not be sent, not that the link is invalid, when the server fails", async () => {
+    at("/potvrdi", { t: TOKEN });
+    answer({ ok: false, problem: "error" }, 500);
+    await render(inLanguage(<ConfirmScreen tokenPresent form={form} />));
+    await fireEvent.press(screen.getByText("Потврди"));
+    await waitFor(() =>
+      expect(screen.getByText(/Приклучувањето не можеше да се испрати/)).toBeTruthy(),
+    );
+    expect(screen.queryByText(/Овој линк не важи/)).toBeNull();
+    expect(screen.getByText("Потврди")).toBeTruthy();
+  });
+
   it("lets the visitor try again after a network error", async () => {
     at("/potvrdi", { t: TOKEN });
     fetchMock.mockRejectedValue(new Error("offline"));

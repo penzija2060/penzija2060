@@ -1,5 +1,5 @@
 // What the write routes (`/api/pledge`, `/api/endorse`, …) share: a JSON answer that is never
-// cached, and a request body that is read defensively.
+// cached, a request body that is read defensively, and the only way a failure is logged.
 
 const MAX_BODY_CHARS = 4_096;
 
@@ -18,4 +18,17 @@ export async function readBody(request: Request): Promise<Record<string, unknown
   } catch {
     return null;
   }
+}
+
+/**
+ * What may be logged about an unexpected failure in a write route: the error's name and, for a
+ * database error, Postgres' five-character error code (23505, 42P01). Enough to diagnose it, and
+ * about nobody: drizzle's own message (`DrizzleQueryError`) carries the query's bound parameters,
+ * which here are an email address or a name, so a caught error is never logged as it is.
+ */
+export function errorLabel(error: unknown): string {
+  if (!(error instanceof Error)) return "unknown";
+  const codes = [error, error.cause].map((e) => (e as { code?: unknown } | undefined)?.code);
+  const sqlState = codes.find((code) => typeof code === "string" && /^[0-9A-Z]{5}$/.test(code));
+  return typeof sqlState === "string" ? `${error.name} ${sqlState}` : error.name;
 }

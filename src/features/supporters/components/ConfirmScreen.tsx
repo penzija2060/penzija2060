@@ -54,6 +54,11 @@ export default function ConfirmScreen({ tokenPresent, form }: Props) {
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ t: token }),
       });
+      // A failure on our side can be tried again; it is not an invalid or expired link.
+      if (response.status >= 500) {
+        setStatus("error");
+        return;
+      }
       const result = parseConfirmResponse(await response.json());
       if ("failure" in result) {
         setStatus(result.failure);

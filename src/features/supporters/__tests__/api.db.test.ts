@@ -1,3 +1,4 @@
+import { DrizzleQueryError } from "drizzle-orm";
 import { setResponseHeaders, StatusError } from "expo-server";
 
 import type { AnyDb } from "@/db/atomic.server";
@@ -435,5 +436,130 @@ describe("the whole flow", () => {
     expect(await response.json()).toEqual({ ok: false, reason: "invalid" });
     expect(await supporterRowCount(db)).toBe(2);
     expect(other.status).toBe("confirmed");
+  });
+});
+
+describe("a language that is not ours", () => {
+  test.each(["constructor", "__proto__", "toString", "de", "", 7, null, ["en"]])(
+    "%j is a 400 before the honeypot, the limiter or the database are touched",
+    async (language) => {
+      const response = await pledge({ email: "a@example.com", language });
+      expect(response.status).toBe(400);
+      expect(await response.json()).toEqual({ ok: false, problem: "language" });
+      expect(await supporterRowCount(db)).toBe(0);
+      expect(await db.select().from(rateLimits)).toHaveLength(0);
+      expect(sent).toHaveLength(0);
+    },
+  );
+
+  test("also for a bot that filled the honeypot: nothing about the answer depends on the trap", async () => {
+    const response = await pledge({
+      email: "a@example.com",
+      language: "constructor",
+      website: "x",
+    });
+    expect(response.status).toBe(400);
+  });
+
+  test("a language that is missing is Macedonian, as before", async () => {
+    const response = await pledge({ email: "a@example.com", language: undefined });
+    expect(response.status).toBe(200);
+    expect(await response.json()).toMatchObject({ ok: true });
+    const [row] = await db.select().from(supporters);
+    expect(row).toMatchObject({ language: "mk" });
+  });
+});
+
+describe("an unexpected failure in the database", () => {
+  // What drizzle throws: its message includes the query's bound parameters.
+  const leak = (params: unknown[]) =>
+    new DrizzleQueryError(
+      "insert into supporters",
+      params,
+      Object.assign(new Error("boom"), { code: "42P01" }),
+    );
+  // A database where `method` fails (for `table` only, when one is given) and all else works.
+  const failing = (method: "insert" | "update" | "select", params: unknown[], table?: unknown) =>
+    new Proxy(db, {
+      get(target, property, receiver) {
+        if (property !== method) return Reflect.get(target, property, receiver);
+        return (...args: unknown[]) => {
+          if (table !== undefined && args[0] !== table) {
+            return Reflect.apply(target[method] as (...rest: unknown[]) => unknown, target, args);
+          }
+          throw leak(params);
+        };
+      },
+    });
+  const logged = () => JSON.stringify(consoleError.mock.calls);
+
+  test("a pledge whose insert fails is a 500 that stores and sends nothing, and logs no address", async () => {
+    const email = "leaky@example.test";
+    const broken: ApiDeps = { ...depsWith(), db: () => failing("insert", [email], supporters) };
+
+    const response = await pledge({ email }, {}, broken);
+
+    expect(response.status).toBe(500);
+    expect(await response.json()).toEqual({ ok: false, problem: "error" });
+    expect(sent).toHaveLength(0);
+    expect(await supporterRowCount(db)).toBe(0);
+    // The limiter ran on the real database: it was the pledge insert that failed.
+    expect(await db.select().from(rateLimits)).toHaveLength(2);
+    // The kind of failure and Postgres' error code, nothing else.
+    expect(logged()).toContain("pledge failed");
+    expect(logged()).toContain("42P01");
+    for (const secret of ["leaky", "example.test", "insert into", "Failed query", "params"]) {
+      expect(logged()).not.toContain(secret);
+    }
+  });
+
+  test("a failure in the limiter is the same 500, and logs nothing about the address either", async () => {
+    const email = "leaky@example.test";
+    const broken: ApiDeps = { ...depsWith(), db: () => failing("insert", [email]) };
+
+    const response = await pledge({ email }, {}, broken);
+
+    expect(response.status).toBe(500);
+    expect(logged()).not.toContain("leaky");
+  });
+
+  test("confirming is a 500, not an invalid link, and logs no token", async () => {
+    const token = "ab".repeat(32);
+    const broken: ApiDeps = { ...depsWith(), db: () => failing("update", [token, "hash"]) };
+
+    const response = await handleConfirm(post("/api/potvrdi", { t: token }), broken);
+
+    expect(response.status).toBe(500);
+    expect(await response.json()).toEqual({ ok: false, problem: "error" });
+    expect(logged()).toContain("confirmation failed");
+    expect(logged()).not.toContain("abab");
+    expect(logged()).not.toContain("hash");
+  });
+
+  test("deleting is a 500, not a refusal, and logs no token", async () => {
+    const token = "cd".repeat(32);
+    const broken: ApiDeps = { ...depsWith(), db: () => failing("select", [token]) };
+
+    const response = await handleUnsubscribe(post("/api/odjavi", { m: token }), broken);
+
+    expect(response.status).toBe(500);
+    expect(await response.json()).toEqual({ ok: false, problem: "error" });
+    expect(logged()).toContain("deletion failed");
+    expect(logged()).not.toContain("cdcd");
+    expect(sent).toHaveLength(0);
+  });
+
+  test("a 503 from `requireDb` still reaches the runtime as a 503", async () => {
+    const closed: ApiDeps = {
+      ...depsWith(),
+      db: () => {
+        throw new StatusError(503);
+      },
+    };
+    await expect(
+      handlePledge(pledgeRequest({ email: "a@example.com" }), closed),
+    ).rejects.toMatchObject({
+      status: 503,
+    });
   });
 });

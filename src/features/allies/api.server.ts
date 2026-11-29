@@ -2,7 +2,7 @@ import { setResponseHeaders } from "expo-server";
 
 import type { AnyDb } from "@/db/atomic.server";
 import { requireDb, serverEnv, type ServerEnv } from "@/lib/env.server";
-import { json, readBody } from "@/lib/http.server";
+import { errorLabel, json, readBody } from "@/lib/http.server";
 import { isSameOrigin } from "@/lib/origin.server";
 import { checkRateLimit, clientKey } from "@/lib/rateLimit.server";
 
@@ -32,16 +32,6 @@ const HONEYPOT = "website_confirm";
 
 const forbidden = () => json({ ok: false, error: "allies.form.error" }, 403);
 const failed = (status: number) => json({ ok: false, error: "allies.form.error" }, status);
-
-// The error's name and, for a database error, Postgres' five-character error code (23505, 42P01):
-// enough to diagnose a failure, and about nobody. drizzle's own message carries the query's
-// parameters, which here are a name and an address.
-function errorLabel(error: unknown): string {
-  if (!(error instanceof Error)) return "unknown";
-  const code = [error, error.cause].map((e) => (e as { code?: unknown } | undefined)?.code);
-  const sqlState = code.find((c) => typeof c === "string" && /^[0-9A-Z]{5}$/.test(c));
-  return typeof sqlState === "string" ? `${error.name} ${sqlState}` : error.name;
-}
 
 export async function handleEndorse(request: Request, deps: EndorseDeps): Promise<Response> {
   if (!isSameOrigin(request)) return forbidden();

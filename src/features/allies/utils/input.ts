@@ -1,4 +1,4 @@
-import { languageCodes } from "@/i18n/languages";
+import { isLanguage } from "@/i18n/languages";
 import { isValidEmail, normaliseEmail } from "@/lib/emailAddress";
 
 import { AGREEMENT_CONSENT_VERSION } from "../data/agreement";
@@ -87,9 +87,8 @@ export function parseEndorsement(body: Record<string, unknown>): ParsedEndorseme
   if (body.publishConsentVersion !== AGREEMENT_CONSENT_VERSION) {
     return fail("allies.form.consentInvalid");
   }
-  // Not `isLanguage`: its `in` check also accepts "constructor" and the other inherited names.
-  const language = languageCodes.find((code) => code === body.language);
-  if (!language) return fail("allies.form.error");
+  const { language } = body;
+  if (typeof language !== "string" || !isLanguage(language)) return fail("allies.form.error");
 
   return {
     ok: true,
