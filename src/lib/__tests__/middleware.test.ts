@@ -1,6 +1,6 @@
 import type { MiddlewareFunction } from "expo-server";
 
-import middleware, { unstable_settings } from "../+middleware";
+import middleware, { unstable_settings } from "@/app/+middleware";
 
 // The middleware reads `url` and `method` only. The real `ImmutableRequest` is a class with private
 // fields, so a plain `Request` is cast once, here.
