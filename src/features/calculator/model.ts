@@ -93,3 +93,8 @@ export function compare(inputs: Inputs): Comparison {
     delayCost: todayBalance - withDelay,
   };
 }
+
+// The inputs that give the longest figures, and what they come to: what a place that shows the
+// visitor's numbers has to be able to hold (see `Reserve`).
+export const WIDEST_INPUTS: Readonly<Inputs> = { age: AGE_MIN, salary: SALARY_MAX };
+export const WIDEST_COMPARISON: Readonly<Comparison> = compare(WIDEST_INPUTS);

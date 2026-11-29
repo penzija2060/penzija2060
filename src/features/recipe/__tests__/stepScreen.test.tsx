@@ -141,7 +141,7 @@ describe("the personal cost, when the visitor's numbers cost nothing", () => {
 
     const served = costText(3, DEFAULT_INPUTS, "mk");
     expect(screen.queryByText(served)).toBeNull();
-    expect(screen.getByText(served, { includeHiddenElements: true })).toBeTruthy();
+    expect(screen.getAllByText(served, { includeHiddenElements: true }).length).toBeGreaterThan(0);
   });
 
   it("shows no card at all when the server's own numbers cost nothing either", async () => {

@@ -1,7 +1,7 @@
 import { StyleSheet, UnistylesRuntime } from "react-native-unistyles";
 import { hydrateServerUnistyles } from "react-native-unistyles/server";
 
-import { type AppTheme, breakpoints, lightTheme } from "@/theme/theme";
+import { type AppTheme, breakpoints, INITIAL_THEME, lightTheme } from "@/theme/theme";
 
 type AppBreakpoints = typeof breakpoints;
 
@@ -16,7 +16,7 @@ declare module "react-native-unistyles" {
 StyleSheet.configure({
   themes: { light: lightTheme },
   breakpoints,
-  settings: { initialTheme: "light" },
+  settings: { initialTheme: INITIAL_THEME },
 });
 
 // configure() is ignored once Unistyles is set up, so a running dev server keeps the theme it

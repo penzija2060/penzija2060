@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import { Pressable, View } from "react-native";
 import { StyleSheet } from "react-native-unistyles";
 
+import Reserve from "@/components/ui/Reserve";
 import Text from "@/components/ui/Text";
 import { useHover } from "@/hooks/useHover";
 import { useFormat } from "@/i18n/format";
@@ -16,12 +17,17 @@ const SALARY_STEP = 500;
 
 type Props = {
   inputs: Inputs;
+  // What the server's HTML showed (a shared link's numbers, or the defaults): the note under the
+  // fields keeps the room it took, or the longest the visitor's own numbers can make it.
+  served: Inputs;
+  // The note is hidden for now, keeping its room (see `useConcealed`).
+  concealed?: boolean;
   onChange: (inputs: Inputs) => void;
 };
 
 // Age and salary side by side from `md`, the three salary presets under them, and the note on how
 // much of the salary goes to the second pillar.
-export default function CalculatorInputs({ inputs, onChange }: Props) {
+export default function CalculatorInputs({ inputs, served, concealed = false, onChange }: Props) {
   const { t } = useTranslation();
   const { denars, yearsWord } = useFormat();
 
@@ -62,9 +68,18 @@ export default function CalculatorInputs({ inputs, onChange }: Props) {
           </View>
         </View>
       </View>
-      <Text variant="caption">
-        {t("calculator.contributionNote", { amount: denars(inputs.salary * CONTRIBUTION_RATE) })}
-      </Text>
+      <Reserve
+        concealed={concealed}
+        candidates={[served.salary, SALARY_MAX].map((salary) => (
+          <Text key={salary} variant="caption">
+            {t("calculator.contributionNote", { amount: denars(salary * CONTRIBUTION_RATE) })}
+          </Text>
+        ))}
+      >
+        <Text variant="caption">
+          {t("calculator.contributionNote", { amount: denars(inputs.salary * CONTRIBUTION_RATE) })}
+        </Text>
+      </Reserve>
     </View>
   );
 }

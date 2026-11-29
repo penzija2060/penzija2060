@@ -8,7 +8,8 @@
 // scrolls to the bottom in steps (shifts while scrolling count) and waits again. Prints one line
 // per route and viewport, `CLS <score> <route> <viewport>`, then the nodes that moved most, and
 // exits non-zero when any score is above 0. Options: --no-throttle (a fast look while iterating),
-// --viewport=desktop|mobile, --scheme=dark|light (the colour scheme the browser reports; the site
+// --viewport=desktop|mobile, --stored=<age>,<salary> (measure the given routes as a visitor whose
+// calculator stored these inputs), --scheme=dark|light (the colour scheme the browser reports; the site
 // is light only, so dark is the strict case, and fixing it makes the result independent of the
 // machine's own setting), --jobs=<n> (pages measured at once, default 4).
 import puppeteer, { type Browser, type CDPSession, type Page } from "puppeteer-core";
@@ -30,12 +31,17 @@ const ROUTES: Target[] = [
   { route: "/recept/11" },
   { route: "/nepoznato" },
   // A returning visitor: the calculator's stored inputs replace the server's defaults (30 years,
-  // 72.500) once the page's script runs. Long numbers (a high salary, the longest pension figures)
-  // and the shortest (no salary, so no pension and no difference to show) must change text only.
-  ...["/", "/presmetaj", "/recept/3", "/en"].flatMap((route) => [
-    { route, stored: { age: 20, salary: 300_000 } },
-    { route, stored: { age: 63, salary: 0 } },
-  ]),
+  // 72.500) once the page's script runs. Long figures (a high salary, the longest pension
+  // figures), the shortest (no salary, so no pension and no difference to show) and the numbers
+  // that make a sentence wrap differently must change text only.
+  ...["/", "/presmetaj", "/recept/3", "/en", "/en/recept/3"].flatMap((route) =>
+    [
+      { age: 20, salary: 300_000 },
+      { age: 63, salary: 0 },
+      { age: 63, salary: 5000 },
+      { age: 40, salary: 120_000 },
+    ].map((stored) => ({ route, stored })),
+  ),
 ];
 
 const VIEWPORTS = [
@@ -253,7 +259,7 @@ async function main() {
   const [origin, ...routes] = positional;
   if (!origin) {
     console.error(
-      "Usage: pnpm cls <origin> [route ...] [--no-throttle] [--viewport=desktop|mobile] [--scheme=dark|light] [--jobs=n]",
+      "Usage: pnpm cls <origin> [route ...] [--no-throttle] [--viewport=desktop|mobile] [--stored=age,salary] [--scheme=dark|light] [--jobs=n]",
     );
     process.exitCode = 2;
     return;
@@ -266,7 +272,12 @@ async function main() {
   );
   const scheme = flag("scheme") ?? "dark";
   const jobs = Math.max(1, Number(flag("jobs") ?? 4));
-  const list: Target[] = routes.length > 0 ? routes.map((route) => ({ route })) : ROUTES;
+  const [age, salary] = (flag("stored") ?? "").split(",").map(Number);
+  const stored =
+    age !== undefined && salary !== undefined && !Number.isNaN(age + salary)
+      ? { age, salary }
+      : undefined;
+  const list: Target[] = routes.length > 0 ? routes.map((route) => ({ route, stored })) : ROUTES;
 
   const browser = await puppeteer.launch({ channel: "chrome", headless: true });
   try {

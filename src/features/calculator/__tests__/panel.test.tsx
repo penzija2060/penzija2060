@@ -120,7 +120,9 @@ describe("the difference", () => {
     await seedStorage({ age: 40, salary: 0 });
     await renderPanel();
     expect(screen.queryByText(AMOUNT)).toBeNull();
-    expect(screen.getByText(AMOUNT, { includeHiddenElements: true }).children[0]).toBe(served);
+    // Hidden, with the server's amount among the texts the box is laid out for.
+    const hidden = screen.getAllByText(AMOUNT, { includeHiddenElements: true });
+    expect(hidden.map((element) => element.children[0])).toContain(served);
   });
 
   it("shows no box when the server's own numbers have no difference either", async () => {

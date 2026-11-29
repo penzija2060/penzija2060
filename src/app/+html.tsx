@@ -5,17 +5,12 @@ import type { PropsWithChildren } from "react";
 import { getServerUnistyles, resetServerUnistyles } from "react-native-unistyles/server";
 
 import { routeLanguage } from "@/i18n/route";
+import { fontPreloads } from "@/theme/fontPreloads";
 import { keyframesCss } from "@/theme/keyframes";
-import { lightTheme } from "@/theme/theme";
+import { INITIAL_THEME, lightTheme } from "@/theme/theme";
 
 // Self-hosted (pnpm fonts), so visitors' browsers never contact a third party.
 const FONTS_CSS = "/fonts/fonts.css";
-// The two Cyrillic files every page needs first: body text (400) and headings (800).
-const PRELOAD = [
-  "/fonts/onest-cyrillic-400-normal.woff2",
-  "/fonts/onest-cyrillic-800-normal.woff2",
-];
-
 // The page's content stays hidden until the Unistyles sheet has arrived. That sheet can only be
 // written once the page has rendered, so it comes after the content in the HTML; a browser that
 // paints the content as it streams in would show it unstyled and then move all of it when the
@@ -50,15 +45,16 @@ export default function Root({
   pathname,
 }: PropsWithChildren<{ pathname?: string; params?: Record<string, string> }>) {
   const { htmlAttributes, bodyAttributes, headNodes, bodyNodes } = useServerDocumentContext();
+  const language = routeLanguage(pathname ?? "/");
 
   return (
     <html
-      lang={routeLanguage(pathname ?? "/")}
+      lang={language}
       // The theme's name, which is what Unistyles puts on <html> once the page's JavaScript runs.
-      // Its tokens are CSS variables under `:root.light` and under `prefers-color-scheme: light`;
-      // without the class a visitor whose system is in dark mode gets a page with no colours,
-      // fonts or sizes until the script has loaded, and then every element moves.
-      className="light"
+      // Its tokens are CSS variables under `:root.<theme>` and under `prefers-color-scheme`; without
+      // the class a visitor whose system is in dark mode gets a page with no colours, fonts or
+      // sizes until the script has loaded, and then every element moves.
+      className={INITIAL_THEME}
       {...htmlAttributes}
       suppressHydrationWarning
     >
@@ -68,7 +64,7 @@ export default function Root({
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
         <meta name="theme-color" content={lightTheme.colors.background} />
         <meta name="color-scheme" content="light" />
-        {PRELOAD.map((href) => (
+        {fontPreloads[language].map((href) => (
           <link key={href} rel="preload" href={href} as="font" type="font/woff2" crossOrigin="" />
         ))}
         <link rel="stylesheet" href={FONTS_CSS} />

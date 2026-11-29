@@ -83,11 +83,12 @@ export const lightTheme = {
     xl: 28,
     pill: 999,
   },
-  // Web font stacks: the family, then its metric-matched fallback face (`<Family> Fallback`, in
-  // public/fonts/fonts.css, written by scripts/fonts.ts), which takes the web font's place until
-  // the file arrives and occupies the same space, so the swap moves nothing; then the system fonts
-  // for a browser that lacks the fallback's `local()` font. The site is web only; this file is
-  // also read by Node scripts, so it does not branch on `Platform`.
+  // Web font stacks: the family, then its fallback face (`<Family> Fallback`, in
+  // public/fonts/fonts.css, written by scripts/fonts.ts), which stands in until the file has
+  // loaded (the faces are `font-display: optional`: a font that is late is not swapped in) and is
+  // scaled to occupy about the same space; then the system fonts for a browser that lacks the
+  // fallback's `local()` font (stock Android: there nothing is scaled). The site is web only; this
+  // file is also read by Node scripts, so it does not branch on `Platform`.
   fonts: {
     body: "Onest, 'Onest Fallback', 'Helvetica Neue', Arial, sans-serif",
     mono: "'JetBrains Mono', 'JetBrains Mono Fallback', ui-monospace, monospace",
@@ -125,3 +126,7 @@ export const lightTheme = {
 } as const;
 
 export type AppTheme = typeof lightTheme;
+
+// The name of the theme Unistyles starts in (`settings.initialTheme` in src/unistyles.ts), and the
+// class it puts on <html>, which src/app/+html.tsx renders into the server HTML.
+export const INITIAL_THEME = "light";

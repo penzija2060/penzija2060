@@ -20,7 +20,7 @@ const child = spawn(
     stdio: "inherit",
     env: {
       ...process.env,
-      // The host scripts/cls-db.ts answers for (MOCK_HOST there).
+      // The host scripts/cls-db.ts answers for (`MOCK_HOST` there).
       DATABASE_URL: "postgres://cls:cls@cls-mock.invalid/cls",
       EMAIL_HMAC_KEY: "cls-measurement-only",
       RATE_LIMIT_SALT: "cls-measurement-only",

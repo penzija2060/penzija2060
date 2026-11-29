@@ -13,11 +13,16 @@ const MIN_SHARE = 4;
 type Props = {
   today: number;
   blueprint: number;
+  // What the server's HTML showed (a shared link's numbers, or the defaults): the figures keep the
+  // room these took, whatever the visitor's own numbers turn out to be.
+  served: { today: number; blueprint: number };
+  // The figures are hidden for now, keeping their room (see `useConcealed`).
+  concealed?: boolean;
 };
 
 // Two monthly pensions as labelled bars: today's rules (grey) and Пензија 2060 (teal). The
 // blueprint bar is the full width, today's is its share of it.
-export default function ResultBars({ today, blueprint }: Props) {
+export default function ResultBars({ today, blueprint, served, concealed = false }: Props) {
   const { t } = useTranslation();
   const hasPension = blueprint > 0;
   const todayShare = hasPension ? Math.min(100, Math.max(MIN_SHARE, (100 * today) / blueprint)) : 0;
@@ -25,10 +30,19 @@ export default function ResultBars({ today, blueprint }: Props) {
   return (
     <View style={styles.bars}>
       <Text style={styles.title}>{t("calculator.resultTitle")}</Text>
-      <Bar label={t("calculator.todayLabel")} value={today} share={todayShare} tone="today" />
+      <Bar
+        label={t("calculator.todayLabel")}
+        value={today}
+        served={served.today}
+        concealed={concealed}
+        share={todayShare}
+        tone="today"
+      />
       <Bar
         label={t("calculator.blueprintLabel")}
         value={blueprint}
+        served={served.blueprint}
+        concealed={concealed}
         share={hasPension ? 100 : 0}
         tone="blueprint"
       />
@@ -36,32 +50,54 @@ export default function ResultBars({ today, blueprint }: Props) {
   );
 }
 
+// The figure: the number at the stat size and its unit.
+function Figure({ value }: { value: number }) {
+  const { t } = useTranslation();
+  const { number } = useFormat();
+
+  return (
+    <Text style={styles.figure}>
+      {number(value)}
+      <Text style={styles.unit}>
+        {NBSP}
+        {t("calculator.salaryUnit")}
+      </Text>
+    </Text>
+  );
+}
+
 function Bar({
   label,
   value,
+  served,
   share,
   tone,
+  concealed,
 }: {
   label: string;
   value: number;
+  served: number;
+  concealed: boolean;
   share: number;
   tone: "today" | "blueprint";
 }) {
-  const { t } = useTranslation();
-  const { number } = useFormat();
   const reducedMotion = useReducedMotion();
 
   return (
     <View style={styles.bar}>
       <View style={styles.caption}>
         <Text style={styles.label}>{label}</Text>
-        <Text style={styles.figure}>
-          {number(value)}
-          <Text style={styles.unit}>
-            {NBSP}
-            {t("calculator.salaryUnit")}
-          </Text>
-        </Text>
+        {/* The slot is as wide as the figure the server rendered (a hidden copy of it); the figure
+            on show starts at the slot's start edge, so a longer or shorter number moves nothing
+            else on the row, not even the figure's own start. */}
+        <View style={styles.slot}>
+          <View aria-hidden style={styles.reserved}>
+            <Figure value={served} />
+          </View>
+          <View style={styles.shown(concealed)}>
+            <Figure value={value} />
+          </View>
+        </View>
       </View>
       <View style={styles.track}>
         <View style={[styles.fill(tone, !reducedMotion), { width: `${share}%` }]} aria-hidden />
@@ -100,6 +136,19 @@ const styles = StyleSheet.create((theme) => ({
     color: theme.colors.ink,
     _web: { letterSpacing: "-0.02em", whiteSpace: "nowrap" },
   },
+  // The figure's slot: the reserved copy gives it its size, the shown one is laid over it.
+  slot: {
+    position: "relative",
+  },
+  reserved: {
+    _web: { visibility: "hidden" },
+  },
+  shown: (concealed: boolean) => ({
+    position: "absolute",
+    top: 0,
+    left: 0,
+    _web: concealed ? { visibility: "hidden" } : {},
+  }),
   unit: {
     ...theme.typography.body,
     fontWeight: "600",

@@ -11,7 +11,7 @@ import { join } from "node:path";
 import { endorsements, mps, roadmapItems } from "@/db/schema";
 import { sampleData } from "@/features/sample/sample.server";
 
-export const MOCK_HOST = "cls-mock.invalid";
+const MOCK_HOST = "cls-mock.invalid";
 
 type Request = { query: string; params?: unknown[] };
 type Reply = { command: string; rowCount: number; rows: unknown[][]; fields: unknown[] };

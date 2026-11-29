@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { View } from "react-native";
 import { StyleSheet } from "react-native-unistyles";
 
+import { useConcealed } from "@/hooks/useConcealed";
+
 import { compare, type Inputs } from "../model";
 import { useCalculatorStore } from "../store";
 import { createAddressWriter } from "../utils/address";
@@ -55,9 +57,15 @@ export default function CalculatorPanel({
   const comparison = useMemo(() => compare(inputs), [inputs]);
   // What the server rendered, which `Difference` keeps room for when the visitor's own numbers have
   // nothing to show there.
-  const served = useMemo(
-    () => compare(resolveInputs({ url: fromUrl ? initial : null, stored: null })),
+  const servedInputs = useMemo(
+    () => resolveInputs({ url: fromUrl ? initial : null, stored: null }),
     [fromUrl, initial],
+  );
+  const served = useMemo(() => compare(servedInputs), [servedInputs]);
+  // The visitor's own numbers are on show in place of the server's: they change the text of the
+  // places that hold numbers, which are hidden (keeping their room) while it happens.
+  const concealed = useConcealed(
+    !edited && (inputs.age !== servedInputs.age || inputs.salary !== servedInputs.salary),
   );
   // On the calculator's own page the address follows the inputs, a moment after they settle.
   const [address] = useState(createAddressWriter);
@@ -93,14 +101,25 @@ export default function CalculatorPanel({
       <View style={styles.panel}>
         <View style={styles.body(compact)}>
           <View style={styles.column(compact)}>
-            <CalculatorInputs inputs={inputs} onChange={change} />
+            <CalculatorInputs
+              inputs={inputs}
+              served={servedInputs}
+              concealed={concealed}
+              onChange={change}
+            />
           </View>
           <View style={styles.column(compact)}>
-            <ResultBars today={comparison.today} blueprint={comparison.blueprint} />
+            <ResultBars
+              today={comparison.today}
+              blueprint={comparison.blueprint}
+              served={served}
+              concealed={concealed}
+            />
             <Difference
               difference={comparison.difference}
               entryFeeCost={comparison.entryFeeCost}
               served={served}
+              concealed={concealed}
             />
             {compact ? <AssumptionsList /> : null}
           </View>
