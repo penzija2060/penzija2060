@@ -17,6 +17,7 @@ import { localizedHref } from "@/i18n/route";
 import { MAPAS_FUND_CHECK } from "@/lib/links";
 
 import { downloadNumberCard } from "../utils/numberCard";
+import { numberSizes } from "../utils/numberSize";
 import ExternalButton from "./ExternalButton";
 
 type Props = {
@@ -115,7 +116,7 @@ export default function WelcomeScreen({ number: supporterNumber, viberUrl }: Pro
     <Page>
       <View style={styles.center}>
         <Chip label={t("join.welcome.title")} tone="good" />
-        <BrandNumber size={96} style={styles.number} aria-hidden>
+        <BrandNumber size={numberSizes(supporterNumber)} style={styles.number} aria-hidden>
           {`#${shown}`}
         </BrandNumber>
         <Heading level="h1" style={styles.title}>
@@ -162,11 +163,9 @@ const styles = StyleSheet.create((theme) => ({
     alignItems: "center",
     gap: theme.space.s4,
   },
-  // 96 px on desktop, 72 px on phones; the line height follows the size.
+  // The size, the line height and the letter-spacing are `numberSizes`'s: 96 px on desktop and
+  // 72 px on phones, less for a number with more digits.
   number: {
-    fontSize: { xs: 72, md: 96 },
-    lineHeight: { xs: 72, md: 96 },
-    letterSpacing: { xs: -1.44, md: -1.92 },
     textAlign: "center",
   },
   title: {

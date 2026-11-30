@@ -149,6 +149,30 @@ describe("WelcomeScreen", () => {
     ).toBeTruthy();
   });
 
+  it.each([
+    [1248, { xs: 72, md: 96 }],
+    [10_000, { xs: 56, md: 96 }],
+    [123_456, { xs: 48, md: 96 }],
+  ])(
+    "sets #%d in the size its digits allow, with the line height and spacing to match",
+    async (supporterNumber, sizes) => {
+      at("/dobredojde", { m: TOKEN });
+      await render(inLanguage(<WelcomeScreen number={supporterNumber} />));
+
+      // The number's style, as the page applies it: the component's, then the screen's.
+      const style: Record<string, unknown> = Object.assign(
+        {},
+        ...(screen.getByText(/^#/, { includeHiddenElements: true }).props.style as object[]),
+      );
+      expect(style.fontSize).toEqual(sizes);
+      expect(style.lineHeight).toEqual(sizes);
+      expect(style.letterSpacing).toEqual({
+        xs: -0.02 * sizes.xs,
+        md: -0.02 * sizes.md,
+      });
+    },
+  );
+
   it("saves the number card for the number and the language of the page", async () => {
     jest.mocked(downloadNumberCard).mockResolvedValue(undefined);
     at("/dobredojde", { m: TOKEN });
