@@ -10,6 +10,7 @@ import { mk } from "@/i18n/mk";
 import { useLanguage } from "@/i18n/provider";
 import { languageFromRequest } from "@/i18n/route";
 import { pageMetadata, shareImage, siteTitle } from "@/lib/metadata";
+import { publicSiteOrigin } from "@/lib/origin.server";
 
 const trees = { mk, en };
 
@@ -19,7 +20,8 @@ export const generateMetadata: GenerateMetadataFunction = (request) => {
     language,
     path: "/izvori",
     title: trees[language].sources.title,
-    image: shareImage(language, request),
+    image: shareImage(language),
+    origin: publicSiteOrigin(request),
   });
 };
 

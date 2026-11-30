@@ -18,14 +18,24 @@ type PageMetadata = {
   language: Language;
   title?: string;
   description?: string;
-  // Absolute URL of a 1200×630 card.
+  // Site-relative path of a 1200×630 card (`/share/step-3.png`). Open Graph wants an absolute URL,
+  // so the card is emitted only together with an `origin`.
   image?: string;
+  // The site's origin (`https://penzija2060.expo.app`), from `publicSiteOrigin` in
+  // lib/origin.server.ts, which a route calls in `generateMetadata` (this module is also in the
+  // client bundle and takes no server import). Without it there is nothing to build absolute
+  // addresses on: the canonical and language links stay relative and there is no card.
+  origin?: string;
 };
 
-function baseMetadata({ language, title, description, image }: PageMetadata): Metadata {
+// A site-relative path as an absolute address on `origin`, or as it is when there is no origin.
+const absolute = (path: string, origin?: string) => (origin ? new URL(path, origin).href : path);
+
+function baseMetadata({ language, title, description, image, origin }: PageMetadata): Metadata {
   const { app } = trees[language];
   const fullTitle = siteTitle(title, language);
   const text = description ?? app.description;
+  const imageUrl = image && origin ? absolute(image, origin) : undefined;
   return {
     title: fullTitle,
     description: text,
@@ -35,37 +45,42 @@ function baseMetadata({ language, title, description, image }: PageMetadata): Me
       siteName: app.brand,
       locale: openGraphLocales[language],
       type: "website",
-      ...(image ? { images: [{ url: image, width: 1200, height: 630, alt: fullTitle }] } : {}),
+      ...(imageUrl
+        ? { images: [{ url: imageUrl, width: 1200, height: 630, alt: fullTitle }] }
+        : {}),
     },
     twitter: {
-      card: image ? "summary_large_image" : "summary",
+      card: imageUrl ? "summary_large_image" : "summary",
       title: fullTitle,
       description: text,
-      ...(image ? { images: [image] } : {}),
+      ...(imageUrl ? { images: [imageUrl] } : {}),
     },
   };
 }
 
 // Server-rendered <head> for search engines and link previews, in the page's language, pointing
-// at both language versions. `path` is the Macedonian path (`/recept/3`), with or without a
-// language prefix. During client navigation each route sets the tab title with `DocumentTitle`.
+// at both language versions (`x-default` is the Macedonian one). `path` is the Macedonian path
+// (`/recept/3`), with or without a language prefix. During client navigation each route sets the
+// tab title with `DocumentTitle`.
 export function pageMetadata({ path, ...page }: PageMetadata & { path: string }): Metadata {
+  const { origin } = page;
   return {
     ...baseMetadata(page),
     alternates: {
-      canonical: localizedHref(path, page.language),
-      languages: { mk: localizedHref(path, "mk"), en: localizedHref(path, "en") },
+      canonical: absolute(localizedHref(path, page.language), origin),
+      languages: {
+        mk: absolute(localizedHref(path, "mk"), origin),
+        en: absolute(localizedHref(path, "en"), origin),
+        "x-default": absolute(localizedHref(path, defaultLanguage), origin),
+      },
     },
   };
 }
 
-// The default 1200×630 card (a pre-rendered PNG in public/share), as an absolute URL on
-// the request's own origin. Without a request (the CLI pre-renders some paths with none) there is
-// no origin to build it on, so the page goes without a card.
-export function shareImage(language: Language, request?: { url: string }): string | undefined {
-  if (!request) return undefined;
-  return new URL(language === "en" ? "/share/og-en.png" : "/share/og.png", request.url).href;
-}
+// The default 1200×630 card of a language (a pre-rendered PNG in public/share), as a site-relative
+// path for `pageMetadata`'s `image`.
+export const shareImage = (language: Language) =>
+  language === "en" ? "/share/og-en.png" : "/share/og.png";
 
 // A detail page whose record does not exist, or the catch-all route. Expo answers every matched
 // page route with HTTP 200 and offers loaders no way to change it, so the page tells search

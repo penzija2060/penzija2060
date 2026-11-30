@@ -22,8 +22,8 @@ const IMAGE_STYLE = {
 const LINK_STYLE = { textDecoration: "none" } as const;
 
 // "Подели го овој чекор": the step's card (a pre-rendered PNG), a button that copies the page's
-// address and a link that downloads the card. The card's file may not exist yet (it is rendered
-// by `pnpm share:render`); the frame keeps its size and the image falls back to its text.
+// address and a link that downloads the card. The cards are rendered by `pnpm share:render` and
+// committed; the frame keeps its size and the image falls back to its text if a file is missing.
 export default function ShareRow({ step }: { step: Step }) {
   const { t } = useTranslation();
   const language = useLanguage();

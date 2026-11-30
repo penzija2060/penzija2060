@@ -459,6 +459,8 @@ export const mk: Translation = {
       shareText: "Слика со „#{{number}} · Пензија 2060“ за Instagram и Facebook.",
       shareCta: "Слика",
       download: "Преземи ја сликата",
+      // Под бројот на самата слика.
+      cardCaption: "број на поддржувач",
       viber: "Влези во Viber групата",
       viberText: "Кратки вести, без муабет.",
       viberCta: "Viber",

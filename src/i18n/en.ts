@@ -456,6 +456,8 @@ export const en = {
       shareText: "An image with ‘#{{number}} · Пензија 2060’ for Instagram and Facebook.",
       shareCta: "Image",
       download: "Download the image",
+      // Under the number on the image itself.
+      cardCaption: "supporter number",
       viber: "Join the Viber group",
       viberText: "Short news, no chatter.",
       viberCta: "Viber",

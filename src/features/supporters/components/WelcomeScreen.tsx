@@ -1,5 +1,5 @@
 import { Link, useLocalSearchParams, type Href } from "expo-router";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 import { StyleSheet } from "react-native-unistyles";
@@ -16,6 +16,7 @@ import { useLanguage } from "@/i18n/provider";
 import { localizedHref } from "@/i18n/route";
 import { MAPAS_FUND_CHECK } from "@/lib/links";
 
+import { downloadNumberCard } from "../utils/numberCard";
 import ExternalButton from "./ExternalButton";
 
 type Props = {
@@ -35,6 +36,8 @@ export default function WelcomeScreen({ number: supporterNumber, viberUrl }: Pro
   const format = useFormat();
   const params = useLocalSearchParams<{ m?: string }>();
   const manageToken = typeof params.m === "string" ? params.m : "";
+  // The number card is drawn when the button is pressed, in this browser (see numberCard.ts).
+  const [card, setCard] = useState<"idle" | "drawing" | "failed">("idle");
 
   if (supporterNumber === null) {
     return (
@@ -50,6 +53,13 @@ export default function WelcomeScreen({ number: supporterNumber, viberUrl }: Pro
   }
 
   const shown = format.number(supporterNumber);
+  const saveCard = () => {
+    setCard("drawing");
+    downloadNumberCard(supporterNumber, language).then(
+      () => setCard("idle"),
+      () => setCard("failed"),
+    );
+  };
   const steps: Step[] = [
     {
       key: "mp",
@@ -62,10 +72,26 @@ export default function WelcomeScreen({ number: supporterNumber, viberUrl }: Pro
       ),
     },
     {
-      // The number-card image arrives with the share images (Task 15), which adds its button here.
+      // The button is in the server HTML like the others: nothing may appear after first paint. A
+      // press before the page's script has run does nothing; the image takes a moment to draw.
       key: "share",
       title: t("join.welcome.share"),
       text: t("join.welcome.shareText", { number: shown }),
+      action: (
+        <View style={styles.cardAction}>
+          <Button
+            size="sm"
+            label={t("join.welcome.download")}
+            disabled={card === "drawing"}
+            onPress={saveCard}
+          />
+          {card === "failed" ? (
+            <Text role="alert" variant="caption" style={styles.cardProblem}>
+              {t("common.error")}
+            </Text>
+          ) : null}
+        </View>
+      ),
     },
     ...(viberUrl
       ? [
@@ -176,6 +202,14 @@ const styles = StyleSheet.create((theme) => ({
     flexShrink: 1,
     flexBasis: 240,
     gap: 2,
+  },
+  cardAction: {
+    gap: theme.space.s2,
+    alignItems: "flex-start",
+  },
+  cardProblem: {
+    color: theme.tones.bad.ink,
+    fontWeight: "600",
   },
   delete: {
     minHeight: 44,

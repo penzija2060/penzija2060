@@ -9,10 +9,16 @@ import { homeLoader } from "@/features/home/loader";
 import { useLanguage } from "@/i18n/provider";
 import { languageFromRequest } from "@/i18n/route";
 import { pageMetadata, shareImage, siteTitle } from "@/lib/metadata";
+import { publicSiteOrigin } from "@/lib/origin.server";
 
 export const generateMetadata: GenerateMetadataFunction = (request) => {
   const language = languageFromRequest(request);
-  return pageMetadata({ language, path: "/", image: shareImage(language, request) });
+  return pageMetadata({
+    language,
+    path: "/",
+    image: shareImage(language),
+    origin: publicSiteOrigin(request),
+  });
 };
 
 export const loader = homeLoader;

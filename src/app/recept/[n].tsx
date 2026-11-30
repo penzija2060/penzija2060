@@ -12,9 +12,10 @@ import { parseStepNumber } from "@/features/recipe/utils/stepPath";
 import { useLanguage } from "@/i18n/provider";
 import { languageFromRequest } from "@/i18n/route";
 import { notFoundMetadata, pageMetadata, siteTitle } from "@/lib/metadata";
+import { publicSiteOrigin } from "@/lib/origin.server";
 
 // The step's own card as the link preview. `request` is undefined when the CLI pre-renders a path;
-// there is no origin to build an absolute address on then, so the page goes without a card.
+// with no origin to build an absolute address on, the page goes without a card.
 export const generateMetadata: GenerateMetadataFunction = (request, params) => {
   const language = languageFromRequest(request);
   const n = parseStepNumber(params.n);
@@ -25,7 +26,8 @@ export const generateMetadata: GenerateMetadataFunction = (request, params) => {
     language,
     path: `/recept/${n}`,
     title: step.title[language],
-    image: request ? new URL(stepShareImage(n, language), request.url).href : undefined,
+    image: stepShareImage(n, language),
+    origin: publicSiteOrigin(request),
   });
 };
 

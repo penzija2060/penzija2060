@@ -12,6 +12,7 @@
     "fmt": "oxfmt",
     "fmt:check": "oxfmt --check",
     "fonts": "tsx scripts/fonts.ts",
+    "share:render": "tsx scripts/share/render.ts",
     "cls": "tsx scripts/cls.ts",
     "cls:serve": "tsx scripts/cls-serve.ts",
     "test": "NODE_OPTIONS=--experimental-vm-modules jest --passWithNoTests",

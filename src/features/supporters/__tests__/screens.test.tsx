@@ -8,6 +8,7 @@ import LanguageProvider from "@/i18n/provider";
 import ConfirmScreen from "../components/ConfirmScreen";
 import UnsubscribeScreen from "../components/UnsubscribeScreen";
 import WelcomeScreen from "../components/WelcomeScreen";
+import { downloadNumberCard } from "../utils/numberCard";
 
 jest.mock("expo-router", () => ({
   usePathname: jest.fn(),
@@ -15,6 +16,9 @@ jest.mock("expo-router", () => ({
   useRouter: () => ({ push: jest.fn(), replace: jest.fn() }),
   Link: ({ children }: { children: unknown }) => children,
 }));
+
+// The drawing itself needs a browser's canvas and fonts; it is checked there, not here.
+jest.mock("../utils/numberCard", () => ({ downloadNumberCard: jest.fn() }));
 
 const TOKEN = "ab".repeat(32);
 const form = { nextNumber: 1248, emailAvailable: true, emailSenderIsTest: false };
@@ -143,6 +147,33 @@ describe("WelcomeScreen", () => {
     expect(
       screen.getByText("Слика со „#1.248 · Пензија 2060“ за Instagram и Facebook."),
     ).toBeTruthy();
+  });
+
+  it("saves the number card for the number and the language of the page", async () => {
+    jest.mocked(downloadNumberCard).mockResolvedValue(undefined);
+    at("/dobredojde", { m: TOKEN });
+    await render(inLanguage(<WelcomeScreen number={1248} />));
+    expect(downloadNumberCard).not.toHaveBeenCalled();
+    await fireEvent.press(screen.getByText("Преземи ја сликата"));
+    expect(downloadNumberCard).toHaveBeenCalledWith(1248, "mk");
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
+
+  it("saves the English card under /en", async () => {
+    jest.mocked(downloadNumberCard).mockResolvedValue(undefined);
+    at("/en/dobredojde", { m: TOKEN });
+    await render(inLanguage(<WelcomeScreen number={1248} />));
+    await fireEvent.press(screen.getByText("Download the image"));
+    expect(downloadNumberCard).toHaveBeenCalledWith(1248, "en");
+  });
+
+  it("says so when the card cannot be drawn", async () => {
+    jest.mocked(downloadNumberCard).mockRejectedValue(new Error("no canvas"));
+    at("/dobredojde", { m: TOKEN });
+    await render(inLanguage(<WelcomeScreen number={1248} />));
+    await fireEvent.press(screen.getByText("Преземи ја сликата"));
+    await waitFor(() => expect(screen.getByRole("alert")).toBeTruthy());
+    expect(screen.getByText("Нешто не е во ред. Обиди се повторно.")).toBeTruthy();
   });
 
   it("leaves out the Viber step until a community link is configured", async () => {
