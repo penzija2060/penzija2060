@@ -7,7 +7,8 @@
 //                                                   JavaScript has run, not as the server sent it)
 // Fetches every public /en page and reads its server-rendered HTML (<script>, <style> and tags
 // removed, the text of the attributes a reader or a screen reader meets kept, entities decoded),
-// then prints one line per finding and exits 1 when there is any:
+// then prints one line per finding and exits 1 when there is any (2 when the origin cannot be
+// reached at all):
 //   cyrillic  a run of Cyrillic text that is not data the site shows as it was written
 //   grouping  a Macedonian thousands separator (`1.247`) where English writes `1,247`
 //   lang      `lang="mk"` anywhere on the page, or an <html> that does not say lang="en"
@@ -24,6 +25,7 @@ import type { Browser } from "puppeteer-core";
 
 import { initials } from "@/features/allies/utils/host";
 import { parseMpsCsv } from "@/features/mps/utils/csvParse";
+import { STEPS } from "@/features/recipe/data/steps";
 import { sampleData } from "@/features/sample/sample.server";
 import { SOURCES } from "@/features/sources/data/sources";
 import { en } from "@/i18n/en";
@@ -33,7 +35,10 @@ type Page = { route: string; status?: number };
 type Load = (url: URL) => Promise<{ status: number; html: string }>;
 type Finding = { route: string; kind: string; detail: string };
 
-const steps = Array.from({ length: 10 }, (_, index) => ({ route: `/en/recept/${index + 1}` }));
+// One page per step of the recipe, and the number after the last one (a 404), both read from the
+// data so that a step added or removed does not leave this script auditing the wrong pages.
+const steps = STEPS.map(({ n }) => ({ route: `/en/recept/${n}` }));
+const pastTheLastStep = Math.max(...STEPS.map(({ n }) => n)) + 1;
 const PAGES: Page[] = [
   { route: "/en" },
   { route: "/en/presmetaj" },
@@ -53,7 +58,7 @@ const PAGES: Page[] = [
   { route: "/en/dobredojde" },
   // The 404 pages: a step that does not exist (the middleware's own HTML), and any other address
   // (the router's not-found screen).
-  { route: "/en/recept/11", status: 404 },
+  { route: `/en/recept/${pastTheLastStep}`, status: 404 },
   { route: "/en/nepoznato", status: 404 },
 ];
 
@@ -231,6 +236,21 @@ async function auditPage(
   return { findings: [...findings, ...cyrillic.findings], allowed: cyrillic.allowed };
 }
 
+// One request before anything else: a serve that is not running is one message and exit code 2, not
+// the same `fetch failed` once for every page. `fetch` hides the reason (a refused connection, a
+// name that does not resolve) in `error.cause`.
+async function reachable(origin: string, route: string): Promise<boolean> {
+  try {
+    await fetch(new URL(route, origin));
+    return true;
+  } catch (error) {
+    console.error(`en-audit: cannot reach ${origin}`);
+    const reason = error instanceof Error ? (error.cause ?? error.message) : error;
+    console.error(reason instanceof Error ? `${reason.name}: ${reason.message}` : String(reason));
+    return false;
+  }
+}
+
 async function main() {
   const args = process.argv.slice(2);
   const showAllowed = args.includes("--allowed");
@@ -243,6 +263,11 @@ async function main() {
   }
   const allowed = allowlist();
   const pages = only.length > 0 ? only.map((route) => ({ route })) : PAGES;
+  const first = pages[0];
+  if (first && !(await reachable(origin, first.route))) {
+    process.exitCode = 2;
+    return;
+  }
   const findings: Finding[] = [];
 
   // The installed Chrome (nothing is downloaded), as in `pnpm cls`.
