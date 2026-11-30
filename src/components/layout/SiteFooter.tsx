@@ -8,8 +8,8 @@ import { useLanguage } from "@/i18n/provider";
 import { localizedHref } from "@/i18n/route";
 import { FOOTER } from "@/navigation/nav";
 
-// One caption line and the footer links, which wrap within the screen. The links are the `FOOTER`
-// constant (Task 14 fills it); the list is left out while it is empty.
+// The caption and the licence line, and the footer links (the `FOOTER` constant), which wrap
+// within the screen.
 export default function SiteFooter() {
   const { t } = useTranslation();
   const language = useLanguage();
@@ -17,20 +17,21 @@ export default function SiteFooter() {
   return (
     <View style={styles.bar}>
       <View style={styles.inner}>
-        <Text variant="caption">{t("footer.about")}</Text>
-        {FOOTER.length > 0 ? (
-          <View role="list" style={styles.links}>
-            {FOOTER.map(({ label, href }) => (
-              <View role="listitem" key={href}>
-                <Link href={localizedHref(href, language) as Href}>
-                  <View style={styles.linkBox}>
-                    <Text variant="caption">{t(label)}</Text>
-                  </View>
-                </Link>
-              </View>
-            ))}
-          </View>
-        ) : null}
+        <View style={styles.caption}>
+          <Text variant="caption">{t("footer.about")}</Text>
+          <Text variant="small">{t("footer.licence")}</Text>
+        </View>
+        <View role="list" style={styles.links}>
+          {FOOTER.map(({ label, href }) => (
+            <View role="listitem" key={href}>
+              <Link href={localizedHref(href, language) as Href}>
+                <View style={styles.linkBox}>
+                  <Text variant="caption">{t(label)}</Text>
+                </View>
+              </Link>
+            </View>
+          ))}
+        </View>
       </View>
     </View>
   );
@@ -53,6 +54,11 @@ const styles = StyleSheet.create((theme) => ({
     justifyContent: "space-between",
     alignItems: "center",
     gap: theme.space.s4,
+  },
+  caption: {
+    flexShrink: 1,
+    maxWidth: 560,
+    gap: theme.space.s1,
   },
   // Wraps within the screen on phones instead of running past its edge.
   links: {

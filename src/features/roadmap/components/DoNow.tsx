@@ -6,6 +6,7 @@ import { StyleSheet } from "react-native-unistyles";
 import SectionHead from "@/components/layout/SectionHead";
 import Button from "@/components/ui/Button";
 import Heading from "@/components/ui/Heading";
+import { ENER_SOURCE_ID } from "@/features/home/data/home";
 import { sourceById } from "@/features/sources/data/sources";
 import ExternalButton from "@/features/supporters/components/ExternalButton";
 import JoinForm from "@/features/supporters/components/JoinForm";
@@ -13,11 +14,9 @@ import type { JoinFormData } from "@/features/supporters/types";
 import { useLanguage } from "@/i18n/provider";
 import { localizedHref } from "@/i18n/route";
 
-// The draft law whose public consultation is open: the comment goes to ENER, on its own site.
-const ENER_SOURCE_ID = "ener-2026-11-22";
-
 // "What you can do now": join with a number (the form, here), ask your MP, share one step of the
-// recipe, comment on the ENER draft.
+// recipe, comment on the ENER draft (the draft law whose public consultation is open: the comment
+// goes to ENER, on its own site).
 export default function DoNow({ join }: { join: JoinFormData }) {
   const { t } = useTranslation();
   const language = useLanguage();

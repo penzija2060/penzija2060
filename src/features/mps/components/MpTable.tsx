@@ -5,7 +5,7 @@ import { StyleSheet } from "react-native-unistyles";
 
 import Chip from "@/components/ui/Chip";
 import Text from "@/components/ui/Text";
-import { displayHost, isWebAddress } from "@/features/allies/utils/host";
+import { displayHost, isWebAddress } from "@/lib/webAddress";
 import { useFormat } from "@/i18n/format";
 import type { Tone } from "@/theme/theme";
 

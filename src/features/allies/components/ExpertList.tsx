@@ -9,7 +9,7 @@ import { useFormat } from "@/i18n/format";
 
 import type { PublicEndorsement } from "../types";
 import { initials } from "../utils/host";
-import SiteLink from "./SiteLink";
+import SiteLink from "@/components/ui/SiteLink";
 
 type Props = {
   experts: PublicEndorsement[];

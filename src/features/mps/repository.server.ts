@@ -3,7 +3,7 @@ import type { PgColumn } from "drizzle-orm/pg-core";
 
 import { runAtomic, type AnyDb } from "@/db/atomic.server";
 import { mpPositions, mps } from "@/db/schema";
-import { isWebAddress } from "@/features/allies/utils/host";
+import { isWebAddress } from "@/lib/webAddress";
 
 import { ASSEMBLY_SEATS } from "./data/assembly";
 import type { MpInput, MpRow, PositionInput } from "./types";

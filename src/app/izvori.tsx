@@ -1,0 +1,36 @@
+import "@/bootstrap";
+
+import type { GenerateMetadataFunction } from "expo-server";
+import { useTranslation } from "react-i18next";
+
+import DocumentTitle from "@/components/layout/DocumentTitle";
+import SourcesScreen from "@/features/sources/components/SourcesScreen";
+import { en } from "@/i18n/en";
+import { mk } from "@/i18n/mk";
+import { useLanguage } from "@/i18n/provider";
+import { languageFromRequest } from "@/i18n/route";
+import { pageMetadata, shareImage, siteTitle } from "@/lib/metadata";
+
+const trees = { mk, en };
+
+export const generateMetadata: GenerateMetadataFunction = (request) => {
+  const language = languageFromRequest(request);
+  return pageMetadata({
+    language,
+    path: "/izvori",
+    title: trees[language].sources.title,
+    image: shareImage(language, request),
+  });
+};
+
+export default function Sources() {
+  const { t } = useTranslation();
+  const language = useLanguage();
+
+  return (
+    <>
+      <DocumentTitle title={siteTitle(t("sources.title"), language)} />
+      <SourcesScreen />
+    </>
+  );
+}

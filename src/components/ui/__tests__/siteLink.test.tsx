@@ -4,7 +4,7 @@ import { usePathname } from "expo-router";
 import "@/bootstrap";
 import LanguageProvider from "@/i18n/provider";
 
-import SiteLink from "../components/SiteLink";
+import SiteLink from "../SiteLink";
 
 jest.mock("expo-router", () => {
   const { createElement } = jest.requireActual("react");
@@ -16,11 +16,11 @@ jest.mock("expo-router", () => {
   };
 });
 
-async function renderLink(url: string) {
+async function renderLink(url: string, props: { label?: string; description?: string } = {}) {
   jest.mocked(usePathname).mockReturnValue("/sojuznici");
   await render(
     <LanguageProvider>
-      <SiteLink url={url} />
+      <SiteLink url={url} {...props} />
     </LanguageProvider>,
   );
 }
@@ -35,6 +35,21 @@ describe("SiteLink", () => {
       expect(screen.getByTestId(url)).toBeTruthy();
     },
   );
+
+  it("says the label it is given instead of the host, and still names where it goes", async () => {
+    await renderLink("https://www.primer.example/about", {
+      label: "Отвори го изворот",
+      description: "Некој документ",
+    });
+
+    expect(screen.getByText("Отвори го изворот")).toBeTruthy();
+    expect(screen.queryByText("primer.example")).toBeNull();
+    expect(
+      screen.getByRole("link", {
+        name: "Отвори го изворот: Некој документ, се отвора во нов таб",
+      }),
+    ).toBeTruthy();
+  });
 
   it.each([
     "javascript:alert(1)",

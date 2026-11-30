@@ -3,9 +3,9 @@ import { useTranslation } from "react-i18next";
 import { Pressable } from "react-native";
 import { StyleSheet } from "react-native-unistyles";
 
-import Text from "@/components/ui/Text";
+import { displayHost, isWebAddress } from "@/lib/webAddress";
 
-import { displayHost, isWebAddress } from "../utils/host";
+import Text from "./Text";
 
 // React Native Web renders `href` as an anchor and reads `hrefAttrs` for its target and rel (see
 // ExternalButton). The address was typed by the signer, so it is not followed by search engines.
@@ -13,10 +13,19 @@ const NEW_TAB: object = {
   hrefAttrs: { target: "_blank", rel: "noopener noreferrer nofollow" },
 };
 
-// An endorsement's website, shown as its host and opened in a new tab. An address that is not
-// http(s) is shown as plain text, never as a link (a second line of defence: the form refuses
-// them and the review page checks them, but the page does not rely on either).
-export default function SiteLink({ url }: { url: string }) {
+type Props = {
+  url: string;
+  // What the link says; the address's host when there is none (an endorsement's website).
+  label?: string;
+  // What a screen reader says besides the label; the host when there is none.
+  description?: string;
+};
+
+// A link to another site, opened in a new tab. An address that is not http(s) is shown as plain
+// text, never as a link (a second line of defence: the allies form refuses them, the review page
+// checks them and the sources page only lists ones the registry holds, but this does not rely on
+// any of them).
+export default function SiteLink({ url, label, description }: Props) {
   const { t } = useTranslation();
   const host = displayHost(url);
 
@@ -32,12 +41,12 @@ export default function SiteLink({ url }: { url: string }) {
     <Link href={url as Href} asChild>
       <Pressable
         role="link"
-        aria-label={`${host}, ${t("common.external")}`}
+        aria-label={`${label ?? host}${description ? `: ${description}` : ""}, ${t("common.external")}`}
         {...NEW_TAB}
         style={styles.link}
       >
         <Text variant="label" style={styles.label}>
-          {host}
+          {label ?? host}
         </Text>
       </Pressable>
     </Link>

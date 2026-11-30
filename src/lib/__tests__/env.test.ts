@@ -155,3 +155,23 @@ describe("serverEnv in development", () => {
     expect(error).not.toBeInstanceOf(StatusError);
   });
 });
+
+describe("the public settings of the About page", () => {
+  it("reads the contact address and the repository, and leaves them out when unset or empty", () => {
+    stubEnv({ NODE_ENV: "production" });
+    expect(serverEnv()).toMatchObject({ contactEmail: undefined, repositoryUrl: undefined });
+
+    stubEnv({
+      NODE_ENV: "production",
+      CONTACT_EMAIL: " kontakt@primer.example ",
+      REPOSITORY_URL: "https://github.com/primer/penzija-2060",
+    });
+    expect(serverEnv()).toMatchObject({
+      contactEmail: "kontakt@primer.example",
+      repositoryUrl: "https://github.com/primer/penzija-2060",
+    });
+
+    stubEnv({ NODE_ENV: "production", CONTACT_EMAIL: "", REPOSITORY_URL: "  " });
+    expect(serverEnv()).toMatchObject({ contactEmail: undefined, repositoryUrl: undefined });
+  });
+});

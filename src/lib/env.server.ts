@@ -14,6 +14,8 @@ export type ServerEnv = {
   publicOrigin?: string;
   viberUrl?: string;
   contactEmail?: string;
+  // The public repository, linked from the licence card on the About page once it exists.
+  repositoryUrl?: string;
   // Fake data instead of the database. Never true in production.
   sampleMode: boolean;
   production: boolean;
@@ -51,6 +53,7 @@ export function serverEnv(): ServerEnv {
     publicOrigin: read(env.PUBLIC_ORIGIN),
     viberUrl: read(env.VIBER_URL),
     contactEmail: read(env.CONTACT_EMAIL),
+    repositoryUrl: read(env.REPOSITORY_URL),
     sampleMode: !production && (!databaseUrl || env.SAMPLE_DATA === "1"),
     production,
   };

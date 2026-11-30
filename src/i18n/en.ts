@@ -312,12 +312,15 @@ export const en = {
     founderCta: "Write to me",
     licenceTitle: "Licence and data",
     licenceText:
-      "Texts and graphics are CC BY 4.0: take them, with attribution. The calculator model is open source. The sources are on the Sources page, with the date they were checked.",
+      "Texts and graphics are CC BY 4.0: take them, with attribution. The calculator model is open source. The sources are on the Sources page, with the date they were checked. The file data/mps.csv is not under CC BY 4.0: it reproduces facts about elected officials from the Assembly's open-data portal, which states no licence, and is published as public information.",
     repository: "The repository",
     mistakeTitle: "Found a mistake?",
     mistakeText:
       "Write to the address below. If you are right, it goes into the log above, with your name if you want.",
     contact: "Contact",
+    // The subject line of the email the "Write to me" button and the mistake card open.
+    founderSubject: "Founding group",
+    mistakeSubject: "A mistake on the site",
   },
   privacy: {
     title: "Privacy",
@@ -336,18 +339,41 @@ export const en = {
       tokens: "hashes of the confirmation and manage tokens, never the tokens themselves",
     },
     storedNever: "Never a personal ID number, never a phone number, never which fund you are in.",
+    endorsementsTitle: "Organisations and experts who sign",
+    endorsementsIntro:
+      "When an organisation or an expert signs the agreement on the Allies page, we store:",
+    endorsements: {
+      name: "the name of the organisation or the person",
+      role: "the title or role, if given",
+      website: "the website, if given",
+      quote: "the quote, if given",
+      contact:
+        "the contact email, used only so that a reviewer can verify the signature and never published",
+      consent: "the version of the consent text you agreed to, which covers publishing the entry",
+      review: "how, and by whom, the signature was verified",
+      timestamps: "when it was signed and when it was decided",
+    },
+    endorsementsPublic:
+      "Once a reviewer approves it, the entry shows the name, the role, the website, the quote and the date it was signed. Never the email.",
+    endorsementsRetention: {
+      pending: "A submission that is not decided within 30 days is deleted.",
+      rejected:
+        "If it is rejected, the contact email is removed at once; only the name and the reason stay, in the reviewers' log.",
+      approved:
+        "An approved entry stays published until the signer asks for its removal by email (the address is on the About page).",
+    },
     whereTitle: "Where it lives",
     whereText:
       "In our database at Neon, in Frankfurt. The email provider, Resend, receives your address to deliver the two emails we send: the confirmation and, if you delete your pledge, the deletion notice. Nothing else is called from our server.",
     rateLimitTitle: "Rate limiting",
     rateLimitText:
-      "To stop abuse of the join form we keep, for up to a day, keyed hashes (HMACs) of the sender's IP address or email address with a daily salt. They cannot be turned back into the address.",
+      "To stop abuse of the two forms, joining and signing the agreement, we keep for up to a day a keyed hash (HMAC) of the sender's IP address together with the date and, on the join form, a keyed hash of the email address. They cannot be turned back into the address.",
     retentionTitle: "How long",
     retention: {
       pending: "A pledge that is not confirmed is deleted after 7 days.",
       confirmed: "A confirmed pledge stays until you delete it.",
       deleted:
-        "After deletion only the retired number remains, so it is never given to anyone else.",
+        "After deletion the address and its hash are gone. What stays is the retired number, so it is never given to anyone else, with the language, the page you joined from, the consent version and the dates; none of it says who you were.",
       rateLimit: "Rate-limit rows live up to a day.",
       review: "Review-page sessions last 30 days.",
     },
@@ -357,8 +383,13 @@ export const en = {
     noTrackingTitle: "No tracking",
     noTrackingText:
       "No analytics, no third-party scripts, no cookies except the review page's session cookie for the maintainers. The fonts are hosted on our domain, so no request leaves it.",
+    mpsTitle: "Members of the Assembly",
+    mpsText:
+      "The MPs table holds public information about elected officials, taken from the Assembly's open-data portal: name, parliamentary group and constituency, and the public positions we record, each with its source.",
+    mpsLink: "The MPs page",
     contactTitle: "Questions",
     contactText: "Write to the contact address on the About page.",
+    updated: "Last updated {{date}}",
   },
   sources: {
     title: "Sources",
@@ -368,6 +399,9 @@ export const en = {
     checkedOn: "Checked {{date}}",
     usedOn: "Used on",
     open: "Open the source",
+    // The home page, among the pages a source is used on (the steps, the calculator and the path
+    // are named by `recipe.stepLabel`, `nav.calculator` and `nav.path`).
+    usageHome: "Home",
     count_one: "{{count}} source",
     count_other: "{{count}} sources",
   },

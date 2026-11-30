@@ -1,6 +1,7 @@
 import type { LocalizedText } from "@/i18n/languages";
 
-// The day the draft law was published on ENER (the `ener-2026-11-22` source): the date in the kicker.
+// The draft law on ENER, as a source id, and the day it was published: the date in the kicker.
+export const ENER_SOURCE_ID = "ener-2026-11-22";
 export const ENER_DRAFT_DATE = "2026-11-22";
 
 // The element id of the join form, which the "become #N" tile links to.

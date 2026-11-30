@@ -8,7 +8,7 @@ import Chip from "@/components/ui/Chip";
 import Text from "@/components/ui/Text";
 
 import type { PublicEndorsement } from "../types";
-import SiteLink from "./SiteLink";
+import SiteLink from "@/components/ui/SiteLink";
 
 // The wall has ten places for the first organisations; once ten have signed it simply grows.
 const PLACES = 10;

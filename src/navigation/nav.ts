@@ -14,6 +14,13 @@ export const NAV: {
   { key: "about", href: "/za-nas" },
 ];
 
-// The footer links: Task 14 fills this in. `label` is a translation key (`footer.*`, or a `nav.*`
-// one); `footer.about` is the caption, not a link. `href` is the Macedonian path.
-export const FOOTER: { label: ParseKeys; href: string }[] = [];
+// The footer links, in order. `label` is a translation key (`footer.*`); `footer.about` is the
+// caption and `footer.licence` the licence line, not links. `href` is the Macedonian path, with the
+// anchor it lands on: render it with `localizedHref`, which keeps the hash.
+export const FOOTER: { label: ParseKeys; href: string }[] = [
+  { label: "footer.assumptions", href: "/presmetaj#pretpostavki" },
+  { label: "footer.sources", href: "/izvori" },
+  { label: "footer.funding", href: "/za-nas#finansii" },
+  { label: "footer.changelog", href: "/za-nas#greska" },
+  { label: "footer.privacy", href: "/privatnost" },
+];

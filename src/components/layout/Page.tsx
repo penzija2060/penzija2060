@@ -2,6 +2,8 @@ import type { ReactNode } from "react";
 import { ScrollView, View } from "react-native";
 import { StyleSheet } from "react-native-unistyles";
 
+import { useScrollToHash } from "@/hooks/useScrollToHash";
+
 import SiteFooter from "./SiteFooter";
 import SiteHeader from "./SiteHeader";
 
@@ -15,6 +17,10 @@ type Props = {
 
 // Header, a centred content column and the footer, scrolling as one page.
 export default function Page({ children, banner }: Props) {
+  // The page scrolls inside this container, so a link to an anchor (`/za-nas#greska`) is followed
+  // by hand.
+  useScrollToHash();
+
   return (
     <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
       <SiteHeader />

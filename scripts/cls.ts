@@ -26,6 +26,12 @@ const ROUTES: Target[] = [
   { route: "/sojuznici" },
   { route: "/pratenici" },
   { route: "/pratenici?partija=ВЛЕН" },
+  { route: "/za-nas" },
+  { route: "/privatnost" },
+  { route: "/izvori" },
+  // A link to an anchor: the page scrolls to it once it is there, which must not count as a shift.
+  { route: "/za-nas#greska" },
+  { route: "/izvori#mapas-ar-2024" },
   { route: "/odjavi" },
   { route: "/en" },
   { route: "/en/presmetaj" },
@@ -33,6 +39,9 @@ const ROUTES: Target[] = [
   { route: "/en/patot" },
   { route: "/en/sojuznici" },
   { route: "/en/pratenici" },
+  { route: "/en/za-nas" },
+  { route: "/en/privatnost" },
+  { route: "/en/izvori" },
   // The 404 pages: a step that does not exist (the middleware's own HTML), and any other address
   // (the router's not-found screen).
   { route: "/recept/11" },

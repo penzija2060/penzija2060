@@ -18,3 +18,8 @@ Attribution: **Пензија 2060 (penzija2060.expo.app)**
 
 Third-party material keeps its own terms: the fonts (Onest, JetBrains Mono, Unbounded) are under
 the SIL Open Font License 1.1, and the figures we cite belong to the sources named next to them.
+
+One file is **not** under CC BY 4.0: `data/mps.csv` (and the MPs table built from it) reproduces
+facts about elected officials from the Assembly's open-data portal, which states no licence. It is
+published as public information, with the source named in `data/mps.sources.md`, and nobody can
+grant a licence over it that the portal has not.

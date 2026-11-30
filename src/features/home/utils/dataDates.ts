@@ -26,3 +26,17 @@ export function dataDates(
     return checkedOn ? [{ name: name[language], checkedOn }] : [];
   });
 }
+
+/**
+ * The sources the data strip's dates rest on: for each agency, the sources whose id starts with its
+ * prefix and whose `checkedOn` is the latest one (the date `dataDates` shows). The sources page
+ * lists the home page under each of them.
+ */
+export function dataStripSourceIds(sources: Source[] = SOURCES): string[] {
+  return DATA_AGENCIES.flatMap(({ prefix }) => {
+    const latest = latestCheckedOn(prefix, sources);
+    return sources
+      .filter((source) => source.id.startsWith(prefix) && source.checkedOn === latest)
+      .map((source) => source.id);
+  });
+}
