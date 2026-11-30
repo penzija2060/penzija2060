@@ -1,4 +1,5 @@
 import type { Mp, MpPosition } from "@/db/schema";
+import { compareText } from "@/lib/compareText";
 
 import type { MpRow } from "../types";
 
@@ -12,9 +13,9 @@ export type PositionRow = Pick<MpPosition, "id" | "mpId" | "position" | "date" |
  * row with the highest id (not the newest date: an entry made later wins, as in `mpTally`); a
  * member with no row is "no reply" with no date and no source. `letterSentAt` is the newest letter
  * date over ALL of the member's rows, because a later answer must not hide that a letter went out.
- * Ordered by party, then name, in Macedonian (`localeCompare("mk")`, done here and not in SQL,
- * where the database's collation decides). Plain JSON: dates are strings, and an absent value is
- * an absent key.
+ * Ordered by party, then name, in Macedonian (`compareText`, done here and not in SQL, where the
+ * database's collation decides). Plain JSON: dates are strings, and an absent value is an absent
+ * key.
  */
 export function toMpRows(
   members: Pick<Mp, "id" | "name" | "party" | "constituency">[],
@@ -45,5 +46,5 @@ export function toMpRows(
         ...(letterSentAt ? { letterSentAt: letterSentAt.toISOString() } : {}),
       };
     })
-    .sort((a, b) => a.party.localeCompare(b.party, "mk") || a.name.localeCompare(b.name, "mk"));
+    .sort((a, b) => compareText(a.party, b.party) || compareText(a.name, b.name));
 }

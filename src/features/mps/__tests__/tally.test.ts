@@ -1,3 +1,5 @@
+import { spyOnLocaleMethods } from "@/test/localeSpies";
+
 import type { MpRow, Position } from "../types";
 import { parties, partyIn } from "../utils/parties";
 import { lastLetter, onRecord, tally } from "../utils/tally";
@@ -76,6 +78,15 @@ describe("parties", () => {
     );
 
     expect(parties(rows)).toEqual(["Дом", "Ѓубре", "Еден", "Тема", "Ќе", "Уште"]);
+  });
+
+  it("never asks the runtime's collation, which differs between the server and the browser", () => {
+    const spies = spyOnLocaleMethods();
+    parties(["Б", "А", "ѓ"].map((party) => row("for", { party })));
+
+    expect(spies.length).toBeGreaterThan(0);
+    for (const spy of spies) expect(spy).not.toHaveBeenCalled();
+    jest.restoreAllMocks();
   });
 
   it("is empty for nobody", () => {

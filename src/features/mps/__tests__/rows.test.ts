@@ -1,3 +1,5 @@
+import { spyOnLocaleMethods } from "@/test/localeSpies";
+
 import { toMpRows } from "../utils/rows";
 
 const mp = (id: string, party = "Партија А", name = `Име ${id}`) => ({
@@ -56,5 +58,32 @@ describe("toMpRows", () => {
 
   it("writes a missing constituency as an empty string, which the table shows as nothing", () => {
     expect(toMpRows([{ ...mp("a"), constituency: null }], [])[0]?.constituency).toBe("");
+  });
+});
+
+describe("the order of the rows", () => {
+  it("is by party, then name, in the Macedonian alphabet: ѓ after д, ќ after т, case ignored", () => {
+    const rows = toMpRows(
+      [
+        mp("1", "Тема", "Ќамил"),
+        mp("2", "Тема", "Тамара"),
+        mp("3", "Дом", "Ѓоко"),
+        mp("4", "Дом", "дарко"),
+        mp("5", "Ѓубре", "Ана"),
+        mp("6", "Еден", "Ана"),
+      ],
+      [],
+    );
+
+    expect(rows.map((row) => row.id)).toEqual(["4", "3", "5", "6", "2", "1"]);
+  });
+
+  it("never asks the runtime's collation, which differs between the server and the browser", () => {
+    const spies = spyOnLocaleMethods();
+    toMpRows([mp("1", "Б", "б"), mp("2", "А", "а"), mp("3", "А", "Б")], []);
+
+    expect(spies.length).toBeGreaterThan(0);
+    for (const spy of spies) expect(spy).not.toHaveBeenCalled();
+    jest.restoreAllMocks();
   });
 });
