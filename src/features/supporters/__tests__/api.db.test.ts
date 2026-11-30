@@ -273,20 +273,20 @@ describe("POST /api/pledge", () => {
     expect((await pledge({ email: "b@example.com" })).status).toBe(200);
   });
 
-  test("ten pledges an hour from one client; the eleventh is 429, a new hour is allowed", async () => {
+  test("sixty pledges an hour from one client; the sixty-first is 429, a new hour is allowed", async () => {
     const ip = { "cf-connecting-ip": "203.0.113.7" };
-    for (let n = 0; n < 10; n += 1) {
+    for (let n = 0; n < 60; n += 1) {
       expect((await pledge({ email: `p${n}@example.com` }, ip)).status).toBe(200);
     }
-    const eleventh = await pledge({ email: "p10@example.com" }, ip);
-    expect(eleventh.status).toBe(429);
+    const sixtyFirst = await pledge({ email: "p60@example.com" }, ip);
+    expect(sixtyFirst.status).toBe(429);
     expect(setResponseHeaders).toHaveBeenCalledWith({ "Retry-After": "3600" });
     // Another client, and the same client an hour later.
     expect(
       (await pledge({ email: "q@example.com" }, { "cf-connecting-ip": "203.0.113.8" })).status,
     ).toBe(200);
     at = new Date(now.getTime() + 3601e3);
-    expect((await pledge({ email: "p10@example.com" }, ip)).status).toBe(200);
+    expect((await pledge({ email: "p60@example.com" }, ip)).status).toBe(200);
   });
 
   test("the rate limit stores HMACs, never the address or the IP", async () => {

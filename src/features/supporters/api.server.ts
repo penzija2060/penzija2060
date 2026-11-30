@@ -43,7 +43,10 @@ export function liveDeps(): ApiDeps {
   };
 }
 
-const CLIENT_LIMIT = { count: 10, windowSeconds: 60 * 60 };
+// Per client key (an HMAC of the day and the IP), not per person: many people can share one
+// address (an office, a school, a mobile carrier). The address limit below is what stops one
+// inbox being mailed again and again.
+const CLIENT_LIMIT = { count: 60, windowSeconds: 60 * 60 };
 const EMAIL_LIMIT = { count: 3, windowSeconds: 24 * 60 * 60 };
 
 const forbidden = () => json({ ok: false, problem: "origin" }, 403);
