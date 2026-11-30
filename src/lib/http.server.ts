@@ -9,13 +9,18 @@ export const json = (body: unknown, status = 200, headers: Record<string, string
 
 /**
  * The body as a JSON object, or null when it is longer than `maxChars` (4 KiB unless a route that
- * knows better asks for more), not JSON, or not an object.
+ * knows better asks for more), not JSON, or not an object. A request that says in its
+ * `content-length` that the body is longer is refused before the body is read (the header counts
+ * bytes, the cap counts characters: the bodies these routes take are ASCII or short, so the two
+ * agree); one that does not say, or says wrongly, is refused after the read.
  */
 export async function readBody(
   request: Request,
   maxChars = MAX_BODY_CHARS,
 ): Promise<Record<string, unknown> | null> {
   try {
+    const declared = request.headers.get("content-length") ?? "";
+    if (/^\d+$/.test(declared) && Number(declared) > maxChars) return null;
     const text = await request.text();
     if (text.length > maxChars) return null;
     const body: unknown = JSON.parse(text);
