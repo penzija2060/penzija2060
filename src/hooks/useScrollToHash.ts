@@ -18,7 +18,15 @@ const isBrowser = () =>
   typeof document !== "undefined" &&
   typeof document.querySelectorAll === "function";
 
-const idOf = (hash: string) => decodeURIComponent(hash.slice(1));
+// The id a hash names. A hash that is not valid percent-encoding (`#%`) names nothing: it must not
+// throw from a timer or an event handler.
+function idOf(hash: string): string {
+  try {
+    return decodeURIComponent(hash.slice(1));
+  } catch {
+    return "";
+  }
+}
 
 // The element with this id. Server rendering can leave a hidden duplicate of a page, so the one
 // with a box on screen is the one to aim at.

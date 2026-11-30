@@ -123,6 +123,22 @@ describe("useScrollToHash", () => {
     expect(target.scrollIntoView).toHaveBeenCalled();
   });
 
+  it("does not throw on a hash that is not valid percent-encoding, such as #%", async () => {
+    const target = element("greska");
+    elements = [target];
+    setHash("#%");
+    await renderHook(() => useScrollToHash());
+
+    // The timers on mount, the two events a visitor's back button fires, and a click on a link
+    // to such a hash: none may throw, and none scrolls anywhere.
+    await advance(1300);
+    expect(() => fire("hashchange")).not.toThrow();
+    expect(() => fire("popstate")).not.toThrow();
+    expect(() => click("/za-nas#%")).not.toThrow();
+    await advance(1300);
+    expect(target.scrollIntoView).not.toHaveBeenCalled();
+  });
+
   it("does nothing without a hash, or when nothing on the page has that id", async () => {
     const target = element("greska");
     elements = [target];
