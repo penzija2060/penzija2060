@@ -148,7 +148,7 @@ DATABASE_URL="<NEON_PREVIEW>" pnpm neon:check
 Expected (the host and the run id differ):
 
 ```
-neon-check on ep-….eu-central-1.aws.neon.tech
+neon-check on <host of the preview branch>
 It will CREATE in `supporters`: …
 It will DELETE every row whose email ends in @neon-check.invalid.
 two confirmations at once: #N and #M
@@ -191,9 +191,9 @@ curl -s -o /dev/null -w '%{size_download}\n' $P/pratenici   # for the record; th
 Then, in a browser, with the Resend account owner's own address (the test sender delivers only to it):
 
 1. Join on `/`. The form says to check the email and shows the preview notice. The email arrives **after** the answer (`deferTask` on EAS has no local test); the link starts with `PUBLIC_ORIGIN`, not with the unique deployment URL. If the form answered but nothing arrived, read the deployment logs for `confirmation email failed:`.
-2. Open the link: `/potvrdi?t=…` shows a button and has not confirmed anything (a mail scanner opening it must not confirm). Press it: the welcome page shows `#1`; the share card downloads.
-3. Open the same emailed link and confirm again: still `#1`, and a new manage link works.
-4. On the welcome page (`/dobredojde?m=…`) follow the delete link to `/odjavi?m=…` and press its button: the deletion email arrives; join again with the same address and get a new, higher number.
+2. Open the link: `/potvrdi?t=…` shows a button and has not confirmed anything (a mail scanner opening it must not confirm). Press it: the welcome page shows `#<M+1>`, the number after the second one step 7 printed (`#3` on a branch that has only had the Neon check), because the check took two numbers from the sequence and deleting its rows does not give them back; the share card downloads.
+3. Open the same emailed link and confirm again: still `#<M+1>`, and a new manage link works.
+4. On the welcome page (`/dobredojde?m=…`) follow the delete link to `/odjavi?m=…` and press its button: the deletion email arrives; join again with the same address and get a new, higher number. (After the Neon check the form on `/` may still invite "#1": it counts from the rows that remain, while the sequence is ahead. That is expected on `preview`, where gaps do not matter.)
 5. Same-origin and rate limits: the POST in item 1 must not be a 403. Optional, on `preview` only: `for i in 1 2 3 4; do curl -s -o /dev/null -w '%{http_code}\n' -X POST $P/api/pledge -H "Origin: $P" -H 'Content-Type: application/json' -d '{"email":"limit-check@example.com","language":"mk"}'; done` prints 200 200 200 429, and the 429 carries a `Retry-After` header (`curl -si` shows it).
 6. Language: `/en` renders English with the toggle returning to the same page; then from the builder's machine `pnpm en:audit $P` (add `--hydrated`; `--allowed` prints what was accepted). **On the real deployment it reports the real endorsement text and MP data it cannot know: read every hit, do not suppress.**
 7. By eye, because the code was read but never run with real rows: the Welcome page for a real supporter; the signed-in `/pregled` (sign in with an account from step 4; the heading order) and one action on each tab; `/en/pratenici` and `/pratenici` with the filter `?partija=ВЛЕН`.
@@ -227,11 +227,11 @@ Walk every Macedonian page with the builder (`/`, `/presmetaj`, `/recept` and th
 The site goes public only when **all** of these hold. The maintainer decides; nobody else.
 
 - **G1.** The production sender is decided (D3) and `EMAIL_FROM` in `production` is a verified sender at Resend.
-- **G2.** One confirmation email has been delivered to an address **outside the maintainer's own domain**, through the site, and confirmed through the page. Before the production deploy, prove it on the preview deployment: set `EMAIL_FROM` in `preview` to the production sender (and use a Resend key that may send from that domain), redeploy (`pnpm deploy:web`), join with an outside address, open the email, confirm through the button, then delete that test pledge with its manage link. After 10b, repeat once on production with the same kind of test pledge.
+- **G2.** One confirmation email has been delivered to an address **outside the maintainer's own domain**, through the site, and confirmed through the page. Before the production deploy, prove it on the preview deployment: set `EMAIL_FROM` in `preview` to the production sender (and use a Resend key that may send from that domain), redeploy (`pnpm deploy:web`), join with an outside address, open the email, confirm through the button, then delete that test pledge with its manage link. After 10b, repeat once on production with the same kind of test pledge. Every pledge that is confirmed and then deleted retires a number on its database, so a production test pledge that is deleted makes the first real supporter #2: either keep it as the maintainer's own pledge, or accept the gap.
 - **G3.** `join.previewNotice` no longer shows: `curl -s $P/ | grep -c 'Преглед: пораките'` prints `0` (it shows whenever `EMAIL_FROM` contains `resend.dev`). Check it on `preview` after the G2 redeploy and again on production after 10b.
 - **G4.** `CONTACT_EMAIL`, `VIBER_URL` and `REPOSITORY_URL` are set in `production` (C11).
 - **G5.** The content review (section 9) is done: C1 to C11 closed, C12 to C14 decided.
-- **G6.** Nothing in the repository is secret: `git log --all -p | grep -anE '(^|[^A-Za-z0-9_])re_[A-Za-z0-9]{20,}|\.neon\.tech|npg_[A-Za-z0-9]{8,}'` prints nothing (it printed nothing on 2026-11-30), and `git ls-files | grep -E '^\.env'` prints only `.env.example`. The repository is public from its first push, with its whole history (D9).
+- **G6.** Nothing in the repository is secret. The history, apart from this checklist's own diffs (its example output once held a host name): `git log --all -p -- . ':(exclude)docs/launch-checklist.md' | grep -anE '(^|[^A-Za-z0-9_])re_[A-Za-z0-9]{20,}|\.neon\.tech|npg_[A-Za-z0-9]{8,}'` prints nothing; the current files, this checklist included: `git grep -nE '(^|[^A-Za-z0-9_])re_[A-Za-z0-9]{20,}|\.neon\.tech|npg_[A-Za-z0-9]{8,}'` prints nothing; and `git ls-files | grep -E '^\.env'` prints only `.env.example`. A hit is a leaked key or connection string: stop, rotate it, and clean the history before the first push. The repository is public from its first push, with its whole history (D9).
 
 ### 10a. The repository
 

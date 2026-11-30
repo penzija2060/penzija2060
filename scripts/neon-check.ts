@@ -26,13 +26,28 @@ function fail(message: string): never {
 
 const check = (condition: boolean, message: string) => (condition ? undefined : fail(message));
 
-function hostOf(url: string): string {
+function isPostgresUrl(value: string): boolean {
   try {
-    return new URL(url).host;
+    return ["postgres:", "postgresql:"].includes(new URL(value).protocol);
   } catch {
-    return "(the address could not be read)";
+    return false;
   }
 }
+
+// The connection string holds the password, and a driver error can quote the string it was given
+// (`@neondatabase/serverless` does, when it cannot parse it). Nothing this script prints goes
+// through without this: the exact value, and anything shaped like a connection string.
+let connectionString = "";
+const CONNECTION_STRING = /postgres(?:ql)?:\/\/[^\s"']+/gi;
+const HIDDEN = "[connection string hidden]";
+
+function redact(text: string): string {
+  const hidden = connectionString ? text.replaceAll(connectionString, HIDDEN) : text;
+  return hidden.replace(CONNECTION_STRING, HIDDEN);
+}
+
+const errorText = (error: unknown) =>
+  redact(error instanceof Error ? error.message : String(error));
 
 async function main() {
   const url = process.env.DATABASE_URL;
@@ -41,6 +56,16 @@ async function main() {
     process.exitCode = 1;
     return;
   }
+  // Before anything can quote it: a value that is not a postgres:// address (stray quotes or spaces
+  // around it, mostly) is refused without being shown.
+  if (!isPostgresUrl(url)) {
+    console.error(
+      "neon-check: DATABASE_URL is not a postgres:// or postgresql:// address (look for quotes or spaces around it); the value is not shown",
+    );
+    process.exitCode = 1;
+    return;
+  }
+  connectionString = url;
 
   const db = createDb(url);
   const run = crypto.randomUUID().slice(0, 8);
@@ -52,7 +77,7 @@ async function main() {
   const pledge = (email: string) =>
     createPledge(db, { emailHmacKey: key }, { email, language: "mk", source: "/neon-check" }, now);
 
-  console.log(`neon-check on ${hostOf(url)}`);
+  console.log(`neon-check on ${new URL(url).host}`);
   console.log("It will CREATE in `supporters`:");
   console.log(`  - 2 pledges (${a}, ${b}), both confirmed at once`);
   console.log(`  - 1 pledge (${same}), posted 3 times at once`);
@@ -129,9 +154,7 @@ async function main() {
   console.log("ok");
 }
 
-const errorText = (error: unknown) => (error instanceof Error ? error.message : String(error));
-
 main().catch((error: unknown) => {
-  console.error(error);
+  console.error(`neon-check: unexpected failure: ${errorText(error)}`);
   process.exitCode = 1;
 });
