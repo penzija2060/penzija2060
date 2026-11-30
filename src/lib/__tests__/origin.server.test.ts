@@ -1,80 +1,103 @@
-import { origin } from "expo-server";
+import { publicSiteOrigin, siteOrigin } from "../origin.server";
 
-import { publicSiteOrigin } from "../origin.server";
-
+// On EAS Hosting `expo-server`'s `origin()` is the request's `Origin` header, which a client picks.
+// It answers here, and must never reach a public URL.
 jest.mock("expo-server", () => ({
   ...jest.requireActual("expo-server"),
-  origin: jest.fn(),
+  origin: jest.fn(() => "https://runtime.evil.example"),
 }));
 
 const request = { url: "https://request.test/recept/3?x=1" };
 
-beforeEach(() => {
-  jest.mocked(origin).mockReset();
-  jest.mocked(origin).mockReturnValue(null);
-});
-
 describe("publicSiteOrigin", () => {
-  it("prefers the runtime's origin", () => {
-    jest.mocked(origin).mockReturnValue("https://runtime.test");
-    expect(publicSiteOrigin(request, { publicOrigin: "https://env.test" })).toBe(
-      "https://runtime.test",
-    );
-  });
-
-  it("falls back to PUBLIC_ORIGIN where the runtime has no origin", () => {
+  it("prefers PUBLIC_ORIGIN to the request URL", () => {
     expect(publicSiteOrigin(request, { publicOrigin: "https://env.test" })).toBe(
       "https://env.test",
     );
   });
 
-  it("falls back to PUBLIC_ORIGIN where the runtime cannot say (it throws)", () => {
-    jest.mocked(origin).mockImplementation(() => {
-      throw new Error("origin() is not supported");
-    });
-    expect(publicSiteOrigin(request, { publicOrigin: "https://env.test" })).toBe(
-      "https://env.test",
-    );
-  });
-
-  it("falls back to the request URL's origin when nothing is configured", () => {
+  it("uses the request URL's origin when PUBLIC_ORIGIN is not set", () => {
     expect(publicSiteOrigin(request, {})).toBe("https://request.test");
   });
 
-  it("is undefined without a request and without anything configured", () => {
-    expect(publicSiteOrigin(undefined, {})).toBeUndefined();
+  it("uses the request URL's origin when PUBLIC_ORIGIN is not an address, instead of failing", () => {
+    expect(publicSiteOrigin(request, { publicOrigin: "penzija2060.expo.app" })).toBe(
+      "https://request.test",
+    );
+    expect(publicSiteOrigin(request, { publicOrigin: "localhost:8081" })).toBe(
+      "https://request.test",
+    );
   });
 
-  it("still knows the configured origin without a request", () => {
+  it("is undefined without a request and without PUBLIC_ORIGIN", () => {
+    expect(publicSiteOrigin(undefined, {})).toBeUndefined();
+    expect(publicSiteOrigin(undefined, { publicOrigin: "penzija2060.expo.app" })).toBeUndefined();
+  });
+
+  it("still knows PUBLIC_ORIGIN without a request", () => {
     expect(publicSiteOrigin(undefined, { publicOrigin: "https://env.test" })).toBe(
       "https://env.test",
     );
   });
 
-  it("reduces what was typed or sent to a bare origin", () => {
+  it("reduces PUBLIC_ORIGIN to a bare origin", () => {
     expect(publicSiteOrigin(request, { publicOrigin: "https://env.test/" })).toBe(
       "https://env.test",
     );
-    jest.mocked(origin).mockReturnValue("http://localhost:8081/recept/3");
-    expect(publicSiteOrigin(request, {})).toBe("http://localhost:8081");
+    expect(publicSiteOrigin(request, { publicOrigin: "http://localhost:8081/en/x?y=1" })).toBe(
+      "http://localhost:8081",
+    );
   });
 
-  it("skips a value that is not an address instead of failing the page", () => {
-    jest.mocked(origin).mockReturnValue("null");
-    expect(publicSiteOrigin(request, { publicOrigin: "penzija2060.expo.app" })).toBe(
-      "https://request.test",
+  it("does not use the runtime's own origin(), which a client can set", () => {
+    expect(publicSiteOrigin(request, {})).toBe("https://request.test");
+    expect(publicSiteOrigin(request, { publicOrigin: "https://env.test" })).toBe(
+      "https://env.test",
     );
-    expect(publicSiteOrigin(undefined, { publicOrigin: "penzija2060.expo.app" })).toBeUndefined();
+    expect(publicSiteOrigin(undefined, {})).toBeUndefined();
+  });
+
+  it("never reads a header of the request: a client cannot pick the origin of public URLs", () => {
+    const hostile = new Request("https://request.test/recept/3", {
+      headers: { Origin: "https://evil.example" },
+    });
+    expect(publicSiteOrigin(hostile, {})).toBe("https://request.test");
+    expect(publicSiteOrigin(hostile, { publicOrigin: "https://env.test" })).toBe(
+      "https://env.test",
+    );
   });
 
   it("reads PUBLIC_ORIGIN from the environment when no env is passed", () => {
     const saved = process.env.PUBLIC_ORIGIN;
     process.env.PUBLIC_ORIGIN = "https://from-process.test";
     try {
-      expect(publicSiteOrigin(undefined)).toBe("https://from-process.test");
+      expect(publicSiteOrigin(request)).toBe("https://from-process.test");
     } finally {
       if (saved === undefined) delete process.env.PUBLIC_ORIGIN;
       else process.env.PUBLIC_ORIGIN = saved;
     }
+  });
+});
+
+describe("siteOrigin", () => {
+  const post = new Request("https://request.test/api/pledge", { method: "POST" });
+
+  it("is the same origin as publicSiteOrigin, for the links in emails", () => {
+    for (const env of [
+      {},
+      { publicOrigin: "https://env.test" },
+      { publicOrigin: "not an address" },
+    ]) {
+      expect(siteOrigin(post, env)).toBe(publicSiteOrigin(post, env));
+    }
+  });
+
+  it("does not use the runtime's own origin() either", () => {
+    expect(siteOrigin(post, {})).toBe("https://request.test");
+  });
+
+  it("prefers PUBLIC_ORIGIN, then the request's own origin", () => {
+    expect(siteOrigin(post, { publicOrigin: "https://env.test" })).toBe("https://env.test");
+    expect(siteOrigin(post, {})).toBe("https://request.test");
   });
 });
