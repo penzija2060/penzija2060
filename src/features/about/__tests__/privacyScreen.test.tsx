@@ -122,6 +122,25 @@ describe("the privacy page", () => {
     },
   );
 
+  it.each(["mk", "en"] as const)(
+    "describes the path to deletion page by page, with the words on its link and button (%s)",
+    async (language) => {
+      await renderPrivacy(language === "en" ? "/en/privatnost" : "/privatnost");
+      const { privacy, join } = trees[language];
+      const quoted = (label: string) => (language === "en" ? `“${label}”` : `„${label}“`);
+      const { deletionText } = privacy;
+
+      expect(screen.getByText(deletionText)).toBeTruthy();
+      // The link at the foot of the page that shows the number comes first, then the one button
+      // on the page it opens that deletes; each is named as the page words it.
+      const link = deletionText.indexOf(quoted(join.unsubscribe.title));
+      const button = deletionText.indexOf(quoted(join.unsubscribe.button));
+      expect(link).toBeGreaterThan(-1);
+      expect(button).toBeGreaterThan(link);
+      expect(deletionText).toMatch(language === "en" ? /one button/ : /едно копче/);
+    },
+  );
+
   it("promises no analytics, no third-party scripts and self-hosted fonts", async () => {
     await renderPrivacy();
 
@@ -204,12 +223,14 @@ describe("the organisations and experts who sign", () => {
       "name",
       "kind",
       "reason",
-      "how and by whom it was checked",
+      "who decided and when",
       "consent version",
       "dates",
     ]) {
       expect(must(kept)).toContain(field);
     }
+    // The code nulls `verifiedHow` on a rejection, so the page must not say it is kept.
+    expect(kept).not.toMatch(/how|checked/);
     expect(rejected).not.toMatch(/\bonly\b/);
   });
 
@@ -225,12 +246,14 @@ describe("the organisations and experts who sign", () => {
       "името",
       "видот",
       "причината",
-      "од кого е проверен потписот",
+      "кој одлучил и кога",
       "верзијата на согласноста",
       "датумите",
     ]) {
       expect(must(kept)).toContain(field);
     }
+    // The code nulls `verifiedHow` on a rejection, so the page must not say it is kept.
+    expect(kept).not.toMatch(/проверен|како/);
     expect(rejected).not.toMatch(/само/);
   });
 

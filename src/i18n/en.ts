@@ -359,7 +359,7 @@ export const en = {
     endorsementsRetention: {
       pending: "A submission that is not decided within 30 days is deleted.",
       rejected:
-        "If we reject an entry, we remove the contact email, the title, the website and the quote. What stays in the reviewers' log is the name, the kind, the reason, how and by whom it was checked, the consent version and the dates.",
+        "If we reject an entry, we remove the contact email, the title, the website and the quote. What stays in the reviewers' log is the name, the kind, the reason, who decided and when, the consent version and the dates.",
       approved:
         "An approved entry stays published until the signer asks for its removal by email (the address is on the About page).",
     },
@@ -380,7 +380,7 @@ export const en = {
     },
     deletionTitle: "Deletion",
     deletionText:
-      "The link in your confirmation email stays valid; it leads to a page with one button that deletes your email and its hash. You receive one email confirming the deletion.",
+      "The link in your confirmation email stays valid. It opens the confirmation page, and the button there takes you to the page that shows your number. The “Delete my pledge” link at the foot of that page opens a page with one button, “Delete”, that deletes your email and its hash. You receive one email confirming the deletion.",
     noTrackingTitle: "No tracking",
     noTrackingText:
       "No analytics, no third-party scripts, no cookies except the review page's session cookie for the maintainers. The fonts are hosted on our domain, so no request leaves it. The calculator remembers your numbers in your browser's local storage, on your device; that copy is never sent to us.",
