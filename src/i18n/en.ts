@@ -197,6 +197,7 @@ export const en = {
       proposal: "proposal",
     },
     progress: "{{progress}} of {{target}}",
+    milestoneDate: "since {{date}}",
     lawTitle: "How citizens propose a law",
     doNowTitle: "What you can do now",
     doNowMp: "Ask your MP",

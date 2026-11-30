@@ -197,6 +197,7 @@ export const mk: Translation = {
       proposal: "предлог",
     },
     progress: "{{progress}} од {{target}}",
+    milestoneDate: "од {{date}}",
     lawTitle: "Како се предлага закон од граѓани",
     doNowTitle: "Што можеш да направиш сега",
     doNowMp: "Прашај го твојот пратеник",

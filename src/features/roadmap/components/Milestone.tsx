@@ -5,9 +5,11 @@ import { StyleSheet, useUnistyles } from "react-native-unistyles";
 import Chip from "@/components/ui/Chip";
 import Heading from "@/components/ui/Heading";
 import Icon from "@/components/ui/Icon";
+import SiteLink from "@/components/ui/SiteLink";
 import Text from "@/components/ui/Text";
 import { useFormat } from "@/i18n/format";
 import { useLanguage } from "@/i18n/provider";
+import { displayHost } from "@/lib/webAddress";
 import { scaleSizes, tracking } from "@/theme/responsive";
 import type { Tone } from "@/theme/theme";
 
@@ -18,10 +20,13 @@ import { statusTone } from "../utils/tone";
 const TITLE_SIZE = { xs: 17, md: 17, lg: 17 } as const;
 
 // One numbered milestone: the number in a badge (teal and filled with a check once done, a copper
-// ring while it is under way, grey while it waits), what it is, its status as a chip with a word
-// in it, a bar when it has a target, and the date it was last set.
+// ring while it is under way, grey while it waits), what it is, a chip with a word in it for the
+// two statuses that say something the lane does not ("done", "in progress": "next" and "later"
+// are implied by the lane and the place in it), a bar when it has a target, the date it has held
+// its status since, and the source of its numbers when it has one.
 export default function Milestone({ item }: { item: RoadmapItem }) {
   const { theme } = useUnistyles();
+  const { t } = useTranslation();
   const language = useLanguage();
   const { date } = useFormat();
   const tone = statusTone("milestone", item.status);
@@ -40,7 +45,9 @@ export default function Milestone({ item }: { item: RoadmapItem }) {
           <Heading level="h3" style={styles.title}>
             {item.title[language]}
           </Heading>
-          <Chip tone={tone} label={statusLabel("milestone", item.status, language)} />
+          {item.status === "done" || item.status === "current" ? (
+            <Chip tone={tone} label={statusLabel("milestone", item.status, language)} />
+          ) : null}
         </View>
         <Text variant="caption" style={styles.text}>
           {item.text[language]}
@@ -50,8 +57,11 @@ export default function Milestone({ item }: { item: RoadmapItem }) {
         ) : null}
         {item.date ? (
           <Text variant="mono" style={styles.date}>
-            {date(item.date)}
+            {t("path.milestoneDate", { date: date(item.date) })}
           </Text>
+        ) : null}
+        {item.sourceUrl ? (
+          <SiteLink url={item.sourceUrl} label={displayHost(item.sourceUrl)} variant="mono" />
         ) : null}
       </View>
     </View>

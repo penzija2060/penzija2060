@@ -19,19 +19,21 @@ type Props = {
   label?: string;
   // What a screen reader says besides the label; the host when there is none.
   description?: string;
+  // "mono" for a source line set in the figures' face (dates, hosts); the label face otherwise.
+  variant?: "label" | "mono";
 };
 
 // A link to another site, opened in a new tab. An address that is not http(s) is shown as plain
 // text, never as a link (a second line of defence: the allies form refuses them, the review page
 // checks them and the sources page only lists ones the registry holds, but this does not rely on
 // any of them).
-export default function SiteLink({ url, label, description }: Props) {
+export default function SiteLink({ url, label, description, variant = "label" }: Props) {
   const { t } = useTranslation();
   const host = displayHost(url);
 
   if (!isWebAddress(url)) {
     return (
-      <Text variant="label" style={styles.plain}>
+      <Text variant={variant} style={styles.plain}>
         {url}
       </Text>
     );
@@ -45,7 +47,7 @@ export default function SiteLink({ url, label, description }: Props) {
         {...NEW_TAB}
         style={styles.link}
       >
-        <Text variant="label" style={styles.label}>
+        <Text variant={variant} style={styles.label}>
           {label ?? host}
         </Text>
       </Pressable>
