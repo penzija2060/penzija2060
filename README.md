@@ -85,7 +85,7 @@ The build always runs as `NODE_ENV=production`, so there are two EAS environment
 
 ## Deploy
 
-Deploying is outward-facing and is done only with the maintainer's go-ahead, from a checkout without a `.env.local` and with `EXPO_NO_DOTENV=1`, because `eas deploy` also packs local `.env` files into the deployment. The steps, values and checks are in [docs/launch-checklist.md](docs/launch-checklist.md).
+Deploying is outward-facing and is done only with the maintainer's go-ahead, from a checkout without a `.env.local` and with `EXPO_NO_DOTENV=1`, because `eas deploy` also embeds the values of local `.env` files in the deployment manifest. The steps, values and checks are in [docs/launch-checklist.md](docs/launch-checklist.md).
 
 ```bash
 pnpm deploy:web        # export, then deploy with the `preview` EAS environment, as the alias `preview`
