@@ -14,6 +14,7 @@
     "fonts": "tsx scripts/fonts.ts",
     "share:render": "tsx scripts/share/render.ts",
     "cls": "tsx scripts/cls.ts",
+    "en:audit": "tsx scripts/en-audit.ts",
     "cls:serve": "tsx scripts/cls-serve.ts",
     "test": "NODE_OPTIONS=--experimental-vm-modules jest --passWithNoTests",
     "check": "pnpm lint && pnpm fmt:check && pnpm typecheck && pnpm test",
