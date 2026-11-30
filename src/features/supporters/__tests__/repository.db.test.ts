@@ -17,6 +17,7 @@ import {
   PLEDGE_CONSENT_VERSION,
   purgeExpiredPending,
   supporterByManageToken,
+  supporterCounts,
 } from "../repository.server";
 
 const DAY_MS = 86400e3;
@@ -257,4 +258,26 @@ test("every 50th pledge purges the expired pending rows", async () => {
   for (let n = 0; n < 50; n += 1) await pledge(`person-${n}@example.com`);
   expect(await db.select().from(supporters).where(eq(supporters.id, expired.id))).toHaveLength(0);
   expect(await db.select().from(supporters).where(eq(supporters.id, confirmed.id))).toHaveLength(1);
+});
+
+test("supporterCounts: confirmed, pending and deleted in one query, zero when there are none", async () => {
+  expect(await supporterCounts(db)).toEqual({ confirmed: 0, pending: 0, deleted: 0 });
+
+  await seedSupporter(db, { status: "confirmed", number: 1 });
+  await seedSupporter(db, { status: "confirmed", number: 2 });
+  await seedSupporter(db);
+  await seedSupporter(db, { status: "deleted", number: 3, email: null, emailHmac: null });
+  await seedSupporter(db, { status: "deleted", number: 4, email: null, emailHmac: null });
+  await seedSupporter(db, { status: "deleted", number: 5, email: null, emailHmac: null });
+
+  expect(await supporterCounts(db)).toEqual({ confirmed: 2, pending: 1, deleted: 3 });
+});
+
+test("purgeExpiredPending says how many pending pledges it deleted", async () => {
+  await seedSupporter(db, { confirmExpiresAt: new Date(now.getTime() - DAY_MS) });
+  await seedSupporter(db, { confirmExpiresAt: new Date(now.getTime() - 2 * DAY_MS) });
+  await seedSupporter(db, { confirmExpiresAt: new Date(now.getTime() + DAY_MS) });
+
+  expect(await purgeExpiredPending(db, now)).toBe(2);
+  expect(await supporterRowCount(db)).toBe(1);
 });

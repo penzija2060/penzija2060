@@ -2,6 +2,7 @@ import { count, eq } from "drizzle-orm";
 
 import type { AnyDb } from "@/db/atomic.server";
 import { roadmapItems } from "@/db/schema";
+import { RuleError } from "@/lib/rules";
 import { must } from "@/test/must";
 import { testDb } from "@/test/pglite";
 
@@ -100,12 +101,10 @@ describe("setStatus", () => {
     await upsertSeed(db, ROADMAP_SEED);
     await db.update(roadmapItems).set({ updatedAt: new Date("2026-01-01T00:00:00Z") });
 
-    expect(await setStatus(db, "milestone-4", { progress: 3 })).toBe(true);
+    await setStatus(db, "milestone-4", { progress: 3 });
     expect(await row("milestone-4")).toMatchObject({ status: "next", progress: 3, date: null });
 
-    expect(await setStatus(db, "milestone-4", { status: "current", date: "2026-12-01" })).toBe(
-      true,
-    );
+    await setStatus(db, "milestone-4", { status: "current", date: "2026-12-01" });
     const updated = await row("milestone-4");
     expect(updated).toMatchObject({ status: "current", progress: 3, date: "2026-12-01" });
     expect(updated.updatedAt.getTime()).toBeGreaterThan(Date.parse("2026-01-01T00:00:00Z"));
@@ -113,12 +112,78 @@ describe("setStatus", () => {
     expect((await row("milestone-5")).updatedAt.toISOString()).toBe("2026-01-01T00:00:00.000Z");
   });
 
-  it("reports an unknown key instead of silently doing nothing, and ignores an empty patch", async () => {
+  it("clears the progress and the date with null, and leaves the status", async () => {
+    await upsertSeed(db, ROADMAP_SEED);
+    await setStatus(db, "milestone-4", { status: "current", progress: 3, date: "2026-12-01" });
+
+    await setStatus(db, "milestone-4", { progress: null, date: null });
+
+    expect(await row("milestone-4")).toMatchObject({
+      status: "current",
+      progress: null,
+      date: null,
+    });
+  });
+
+  // A reviewer can pick a status that belongs to the other kind, or mistype a number or a date:
+  // the table is only written with what its kind allows.
+  const codeOf = async (promise: Promise<unknown>) => {
+    const error = await promise.then(
+      () => null,
+      (caught: unknown) => caught,
+    );
+    expect(error).toBeInstanceOf(RuleError);
+    return (error as RuleError).code;
+  };
+
+  it("refuses an unknown key and an empty patch, with a code, and writes nothing", async () => {
+    await upsertSeed(db, ROADMAP_SEED);
+    const before = await row("milestone-2");
+
+    expect(await codeOf(setStatus(db, "milestone-99", { status: "done" }))).toBe("item_unknown");
+    expect(await codeOf(setStatus(db, "milestone-2", {}))).toBe("empty_patch");
+
+    expect(await rowCount()).toBe(21);
+    expect((await row("milestone-2")).updatedAt).toEqual(before.updatedAt);
+  });
+
+  it("accepts only the statuses of the item's own kind", async () => {
     await upsertSeed(db, ROADMAP_SEED);
 
-    expect(await setStatus(db, "milestone-99", { status: "done" })).toBe(false);
-    expect(await setStatus(db, "milestone-2", {})).toBe(false);
-    expect(await rowCount()).toBe(21);
+    // A milestone is done | current | next | later; a demand none | draft | partial | here | proposal.
+    expect(await codeOf(setStatus(db, "milestone-3", { status: "partial" }))).toBe(
+      "status_invalid",
+    );
+    expect(await codeOf(setStatus(db, "demand-1", { status: "done" }))).toBe("status_invalid");
+    expect(await codeOf(setStatus(db, "milestone-3", { status: "" }))).toBe("status_invalid");
+    expect((await row("milestone-3")).status).toBe("next");
+    expect((await row("demand-1")).status).not.toBe("done");
+
+    await setStatus(db, "demand-1", { status: "partial" });
+    await setStatus(db, "milestone-3", { status: "later" });
+    expect((await row("demand-1")).status).toBe("partial");
+    expect((await row("milestone-3")).status).toBe("later");
+  });
+
+  it("takes a count of any size a column holds, not a percentage, and refuses a negative or fractional one", async () => {
+    await upsertSeed(db, ROADMAP_SEED);
+
+    await setStatus(db, "milestone-2", { progress: 1000 });
+    expect((await row("milestone-2")).progress).toBe(1000);
+
+    for (const progress of [-1, 1.5, Number.NaN, 2_147_483_648]) {
+      expect(await codeOf(setStatus(db, "milestone-2", { progress }))).toBe("progress_invalid");
+    }
+    expect((await row("milestone-2")).progress).toBe(1000);
+  });
+
+  it("refuses a date that is not a day", async () => {
+    await upsertSeed(db, ROADMAP_SEED);
+
+    for (const date of ["03.12.2026", "2026-02-30", "", "2026-12-3"]) {
+      expect(await codeOf(setStatus(db, "milestone-2", { date }))).toBe("date_invalid");
+    }
+    expect((await row("milestone-2")).date).toBeNull();
   });
 });
 

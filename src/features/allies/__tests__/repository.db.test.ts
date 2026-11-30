@@ -2,6 +2,7 @@ import { eq } from "drizzle-orm";
 
 import type { AnyDb } from "@/db/atomic.server";
 import { endorsements } from "@/db/schema";
+import { RuleError } from "@/lib/rules";
 import { seedEndorsement } from "@/test/fixtures";
 import { must } from "@/test/must";
 import { testDb } from "@/test/pglite";
@@ -13,6 +14,7 @@ import {
   createEndorsement,
   decideEndorsement,
   pendingEndorsements,
+  purgeStalePending,
 } from "../repository.server";
 import { REJECT_REASONS, type EndorsementInput } from "../types";
 
@@ -273,6 +275,68 @@ describe("decideEndorsement", () => {
     expect(await approvedEndorsements(db, "organisation")).toEqual([]);
   });
 
+  it("on rejection removes the address, title, website, quote and logo, and keeps the record", async () => {
+    const created = await createEndorsement(
+      db,
+      input({
+        name: "Здружение Пример",
+        title: "Здружение",
+        website: "https://primer.example/",
+        quote: "Една реченица.",
+        contactEmail: "contact@example.test",
+      }),
+    );
+    await db
+      .update(endorsements)
+      .set({ logoKey: "logos/primer.png" })
+      .where(eq(endorsements.id, created.id));
+    const before = await rowById(created.id);
+
+    await decideEndorsement(db, {
+      id: created.id,
+      decision: "rejected",
+      reviewer: "reviewer-2",
+      reason: "unverified",
+    });
+
+    const row = await rowById(created.id);
+    expect(row).toMatchObject({
+      contactEmail: null,
+      title: null,
+      website: null,
+      quote: null,
+      logoKey: null,
+      // What stays: who and what, why, by whom, and when.
+      name: "Здружение Пример",
+      slug: before.slug,
+      kind: "organisation",
+      status: "rejected",
+      reason: "unverified",
+      verifiedBy: "reviewer-2",
+      verifiedHow: null,
+      publishConsentVersion: AGREEMENT_CONSENT_VERSION,
+    });
+    expect(row.signedAt).toEqual(before.signedAt);
+    expect(row.createdAt).toEqual(before.createdAt);
+    expect(row.decidedAt).not.toBeNull();
+  });
+
+  it("on approval keeps every field it was signed with", async () => {
+    const created = await createEndorsement(
+      db,
+      input({ title: "Здружение", website: "https://primer.example/", quote: "Цитат" }),
+    );
+
+    await approve(created.id);
+
+    expect(await rowById(created.id)).toMatchObject({
+      contactEmail: "contact@example.test",
+      title: "Здружение",
+      website: "https://primer.example/",
+      quote: "Цитат",
+    });
+  });
+
   it("refuses to approve without a way it was verified (empty counts as none)", async () => {
     const created = await createEndorsement(db, input());
     for (const verifiedHow of [undefined, "", "   "]) {
@@ -387,5 +451,81 @@ describe("decideEndorsement", () => {
       approve(created.id, { verifiedHow: "second" }),
     ]);
     expect(results.filter((result) => result.status === "fulfilled")).toHaveLength(1);
+  });
+});
+
+describe("decideEndorsement: every rule a reviewer can break has a stable code", () => {
+  const codeOf = async (promise: Promise<unknown>) => {
+    const error = await promise.then(
+      () => null,
+      (caught: unknown) => caught,
+    );
+    expect(error).toBeInstanceOf(RuleError);
+    return (error as RuleError).code;
+  };
+
+  it("names verified_how_required, reason_required, decision_invalid, not_found, already_decided", async () => {
+    const created = await createEndorsement(db, input());
+
+    expect(await codeOf(approve(created.id, { verifiedHow: " " }))).toBe("verified_how_required");
+    expect(
+      await codeOf(
+        decideEndorsement(db, { id: created.id, decision: "rejected", reviewer: "r", reason: "x" }),
+      ),
+    ).toBe("reason_required");
+    expect(
+      await codeOf(
+        decideEndorsement(db, {
+          id: created.id,
+          decision: "maybe" as "approved",
+          reviewer: "r",
+        }),
+      ),
+    ).toBe("decision_invalid");
+    expect(await codeOf(approve(9999))).toBe("not_found");
+    await approve(created.id);
+    expect(await codeOf(approve(created.id))).toBe("already_decided");
+  });
+
+  it("names party_rejected_only and party_reason for a party", async () => {
+    const created = await createEndorsement(db, input({ name: "Партија за пензионери" }));
+
+    expect(await codeOf(approve(created.id))).toBe("party_rejected_only");
+    expect(
+      await codeOf(
+        decideEndorsement(db, {
+          id: created.id,
+          decision: "rejected",
+          reviewer: "r",
+          reason: "duplicate",
+        }),
+      ),
+    ).toBe("party_reason");
+  });
+
+  it("keeps the empty reviewer a plain Error: that is a bug of the caller, not of a reviewer", async () => {
+    const created = await createEndorsement(db, input());
+    const error = await approve(created.id, { reviewer: " " }).catch((caught: unknown) => caught);
+    expect(error).toBeInstanceOf(Error);
+    expect(error).not.toBeInstanceOf(RuleError);
+  });
+});
+
+describe("purgeStalePending", () => {
+  const now = new Date("2026-12-31T12:00:00.000Z");
+  const daysAgo = (days: number) => new Date(now.getTime() - days * 24 * 60 * 60 * 1000);
+
+  it("deletes pending rows created before the last 30 days, and says how many", async () => {
+    await seedEndorsement(db, { slug: "a", createdAt: daysAgo(31) });
+    await seedEndorsement(db, { slug: "b", createdAt: daysAgo(90) });
+    await seedEndorsement(db, { slug: "c", createdAt: daysAgo(29) });
+    await seedEndorsement(db, { slug: "d", createdAt: daysAgo(90), status: "rejected" });
+
+    expect(await purgeStalePending(db, now)).toBe(2);
+
+    expect((await db.select().from(endorsements)).map((row) => row.slug).sort()).toEqual([
+      "c",
+      "d",
+    ]);
   });
 });

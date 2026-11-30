@@ -43,22 +43,30 @@ export async function checkRateLimit(
   if (!row) throw new Error("checkRateLimit: the upsert returned no row");
 
   calls += 1;
-  if (calls % CLEAN_EVERY === 0) await deleteExpiredLimits(db, now);
+  if (calls % CLEAN_EVERY === 0) {
+    // Best effort: a failed cleanup must not fail the request that happened to trigger it.
+    try {
+      await deleteExpiredLimits(db, now);
+    } catch (error) {
+      console.error("rate limit cleanup failed:", error instanceof Error ? error.name : "unknown");
+    }
+  }
 
   if (row.count <= limit) return { allowed: true, retryAfterSeconds: 0 };
   const wait = Math.ceil((row.resetAt.getTime() - now.getTime()) / 1000);
   return { allowed: false, retryAfterSeconds: Math.max(1, wait) };
 }
 
-// Rows whose window has ended, so a row lives at most its own window (the privacy page says up to
-// a day, and the longest window is a day). Best effort: a failed cleanup must not fail the request
-// that happened to trigger it.
-async function deleteExpiredLimits(db: AnyDb, now: Date): Promise<void> {
-  try {
-    await db.delete(rateLimits).where(lt(rateLimits.resetAt, now));
-  } catch (error) {
-    console.error("rate limit cleanup failed:", error instanceof Error ? error.name : "unknown");
-  }
+/**
+ * Deletes the rows whose window has ended, so a row lives at most its own window (the privacy page
+ * says up to a day, and the longest window is a day). Returns how many it deleted.
+ */
+export async function deleteExpiredLimits(db: AnyDb, now: Date): Promise<number> {
+  const deleted = await db
+    .delete(rateLimits)
+    .where(lt(rateLimits.resetAt, now))
+    .returning({ key: rateLimits.key });
+  return deleted.length;
 }
 
 /**

@@ -3,14 +3,21 @@
 
 const MAX_BODY_CHARS = 4_096;
 
-export const json = (body: unknown, status = 200) =>
-  Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
+/** A JSON answer that is never cached; `headers` adds to that (the review route's `Set-Cookie`). */
+export const json = (body: unknown, status = 200, headers: Record<string, string> = {}) =>
+  Response.json(body, { status, headers: { "Cache-Control": "no-store", ...headers } });
 
-/** The body as a JSON object, or null when it is too long, not JSON, or not an object. */
-export async function readBody(request: Request): Promise<Record<string, unknown> | null> {
+/**
+ * The body as a JSON object, or null when it is longer than `maxChars` (4 KiB unless a route that
+ * knows better asks for more), not JSON, or not an object.
+ */
+export async function readBody(
+  request: Request,
+  maxChars = MAX_BODY_CHARS,
+): Promise<Record<string, unknown> | null> {
   try {
     const text = await request.text();
-    if (text.length > MAX_BODY_CHARS) return null;
+    if (text.length > maxChars) return null;
     const body: unknown = JSON.parse(text);
     return body !== null && typeof body === "object" && !Array.isArray(body)
       ? (body as Record<string, unknown>)

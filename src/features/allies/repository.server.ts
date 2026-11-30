@@ -1,8 +1,9 @@
-import { and, asc, count, eq, like, or, sql } from "drizzle-orm";
+import { and, asc, count, eq, like, lt, or, sql } from "drizzle-orm";
 
 import type { AnyDb } from "@/db/atomic.server";
 import { endorsements, type Endorsement } from "@/db/schema";
 import { normaliseEmail } from "@/lib/emailAddress";
+import { RuleError } from "@/lib/rules";
 
 import { AGREEMENT_CONSENT_VERSION } from "./data/agreement";
 import {
@@ -118,6 +119,15 @@ export function pendingEndorsements(db: AnyDb): Promise<Endorsement[]> {
     .orderBy(asc(endorsements.createdAt), asc(endorsements.id));
 }
 
+// What a rejection removes from the row (the privacy page promises it).
+const REJECTED_CLEARED = {
+  contactEmail: null,
+  title: null,
+  website: null,
+  quote: null,
+  logoKey: null,
+} as const;
+
 // A name that is, or says it is, a political party is never on the page, whether it signs as an
 // organisation or as a person (the agreement excludes parties): a reviewer can only reject it, with
 // the reason "party".
@@ -126,8 +136,15 @@ const PARTY_NAME = /партија|party|сојуз на партии/i;
 /**
  * Approves or rejects a pending endorsement, and records who decided and when. Approving needs the
  * way it was verified; rejecting needs a reason from `REJECT_REASONS`; a name that looks like a
- * political party (either kind) can only be rejected with the reason "party". Throws for an unknown id and for a row that
- * is already decided (a decision is final, also when two reviewers press at once).
+ * political party (either kind) can only be rejected with the reason "party". Rejecting also
+ * removes the contact address, the title, the website, the quote and the logo (the privacy page
+ * says so): the name, kind, reason, reviewer, consent version and dates stay, as the record of what
+ * was decided. Throws for an unknown id and for a row that is already decided (a decision is
+ * final, also when two reviewers press at once).
+ *
+ * A rule a reviewer broke is a `RuleError` with a stable code (`verified_how_required`,
+ * `reason_required`, `decision_invalid`, `not_found`, `already_decided`, `party_rejected_only`,
+ * `party_reason`); an empty reviewer name is a plain `Error`, a bug of the caller.
  */
 export async function decideEndorsement(db: AnyDb, input: DecideInput): Promise<void> {
   const { id, decision, reason } = input;
@@ -137,31 +154,46 @@ export async function decideEndorsement(db: AnyDb, input: DecideInput): Promise<
   if (reviewer === "") throw new Error("decideEndorsement: the reviewer is required");
   if (decision === "approved") {
     if (verifiedHow === "") {
-      throw new Error("decideEndorsement: approving needs the way it was verified");
+      throw new RuleError(
+        "verified_how_required",
+        "decideEndorsement: approving needs the way it was verified",
+      );
     }
   } else if (decision === "rejected") {
     if (!isRejectReason(reason)) {
-      throw new Error("decideEndorsement: rejecting needs a reason from the list");
+      throw new RuleError(
+        "reason_required",
+        "decideEndorsement: rejecting needs a reason from the list",
+      );
     }
   } else {
-    throw new Error("decideEndorsement: the decision is approved or rejected");
+    throw new RuleError(
+      "decision_invalid",
+      "decideEndorsement: the decision is approved or rejected",
+    );
   }
 
   const [row] = await db
     .select({ name: endorsements.name, status: endorsements.status })
     .from(endorsements)
     .where(eq(endorsements.id, id));
-  if (!row) throw new Error("decideEndorsement: endorsement not found");
-  if (row.status !== "pending") throw new Error("decideEndorsement: already decided");
+  if (!row) throw new RuleError("not_found", "decideEndorsement: endorsement not found");
+  if (row.status !== "pending") {
+    throw new RuleError("already_decided", "decideEndorsement: already decided");
+  }
 
   if (PARTY_NAME.test(row.name)) {
     if (decision === "approved") {
-      throw new Error(
+      throw new RuleError(
+        "party_rejected_only",
         "decideEndorsement: a political party is never approved (reject it as party)",
       );
     }
     if (reason !== "party") {
-      throw new Error("decideEndorsement: a political party is rejected with the reason party");
+      throw new RuleError(
+        "party_reason",
+        "decideEndorsement: a political party is rejected with the reason party",
+      );
     }
   }
 
@@ -174,8 +206,24 @@ export async function decideEndorsement(db: AnyDb, input: DecideInput): Promise<
       verifiedHow: decision === "approved" ? verifiedHow : null,
       verifiedBy: reviewer,
       decidedAt: sql`now()`,
+      ...(decision === "rejected" ? REJECTED_CLEARED : {}),
     })
     .where(and(eq(endorsements.id, id), eq(endorsements.status, "pending")))
     .returning({ id: endorsements.id });
-  if (!decided) throw new Error("decideEndorsement: already decided");
+  if (!decided) throw new RuleError("already_decided", "decideEndorsement: already decided");
+}
+
+const PENDING_KEPT_DAYS = 30;
+
+/**
+ * Deletes pending endorsements nobody decided in 30 days: the retention the privacy page states.
+ * A decided row is never deleted here. Returns how many rows it deleted.
+ */
+export async function purgeStalePending(db: AnyDb, now: Date): Promise<number> {
+  const cutoff = new Date(now.getTime() - PENDING_KEPT_DAYS * 24 * 60 * 60 * 1000);
+  const deleted = await db
+    .delete(endorsements)
+    .where(and(eq(endorsements.status, "pending"), lt(endorsements.createdAt, cutoff)))
+    .returning({ id: endorsements.id });
+  return deleted.length;
 }

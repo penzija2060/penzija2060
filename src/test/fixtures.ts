@@ -6,9 +6,12 @@ import {
   endorsements,
   type Mp,
   mps,
+  type ReviewAccount,
+  reviewAccounts,
   type Supporter,
   supporters,
 } from "@/db/schema";
+import { hashPassword } from "@/features/review/utils/password";
 
 import { must } from "./must";
 
@@ -77,6 +80,38 @@ export async function seedMp(
     })
     .returning();
   return must(row, "seeded mp");
+}
+
+// Hashing costs 100,000 PBKDF2 rounds; a test file seeds many accounts with a few passwords.
+const hashes = new Map<string, Promise<string>>();
+const hashOnce = (password: string) => {
+  const known = hashes.get(password);
+  if (known) return known;
+  const hash = hashPassword(password);
+  hashes.set(password, hash);
+  return hash;
+};
+
+/**
+ * Inserts an enabled review account with a made-up name and returns the row and its password in
+ * the clear (the table holds only the hash).
+ */
+export async function seedReviewAccount(
+  db: AnyDb,
+  overrides: Partial<typeof reviewAccounts.$inferInsert> & { password?: string } = {},
+): Promise<ReviewAccount & { password: string }> {
+  const n = next();
+  const { password = `correct-horse-${n}`, ...columns } = overrides;
+  const [row] = await db
+    .insert(reviewAccounts)
+    .values({
+      email: `reviewer-${n}@example.test`,
+      name: `Уредник ${n}`,
+      passwordHash: await hashOnce(password),
+      ...columns,
+    })
+    .returning();
+  return { ...must(row, "seeded review account"), password };
 }
 
 /** The number of rows in `supporters`, whatever their status. */

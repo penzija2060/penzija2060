@@ -274,9 +274,30 @@ export async function lastAssignedNumber(db: AnyDb): Promise<number> {
   return row?.last ?? 0;
 }
 
-/** Deletes pending pledges whose confirmation window ended: the 7 days the privacy page states. */
-export async function purgeExpiredPending(db: AnyDb, now: Date): Promise<void> {
-  await db
+/**
+ * Every pledge by status, for the review page: confirmed (the public count), pending (not yet
+ * confirmed, never public) and deleted (retired numbers). One grouped query.
+ */
+export async function supporterCounts(
+  db: AnyDb,
+): Promise<{ confirmed: number; pending: number; deleted: number }> {
+  const rows = await db
+    .select({ status: supporters.status, total: count() })
+    .from(supporters)
+    .groupBy(supporters.status);
+  const of = (status: (typeof rows)[number]["status"]) =>
+    rows.find((row) => row.status === status)?.total ?? 0;
+  return { confirmed: of("confirmed"), pending: of("pending"), deleted: of("deleted") };
+}
+
+/**
+ * Deletes pending pledges whose confirmation window ended: the 7 days the privacy page states.
+ * Returns how many it deleted.
+ */
+export async function purgeExpiredPending(db: AnyDb, now: Date): Promise<number> {
+  const deleted = await db
     .delete(supporters)
-    .where(and(eq(supporters.status, "pending"), lt(supporters.confirmExpiresAt, now)));
+    .where(and(eq(supporters.status, "pending"), lt(supporters.confirmExpiresAt, now)))
+    .returning({ id: supporters.id });
+  return deleted.length;
 }

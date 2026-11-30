@@ -1,0 +1,71 @@
+import { createServerLoader } from "expo-server";
+
+import { approvedCount, pendingEndorsements } from "@/features/allies/repository.server";
+import { mpsWithLatestPosition, mpTally } from "@/features/mps/repository.server";
+import { LIVE_PROGRESS } from "@/features/roadmap/data/live";
+import { demands, milestones } from "@/features/roadmap/repository.server";
+import { supporterCounts } from "@/features/supporters/repository.server";
+import { requireDb, serverEnv } from "@/lib/env.server";
+import { tryRetention } from "@/lib/retention.server";
+
+import { reviewerFromRequest } from "./session.server";
+import type { ReviewData, ReviewRoadmapItem } from "./types";
+
+// The review page's loader, declared in the route file (Expo only registers a loader written
+// there). It reads the session cookie: without a live one the page is the sign-in form and the
+// data is not read at all. Every visit also runs the retention, so a page a reviewer opens weekly
+// keeps the privacy page's promises. Sample mode (development without a database) has no
+// accounts to sign in with, and none are invented.
+export const reviewLoader = createServerLoader(async (request): Promise<ReviewData> => {
+  if (serverEnv().sampleMode) return { state: "unavailable" };
+
+  const db = requireDb();
+  const now = new Date();
+  await tryRetention(db, now);
+
+  const reviewer = await reviewerFromRequest(db, request, now);
+  if (!reviewer) return { state: "login" };
+
+  const [pending, milestoneItems, demandItems, mps, tally, pledges, organisations, experts] =
+    await Promise.all([
+      pendingEndorsements(db),
+      milestones(db),
+      demands(db),
+      mpsWithLatestPosition(db),
+      mpTally(db),
+      supporterCounts(db),
+      approvedCount(db, "organisation"),
+      approvedCount(db, "person"),
+    ]);
+
+  const roadmap = [...milestoneItems, ...demandItems].map((item): ReviewRoadmapItem => ({
+    key: item.key,
+    kind: item.kind,
+    lane: item.lane,
+    order: item.order,
+    title: item.title.mk,
+    status: item.status,
+    progress: item.progress ?? null,
+    date: item.date ?? null,
+    target: item.target ?? null,
+    live: LIVE_PROGRESS[item.key] !== undefined,
+  }));
+
+  return {
+    state: "review",
+    reviewer: { name: reviewer.name },
+    pending: pending.map((row) => ({
+      id: row.id,
+      kind: row.kind,
+      name: row.name,
+      title: row.title,
+      website: row.website,
+      quote: row.quote,
+      contactEmail: row.contactEmail,
+      signedAt: row.signedAt.toISOString(),
+    })),
+    roadmap,
+    mps,
+    counts: { ...pledges, organisations, experts, mpsFor: tally.for, mpsTotal: tally.total },
+  };
+});

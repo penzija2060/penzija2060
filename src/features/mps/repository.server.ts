@@ -3,6 +3,8 @@ import type { PgColumn } from "drizzle-orm/pg-core";
 
 import { runAtomic, type AnyDb } from "@/db/atomic.server";
 import { mpPositions, mps } from "@/db/schema";
+import { isDay } from "@/lib/day";
+import { RuleError } from "@/lib/rules";
 import { isWebAddress } from "@/lib/webAddress";
 
 import { ASSEMBLY_SEATS } from "./data/assembly";
@@ -134,12 +136,6 @@ export async function mpsWithLatestPosition(db: AnyDb): Promise<MpRow[]> {
   return toMpRows(members, positions);
 }
 
-const isDay = (value: string | null): value is string => {
-  if (value === null || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
-  const parsed = new Date(`${value}T00:00:00.000Z`);
-  return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
-};
-
 async function activeMemberCount(db: AnyDb, ids: string[]): Promise<number> {
   const [row] = await db
     .select({ total: count() })
@@ -152,20 +148,27 @@ async function activeMemberCount(db: AnyDb, ids: string[]): Promise<number> {
  * Appends a position for a member: a new row, never an update, so the history stays and the newest
  * row is the one the page shows. Every position except "no reply" needs a date ("yyyy-mm-dd") and a
  * source address (http or https), because the page links the source and a number or a statement
- * without one is not published. Throws for an unknown or inactive member.
+ * without one is not published. A rule a reviewer broke is a `RuleError` with a stable code:
+ * `source_required`, `date_required`, `date_invalid` (a "no reply" with a date that is not a day),
+ * `member_unknown` (an unknown or inactive member).
  */
 export async function setPosition(db: AnyDb, input: PositionInput): Promise<void> {
   const { mpId, position, date, sourceUrl, note, recordedBy } = input;
   if (position !== "no_reply") {
     if (!sourceUrl || !isWebAddress(sourceUrl) || !URL.canParse(sourceUrl)) {
-      throw new Error("setPosition: a source address (http or https) is required");
+      throw new RuleError(
+        "source_required",
+        "setPosition: a source address (http or https) is required",
+      );
     }
-    if (!isDay(date)) throw new Error("setPosition: a date (yyyy-mm-dd) is required");
+    if (!isDay(date)) {
+      throw new RuleError("date_required", "setPosition: a date (yyyy-mm-dd) is required");
+    }
   } else if (date !== null && !isDay(date)) {
-    throw new Error("setPosition: the date must be yyyy-mm-dd");
+    throw new RuleError("date_invalid", "setPosition: the date must be yyyy-mm-dd");
   }
   if ((await activeMemberCount(db, [mpId])) !== 1) {
-    throw new Error("setPosition: unknown or inactive member");
+    throw new RuleError("member_unknown", "setPosition: unknown or inactive member");
   }
 
   await db.insert(mpPositions).values({
@@ -183,7 +186,8 @@ export async function setPosition(db: AnyDb, input: PositionInput): Promise<void
  * or a Date): one "no reply" row each, with `letterSentAt`. A member who is already on record gets
  * no row, because a "no reply" row would be the newest and turn their answer back into silence;
  * the page shows the letter date only for those who have not answered. Returns how many rows it
- * appended. Throws, and appends nothing, for an unknown or inactive member.
+ * appended. Throws, and appends nothing, for an unknown or inactive member (`member_unknown`) and
+ * for a date that is not a day (`date_invalid`), both `RuleError`s.
  */
 export async function recordLetter(
   db: AnyDb,
@@ -193,12 +197,12 @@ export async function recordLetter(
 ): Promise<number> {
   const sentAt = typeof date === "string" ? new Date(`${date}T00:00:00.000Z`) : date;
   if ((typeof date === "string" && !isDay(date)) || Number.isNaN(sentAt.getTime())) {
-    throw new Error("recordLetter: the date is not a day");
+    throw new RuleError("date_invalid", "recordLetter: the date is not a day");
   }
   const ids = [...new Set(mpIds)];
   if (ids.length === 0) return 0;
   if ((await activeMemberCount(db, ids)) !== ids.length) {
-    throw new Error("recordLetter: unknown or inactive member");
+    throw new RuleError("member_unknown", "recordLetter: unknown or inactive member");
   }
 
   // One statement, so an answer recorded a moment ago cannot be overwritten by a read that is out

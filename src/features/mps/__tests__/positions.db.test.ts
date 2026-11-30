@@ -2,6 +2,7 @@ import { asc, eq } from "drizzle-orm";
 
 import type { AnyDb } from "@/db/atomic.server";
 import { mpPositions, mps } from "@/db/schema";
+import { RuleError } from "@/lib/rules";
 import { seedMp } from "@/test/fixtures";
 import { must } from "@/test/must";
 import { testDb } from "@/test/pglite";
@@ -357,5 +358,49 @@ describe("recordLetter", () => {
     await recordLetter(db, [mp.id], "2026-12-03", "Рецензент");
 
     expect(await db.select().from(mps)).toHaveLength(1);
+  });
+});
+
+// What the review page shows a reviewer who breaks a rule is chosen by the error's code.
+describe("the rules a reviewer can break have stable codes", () => {
+  const codeOf = async (promise: Promise<unknown>) => {
+    const error = await promise.then(
+      () => null,
+      (caught: unknown) => caught,
+    );
+    expect(error).toBeInstanceOf(RuleError);
+    return (error as RuleError).code;
+  };
+
+  it("setPosition: source_required, date_required, date_invalid, member_unknown", async () => {
+    const mp = await seedMp(db);
+    const given = { mpId: mp.id, ...base };
+
+    expect(await codeOf(setPosition(db, { ...given, position: "for", date: "2026-12-10" }))).toBe(
+      "source_required",
+    );
+    expect(
+      await codeOf(
+        setPosition(db, { ...given, position: "for", date: "10.12.2026", sourceUrl: SOURCE }),
+      ),
+    ).toBe("date_required");
+    expect(
+      await codeOf(setPosition(db, { ...given, position: "for", date: null, sourceUrl: SOURCE })),
+    ).toBe("date_required");
+    expect(
+      await codeOf(setPosition(db, { ...given, position: "no_reply", date: "10.12.2026" })),
+    ).toBe("date_invalid");
+    expect(
+      await codeOf(setPosition(db, { ...given, mpId: "nobody", position: "no_reply", date: null })),
+    ).toBe("member_unknown");
+  });
+
+  it("recordLetter: date_invalid and member_unknown", async () => {
+    const mp = await seedMp(db);
+
+    expect(await codeOf(recordLetter(db, [mp.id], "03.12.2026", "Рецензент"))).toBe("date_invalid");
+    expect(await codeOf(recordLetter(db, [mp.id, "nobody"], "2026-12-03", "Рецензент"))).toBe(
+      "member_unknown",
+    );
   });
 });

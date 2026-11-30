@@ -14,7 +14,8 @@
 // machine's own setting), --jobs=<n> (pages measured at once, default 4).
 import puppeteer, { type Browser, type CDPSession, type Page } from "puppeteer-core";
 
-// The pages that render without a token. `/potvrdi` is POST-only and `/dobredojde` needs a token.
+// The pages that render without a token or a session. `/potvrdi` is POST-only and `/dobredojde`
+// needs a token.
 const ROUTES: Target[] = [
   { route: "/" },
   { route: "/presmetaj" },
@@ -33,6 +34,10 @@ const ROUTES: Target[] = [
   { route: "/za-nas#greska" },
   { route: "/izvori#mapas-ar-2024" },
   { route: "/odjavi" },
+  // The review page as a visitor sees it: the sign-in. The review state needs an account and a
+  // session, which the stand-in database does not have (accounts are made from the CLI, never
+  // seeded), so it is checked by eye (see the task report).
+  { route: "/pregled" },
   { route: "/en" },
   { route: "/en/presmetaj" },
   { route: "/en/recept/3" },

@@ -4,9 +4,11 @@ import type { PgColumn } from "drizzle-orm/pg-core";
 import type { AnyDb } from "@/db/atomic.server";
 import { roadmapItems } from "@/db/schema";
 import { sourceById } from "@/features/sources/data/sources";
+import { isDay } from "@/lib/day";
+import { RuleError } from "@/lib/rules";
 
 import type { RoadmapSeedItem } from "./data/seed";
-import type { RoadmapItem, RoadmapKind } from "./types";
+import { DEMAND_STATUSES, MILESTONE_STATUSES, type RoadmapItem, type RoadmapKind } from "./types";
 import { toRoadmapItem } from "./utils/items";
 
 // "Now" sorts before "later" because the `roadmap_lane` enum is declared in that order.
@@ -74,16 +76,52 @@ export async function upsertSeed(db: AnyDb, items: RoadmapSeedItem[]): Promise<n
   return written.length;
 }
 
-type StatusPatch = { status?: string; progress?: number; date?: string };
+/**
+ * What a reviewer may change on an item. A field that is absent stays as it is; `null` clears the
+ * progress or the date. `progress` is a count towards the item's `target` (1.000 supporters, 10
+ * organisations), not a percentage.
+ */
+export type StatusPatch = { status?: string; progress?: number | null; date?: string | null };
+
+// The most an `integer` column holds.
+const MAX_PROGRESS = 2_147_483_647;
 
 /**
  * Sets the given fields of the item `key` and moves its `updated_at` to now, which is the date the
- * page shows as "updated". Returns false when there is no such item, and for an empty patch (which
- * would only claim an update that changed nothing).
+ * page shows as "updated". The status must be one of the item's own kind (a milestone is done,
+ * current, next or later; a demand none, draft, partial, here or proposal), the progress a whole
+ * number from 0 up or null, the date a day ("yyyy-mm-dd") or null. A rule broken is a `RuleError`
+ * (`item_unknown`, `empty_patch`, `status_invalid`, `progress_invalid`, `date_invalid`) and nothing
+ * is written: an empty patch would only claim an update that changed nothing.
  */
-export async function setStatus(db: AnyDb, key: string, patch: StatusPatch): Promise<boolean> {
+export async function setStatus(db: AnyDb, key: string, patch: StatusPatch): Promise<void> {
   const { status, progress, date } = patch;
-  if (status === undefined && progress === undefined && date === undefined) return false;
+  if (status === undefined && progress === undefined && date === undefined) {
+    throw new RuleError("empty_patch", "setStatus: nothing to change");
+  }
+  if (progress !== undefined && progress !== null) {
+    if (!Number.isInteger(progress) || progress < 0 || progress > MAX_PROGRESS) {
+      throw new RuleError("progress_invalid", "setStatus: the progress is a whole number from 0");
+    }
+  }
+  if (date !== undefined && date !== null && !isDay(date)) {
+    throw new RuleError("date_invalid", "setStatus: the date must be yyyy-mm-dd");
+  }
+
+  // One read: the kind decides which statuses the item may have.
+  const [item] = await db
+    .select({ kind: roadmapItems.kind })
+    .from(roadmapItems)
+    .where(eq(roadmapItems.key, key));
+  if (!item) throw new RuleError("item_unknown", "setStatus: no such item");
+  if (status !== undefined) {
+    const allowed: readonly string[] =
+      item.kind === "milestone" ? MILESTONE_STATUSES : DEMAND_STATUSES;
+    if (!allowed.includes(status)) {
+      throw new RuleError("status_invalid", "setStatus: not a status of this kind of item");
+    }
+  }
+
   const updated = await db
     .update(roadmapItems)
     .set({
@@ -94,7 +132,8 @@ export async function setStatus(db: AnyDb, key: string, patch: StatusPatch): Pro
     })
     .where(eq(roadmapItems.key, key))
     .returning({ id: roadmapItems.id });
-  return updated.length > 0;
+  // The item was there a moment ago; it is only gone if a re-seed or a delete raced this call.
+  if (updated.length === 0) throw new RuleError("item_unknown", "setStatus: no such item");
 }
 
 /** When the latest status changed, as an ISO timestamp; null while the table is empty. */

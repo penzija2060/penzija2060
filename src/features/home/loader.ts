@@ -11,6 +11,7 @@ import { joinFormOptions } from "@/features/supporters/joinData.server";
 import { confirmedCount, lastAssignedNumber } from "@/features/supporters/repository.server";
 import { languageFromRequest } from "@/i18n/route";
 import { requireDb, serverEnv } from "@/lib/env.server";
+import { touchRetention } from "@/lib/retention.server";
 
 import type { HomeCounts, HomeData } from "./types";
 
@@ -46,6 +47,9 @@ export const homeLoader = createServerLoader(async (request): Promise<HomeData> 
   }
 
   const db = requireDb();
+  // The home page is the one every visitor loads, so it carries the housekeeping the privacy page
+  // promises (expired pledges and the rest are deleted); at most once an hour, and never a failure.
+  await touchRetention(db);
   const [supporters, lastNumber, organisations, tally, demandItems] = await Promise.all([
     confirmedCount(db),
     lastAssignedNumber(db),

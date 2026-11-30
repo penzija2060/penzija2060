@@ -56,8 +56,9 @@ export const endorsements = pgTable("endorsements", {
   website: text("website"),
   logoKey: text("logo_key"),
   quote: text("quote"),
-  // For the review page only; never published.
-  contactEmail: text("contact_email").notNull(),
+  // For the review page only; never published. Required to sign, removed when a reviewer rejects
+  // the endorsement (the privacy page says so), hence nullable.
+  contactEmail: text("contact_email"),
   publishConsentVersion: text("publish_consent_version").notNull(),
   status: endorsementStatus("status").notNull().default("pending"),
   // Why a reviewer rejected it.
@@ -153,6 +154,7 @@ export const reviewSessions = pgTable("review_sessions", {
 
 export type Supporter = typeof supporters.$inferSelect;
 export type Endorsement = typeof endorsements.$inferSelect;
+export type ReviewAccount = typeof reviewAccounts.$inferSelect;
 export type Mp = typeof mps.$inferSelect;
 export type MpPosition = typeof mpPositions.$inferSelect;
 export type RoadmapItem = typeof roadmapItems.$inferSelect;

@@ -24,7 +24,8 @@
     "db:migrate": "drizzle-kit migrate",
     "db:studio": "drizzle-kit studio",
     "roadmap:seed": "tsx --env-file-if-exists=.env.local scripts/roadmap-seed.ts",
-    "mps:import": "tsx --env-file-if-exists=.env.local scripts/mps-import.ts data/mps.csv"
+    "mps:import": "tsx --env-file-if-exists=.env.local scripts/mps-import.ts data/mps.csv",
+    "reviewers": "tsx --env-file-if-exists=.env.local scripts/reviewers.ts"
   },
   "dependencies": {
     "@expo/metro-runtime": "~58.0.17",

@@ -1,0 +1,1 @@
+ALTER TABLE "endorsements" ALTER COLUMN "contact_email" DROP NOT NULL;
