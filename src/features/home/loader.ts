@@ -49,13 +49,15 @@ export const homeLoader = createServerLoader(async (request): Promise<HomeData> 
   const db = requireDb();
   // The home page is the one every visitor loads, so it carries the housekeeping the privacy page
   // promises (expired pledges and the rest are deleted); at most once an hour, and never a failure.
-  await touchRetention(db);
+  // It runs beside the count queries rather than before them, so a visitor who happens to be the
+  // one it is due for does not wait for it.
   const [supporters, lastNumber, organisations, tally, demandItems] = await Promise.all([
     confirmedCount(db),
     lastAssignedNumber(db),
     approvedCount(db, "organisation"),
     mpTally(db),
     demands(db),
+    touchRetention(db),
   ]);
   return {
     ...page,
