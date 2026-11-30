@@ -94,7 +94,7 @@ export default function JoinForm({
         <TextInput
           aria-label={t("join.emailLabel")}
           placeholder={t("join.emailPlaceholder")}
-          placeholderTextColor={theme.colors.faint}
+          placeholderTextColor={theme.colors.muted}
           inputMode="email"
           autoComplete="email"
           autoCapitalize="none"

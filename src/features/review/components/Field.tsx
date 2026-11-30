@@ -53,7 +53,7 @@ export default function Field({
           autoCapitalize="none"
           autoCorrect={false}
           spellCheck={false}
-          placeholderTextColor={theme.colors.faint}
+          placeholderTextColor={theme.colors.muted}
           {...input}
           multiline={multiline}
           value={value}

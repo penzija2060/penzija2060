@@ -3,6 +3,7 @@ import { usePathname } from "expo-router";
 
 import "@/bootstrap";
 import LanguageProvider from "@/i18n/provider";
+import { lightTheme } from "@/theme/theme";
 
 import JoinForm from "../components/JoinForm";
 
@@ -56,6 +57,13 @@ describe("the form", () => {
     expect(screen.getByText(/Со приклучувањето се согласуваш/)).toBeTruthy();
     expect(screen.queryByText(/Преглед:/)).toBeNull();
     expect(screen.queryByText("Viber група")).toBeNull();
+  });
+
+  it("hints at the address in the muted ink, which passes AA on the white box (not the faint one)", async () => {
+    await renderForm();
+    expect(screen.getByLabelText("Твојата е-пошта").props.placeholderTextColor).toBe(
+      lightTheme.colors.muted,
+    );
   });
 
   it("is English under /en", async () => {

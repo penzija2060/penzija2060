@@ -7,6 +7,7 @@ import "@/bootstrap";
 import { en } from "@/i18n/en";
 import { mk } from "@/i18n/mk";
 import LanguageProvider from "@/i18n/provider";
+import { lightTheme } from "@/theme/theme";
 
 import LoginScreen from "../components/LoginScreen";
 import ReviewScreen from "../components/ReviewScreen";
@@ -69,6 +70,14 @@ describe("LoginScreen", () => {
     expect(screen.getByRole("button", { name: "Најави се" })).toBeDisabled();
     await fireEvent.changeText(screen.getByLabelText("Лозинка"), "taen-zbor");
     expect(screen.getByRole("button", { name: "Најави се" })).toBeEnabled();
+  });
+
+  it("hints in the muted ink, which passes AA on the white box (not the faint one)", async () => {
+    await renderInLanguage(<LoginScreen />);
+
+    expect(screen.getByLabelText("Е-пошта").props.placeholderTextColor).toBe(
+      lightTheme.colors.muted,
+    );
   });
 
   it("posts the login to /api/review from this origin, and shows one sentence when it is refused", async () => {

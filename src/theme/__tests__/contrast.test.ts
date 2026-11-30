@@ -26,6 +26,10 @@ const pairs: [string, string, string][] = [
   ["ink on background", colors.ink, colors.background],
   ["muted on card", colors.muted, colors.card],
   ["muted on background", colors.muted, colors.background],
+  // The hint in the join form's email box and in the review page's text boxes (`placeholderTextColor`
+  // in JoinForm and review/Field): the box is a white card, and a hint is text. `faint` is not for
+  // text: on white it is about 2.7:1.
+  ["muted as the placeholder on a white text box", colors.muted, colors.card],
   ["onPrimary on primary", colors.onPrimary, colors.primary],
   ["onPrimaryMuted on primary", colors.onPrimaryMuted, colors.primary],
   ["good ink on background", tones.good.ink, colors.background],
