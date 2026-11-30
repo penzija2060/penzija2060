@@ -33,7 +33,7 @@ export async function runAction(
       const patch: StatusPatch = { status: action.status };
       if (action.progress !== undefined) patch.progress = action.progress;
       if (action.date !== undefined) patch.date = action.date;
-      await setStatus(db, action.key, patch);
+      await setStatus(db, action.key, patch, reviewer.name);
       return {};
     }
     case "setMpPosition":

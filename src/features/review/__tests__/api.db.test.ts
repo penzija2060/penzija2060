@@ -241,6 +241,23 @@ describe("POST /api/review: the session", () => {
     expect(must(item)).toMatchObject({ status: "current", date: "2026-12-03" });
   });
 
+  it("records the reviewer's name on the item, as it records it on every other write", async () => {
+    await upsertSeed(db, ROADMAP_SEED);
+    const { cookie } = await signedIn({ name: "Уредник Седум" });
+
+    const response = await review(
+      { action: "setRoadmap", key: "milestone-3", status: "done", date: "2026-12-03" },
+      cookie,
+    );
+
+    expect(response.status).toBe(200);
+    const [item] = await db.select().from(roadmapItems).where(eq(roadmapItems.key, "milestone-3"));
+    expect(must(item)).toMatchObject({ status: "done", updatedBy: "Уредник Седум" });
+    // Another item, untouched, still has nobody.
+    const [other] = await db.select().from(roadmapItems).where(eq(roadmapItems.key, "milestone-4"));
+    expect(must(other).updatedBy).toBeNull();
+  });
+
   it("stops working after logout: the row is gone, the cookie is cleared, the old one answers 401", async () => {
     await upsertSeed(db, ROADMAP_SEED);
     const { cookie } = await signedIn();
@@ -468,8 +485,10 @@ describe("POST /api/review: an unexpected failure", () => {
   });
 });
 
-describe("POST /api/review: retention runs with every call that passed the origin check", () => {
-  it("deletes what has expired: sessions, pending pledges, rate limits, undecided endorsements of 30 days", async () => {
+describe("POST /api/review: the retention runs only once somebody has authenticated", () => {
+  // Everything past its keeping time, put there by a reviewer's account; the rows a retention run
+  // would delete.
+  async function seedDue() {
     const account = await seedReviewAccount(db);
     await db.insert(reviewSessions).values({
       accountId: account.id,
@@ -482,20 +501,92 @@ describe("POST /api/review: retention runs with every call that passed the origi
       .values({ key: "old", count: 3, resetAt: new Date(Date.now() - 1000) });
     const stale = await seedEndorsement(db, { createdAt: new Date(Date.now() - 31 * DAY_MS) });
     const recent = await seedEndorsement(db, { createdAt: new Date(Date.now() - 29 * DAY_MS) });
-
-    // A call that does nothing else: a body that is not an action.
-    expect((await review(null, {}, "nope")).status).toBe(400);
-
-    expect(await sessions()).toEqual([]);
-    expect(await db.select().from(supporters)).toEqual([]);
-    expect(await db.select().from(rateLimits)).toEqual([]);
-    expect((await db.select().from(endorsements)).map((row) => row.id)).toEqual([recent.id]);
-    expect(stale.id).not.toBe(recent.id);
+    return { account, stale, recent };
+  }
+  const dueRows = async () => ({
+    expiredSessions: (await sessions()).filter((row) => row.tokenHash === "expired").length,
+    pledges: (await db.select().from(supporters)).length,
+    limits: (await db.select().from(rateLimits)).length,
+    endorsements: (await db.select().from(endorsements)).map((row) => row.id),
   });
 
-  it("does not touch the data on a call from another origin", async () => {
-    await seedSupporter(db, { confirmExpiresAt: new Date(Date.now() - DAY_MS) });
-    expect((await review({ action: "logout" }, { origin: "https://evil.test" })).status).toBe(403);
-    expect(await db.select().from(supporters)).toHaveLength(1);
+  it("does nothing for a call that has proved nothing: another origin, a bad body, a failed login, no session, a logout", async () => {
+    const { account, stale, recent } = await seedDue();
+    const untouched = await dueRows();
+    expect(untouched).toEqual({
+      expiredSessions: 1,
+      pledges: 1,
+      limits: 1,
+      endorsements: [stale.id, recent.id],
+    });
+
+    const calls: Response[] = [
+      await review({ action: "logout" }, { origin: "https://evil.test" }),
+      await review(null, {}, "nope"),
+      await review({ action: "deleteEverything" }),
+      await review({ action: "login", email: account.email, password: "wrong" }),
+      await review({ action: "login", email: "nobody@example.test", password: "x" }),
+      await review({ action: "setRoadmap", key: "milestone-3", status: "current" }),
+      await review(
+        { action: "setRoadmap", key: "milestone-3", status: "current" },
+        withCookie("x".repeat(43)),
+      ),
+      await review({ action: "logout" }),
+    ];
+
+    expect(calls.map((response) => response.status)).toEqual([
+      403, 400, 400, 401, 401, 401, 401, 200,
+    ]);
+    expect(await dueRows()).toEqual(untouched);
+  });
+
+  it("runs after a login that succeeded: sessions, pending pledges, rate limits, undecided endorsements of 30 days", async () => {
+    const { account, stale, recent } = await seedDue();
+
+    const response = await review({
+      action: "login",
+      email: account.email,
+      password: account.password,
+    });
+
+    expect(response.status).toBe(200);
+    expect(await dueRows()).toEqual({
+      expiredSessions: 0,
+      pledges: 0,
+      limits: 0,
+      endorsements: [recent.id],
+    });
+    expect(stale.id).not.toBe(recent.id);
+    // The session the login opened is not one of them.
+    expect((await sessions()).map((row) => row.tokenHash)).toHaveLength(1);
+  });
+
+  it("runs on a call with a valid session, before the action", async () => {
+    await upsertSeed(db, ROADMAP_SEED);
+    const { cookie } = await signedIn();
+    const { recent } = await seedDue();
+    expect((await dueRows()).pledges).toBe(1);
+
+    const response = await review(
+      { action: "setRoadmap", key: "milestone-3", status: "current" },
+      cookie,
+    );
+
+    expect(response.status).toBe(200);
+    expect(await dueRows()).toEqual({
+      expiredSessions: 0,
+      pledges: 0,
+      limits: 0,
+      endorsements: [recent.id],
+    });
+  });
+
+  it("does not run for a logout, which proves nothing even with a cookie", async () => {
+    const { cookie } = await signedIn();
+    await seedDue();
+
+    expect((await review({ action: "logout" }, cookie)).status).toBe(200);
+
+    expect((await dueRows()).pledges).toBe(1);
   });
 });

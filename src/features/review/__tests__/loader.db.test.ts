@@ -190,21 +190,44 @@ describe("reviewLoader: the review page's data", () => {
 });
 
 describe("reviewLoader: retention", () => {
-  it("deletes what has expired on every visit to the page", async () => {
+  const seedDue = async () => {
     const account = await seedReviewAccount(mockDb);
     await mockDb.insert(reviewSessions).values({
       accountId: account.id,
       tokenHash: "expired",
       expiresAt: new Date(Date.now() - DAY_MS),
     });
-    const stale = await seedEndorsement(mockDb, { createdAt: new Date(Date.now() - 31 * DAY_MS) });
+    await seedSupporter(mockDb, { confirmExpiresAt: new Date(Date.now() - DAY_MS) });
+    return seedEndorsement(mockDb, { createdAt: new Date(Date.now() - 31 * DAY_MS) });
+  };
 
-    await reviewLoader(request(), {});
+  it("deletes nothing for a visitor who is not signed in: no cookie, a forged one, an expired session", async () => {
+    await seedDue();
+    const expired = await signedIn();
+    await mockDb.update(reviewSessions).set({ expiresAt: new Date(Date.now() - 1000) });
 
-    expect(await mockDb.select().from(reviewSessions)).toEqual([]);
+    expect(await reviewLoader(request(), {})).toEqual({ state: "login" });
+    expect(await reviewLoader(request(`p2060_review=${"a".repeat(43)}`), {})).toEqual({
+      state: "login",
+    });
+    expect(await reviewLoader(request(expired), {})).toEqual({ state: "login" });
+
+    expect((await mockDb.select().from(reviewSessions)).length).toBe(2);
+    expect((await mockDb.select().from(supporters)).length).toBe(1);
+    expect((await mockDb.select().from(endorsements)).length).toBe(1);
+  });
+
+  it("deletes what has expired on a visit by a signed-in reviewer, before it reads the page's data", async () => {
+    const stale = await seedDue();
     const cookie = await signedIn();
+
     const data = await reviewLoader(request(cookie), {});
+
     if (data.state !== "review") throw new Error("expected the review state");
     expect(data.pending.map((row) => row.id)).not.toContain(stale.id);
+    expect(await mockDb.select().from(supporters)).toEqual([]);
+    expect((await mockDb.select().from(reviewSessions)).map((row) => row.tokenHash)).not.toContain(
+      "expired",
+    );
   });
 });

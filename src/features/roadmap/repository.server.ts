@@ -87,15 +87,24 @@ export type StatusPatch = { status?: string; progress?: number | null; date?: st
 const MAX_PROGRESS = 2_147_483_647;
 
 /**
- * Sets the given fields of the item `key` and moves its `updated_at` to now, which is the date the
- * page shows as "updated". The status must be one of the item's own kind (a milestone is done,
+ * Sets the given fields of the item `key`, moves its `updated_at` to now (the date the page shows
+ * as "updated") and records who did it in `updated_by`: the review account's name, required, since
+ * a status is a public claim ("done", "partial") and the date alone does not say who made it. An
+ * empty name is a bug of the caller (a plain `Error`), as in `decideEndorsement`. The status must be one of the item's own kind (a milestone is done,
  * current, next or later; a demand none, draft, partial, here or proposal), the progress a whole
  * number from 0 up or null, the date a day ("yyyy-mm-dd") or null. A rule broken is a `RuleError`
  * (`item_unknown`, `empty_patch`, `status_invalid`, `progress_invalid`, `date_invalid`) and nothing
  * is written: an empty patch would only claim an update that changed nothing.
  */
-export async function setStatus(db: AnyDb, key: string, patch: StatusPatch): Promise<void> {
+export async function setStatus(
+  db: AnyDb,
+  key: string,
+  patch: StatusPatch,
+  updatedBy: string,
+): Promise<void> {
   const { status, progress, date } = patch;
+  const reviewer = updatedBy.trim();
+  if (reviewer === "") throw new Error("setStatus: the reviewer is required");
   if (status === undefined && progress === undefined && date === undefined) {
     throw new RuleError("empty_patch", "setStatus: nothing to change");
   }
@@ -129,6 +138,7 @@ export async function setStatus(db: AnyDb, key: string, patch: StatusPatch): Pro
       ...(progress === undefined ? {} : { progress }),
       ...(date === undefined ? {} : { date }),
       updatedAt: sql`now()`,
+      updatedBy: reviewer,
     })
     .where(eq(roadmapItems.key, key))
     .returning({ id: roadmapItems.id });

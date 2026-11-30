@@ -21,6 +21,7 @@ jest.mock("@/lib/env.server", () => ({
 }));
 
 const ORIGINAL_ENV = process.env;
+const REVIEWER = "Рецензент";
 const request = { url: "https://site.test/patot" } as ImmutableRequest;
 
 beforeEach(async () => {
@@ -39,7 +40,7 @@ describe("pathLoader against the database", () => {
     await upsertSeed(mockDb, ROADMAP_SEED);
     // The reviewer's stored numbers for the three counted milestones are not what the page shows.
     for (const key of ["milestone-2", "milestone-4", "milestone-5"]) {
-      await setStatus(mockDb, key, { progress: 999 });
+      await setStatus(mockDb, key, { progress: 999 }, REVIEWER);
     }
     await seedSupporter(mockDb, { status: "confirmed", number: 1 });
     await seedSupporter(mockDb, { status: "confirmed", number: 2 });
@@ -76,7 +77,7 @@ describe("pathLoader against the database", () => {
 
     await upsertSeed(mockDb, ROADMAP_SEED);
     await mockDb.update(roadmapItems).set({ updatedAt: new Date("2026-01-01T00:00:00Z") });
-    await setStatus(mockDb, "milestone-1", { status: "done", date: "2026-12-12" });
+    await setStatus(mockDb, "milestone-1", { status: "done", date: "2026-12-12" }, REVIEWER);
 
     const updatedAt = must((await pathLoader(request, {})).updatedAt, "updatedAt");
     expect(Date.parse(updatedAt)).toBeGreaterThan(Date.parse("2026-06-01T00:00:00Z"));

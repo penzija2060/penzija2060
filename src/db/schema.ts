@@ -118,6 +118,9 @@ export const roadmapItems = pgTable("roadmap_items", {
   date: date("date", { mode: "string" }),
   sourceUrl: text("source_url"),
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  // The review account that made the latest change; null for a row nobody has changed since the
+  // seed (`upsertSeed` never touches it).
+  updatedBy: text("updated_by"),
 });
 
 // Fixed-window rate limiting; `key` is an HMAC, never an address. Expired rows are deleted.

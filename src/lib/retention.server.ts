@@ -10,8 +10,9 @@ import { deleteExpiredLimits } from "./rateLimit.server";
 // deleted 7 days after their last confirmation email, pending endorsements nobody decided after 30
 // days, rate-limit rows when their window ends (up to a day), review sessions after 30 days. There
 // is no scheduler on the site and nothing here calls out, so the work rides on requests that
-// happen anyway (`runRetention` is called from the review route and page, and `touchRetention`
-// from the home page and `GET /api/health`, so an uptime probe keeps it running). The every-50th-call
+// happen anyway: `runRetention` (through `tryRetention`) is called by the review route and page once
+// somebody has signed in, never by a visitor who has proved nothing, and `touchRetention` by the
+// home page and `GET /api/health`, so an uptime probe keeps it running. The every-50th-call
 // cleanups in `createPledge` and `checkRateLimit` stay: they only make it sooner.
 
 export type RetentionResult = {

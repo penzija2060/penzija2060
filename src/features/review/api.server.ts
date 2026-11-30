@@ -13,10 +13,12 @@ import { parseAction } from "./utils/rules";
 // `handleReview`; tests hand it PGlite.
 //
 // The order of the checks is the contract: the origin of EVERY action, login included, then the
-// retention (every call that is ours is a chance to delete what has expired), then the body, then
-// `login` and `logout`, then the session, then the action. Every answer is `{ ok, error? }` with a
-// code the page translates (`review.errors.<code>`), never a message of ours or anything the
-// request said; an unexpected failure is logged as its name and SQLSTATE only.
+// body, then `login` and `logout`, then the session, then the action. The retention (everything past
+// its keeping time is deleted) runs only once somebody has authenticated, after a login that
+// succeeded or with a session that is valid: the `Origin` header is not a secret, so a call that
+// has proved nothing must not be able to make the database work. Every answer is `{ ok, error? }`
+// with a code the page translates (`review.errors.<code>`), never a message of ours or anything
+// the request said; an unexpected failure is logged as its name and SQLSTATE only.
 
 // A letter to every member of the Assembly is 120 ids of 36 characters (about 4.7 KB), past the
 // 4 KiB the other write routes allow; nothing else here comes near it.
@@ -29,7 +31,6 @@ export async function handleReview(db: AnyDb, request: Request): Promise<Respons
 
   try {
     const now = new Date();
-    await tryRetention(db, now);
 
     const body = await readBody(request, MAX_BODY_CHARS);
     const action = parseAction(body);
@@ -40,6 +41,7 @@ export async function handleReview(db: AnyDb, request: Request): Promise<Respons
       // The same answer for a wrong password, an unknown address, a locked and a disabled account,
       // so nothing says whether an account exists.
       if (!result.ok) return refused("login", 401);
+      await tryRetention(db, now);
       return json({ ok: true }, 200, { "Set-Cookie": sessionCookie(request, result.token) });
     }
     if (action.action === "logout") {
@@ -49,6 +51,7 @@ export async function handleReview(db: AnyDb, request: Request): Promise<Respons
 
     const reviewer = await reviewerFromRequest(db, request, now);
     if (!reviewer) return refused("session", 401);
+    await tryRetention(db, now);
 
     return json({ ok: true, ...(await runAction(db, reviewer, action)) });
   } catch (error) {

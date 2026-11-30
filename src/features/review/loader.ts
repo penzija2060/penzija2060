@@ -13,7 +13,8 @@ import type { ReviewData, ReviewRoadmapItem } from "./types";
 
 // The review page's loader, declared in the route file (Expo only registers a loader written
 // there). It reads the session cookie: without a live one the page is the sign-in form and the
-// data is not read at all. Every visit also runs the retention, so a page a reviewer opens weekly
+// data is not read at all, and nothing is deleted either (a visitor who has proved nothing must not
+// make the database work). A signed-in visit runs the retention, so a page a reviewer opens weekly
 // keeps the privacy page's promises. Sample mode (development without a database) has no
 // accounts to sign in with, and none are invented.
 export const reviewLoader = createServerLoader(async (request): Promise<ReviewData> => {
@@ -21,10 +22,10 @@ export const reviewLoader = createServerLoader(async (request): Promise<ReviewDa
 
   const db = requireDb();
   const now = new Date();
-  await tryRetention(db, now);
 
   const reviewer = await reviewerFromRequest(db, request, now);
   if (!reviewer) return { state: "login" };
+  await tryRetention(db, now);
 
   const [pending, milestoneItems, demandItems, mps, tally, pledges, organisations, experts] =
     await Promise.all([

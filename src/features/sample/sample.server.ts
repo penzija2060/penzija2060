@@ -24,6 +24,7 @@ const roadmap: RoadmapItem[] = ROADMAP_SEED.map((item, index) => ({
   date: item.kind === "milestone" ? (item.date ?? null) : null,
   sourceUrl: sourceById(item.sourceIds[0] ?? "")?.url ?? null,
   updatedAt: SAMPLE_DATE,
+  updatedBy: null,
 }));
 
 const sampleEndorsement = (
