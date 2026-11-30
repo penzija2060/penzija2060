@@ -19,14 +19,16 @@
     "test": "NODE_OPTIONS=--experimental-vm-modules jest --passWithNoTests",
     "check": "pnpm lint && pnpm fmt:check && pnpm typecheck && pnpm test",
     "export:web": "expo export --platform web --clear",
-    "deploy:web": "pnpm export:web && npx eas-cli deploy",
+    "deploy:web": "pnpm export:web && npx eas-cli deploy --environment preview --alias preview",
     "deploy:web:prod": "pnpm export:web && npx eas-cli deploy --prod --environment production",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
     "db:studio": "drizzle-kit studio",
     "roadmap:seed": "tsx --env-file-if-exists=.env.local scripts/roadmap-seed.ts",
     "mps:import": "tsx --env-file-if-exists=.env.local scripts/mps-import.ts data/mps.csv",
-    "reviewers": "tsx --env-file-if-exists=.env.local scripts/reviewers.ts"
+    "reviewers": "tsx --env-file-if-exists=.env.local scripts/reviewers.ts",
+    "neon:check": "tsx scripts/neon-check.ts",
+    "neon:check:local": "DATABASE_URL=postgres://cls:cls@cls-mock.invalid/cls node --import tsx --import ./scripts/cls-db.ts scripts/neon-check.ts"
   },
   "dependencies": {
     "@expo/metro-runtime": "~58.0.17",

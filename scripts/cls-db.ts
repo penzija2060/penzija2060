@@ -37,6 +37,9 @@ const ready = (async () => {
      SELECT 'hmac' || n, 'token' || n, now(), 'confirmed', n, 'mk', '/', 'sample', now()
      FROM generate_series(1, ${sampleData.counts.supporters}) AS n`,
   );
+  // Those rows took their numbers by hand: move the sequence past them, as confirming them would
+  // have, so the next confirmation (scripts/neon-check.ts runs against this) is #1248, not #1.
+  await client.query(`SELECT setval('supporter_number_seq', ${sampleData.counts.lastNumber})`);
 })();
 
 // The Neon driver asks for raw text and parses it itself, so hand every column back unparsed.

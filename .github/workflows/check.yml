@@ -1,0 +1,28 @@
+name: Check
+
+# Pull requests only, to save Actions minutes: direct pushes are checked locally by lefthook
+# (lint, format and typecheck on commit; tests on push). Can also be started by hand.
+# `pnpm check` is lint, format check, typecheck and tests. It does not build the site or measure
+# layout shift: `pnpm export:web` and `pnpm cls` are run by hand before a launch (README).
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      # No version here: the action reads `packageManager` from package.json (pnpm 11).
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          # The same major as `.mise.toml`.
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
