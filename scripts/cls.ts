@@ -24,12 +24,15 @@ const ROUTES: Target[] = [
   { route: "/recept/10" },
   { route: "/patot" },
   { route: "/sojuznici" },
+  { route: "/pratenici" },
+  { route: "/pratenici?partija=ВЛЕН" },
   { route: "/odjavi" },
   { route: "/en" },
   { route: "/en/presmetaj" },
   { route: "/en/recept/3" },
   { route: "/en/patot" },
   { route: "/en/sojuznici" },
+  { route: "/en/pratenici" },
   // The 404 pages: a step that does not exist (the middleware's own HTML), and any other address
   // (the router's not-found screen).
   { route: "/recept/11" },

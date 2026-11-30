@@ -1,4 +1,5 @@
-import type { Endorsement, Mp, RoadmapItem } from "@/db/schema";
+import type { Endorsement, Mp, MpPosition, RoadmapItem } from "@/db/schema";
+import { toMpRows } from "@/features/mps/utils/rows";
 import { ROADMAP_SEED } from "@/features/roadmap/data/seed";
 import { sourceById } from "@/features/sources/data/sources";
 
@@ -56,9 +57,50 @@ const sampleMp = (n: number, party: string): Mp => ({
   id: `sample-mp-${n}`,
   name: `Име Презиме ${n}`,
   party,
-  constituency: `Изборна единица ${n}`,
+  constituency: `ИЕ ${n}`,
   active: true,
 });
+
+// Made-up answers, one MP in each of the four categories (an answer has a date and a source; the
+// fourth has only the letter that has not been answered).
+const samplePosition = (n: number, mpId: number, overrides: Partial<MpPosition>): MpPosition => ({
+  id: n,
+  mpId: `sample-mp-${mpId}`,
+  position: "no_reply",
+  date: null,
+  sourceUrl: null,
+  note: null,
+  letterSentAt: null,
+  recordedBy: "пример",
+  createdAt: SAMPLE_DATE,
+  ...overrides,
+});
+
+const sampleMps = [
+  sampleMp(1, "Партија А"),
+  sampleMp(2, "Партија Б"),
+  sampleMp(3, "Партија А"),
+  sampleMp(4, "Партија Б"),
+];
+
+const sampleMpPositions: MpPosition[] = [
+  samplePosition(1, 1, {
+    position: "for",
+    date: "2026-01-20",
+    sourceUrl: "https://primer.example/izjava-1",
+  }),
+  samplePosition(2, 2, {
+    position: "against",
+    date: "2026-01-22",
+    sourceUrl: "https://primer.example/izjava-2",
+  }),
+  samplePosition(3, 3, {
+    position: "partial",
+    date: "2026-01-25",
+    sourceUrl: "https://primer.example/izjava-3",
+  }),
+  samplePosition(4, 4, { letterSentAt: new Date("2026-01-10T00:00:00.000Z") }),
+];
 
 const sampleEndorsements: Endorsement[] = [
   sampleEndorsement(
@@ -101,11 +143,13 @@ export const sampleData = {
     supporters: 1247,
     lastNumber: 1247,
     organisations: sampleEndorsements.filter((row) => row.kind === "organisation").length,
-    mpsFor: 0,
+    // The home page counts the members whose position is "for", as the table does.
+    mpsFor: toMpRows(sampleMps, sampleMpPositions).filter((row) => row.position === "for").length,
   },
   endorsements: sampleEndorsements,
   roadmap,
-  mps: [sampleMp(1, "Партија А"), sampleMp(2, "Партија Б"), sampleMp(3, "Партија А")],
+  mps: sampleMps,
+  mpPositions: sampleMpPositions,
 };
 
 export type SampleData = typeof sampleData;

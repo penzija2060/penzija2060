@@ -273,11 +273,11 @@ export const mk: Translation = {
     position: { for: "за", against: "против", partial: "делумно", noReply: "без одговор" },
     letterSent: "писмото испратено {{date}}",
     noLetterYet: "писмото уште не е испратено",
-    allParties: "Сите партии",
-    filterLabel: "Партија",
+    allParties: "Сите групи",
+    filterLabel: "Пратеничка група",
     columns: {
       name: "Пратеник",
-      party: "Партија",
+      party: "Група",
       constituency: "Изборна единица",
       position: "Став",
       dateSource: "Датум · извор",
@@ -286,7 +286,7 @@ export const mk: Translation = {
     more: "… уште {{count}}",
     askTitle: "Прашај го твојот пратеник",
     askIntro:
-      "Шаблон на писмо и адреса на канцеларијата за контакт во твојот град. 46 канцеларии, податоци од pratenici.mk.",
+      "Шаблон на писмо и адреси на канцелариите за контакт со граѓаните. Канцеларија имаат 46 пратеници, не сите 120. Податоци од pratenici.mk, {{date}}.",
     findYourMp: "Најди го твојот пратеник",
     letterTitle: "Писмото",
     copyLetter: "Копирај го писмото",

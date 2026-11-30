@@ -35,7 +35,8 @@ describe("pathLoader in sample mode (development without a database)", () => {
 
     expect(progress("milestone-2")).toBe(1247);
     expect(progress("milestone-4")).toBe(2);
-    expect(progress("milestone-5")).toBe(0);
+    // One of the sample MPs (the table of /pratenici has all four answers) is on record in favour.
+    expect(progress("milestone-5")).toBe(1);
   });
 
   it("dates the page by the sample rows, and carries the join form's data", async () => {

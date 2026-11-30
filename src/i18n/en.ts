@@ -272,11 +272,11 @@ export const en = {
     position: { for: "for", against: "against", partial: "partly", noReply: "no reply" },
     letterSent: "letter sent {{date}}",
     noLetterYet: "letter not sent yet",
-    allParties: "All parties",
-    filterLabel: "Party",
+    allParties: "All groups",
+    filterLabel: "Parliamentary group",
     columns: {
       name: "MP",
-      party: "Party",
+      party: "Group",
       constituency: "Constituency",
       position: "Position",
       dateSource: "Date · source",
@@ -285,7 +285,7 @@ export const en = {
     more: "… {{count}} more",
     askTitle: "Ask your MP",
     askIntro:
-      "A template letter and the address of the contact office in your town. 46 offices, data from pratenici.mk.",
+      "A template letter and the addresses of the contact offices for citizens. 46 MPs have an office, not all 120. Data from pratenici.mk, {{date}}.",
     findYourMp: "Find your MP",
     letterTitle: "The letter",
     copyLetter: "Copy the letter",

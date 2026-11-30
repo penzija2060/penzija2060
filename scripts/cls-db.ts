@@ -1,14 +1,19 @@
 // Preload for `pnpm cls:serve`; never part of the site. A production build fails closed without a
 // database (every loader answers 503, and sample data is development-only), so `/` and `/en`
 // cannot be measured against it. This answers the Neon HTTP driver's requests from an in-memory
-// PGlite database that holds the sample data, so the production bundle runs unmodified and the
-// pages render with their database-backed counts and the live join form.
+// PGlite database that holds the sample data and the 120 members of data/mps.csv, so the production
+// bundle runs unmodified and the pages render with their database-backed counts and the live join
+// form.
 import { PGlite, types } from "@electric-sql/pglite";
 import { drizzle } from "drizzle-orm/pglite";
 import { migrate } from "drizzle-orm/pglite/migrator";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
-import { endorsements, mps, roadmapItems } from "@/db/schema";
+import * as schema from "@/db/schema";
+import { endorsements, roadmapItems } from "@/db/schema";
+import { upsertMps } from "@/features/mps/repository.server";
+import { parseMpsCsv } from "@/features/mps/utils/csvParse";
 import { sampleData } from "@/features/sample/sample.server";
 
 const MOCK_HOST = "cls-mock.invalid";
@@ -18,11 +23,13 @@ type Reply = { command: string; rowCount: number; rows: unknown[][]; fields: unk
 
 const client = new PGlite();
 const ready = (async () => {
-  const db = drizzle(client);
+  const db = drizzle(client, { schema });
   await migrate(db, { migrationsFolder: join(process.cwd(), "drizzle") });
   await db.insert(roadmapItems).values(sampleData.roadmap.map(({ id: _id, ...item }) => item));
   await db.insert(endorsements).values(sampleData.endorsements.map(({ id: _id, ...row }) => row));
-  await db.insert(mps).values(sampleData.mps);
+  // The 120 real members (public officials, names and groups as the Assembly lists them), none of
+  // them on record: the page as it is at launch, at its full length.
+  await upsertMps(db, parseMpsCsv(readFileSync(join(process.cwd(), "data/mps.csv"), "utf8")));
   // The numbers the sample data shows, as real rows: confirmed supporters 1..1247.
   await client.query(
     `INSERT INTO supporters (email_hmac, confirm_token_hash, confirm_expires_at, status, number,
