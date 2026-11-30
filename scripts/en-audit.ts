@@ -236,6 +236,14 @@ async function auditPage(
   return { findings: [...findings, ...cyrillic.findings], allowed: cyrillic.allowed };
 }
 
+// A failure as one line: `localhost` is tried on both IPv4 and IPv6, and Node reports the two
+// refusals as an AggregateError with no message of its own.
+const describe = (reason: unknown): string => {
+  if (reason instanceof AggregateError) return reason.errors.map(describe).join("; ");
+  if (reason instanceof Error) return `${reason.name}: ${reason.message}`;
+  return String(reason);
+};
+
 // One request before anything else: a serve that is not running is one message and exit code 2, not
 // the same `fetch failed` once for every page. `fetch` hides the reason (a refused connection, a
 // name that does not resolve) in `error.cause`.
@@ -245,8 +253,7 @@ async function reachable(origin: string, route: string): Promise<boolean> {
     return true;
   } catch (error) {
     console.error(`en-audit: cannot reach ${origin}`);
-    const reason = error instanceof Error ? (error.cause ?? error.message) : error;
-    console.error(reason instanceof Error ? `${reason.name}: ${reason.message}` : String(reason));
+    console.error(describe(error instanceof Error ? (error.cause ?? error) : error));
     return false;
   }
 }
