@@ -4,7 +4,7 @@ import { dirname, join, relative } from "node:path";
 // Reads the route files as text. Importing them would run the loaders and the screens, and would
 // resolve a re-exported loader exactly as `pnpm web` does, which is the one thing production does
 // not: Expo registers a loader only for `export const loader = ...` written in the route file.
-const APP = join(__dirname, "..");
+const APP = join(__dirname, "../../app");
 const LOADER = /^export const loader = (\w+);$/m;
 const REEXPORT = /^export \{([^}]*)\} from "([^"]+)";$/m;
 
@@ -50,9 +50,12 @@ describe("the English route tree", () => {
     });
 
     it("declares the loader itself, or production ships the page with no data in its HTML", () => {
-      // The same line, same identifier. A page with no loader gets none in its twin: the export
-      // count in the next test sees one.
-      const line = LOADER.exec(read(page))?.[0];
+      // The same line, same identifier; a page with no loader gets none (the next test counts).
+      // Expo also accepts `export function loader`, but that would leave the twin unchecked here.
+      const source = read(page);
+      if (/^export (async )?(const|function) loader\b/m.test(source))
+        expect(source).toMatch(LOADER);
+      const line = LOADER.exec(source)?.[0];
       const twinSource = read(twin);
       if (line !== undefined) expect(twinSource).toContain(`\n${line}\n`);
       expect(twinSource).not.toMatch(/export\s*\{[^}]*\bloader\b/);

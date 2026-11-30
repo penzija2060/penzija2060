@@ -215,7 +215,7 @@ async function auditPage(
     findings.push({
       route: page.route,
       kind: "lang",
-      detail: `lang="mk" at ${match.index}: …${html.slice(match.index - 40, match.index + 20)}…`,
+      detail: `lang="mk" at ${match.index}: …${html.slice(Math.max(0, match.index - 40), match.index + 20)}…`,
     });
   }
   const text = readable(html);
