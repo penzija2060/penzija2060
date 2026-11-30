@@ -7,6 +7,7 @@ import "@/bootstrap";
 import { en } from "@/i18n/en";
 import { mk } from "@/i18n/mk";
 import LanguageProvider from "@/i18n/provider";
+import { must } from "@/test/must";
 
 import PrivacyScreen from "../components/PrivacyScreen";
 import { PRIVACY_UPDATED } from "../data/privacy";
@@ -111,12 +112,42 @@ describe("the privacy page", () => {
     expect(retention.deleted).toMatch(/јазикот/);
   });
 
+  it.each([
+    ["mk", /хешот од линкот за потврда/],
+    ["en", /a hash of the confirmation link/],
+  ] as const)(
+    "lists the hash of the confirmation link among what a deletion leaves (%s)",
+    (language, pattern) => {
+      expect(trees[language].privacy.retention.deleted).toMatch(pattern);
+    },
+  );
+
   it("promises no analytics, no third-party scripts and self-hosted fonts", async () => {
     await renderPrivacy();
 
     expect(screen.getByText(/Без аналитика, без скрипти од трети страни/)).toBeTruthy();
     expect(screen.getByText(/Фонтовите се на нашиот домен/)).toBeTruthy();
   });
+
+  it.each([
+    [
+      "mk",
+      "/privatnost",
+      /Калкулаторот ги памети твоите бројки во локалната меморија на прелистувачот, на твојот уред; таа копија никогаш не ни се испраќа/,
+    ],
+    [
+      "en",
+      "/en/privatnost",
+      /The calculator remembers your numbers in your browser's local storage, on your device; that copy is never sent to us/,
+    ],
+  ] as const)(
+    "says the calculator keeps the visitor's numbers in the browser, and that copy is never sent (%s)",
+    async (_language, pathname, pattern) => {
+      await renderPrivacy(pathname);
+
+      expect(screen.getByText(pattern)).toBeTruthy();
+    },
+  );
 });
 
 describe("the organisations and experts who sign", () => {
@@ -146,7 +177,7 @@ describe("the organisations and experts who sign", () => {
   );
 
   it.each(["mk", "en"] as const)(
-    "states the three retention rules: 30 days, the email removed at once on rejection, removal on request (%s)",
+    "states the three retention rules: 30 days, what is removed on rejection, removal on request (%s)",
     async (language) => {
       await renderPrivacy(language === "en" ? "/en/privatnost" : "/privatnost");
       const rules = trees[language].privacy.endorsementsRetention;
@@ -155,10 +186,70 @@ describe("the organisations and experts who sign", () => {
         expect(screen.getByText(rule)).toBeTruthy();
       }
       expect(rules.pending).toMatch(/30/);
-      expect(rules.rejected).toMatch(language === "en" ? /at once/ : /веднаш/);
       expect(rules.approved).toMatch(
         language === "en" ? /asks for its removal by email/ : /преку е-пошта/,
       );
+    },
+  );
+
+  it("says exactly what a rejection removes and what stays, and never claims that only the name stays (en)", async () => {
+    await renderPrivacy("/en/privatnost");
+    const { rejected } = en.privacy.endorsementsRetention;
+
+    const [removed, kept] = rejected.split("What stays");
+    for (const field of ["contact email", "title", "website", "quote"]) {
+      expect(must(removed)).toContain(field);
+    }
+    for (const field of [
+      "name",
+      "kind",
+      "reason",
+      "how and by whom it was checked",
+      "consent version",
+      "dates",
+    ]) {
+      expect(must(kept)).toContain(field);
+    }
+    expect(rejected).not.toMatch(/\bonly\b/);
+  });
+
+  it("says exactly what a rejection removes and what stays, and never claims that only the name stays (mk)", async () => {
+    await renderPrivacy();
+    const { rejected } = mk.privacy.endorsementsRetention;
+
+    const [removed, kept] = rejected.split("Во дневникот");
+    for (const field of ["е-поштата за контакт", "насловот", "веб-страницата", "цитатот"]) {
+      expect(must(removed)).toContain(field);
+    }
+    for (const field of [
+      "името",
+      "видот",
+      "причината",
+      "од кого е проверен потписот",
+      "верзијата на согласноста",
+      "датумите",
+    ]) {
+      expect(must(kept)).toContain(field);
+    }
+    expect(rejected).not.toMatch(/само/);
+  });
+
+  it.each([
+    [
+      "mk",
+      /ги прикажува името, улогата, веб-страницата и цитатот, што е наведено; записот на експерт го прикажува и датумот/,
+    ],
+    [
+      "en",
+      /shows the name, the role, the website and the quote, whichever were given; an expert's entry also shows the date it was signed/,
+    ],
+  ] as const)(
+    "says only an expert's entry shows the date it was signed, since an organisation's does not (%s)",
+    async (language, pattern) => {
+      await renderPrivacy(language === "en" ? "/en/privatnost" : "/privatnost");
+
+      expect(screen.getByText(trees[language].privacy.endorsementsPublic)).toBeTruthy();
+      expect(trees[language].privacy.endorsementsPublic).toMatch(pattern);
     },
   );
 

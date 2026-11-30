@@ -354,11 +354,11 @@ export const en = {
       timestamps: "when it was signed and when it was decided",
     },
     endorsementsPublic:
-      "Once a reviewer approves it, the entry shows the name, the role, the website, the quote and the date it was signed. Never the email.",
+      "Once a reviewer approves it, the entry shows the name, the role, the website and the quote, whichever were given; an expert's entry also shows the date it was signed. Never the email.",
     endorsementsRetention: {
       pending: "A submission that is not decided within 30 days is deleted.",
       rejected:
-        "If it is rejected, the contact email is removed at once; only the name and the reason stay, in the reviewers' log.",
+        "If we reject an entry, we remove the contact email, the title, the website and the quote. What stays in the reviewers' log is the name, the kind, the reason, how and by whom it was checked, the consent version and the dates.",
       approved:
         "An approved entry stays published until the signer asks for its removal by email (the address is on the About page).",
     },
@@ -373,7 +373,7 @@ export const en = {
       pending: "A pledge that is not confirmed is deleted after 7 days.",
       confirmed: "A confirmed pledge stays until you delete it.",
       deleted:
-        "After deletion the address and its hash are gone. What stays is the retired number, so it is never given to anyone else, with the language, the page you joined from, the consent version and the dates; none of it says who you were.",
+        "After deletion the address and its hash are gone. What stays is the retired number, so it is never given to anyone else, with the language, the page you joined from, the consent version, the dates and a hash of the confirmation link; none of it says who you were.",
       rateLimit: "Rate-limit rows live up to a day.",
       review: "Review-page sessions last 30 days.",
     },
@@ -382,7 +382,7 @@ export const en = {
       "The link in your confirmation email stays valid; it leads to a page with one button that deletes your email and its hash. You receive one email confirming the deletion.",
     noTrackingTitle: "No tracking",
     noTrackingText:
-      "No analytics, no third-party scripts, no cookies except the review page's session cookie for the maintainers. The fonts are hosted on our domain, so no request leaves it.",
+      "No analytics, no third-party scripts, no cookies except the review page's session cookie for the maintainers. The fonts are hosted on our domain, so no request leaves it. The calculator remembers your numbers in your browser's local storage, on your device; that copy is never sent to us.",
     mpsTitle: "Members of the Assembly",
     mpsText:
       "The MPs table holds public information about elected officials, taken from the Assembly's open-data portal: name, parliamentary group and constituency, and the public positions we record, each with its source.",

@@ -34,13 +34,12 @@ const step = (n: number): SourceUsage => ({
 });
 
 // Where each page keeps its source ids. A page cites the sources of its own data, so this reads
-// the data itself and cannot drift from it.
+// the data itself and cannot drift from it. A step's page cites its facts (`FactsTable`) and its
+// instead-rule (`InsteadBox`); the step's one-line `summarySourceIds` are cited by its card on the
+// home page only (`citedOnHome`).
 const stepsCiting = (id: string) =>
   STEPS.filter(
-    (s) =>
-      s.summarySourceIds.includes(id) ||
-      s.instead.sourceIds.includes(id) ||
-      s.facts.some((fact) => fact.sourceIds.includes(id)),
+    (s) => s.instead.sourceIds.includes(id) || s.facts.some((fact) => fact.sourceIds.includes(id)),
   );
 
 // The home page: the kicker's draft law, the data strip's dates, and the one-line source of each

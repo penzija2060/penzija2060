@@ -14,13 +14,39 @@ describe("sourceUsage", () => {
     expect(step.label).toEqual({ mk: "Чекор 3", en: "Step 3" });
   });
 
-  it("finds a source in a step's summary, its facts or its instead-rule", () => {
-    const summary = must(STEPS[0]?.summarySourceIds[0]);
-    expect(hrefs(summary)).toContain("/recept/1");
+  it("finds a source in a step's facts or its instead-rule, the two things a step's page cites", () => {
     const fact = must(STEPS[0]?.facts[0]?.sourceIds[0]);
     expect(hrefs(fact)).toContain("/recept/1");
     const instead = must(STEPS[0]?.instead.sourceIds[0]);
     expect(hrefs(instead)).toContain("/recept/1");
+  });
+
+  it("lists a step's page only when the page cites the source: a source in the step's summary alone is cited by the home page's card, not by the step", () => {
+    // Every (source, step) pair where the summary names the source and the facts and the
+    // instead-rule do not.
+    const summaryOnly = STEPS.flatMap((step) =>
+      step.summarySourceIds
+        .filter(
+          (id) =>
+            !step.instead.sourceIds.includes(id) &&
+            !step.facts.some((fact) => fact.sourceIds.includes(id)),
+        )
+        .map((id) => ({ id, n: step.n })),
+    );
+    expect(summaryOnly.length).toBeGreaterThan(0);
+    for (const { id, n } of summaryOnly) {
+      expect(hrefs(id)).toContain("/");
+      expect(hrefs(id)).not.toContain(`/recept/${n}`);
+    }
+  });
+
+  it("lists the blueprint on the home page and on the steps whose instead-rule cites it, not on step 8, which only names it in its summary", () => {
+    // Step 8's card on the home page cites it; step 8's own page does not. Steps 3 and 5 do, in
+    // their instead-rules (and the calculator's assumptions list too).
+    expect(hrefs("blueprint-2026-11-27")).toEqual(
+      expect.arrayContaining(["/", "/recept/3", "/recept/5"]),
+    );
+    expect(hrefs("blueprint-2026-11-27")).not.toContain("/recept/8");
   });
 
   it("sends an assumption or a preset to the calculator's list of assumptions", () => {
