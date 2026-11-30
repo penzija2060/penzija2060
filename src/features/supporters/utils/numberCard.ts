@@ -11,7 +11,7 @@ import { lightTheme } from "@/theme/theme";
 // `Image` outside the functions that draw.
 
 export const NUMBER_CARD_SIZE = 1080;
-const BACKGROUND = "/share/number-bg.png";
+export const BACKGROUND = "/share/number-bg.png";
 
 // The number's room: the card's width less its frame and padding on both sides, and a margin.
 const NUMBER_WIDTH = 760;
