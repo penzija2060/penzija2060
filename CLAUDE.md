@@ -69,7 +69,7 @@ Read first: the design spec `docs/superpowers/specs/2026-11-28-penzija-2060-desi
 - Spacing scale 4/8/12/16/24/32/48/64, column max 1240, gutters 16/24/32, sections 96 apart on desktop, 72 tablet, 56 phone. Rule: the gap between two things is larger than any gap inside them.
 - Components: pill buttons at least 50 px tall; nav links at least 44 px, wrapping on phones; chips 26 px; cards radius 20, bands 28. Dark is used only for the founding-group band and the slate card on the about page; the hero is never dark.
 - Hero: side by side on desktop (copy left, calculator right), stacked below 1024 px. One-time entrance animation only; nothing loops; respect `prefers-reduced-motion`; decorative elements are `aria-hidden`. Motion is disabled by a `prefers-reduced-motion` CSS rule in the base CSS (`src/theme/keyframes.ts`, so it covers the server HTML) and by `useReducedMotion()` on the client.
-- Accessibility: WCAG AA contrast on every tone pairing, labels on inputs and sliders, headings in order.
+- Accessibility: WCAG AA contrast on every tone pairing (`src/theme/__tests__/contrast.test.ts` reads the pairs from the theme, so a token change that breaks one fails the test), labels on inputs and sliders, one `h1` per page and headings in order (the join form's "check your email" notice takes `headingLevel`, 2 under a page's `h1` and 3 under a section's `h2`).
 
 ## Styling, i18n, conventions
 

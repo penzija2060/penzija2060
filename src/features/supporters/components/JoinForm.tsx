@@ -23,6 +23,9 @@ type Props = {
   viberUrl?: string;
   // The page the visitor joins from, stored with the pledge.
   source: string;
+  // The heading level of the "check your email" notice: 2 when the form sits under the page's h1
+  // (the default), 3 under a section's h2.
+  headingLevel?: 2 | 3;
 };
 
 type Status = "idle" | "sending" | "sent" | "invalid" | "limited" | "error";
@@ -42,6 +45,7 @@ export default function JoinForm({
   emailSenderIsTest,
   viberUrl,
   source,
+  headingLevel = 2,
 }: Props) {
   const { t } = useTranslation();
   const { theme } = useUnistyles();
@@ -60,7 +64,7 @@ export default function JoinForm({
       </View>
     );
   }
-  if (status === "sent") return <CheckEmail />;
+  if (status === "sent") return <CheckEmail level={headingLevel} />;
 
   const enabled = hydrated && status !== "sending";
   const problem =

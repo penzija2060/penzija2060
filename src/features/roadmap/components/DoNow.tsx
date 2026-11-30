@@ -28,7 +28,7 @@ export default function DoNow({ join }: { join: JoinFormData }) {
       <View style={styles.layout}>
         <View style={styles.join}>
           <Heading level="h3">{t("path.doNowJoin")}</Heading>
-          <JoinForm {...join} source="/patot" />
+          <JoinForm {...join} source="/patot" headingLevel={3} />
         </View>
         <View style={styles.links}>
           <Link href={localizedHref("/pratenici", language) as Href} asChild>

@@ -22,7 +22,7 @@ const fetchMock = jest.fn();
 
 async function renderForm(
   pathname = "/presmetaj",
-  overrides: Partial<typeof props> & { viberUrl?: string } = {},
+  overrides: Partial<typeof props> & { viberUrl?: string; headingLevel?: 2 | 3 } = {},
 ) {
   jest.mocked(usePathname).mockReturnValue(pathname);
   await render(
@@ -109,6 +109,22 @@ describe("joining", () => {
     await join();
     await waitFor(() => expect(screen.getByText("Провери ја е-поштата")).toBeTruthy());
     expect(screen.queryByLabelText("Твојата е-пошта")).toBeNull();
+  });
+
+  it("titles the notice one level under whatever holds the form, so headings never skip", async () => {
+    answer(200, { ok: true, message: "same" });
+    await renderForm("/presmetaj", { headingLevel: 3 });
+    await join();
+    const title = await screen.findByRole("heading", { name: "Провери ја е-поштата" });
+    expect(title.props["aria-level"]).toBe(3);
+  });
+
+  it("titles the notice as an h2 when the form sits right under the page's h1", async () => {
+    answer(200, { ok: true, message: "same" });
+    await renderForm();
+    await join();
+    const title = await screen.findByRole("heading", { name: "Провери ја е-поштата" });
+    expect(title.props["aria-level"]).toBe(2);
   });
 
   it("says when the address is not an email, and keeps the form", async () => {
