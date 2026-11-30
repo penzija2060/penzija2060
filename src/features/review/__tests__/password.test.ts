@@ -1,4 +1,4 @@
-import { generatePassword, hashPassword, verifyPassword } from "../utils/password";
+import { generatePassword, hashPassword, ITERATIONS, verifyPassword } from "../utils/password";
 
 describe("hashPassword and verifyPassword", () => {
   it("verifies the right password and rejects others", async () => {
@@ -8,6 +8,11 @@ describe("hashPassword and verifyPassword", () => {
     await expect(verifyPassword("correct horse", stored)).resolves.toBe(true);
     await expect(verifyPassword("correct hors", stored)).resolves.toBe(false);
     await expect(verifyPassword("", stored)).resolves.toBe(false);
+  });
+
+  it("hashes at the exported iteration count, which the dummy hash of a refused login follows", async () => {
+    expect(ITERATIONS).toBe(100_000);
+    expect(await hashPassword("pw")).toMatch(new RegExp("^pbkdf2[$]" + ITERATIONS + "[$]"));
   });
 
   it("salts every hash, and never holds the password", async () => {

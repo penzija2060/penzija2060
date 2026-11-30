@@ -2,9 +2,10 @@ import { and, eq, gt, isNull, lt, lte, or, sql } from "drizzle-orm";
 
 import { runAtomic, type AnyDb } from "@/db/atomic.server";
 import { reviewAccounts, reviewSessions } from "@/db/schema";
+import { normaliseEmail } from "@/lib/emailAddress";
 import { sha256 } from "@/lib/hash";
 
-import { verifyPassword } from "./utils/password";
+import { ITERATIONS, verifyPassword } from "./utils/password";
 
 // Accounts are made by the CLI (`pnpm reviewers add`); a session is a random token in an HttpOnly
 // cookie, and the table holds only its SHA-256, so a copy of the database cannot be used to sign
@@ -18,8 +19,9 @@ const MINUTE_MS = 60 * 1000;
 const MAX_FAILED = 5;
 const LOCK_MINUTES = 15;
 // Checked against when the address is unknown, or the account cannot be tried (disabled, locked),
-// so the time a refusal takes does not tell which of them it was.
-const DUMMY_HASH = `pbkdf2$100000$${"0".repeat(32)}$${"0".repeat(64)}`;
+// so the time a refusal takes does not tell which of them it was. It takes the iteration count of
+// the real hashes, so it costs what they cost whenever that count changes.
+const DUMMY_HASH = `pbkdf2$${ITERATIONS}$${"0".repeat(32)}$${"0".repeat(64)}`;
 
 // 32 random bytes as base64url: 43 characters that need no escaping in a cookie.
 const TOKEN_PATTERN = /^[A-Za-z0-9_-]{43}$/;
@@ -104,7 +106,7 @@ export async function login(
   const [account] = await db
     .select()
     .from(reviewAccounts)
-    .where(eq(sql`lower(${reviewAccounts.email})`, email.trim().toLowerCase()));
+    .where(eq(sql`lower(${reviewAccounts.email})`, normaliseEmail(email)));
   if (!account || account.disabledAt) {
     await verifyPassword(password, DUMMY_HASH);
     return { ok: false, reason: "invalid" };

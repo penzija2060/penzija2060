@@ -15,6 +15,13 @@ import {
   reviewerFromRequest,
   sessionCookie,
 } from "../session.server";
+import { ITERATIONS, verifyPassword } from "../utils/password";
+
+// The refusals that have no hash to check against use a dummy; a spy on the checker shows which.
+jest.mock("../utils/password", () => {
+  const actual = jest.requireActual("../utils/password");
+  return { ...actual, verifyPassword: jest.fn(actual.verifyPassword) };
+});
 
 const MINUTE_MS = 60 * 1000;
 const DAY_MS = 24 * 60 * MINUTE_MS;
@@ -90,6 +97,16 @@ describe("login", () => {
       reason: "invalid",
     });
     expect(await sessions()).toEqual([]);
+  });
+
+  it("checks a refusal that has no hash of its own against a dummy as costly as a real one", async () => {
+    const checker = jest.mocked(verifyPassword);
+    checker.mockClear();
+
+    await login(db, "nobody@example.test", "x", now);
+
+    expect(checker).toHaveBeenCalledTimes(1);
+    expect(must(checker.mock.calls[0])[1]).toMatch(new RegExp("^pbkdf2[$]" + ITERATIONS + "[$]"));
   });
 
   it("locks the account for 15 minutes after the fifth wrong password in a row", async () => {

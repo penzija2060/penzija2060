@@ -5,7 +5,7 @@
 // stored form is "pbkdf2$<iterations>$<salt hex>$<hash hex>", and each hash is verified with its
 // own iteration count, so the count can change without locking anyone out.
 
-const ITERATIONS = 100_000;
+export const ITERATIONS = 100_000;
 const encoder = new TextEncoder();
 
 const toHex = (bytes: Uint8Array) =>
