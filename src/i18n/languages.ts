@@ -10,9 +10,9 @@ export const defaultLanguage: Language = "mk";
 
 export const languageCodes = Object.keys(languages) as Language[];
 
-// An own key only: `in` is also true for "constructor", "toString", "__proto__" and the rest of
-// what every object inherits.
+// One of the codes in the list, never a name every object inherits ("constructor", "toString",
+// "__proto__"), which `in` would accept.
 export const isLanguage = (value: string | null | undefined): value is Language =>
-  value != null && Object.hasOwn(languages, value);
+  value != null && languageCodes.includes(value as Language);
 
 export type LocalizedText = Record<Language, string>;

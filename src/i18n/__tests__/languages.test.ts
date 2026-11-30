@@ -13,6 +13,13 @@ describe("isLanguage", () => {
     },
   );
 
+  it.each(["isPrototypeOf", "propertyIsEnumerable", "__lookupGetter__", "length", "push", "0"])(
+    "does not accept %j, a name the list or an object inherits",
+    (name) => {
+      expect(isLanguage(name)).toBe(false);
+    },
+  );
+
   it.each(["", "de", "MK", "en-US", " mk"])("does not accept %j", (value) => {
     expect(isLanguage(value)).toBe(false);
   });
