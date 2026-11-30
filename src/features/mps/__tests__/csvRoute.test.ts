@@ -17,7 +17,7 @@ describe("GET /api/csv/pratenici without a database", () => {
 
     const text = await textOf(await get());
 
-    expect(text.startsWith("﻿name,party,constituency,position,date,source\r\n")).toBe(true);
+    expect(text.startsWith("﻿name,group,constituency,position,date,source\r\n")).toBe(true);
     expect(text).toContain(
       "Име Презиме 1,Партија А,ИЕ 1,за,2026-01-20,https://primer.example/izjava-1",
     );

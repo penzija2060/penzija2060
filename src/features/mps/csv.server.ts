@@ -8,7 +8,9 @@ import type { MpRow, Position } from "./types";
 import { MPS_CSV_FILENAME } from "./utils/csvFile";
 import { toMpRows } from "./utils/rows";
 
-const HEADER = ["name", "party", "constituency", "position", "date", "source"];
+// The second column is the parliamentary group (the `party` column of the table and of
+// `?partija=`): the file says what the cells are.
+const HEADER = ["name", "group", "constituency", "position", "date", "source"];
 
 // The position as the Macedonian page words it, whichever language the visitor read the page in:
 // the file is one file.
@@ -20,10 +22,10 @@ const LABEL: Record<Position, string> = {
 };
 
 /**
- * GET /api/csv/pratenici[?partija=<party>]: the MPs table as a spreadsheet. One row per active
- * member, ordered as the page is: name, party, constituency, position (the Macedonian label), the
+ * GET /api/csv/pratenici[?partija=<group>]: the MPs table as a spreadsheet. One row per active
+ * member, ordered as the page is: name, group, constituency, position (the Macedonian label), the
  * date of that position and its source address (both empty for "no reply"). `partija` keeps only
- * the members of exactly that party, so a name that is not there gives a file with a header and no
+ * the members of exactly that group, so a name that is not there gives a file with a header and no
  * rows, never everybody. A byte-order mark so Excel reads Cyrillic, and every cell neutralised
  * against formulas: names and sources are text from outside. Fails closed in production without a
  * database (a 503); sample mode serves the made-up members.

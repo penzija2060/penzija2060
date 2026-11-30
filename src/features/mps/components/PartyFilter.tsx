@@ -34,7 +34,7 @@ export default function PartyFilter({ parties, current }: Props) {
   return (
     <View role="navigation" aria-label={t("mps.filterLabel")} style={styles.row}>
       {items.map(({ key, label, path, selected }) => (
-        <Link key={key} href={localizedHref(path, language) as Href} asChild>
+        <Link key={key} href={localizedHref(path, language) as Href} push asChild>
           <Pressable role="link" aria-current={selected ? "true" : undefined} style={styles.link}>
             <View style={styles.chip(selected)}>
               <Text style={styles.label(selected)}>{label}</Text>

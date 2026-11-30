@@ -5,7 +5,13 @@ import { mpPositions, mps } from "@/db/schema";
 import { must } from "@/test/must";
 import { testDb } from "@/test/pglite";
 
-import { mpsWithLatestPosition, setPosition, upsertMps } from "../repository.server";
+import {
+  MAX_DEACTIVATIONS,
+  UpsertRefusedError,
+  mpsWithLatestPosition,
+  setPosition,
+  upsertMps,
+} from "../repository.server";
 import type { MpInput } from "../types";
 
 let db: AnyDb;
@@ -100,5 +106,52 @@ describe("upsertMps", () => {
   it("refuses a repeated id", async () => {
     await expect(upsertMps(db, [mp(1), mp(1, { name: "Друго" })])).rejects.toThrow(/m1/);
     expect(await stored()).toHaveLength(0);
+  });
+});
+
+describe("upsertMps and a file that would take too many members off the list", () => {
+  const all = Array.from({ length: 120 }, (_, i) => mp(i + 1));
+  const activeCount = async () => (await stored()).filter((row) => row.active).length;
+
+  beforeEach(async () => {
+    await upsertMps(db, all);
+  });
+
+  it("refuses a truncated file (one row against 120), names the count, and changes nothing", async () => {
+    const result = upsertMps(db, [mp(1, { name: "Нов назив" })]);
+
+    await expect(result).rejects.toBeInstanceOf(UpsertRefusedError);
+    await expect(result).rejects.toThrow(/119/);
+    expect(await activeCount()).toBe(120);
+    // Not even the row that was in the file was written.
+    expect(must((await stored()).find((row) => row.id === "m1")).name).toBe("Име 1");
+  });
+
+  it(`refuses ${MAX_DEACTIVATIONS + 1} members taken off the list, and allows ${MAX_DEACTIVATIONS}`, async () => {
+    await expect(upsertMps(db, all.slice(MAX_DEACTIVATIONS + 1))).rejects.toThrow(/11 members/);
+    expect(await activeCount()).toBe(120);
+
+    expect(await upsertMps(db, all.slice(MAX_DEACTIVATIONS))).toEqual({
+      upserted: 110,
+      deactivated: 10,
+    });
+    expect(await activeCount()).toBe(110);
+  });
+
+  it("goes ahead with force, and says how many it took off", async () => {
+    expect(await upsertMps(db, [mp(1)], { force: true })).toEqual({
+      upserted: 1,
+      deactivated: 119,
+    });
+    expect(await activeCount()).toBe(1);
+  });
+
+  it("counts only members who were active: ones already off the list do not add up", async () => {
+    await upsertMps(db, all.slice(MAX_DEACTIVATIONS));
+    // Ten are inactive now; dropping ten more is within the limit.
+    expect(await upsertMps(db, all.slice(2 * MAX_DEACTIVATIONS))).toEqual({
+      upserted: 100,
+      deactivated: 10,
+    });
   });
 });

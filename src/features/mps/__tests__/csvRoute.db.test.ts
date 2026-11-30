@@ -54,7 +54,7 @@ describe("GET /api/csv/pratenici", () => {
 
   it("has the six columns, and only a header while the table is empty", async () => {
     expect(await textOf(await get())).toBe(
-      `${BOM}name,party,constituency,position,date,source\r\n`,
+      `${BOM}name,group,constituency,position,date,source\r\n`,
     );
   });
 
@@ -71,7 +71,7 @@ describe("GET /api/csv/pratenici", () => {
 
     expect(await textOf(await get())).toBe(
       [
-        `${BOM}name,party,constituency,position,date,source`,
+        `${BOM}name,group,constituency,position,date,source`,
         "Борис Борисов,А,ИЕ 1,без одговор,,",
         "Ана Аноска,Б,ИЕ 2,делумно,2026-12-05,https://example.test/izjava",
         "",
@@ -99,7 +99,7 @@ describe("GET /api/csv/pratenici", () => {
 
     // A party that is not there is an empty list, not everybody.
     expect(await textOf(await get("?partija=ВЛ"))).toBe(
-      `${BOM}name,party,constituency,position,date,source\r\n`,
+      `${BOM}name,group,constituency,position,date,source\r\n`,
     );
   });
 

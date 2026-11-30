@@ -22,18 +22,43 @@ download sort the same way, from the database.
 ## Sources used
 
 1. **The roster**, from the Assembly's open data portal (CKAN):
-   `https://opendata.sobranie.mk/dataset/pratenici-2024-2028`, resource
-   `https://opendata.sobranie.mk/dataset/527acfde-d395-433c-b8eb-148fb3b7ecea/resource/ab7747cf-21a7-4375-806c-eee7be954407/download/pratenici-2024-2028.json`
-   (the portal lists it as modified 2026-11-29 00:31 UTC). 120 records, each with `UserId`,
+   `https://opendata.sobranie.mk/dataset/pratenici-2024-2028`. The portal recreates its 2024 – 2028
+   datasets every night at about 00:31 UTC (seen on 2026-11-29 and on 2026-11-30), with a new
+   dataset id and resource id each time, so a file address copied from here stops working. The
+   current one is in the CKAN record,
+   `https://opendata.sobranie.mk/api/3/action/package_show?id=pratenici-2024-2028`
+   (`result.resources[0].url`, a JSON file of 33,377 bytes). 120 records, each with `UserId`,
    `FullName`, `PoliticalPartyTitle` (the party the member was elected from), `Constituency`
-   (`1` to `6`), `Structure` (`2024 - 2028`).
+   (`1` to `6`), `Structure` (`2024 - 2028`). The file was downloaded for the compile late on 2026-11-29 (UTC;
+   already 2026-11-30 in Skopje) and again on 2026-11-30 after the nightly refresh: byte for byte the same (SHA-256
+   starting `f26db6fa73d14c96`). **The portal states no licence** for it (the dataset page says
+   "Лиценца не е обезбедена", and `license_id` in the CKAN record is empty); the data is the
+   public roster of public officials, we take four fields from it and name the source, but it is
+   not published under an open licence.
 2. **The parliamentary groups**, from the Assembly's own site: `https://www.sobranie.mk/pratenichki-grupi.nspx`
-   (the list) and `https://www.sobranie.mk/detali-na-pratenicka-grupa.nspx?groupId=<id>` (each
-   group, with its members). The pages are an Angular app that reads the site's public JSON
-   service (`POST https://www.sobranie.mk/Routing/MakePostRequest`: `GetAllParliamentaryGroups`
-   for the structure `5e00dbd6-ca3c-4d97-b748-f792b2fa3473`, which is the current one (2024 –
-   2028), then `/GetParliamentaryGroupDetails` for each of the six groups); the data was read from
-   there because the pages themselves are empty without a browser.
+   (the list) and `https://www.sobranie.mk/detali-na-pratenicka-grupa.nspx?groupId=<group id>`
+   (each group, with its members; the ids are in the table below). The pages are an Angular app
+   that reads the site's public JSON service, and the pages themselves are empty without a
+   browser, so the data was read from the service the same way the page does:
+
+   ```
+   POST https://www.sobranie.mk/Routing/MakePostRequest
+   Content-Type: application/json; charset=utf-8
+   Cookie: the session cookie that a plain GET of https://www.sobranie.mk/pratenichki-grupi.nspx sets
+
+   {"methodName":"GetAllStructuresForFilter","languageId":1}
+       -> the terms; the one with "IsCurrent": true is 5e00dbd6-ca3c-4d97-b748-f792b2fa3473 (2024 - 2028)
+   {"methodName":"GetAllParliamentaryGroups","languageId":1,"StructureId":"5e00dbd6-ca3c-4d97-b748-f792b2fa3473"}
+       -> the six groups: Id, Name, NumberOfDeputies
+   {"methodName":"/GetParliamentaryGroupDetails","parliamentaryGroupId":"<group id>","LanguageId":1}
+       -> Members: UserId, FullName, RoleTitle (and counts of the member's activity, not used)
+   ```
+
+   (`methodName` of the third call really starts with a slash, as the site's own script sends it;
+   `languageId` 1 answers in Macedonian; an answer may start with a byte-order mark.) Read for the compile and again after the
+   nightly refresh: the same six groups and the same 108
+   members in them.
+
 3. **The cross-check**, `https://pratenici.mk/profile` (the page's data holds 120 profiles with
    `uuid`, `name` and `party`), with `https://pratenici.mk/methodology`, which says its list is the
    Assembly's active composition, exactly 120 members, from the register at
@@ -55,15 +80,15 @@ download sort the same way, from the database.
 
 ## The groups (the import test reads this table: every `party` in the file is one of these labels, with this count)
 
-| `party` in the file               | Name on sobranie.mk                                               | MPs |
-| --------------------------------- | ----------------------------------------------------------------- | --- |
-| Без пратеничка група              | (no group)                                                        | 12  |
-| ВЛЕН                              | Пратеничка група на коалицијата ВЛЕН                              | 10  |
-| Движење ЗНАМ - За наша Македонија | Пратеничка група на партијата „Движење ЗНАМ - За наша Македонија“ | 5   |
-| Европски фронт                    | Пратеничка група на Коалицијата Европски фронт                    | 11  |
-| За европска иднина                | Пратеничка група на Коалицијата „За европска иднина“              | 18  |
-| Левица                            | Пратеничка група на партијата Левица                              | 6   |
-| Твоја Македонија                  | Пратеничка група на Коалицијата „Твоја Македонија“                | 58  |
+| `party` in the file               | Name on sobranie.mk                                               | MPs | `groupId` on sobranie.mk             |
+| --------------------------------- | ----------------------------------------------------------------- | --- | ------------------------------------ |
+| Без пратеничка група              | (no group)                                                        | 12  | -                                    |
+| ВЛЕН                              | Пратеничка група на коалицијата ВЛЕН                              | 10  | 32cedefb-3a8c-4421-a7e1-d0c9952440b6 |
+| Движење ЗНАМ - За наша Македонија | Пратеничка група на партијата „Движење ЗНАМ - За наша Македонија“ | 5   | 6f83cbd1-af39-44e5-bfd0-0cde68932844 |
+| Европски фронт                    | Пратеничка група на Коалицијата Европски фронт                    | 11  | d2e3a389-5117-4280-9dbd-809f93838f7c |
+| За европска иднина                | Пратеничка група на Коалицијата „За европска иднина“              | 18  | 0772c880-9b99-4709-9b59-af2b07fece55 |
+| Левица                            | Пратеничка група на партијата Левица                              | 6   | 8835f86d-df28-4be2-974a-81bbfc9e6fde |
+| Твоја Македонија                  | Пратеничка група на Коалицијата „Твоја Македонија“                | 58  | 24639b48-b2aa-4715-9c5d-890db9f87fdf |
 
 The label is the name of the group without its first words (`Пратеничка група на партијата`,
 `… на Коалицијата`, `… на коалицијата`) and without the quotation marks; nothing else is changed.
@@ -109,7 +134,12 @@ From the roster and pratenici.mk, which agree:
 
 ## Refreshing
 
-Replacements happen (the activity page of pratenici.mk notes 4 members who joined after its
-reporting period). Compile the file again the same way, compare it with this one, run `pnpm mps:import`: a
-member who is not in the new file is set inactive (their positions stay), one who is new is added.
-Update this file's date and counts in the same commit.
+Replacements happen: the activity page of pratenici.mk (`https://pratenici.mk/mymp`) says "4
+стапиле по извештајниот период" (4 joined after its reporting period, January – June 2025), and
+its methodology page (`https://pratenici.mk/methodology`) says that members who joined later
+(replacements) are in the composition without data for that period, without a number. Compile the
+file again the same way (the roster from the CKAN record, the groups from the service above),
+compare it with this one, run `pnpm mps:import`: a member who is not in the new file is set
+inactive (their positions stay), one who is new is added, and an import that would take more than 10
+members off the list is refused unless it is run with `--force`. Update this file's date and counts
+in the same commit.

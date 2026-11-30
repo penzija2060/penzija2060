@@ -22,8 +22,8 @@ jest.mock("expo-router", () => {
     useLocalSearchParams: jest.fn(),
     useGlobalSearchParams: jest.fn(() => ({})),
     useRouter: () => ({ push: jest.fn(), replace: jest.fn() }),
-    Link: ({ children, href }: { children: unknown; href: string }) =>
-      createElement(View, { role: "link", testID: href }, children),
+    Link: ({ children, href, push }: { children: unknown; href: string; push?: boolean }) =>
+      createElement(View, { role: "link", testID: href, push }, children),
   };
 });
 
@@ -209,6 +209,13 @@ describe("the party chips", () => {
       undefined,
     ]);
     expect(members()).toHaveLength(2);
+  });
+
+  it("pushes a history entry, so Back returns to the filter that was before", async () => {
+    await renderMps(data(rows));
+
+    const links = within(filter()).getAllByRole("link");
+    expect(links.map((link) => must(link.parent).props.push)).toEqual([true, true, true, true]);
   });
 
   it("keeps the tiles and the line on everybody while the table is filtered", async () => {

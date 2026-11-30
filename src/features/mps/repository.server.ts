@@ -39,27 +39,53 @@ export async function mpTally(db: AnyDb): Promise<{ for: number; total: number }
 // The value an INSERT proposed for a column, which ON CONFLICT DO UPDATE can read as `excluded`.
 const proposed = (column: PgColumn) => sql.raw(`excluded."${column.name}"`);
 
+// A seat changes hands now and then; ten at once is not a file that is right. More than this many
+// members taken off the list by one import is refused unless it is forced.
+export const MAX_DEACTIVATIONS = 10;
+
+/** `upsertMps` refused the file; nothing was written. The message says why, in one line. */
+export class UpsertRefusedError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "UpsertRefusedError";
+  }
+}
+
 /**
  * Writes the members of `data/mps.csv`: a new one is inserted, one already there (by `id`) gets
  * the file's name, party and constituency and is active again, and a member who is in the table
  * but not in the file is set inactive (a seat changed hands; their positions stay, the page and the
  * counts leave them out). One transaction. Returns how many rows the file had and how many members
- * it took off the list. An empty list is refused: it would take everyone off.
+ * it took off the list.
+ *
+ * Refused, with nothing written (an `UpsertRefusedError`): an empty list, a repeated id, and a file
+ * that would take more than `MAX_DEACTIVATIONS` active members off the list (a truncated file
+ * would otherwise empty the page, and the count would only be printed afterwards) unless `force`.
  */
 export async function upsertMps(
   db: AnyDb,
   rows: MpInput[],
+  { force = false }: { force?: boolean } = {},
 ): Promise<{ upserted: number; deactivated: number }> {
-  if (rows.length === 0)
-    throw new Error("upsertMps: no rows (a file with no members would deactivate all of them)");
+  if (rows.length === 0) {
+    throw new UpsertRefusedError("no rows (a file with no members would deactivate all of them)");
+  }
   const ids = rows.map((row) => row.id);
   const repeated = ids.find((id, index) => ids.indexOf(id) !== index);
-  if (repeated !== undefined) throw new Error(`upsertMps: the id ${repeated} is in the list twice`);
+  if (repeated !== undefined) {
+    throw new UpsertRefusedError(`the id ${repeated} is in the list twice`);
+  }
 
+  // Counted before anything is written.
   const dropped = await db
     .select({ id: mps.id })
     .from(mps)
     .where(and(eq(mps.active, true), notInArray(mps.id, ids)));
+  if (dropped.length > MAX_DEACTIVATIONS && !force) {
+    throw new UpsertRefusedError(
+      `the file has ${rows.length} rows and would take ${dropped.length} members off the list (more than ${MAX_DEACTIVATIONS}); nothing was changed. If the file is the whole list, run it again with --force`,
+    );
+  }
 
   await runAtomic(db, [
     db
@@ -175,24 +201,26 @@ export async function recordLetter(
     throw new Error("recordLetter: unknown or inactive member");
   }
 
-  const history = await db
-    .select({ id: mpPositions.id, mpId: mpPositions.mpId, position: mpPositions.position })
-    .from(mpPositions)
-    .where(inArray(mpPositions.mpId, ids));
-  const latest = new Map<string, { id: number; position: string }>();
-  for (const row of history) {
-    if (row.id > (latest.get(row.mpId)?.id ?? 0)) latest.set(row.mpId, row);
-  }
-  const silent = ids.filter((id) => (latest.get(id)?.position ?? "no_reply") === "no_reply");
-  if (silent.length === 0) return 0;
-
-  await db.insert(mpPositions).values(
-    silent.map((mpId) => ({
-      mpId,
-      position: "no_reply" as const,
-      letterSentAt: sentAt,
-      recordedBy,
-    })),
-  );
-  return silent.length;
+  // One statement, so an answer recorded a moment ago cannot be overwritten by a read that is out
+  // of date: a member gets a row only if, at the moment of the insert, their latest row is "no
+  // reply" or they have none. (Plain SQL: the insert-select of the query builder names every column
+  // of the table, `id` included.)
+  const inserted = await db.execute(sql`
+    insert into mp_positions (mp_id, position, letter_sent_at, recorded_by)
+    select m.id, 'no_reply'::mp_position_kind, ${sentAt.toISOString()}::timestamptz, ${recordedBy}::text
+    from mps m
+    where m.id in (${sql.join(
+      ids.map((id) => sql`${id}`),
+      sql`, `,
+    )})
+      and m.active
+      and not exists (
+        select 1 from mp_positions p
+        where p.mp_id = m.id
+          and p.position <> 'no_reply'
+          and p.id = (select max(l.id) from mp_positions l where l.mp_id = m.id)
+      )
+    returning id
+  `);
+  return (inserted as { rows: unknown[] }).rows.length;
 }
