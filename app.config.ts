@@ -11,6 +11,7 @@ const NO_STORE_PAGES = PRIVATE_PAGES.flatMap((path) => [path, `/en${path}`]).map
 const config: ExpoConfig = {
   name: "Пензија 2060",
   slug: "penzija-2060",
+  owner: "penzija-2060",
   scheme: "penzija2060",
   version: "0.1.0",
   userInterfaceStyle: "light",
@@ -22,6 +23,7 @@ const config: ExpoConfig = {
   experiments: {
     typedRoutes: true,
   },
+  extra: { eas: { projectId: "2843afe6-9dcd-4621-826e-b12339e6cb37" } },
 };
 
 export default config;
