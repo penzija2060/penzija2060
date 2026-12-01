@@ -1,9 +1,23 @@
 import { serverEnv, type ServerEnv } from "./env.server";
 
-// Writes must come from our own pages: a form on another site cannot post to our API.
-export function isSameOrigin(request: Request): boolean {
+// Writes must come from our own pages: a form on another site cannot post to our API. The page's
+// origin is the request URL's, the `Host` header's (on EAS Hosting a request that arrives through an
+// alias carries the alias in `Host` while `request.url` names the deployment) or `PUBLIC_ORIGIN`.
+export function isSameOrigin(
+  request: Pick<Request, "url" | "headers">,
+  env: Pick<ServerEnv, "publicOrigin"> = serverEnv(),
+): boolean {
   const header = request.headers.get("origin");
-  return header !== null && header === new URL(request.url).origin;
+  if (header === null) return false;
+  const url = new URL(request.url);
+  const host = request.headers.get("host");
+  const proto = request.headers.get("x-forwarded-proto") ?? url.protocol.replace(/:$/, "");
+  const accepted = new Set([
+    url.origin,
+    bareOrigin(host && `${proto}://${host}`),
+    bareOrigin(env.publicOrigin),
+  ]);
+  return accepted.has(header);
 }
 
 // `https://site.test/path` -> `https://site.test`; undefined for what is not an address.

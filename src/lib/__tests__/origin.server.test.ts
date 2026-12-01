@@ -101,3 +101,41 @@ describe("siteOrigin", () => {
     expect(siteOrigin(post, {})).toBe("https://request.test");
   });
 });
+
+describe("isSameOrigin", () => {
+  const { isSameOrigin } = jest.requireActual(
+    "../origin.server",
+  ) as typeof import("../origin.server");
+  const req = (url: string, headers: Record<string, string>) => ({
+    url,
+    headers: new Headers(headers),
+  });
+  const env = { publicOrigin: "https://penzija2060--preview.expo.app" };
+
+  it("accepts the request URL's own origin", () => {
+    expect(isSameOrigin(req("https://a.test/api/x", { origin: "https://a.test" }), {})).toBe(true);
+  });
+
+  it("accepts the alias in the Host header when request.url names the deployment", () => {
+    const r = req("https://penzija2060--7knnpgrqpj.expo.app/api/review", {
+      origin: "https://penzija2060--preview.expo.app",
+      host: "penzija2060--preview.expo.app",
+    });
+    expect(isSameOrigin(r, {})).toBe(true);
+  });
+
+  it("accepts PUBLIC_ORIGIN when the worker sees another URL", () => {
+    const r = req("https://internal.worker.test/api/review", {
+      origin: "https://penzija2060--preview.expo.app",
+    });
+    expect(isSameOrigin(r, env)).toBe(true);
+  });
+
+  it("refuses another site, a missing header and a Host that does not match the Origin", () => {
+    expect(isSameOrigin(req("https://a.test/x", { origin: "https://evil.test" }), env)).toBe(false);
+    expect(isSameOrigin(req("https://a.test/x", {}), env)).toBe(false);
+    expect(
+      isSameOrigin(req("https://a.test/x", { origin: "https://evil.test", host: "a.test" }), env),
+    ).toBe(false);
+  });
+});

@@ -49,10 +49,14 @@ function cookieToken(request: Pick<RequestLike, "headers">): string | null {
   return null;
 }
 
+// Secure everywhere but on a local http server: on EAS Hosting the worker may see an internal URL.
+const secure = (request: Pick<RequestLike, "url">) => {
+  const { protocol, hostname } = new URL(request.url);
+  return protocol === "https:" || !/^(localhost|127\.0\.0\.1|\[::1\])$/.test(hostname);
+};
+
 const attributes = (request: Pick<RequestLike, "url">, maxAge: number) =>
-  `HttpOnly; SameSite=Lax; Path=/; Max-Age=${maxAge}${
-    new URL(request.url).protocol === "https:" ? "; Secure" : ""
-  }`;
+  `HttpOnly; SameSite=Lax; Path=/; Max-Age=${maxAge}${secure(request) ? "; Secure" : ""}`;
 
 /** The `Set-Cookie` value that signs a browser in: 30 days, Secure on https. */
 export const sessionCookie = (request: Pick<RequestLike, "url">, token: string) =>
