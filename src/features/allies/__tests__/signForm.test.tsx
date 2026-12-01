@@ -112,7 +112,7 @@ describe("submitting", () => {
     const [url, init] = fetchMock.mock.calls[0];
     expect(url).toBe("/api/endorse");
     expect(init.method).toBe("POST");
-    expect(init.headers).toEqual({ "content-type": "application/json" });
+    expect(init.headers).toEqual({ "content-type": "application/json", "x-penzija-2060": "1" });
     expect(JSON.parse(init.body)).toEqual({
       kind: "organisation",
       name: "Здружение Пример",

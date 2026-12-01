@@ -35,7 +35,11 @@ const depsWith = (env: Partial<ServerEnv> = {}, database: () => AnyDb = () => db
 });
 
 const post = (body: unknown, headers: Record<string, string | null> = {}, raw?: string) => {
-  const all: Record<string, string> = { "content-type": "application/json", origin: ORIGIN };
+  const all: Record<string, string> = {
+    "content-type": "application/json",
+    origin: ORIGIN,
+    "x-penzija-2060": "1",
+  };
   for (const [name, value] of Object.entries(headers)) {
     if (value === null) delete all[name];
     else all[name] = value;
@@ -89,8 +93,9 @@ afterEach(() => {
 });
 
 describe("POST /api/endorse: the origin comes first", () => {
-  it("answers 403 without an Origin header or from another site, and touches nothing", async () => {
-    for (const origin of [null, "https://evil.test", "http://site.test", `${ORIGIN}.evil.test`]) {
+  it("answers 403 without our header or from another site, and touches nothing", async () => {
+    expect((await endorse(valid(), { "x-penzija-2060": null })).status).toBe(403);
+    for (const origin of ["https://evil.test", "http://site.test", `${ORIGIN}.evil.test`]) {
       const response = await endorse(valid(), { origin });
       expect(response.status).toBe(403);
     }

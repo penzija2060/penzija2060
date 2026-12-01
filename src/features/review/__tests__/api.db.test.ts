@@ -28,7 +28,11 @@ let close: () => Promise<void>;
 let consoleSpies: jest.SpyInstance[];
 
 const post = (body: unknown, headers: Record<string, string | null> = {}, raw?: string) => {
-  const all: Record<string, string> = { "content-type": "application/json", origin: ORIGIN };
+  const all: Record<string, string> = {
+    "content-type": "application/json",
+    origin: ORIGIN,
+    "x-penzija-2060": "1",
+  };
   for (const [name, value] of Object.entries(headers)) {
     if (value === null) delete all[name];
     else all[name] = value;
@@ -92,10 +96,14 @@ afterEach(() => {
 });
 
 describe("POST /api/review: the origin comes first, for every action", () => {
-  it("answers 403 without an Origin header or from another site, login included, and writes nothing", async () => {
+  it("answers 403 without our header or from another site, login included, and writes nothing", async () => {
     const account = await seedReviewAccount(db);
     const login = { action: "login", email: account.email, password: account.password };
-    for (const origin of [null, "https://evil.test", "http://site.test", `${ORIGIN}.evil.test`]) {
+    for (const body of [login, { action: "logout" }]) {
+      const response = await review(body, { "x-penzija-2060": null });
+      expect(response.status).toBe(403);
+    }
+    for (const origin of ["https://evil.test", "http://site.test", `${ORIGIN}.evil.test`]) {
       for (const body of [
         login,
         { action: "logout" },
@@ -158,7 +166,11 @@ describe("POST /api/review: login", () => {
     const account = await seedReviewAccount(db);
     const request = new Request("http://localhost:8081/api/review", {
       method: "POST",
-      headers: { "content-type": "application/json", origin: "http://localhost:8081" },
+      headers: {
+        "content-type": "application/json",
+        origin: "http://localhost:8081",
+        "x-penzija-2060": "1",
+      },
       body: JSON.stringify({ action: "login", email: account.email, password: account.password }),
     });
     const response = await handleReview(db, request);

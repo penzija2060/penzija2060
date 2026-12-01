@@ -3,7 +3,7 @@ import { setResponseHeaders } from "expo-server";
 import type { AnyDb } from "@/db/atomic.server";
 import { requireDb, serverEnv, type ServerEnv } from "@/lib/env.server";
 import { errorLabel, json, readBody } from "@/lib/http.server";
-import { isSameOrigin } from "@/lib/origin.server";
+import { isOwnRequest } from "@/lib/origin.server";
 import { checkRateLimit, clientKey } from "@/lib/rateLimit.server";
 
 import { createEndorsement } from "./repository.server";
@@ -34,7 +34,7 @@ const forbidden = () => json({ ok: false, error: "allies.form.error" }, 403);
 const failed = (status: number) => json({ ok: false, error: "allies.form.error" }, status);
 
 export async function handleEndorse(request: Request, deps: EndorseDeps): Promise<Response> {
-  if (!isSameOrigin(request)) return forbidden();
+  if (!isOwnRequest(request)) return forbidden();
   const { env } = deps;
   // Sample data has no database to write to: signing is unavailable, never faked.
   if (env.sampleMode) return json({ ok: false, error: "allies.form.unavailable" }, 503);

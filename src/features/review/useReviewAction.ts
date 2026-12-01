@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { ownRequestHeaders } from "@/lib/ownRequest";
 
 import { useHydrated } from "@/hooks/useHydrated";
 
@@ -45,7 +46,7 @@ export function useReviewAction() {
     try {
       const response = await fetch("/api/review", {
         method: "POST",
-        headers: { "content-type": "application/json" },
+        headers: ownRequestHeaders(),
         credentials: "same-origin",
         body: JSON.stringify(action),
       });

@@ -1,4 +1,5 @@
 import { createElement, useState, type ChangeEvent } from "react";
+import { ownRequestHeaders } from "@/lib/ownRequest";
 import { useTranslation } from "react-i18next";
 import { Platform, View } from "react-native";
 import { StyleSheet } from "react-native-unistyles";
@@ -90,7 +91,7 @@ export default function SignForm({ kind, onKindChange, unavailable }: Props) {
     try {
       const response = await fetch("/api/endorse", {
         method: "POST",
-        headers: { "content-type": "application/json" },
+        headers: ownRequestHeaders(),
         body: JSON.stringify({ ...parsed.value, website_confirm: trap }),
       });
       if (response.ok) {

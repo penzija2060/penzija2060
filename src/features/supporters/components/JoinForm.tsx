@@ -1,4 +1,5 @@
 import { createElement, useState, type ChangeEvent } from "react";
+import { ownRequestHeaders } from "@/lib/ownRequest";
 import { useTranslation } from "react-i18next";
 import { Platform, TextInput, View } from "react-native";
 import { StyleSheet, useUnistyles } from "react-native-unistyles";
@@ -76,7 +77,7 @@ export default function JoinForm({
     try {
       const response = await fetch("/api/pledge", {
         method: "POST",
-        headers: { "content-type": "application/json" },
+        headers: ownRequestHeaders(),
         body: JSON.stringify({ email, language, source, website }),
       });
       if (response.ok) setStatus("sent");

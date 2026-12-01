@@ -1,4 +1,5 @@
 import { useLocalSearchParams } from "expo-router";
+import { ownRequestHeaders } from "@/lib/ownRequest";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Platform, View } from "react-native";
@@ -51,7 +52,7 @@ export default function ConfirmScreen({ tokenPresent, form }: Props) {
     try {
       const response = await fetch("/api/potvrdi", {
         method: "POST",
-        headers: { "content-type": "application/json" },
+        headers: ownRequestHeaders(),
         body: JSON.stringify({ t: token }),
       });
       // A failure on our side can be tried again; it is not an invalid or expired link.

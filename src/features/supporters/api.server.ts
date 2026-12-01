@@ -6,7 +6,7 @@ import { emailConfigured, sendEmail, type OutgoingEmail } from "@/lib/email.serv
 import { isValidEmail, normaliseEmail } from "@/lib/emailAddress";
 import { requireDb, serverEnv, type ServerEnv } from "@/lib/env.server";
 import { errorLabel, json, readBody } from "@/lib/http.server";
-import { isSameOrigin, siteOrigin } from "@/lib/origin.server";
+import { isOwnRequest, siteOrigin } from "@/lib/origin.server";
 import { checkRateLimit, clientKey, rateLimitEmailKey } from "@/lib/rateLimit.server";
 import { TOKEN_PATTERN } from "@/lib/token.server";
 
@@ -63,7 +63,7 @@ const failed = (what: string, error: unknown) => {
 const unavailable = () => json({ ok: false, problem: "unavailable" }, 503);
 
 export async function handlePledge(request: Request, deps: ApiDeps): Promise<Response> {
-  if (!isSameOrigin(request)) return forbidden();
+  if (!isOwnRequest(request)) return forbidden();
   const { env } = deps;
   if (env.sampleMode) return unavailable();
   // In production a missing DATABASE_URL, EMAIL_HMAC_KEY or RATE_LIMIT_SALT is a 503 here, and so
@@ -146,7 +146,7 @@ export async function handlePledge(request: Request, deps: ApiDeps): Promise<Res
 // The page at /potvrdi only shows a button (mail scanners fetch links); this POST is what
 // confirms. A first and a repeated confirmation answer alike: the way to the welcome page.
 export async function handleConfirm(request: Request, deps: ApiDeps): Promise<Response> {
-  if (!isSameOrigin(request)) return forbidden();
+  if (!isOwnRequest(request)) return forbidden();
   if (deps.env.sampleMode) return unavailable();
   const db = deps.db();
 
@@ -167,7 +167,7 @@ export async function handleConfirm(request: Request, deps: ApiDeps): Promise<Re
 
 // Deletion is a right, so the confirmation email is best effort: a failed send never undoes it.
 export async function handleUnsubscribe(request: Request, deps: ApiDeps): Promise<Response> {
-  if (!isSameOrigin(request)) return forbidden();
+  if (!isOwnRequest(request)) return forbidden();
   if (deps.env.sampleMode) return unavailable();
   const db = deps.db();
 

@@ -1,7 +1,7 @@
 import type { AnyDb } from "@/db/atomic.server";
 import { requireDb, serverEnv } from "@/lib/env.server";
 import { errorLabel, json, readBody } from "@/lib/http.server";
-import { isSameOrigin } from "@/lib/origin.server";
+import { isOwnRequest } from "@/lib/origin.server";
 import { RuleError } from "@/lib/rules";
 import { tryRetention } from "@/lib/retention.server";
 
@@ -27,7 +27,7 @@ const MAX_BODY_CHARS = 16_384;
 const refused = (error: string, status: number) => json({ ok: false, error }, status);
 
 export async function handleReview(db: AnyDb, request: Request): Promise<Response> {
-  if (!isSameOrigin(request)) return refused("origin", 403);
+  if (!isOwnRequest(request)) return refused("origin", 403);
 
   try {
     const now = new Date();
@@ -69,7 +69,7 @@ export async function handleReview(db: AnyDb, request: Request): Promise<Respons
  * unavailable.
  */
 export async function reviewRoute(request: Request): Promise<Response> {
-  if (!isSameOrigin(request)) return refused("origin", 403);
+  if (!isOwnRequest(request)) return refused("origin", 403);
   if (serverEnv().sampleMode) return refused("unavailable", 503);
   return handleReview(requireDb(), request);
 }

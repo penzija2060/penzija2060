@@ -5,10 +5,14 @@ import { reviewRoute } from "../api.server";
 const ORIGINAL_ENV = process.env;
 const ORIGIN = "https://site.test";
 
-const post = (origin: string | null = ORIGIN) =>
+const post = (origin: string | null = ORIGIN, own = true) =>
   new Request(`${ORIGIN}/api/review`, {
     method: "POST",
-    headers: { "content-type": "application/json", ...(origin ? { origin } : {}) },
+    headers: {
+      "content-type": "application/json",
+      ...(own ? { "x-penzija-2060": "1" } : {}),
+      ...(origin ? { origin } : {}),
+    },
     body: JSON.stringify({ action: "logout" }),
   });
 
@@ -31,8 +35,8 @@ describe("reviewRoute", () => {
     ];
     for (const env of deployments) {
       stubEnv(env);
-      for (const origin of [null, "https://evil.test"]) {
-        const response = await reviewRoute(post(origin));
+      for (const request of [post(ORIGIN, false), post("https://evil.test")]) {
+        const response = await reviewRoute(request);
         expect(response.status).toBe(403);
         expect(await response.json()).toEqual({ ok: false, error: "origin" });
       }

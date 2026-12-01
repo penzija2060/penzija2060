@@ -1,4 +1,5 @@
 import { useLocalSearchParams } from "expo-router";
+import { ownRequestHeaders } from "@/lib/ownRequest";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { View } from "react-native";
@@ -36,7 +37,7 @@ export default function UnsubscribeScreen({ state }: Props) {
     try {
       const response = await fetch("/api/odjavi", {
         method: "POST",
-        headers: { "content-type": "application/json" },
+        headers: ownRequestHeaders(),
         body: JSON.stringify({ m: manageToken }),
       });
       const body: unknown = await response.json();

@@ -46,7 +46,11 @@ const depsWith = (env: Partial<ServerEnv> = {}, send?: ApiDeps["send"]): ApiDeps
 });
 
 const post = (path: string, body: unknown, headers: Record<string, string | null> = {}) => {
-  const all: Record<string, string> = { "content-type": "application/json", origin: ORIGIN };
+  const all: Record<string, string> = {
+    "content-type": "application/json",
+    origin: ORIGIN,
+    "x-penzija-2060": "1",
+  };
   for (const [name, value] of Object.entries(headers)) {
     if (value === null) delete all[name];
     else all[name] = value;
@@ -109,10 +113,11 @@ describe("every write route checks the origin first", () => {
   ] as const;
 
   test.each(routes)(
-    "%s answers 403 without an Origin header or from another site, and touches nothing",
+    "%s answers 403 without our header or from another site, and touches nothing",
     async (name, handle, body) => {
       const path = `/api/${name}`;
-      for (const origin of [null, "https://evil.test", "http://site.test", `${ORIGIN}.evil.test`]) {
+      expect((await handle(post(path, body, { "x-penzija-2060": null }))).status).toBe(403);
+      for (const origin of ["https://evil.test", "http://site.test", `${ORIGIN}.evil.test`]) {
         const response = await handle(post(path, body, { origin }));
         expect(response.status).toBe(403);
       }
@@ -255,7 +260,7 @@ describe("POST /api/pledge", () => {
     for (const raw of ["not json", "[]", "null", "x".repeat(5000)]) {
       const request = new Request(`${ORIGIN}/api/pledge`, {
         method: "POST",
-        headers: { origin: ORIGIN, "content-type": "application/json" },
+        headers: { origin: ORIGIN, "content-type": "application/json", "x-penzija-2060": "1" },
         body: raw,
       });
       expect((await handlePledge(request, depsWith())).status).toBe(400);
