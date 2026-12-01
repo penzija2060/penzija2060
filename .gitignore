@@ -50,3 +50,4 @@ yarn-error.*
 
 # Brainstorming mockups and agent working files (local only)
 .superpowers/
+.neon
