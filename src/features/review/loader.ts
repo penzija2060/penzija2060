@@ -6,6 +6,7 @@ import { LIVE_PROGRESS } from "@/features/roadmap/data/live";
 import { demands, milestones } from "@/features/roadmap/repository.server";
 import { supporterCounts } from "@/features/supporters/repository.server";
 import { requireDb, serverEnv } from "@/lib/env.server";
+import { errorLabel } from "@/lib/http.server";
 import { tryRetention } from "@/lib/retention.server";
 
 import { reviewerFromRequest } from "./session.server";
@@ -17,6 +18,18 @@ import type { ReviewData, ReviewRoadmapItem } from "./types";
 // make the database work). A signed-in visit runs the retention, so a page a reviewer opens weekly
 // keeps the privacy page's promises. Sample mode (development without a database) has no
 // accounts to sign in with, and none are invented.
+async function logged<T>(run: () => Promise<T>): Promise<T> {
+  try {
+    return await run();
+  } catch (error) {
+    const cause = (error as { cause?: { name?: string; message?: string } }).cause;
+    console.error(
+      `review loader: ${errorLabel(error)}; cause: ${cause?.name ?? "none"} ${(cause?.message ?? "").slice(0, 200)}`,
+    );
+    throw error;
+  }
+}
+
 export const reviewLoader = createServerLoader(async (request): Promise<ReviewData> => {
   if (serverEnv().sampleMode) return { state: "unavailable" };
 
@@ -27,17 +40,20 @@ export const reviewLoader = createServerLoader(async (request): Promise<ReviewDa
   if (!reviewer) return { state: "login" };
   await tryRetention(db, now);
 
-  const [pending, milestoneItems, demandItems, mps, tally, pledges, organisations, experts] =
-    await Promise.all([
-      pendingEndorsements(db),
-      milestones(db),
-      demands(db),
-      mpsWithLatestPosition(db),
+  // Two batches, never more than four queries in flight: a Cloudflare Worker keeps six connections
+  // open at once and this page asks for more than any other; a failure names its cause (no
+  // parameters) in the log, which the thrown DrizzleQueryError does not.
+  const [pending, milestoneItems, demandItems, mps] = await logged(() =>
+    Promise.all([pendingEndorsements(db), milestones(db), demands(db), mpsWithLatestPosition(db)]),
+  );
+  const [tally, pledges, organisations, experts] = await logged(() =>
+    Promise.all([
       mpTally(db),
       supporterCounts(db),
       approvedCount(db, "organisation"),
       approvedCount(db, "person"),
-    ]);
+    ]),
+  );
 
   const roadmap = [...milestoneItems, ...demandItems].map((item): ReviewRoadmapItem => ({
     key: item.key,
