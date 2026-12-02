@@ -5,8 +5,8 @@ import { statusesFor, statusLabel } from "../utils/status";
 
 describe("statusesFor", () => {
   it("lists the statuses a milestone and a demand may have, in the order a reviewer reads them", () => {
-    expect(statusesFor("milestone")).toEqual(["done", "current", "next", "later"]);
-    expect(statusesFor("demand")).toEqual(["none", "draft", "partial", "here", "proposal"]);
+    expect(statusesFor("milestone")).toEqual(["later", "next", "current", "done"]);
+    expect(statusesFor("demand")).toEqual(["proposal", "none", "draft", "partial", "here"]);
   });
 
   it("agrees with the lists the types narrow by", () => {

@@ -23,19 +23,20 @@ export type RoadmapItem = {
   sourceUrl?: string;
 };
 
-// The statuses each kind may have, in the order a reviewer reads them.
+// The statuses each kind may have, as a scale from nothing to done: the order the review page
+// shows them in.
 export const MILESTONE_STATUSES = [
-  "done",
-  "current",
-  "next",
   "later",
+  "next",
+  "current",
+  "done",
 ] as const satisfies readonly MilestoneStatus[];
 export const DEMAND_STATUSES = [
+  "proposal",
   "none",
   "draft",
   "partial",
   "here",
-  "proposal",
 ] as const satisfies readonly DemandStatus[];
 
 export const isDemandStatus = (status: string): status is DemandStatus =>
