@@ -354,10 +354,11 @@ describe("the roadmap editor", () => {
     await renderReview();
 
     const milestone = row("milestone-1").getAllByRole("radio");
+    // "current" is third on the scale later, next, current, done.
     expect(milestone.map((node) => node.props.accessibilityState?.checked)).toEqual([
       false,
-      true,
       false,
+      true,
       false,
     ]);
     expect(milestone).toHaveLength(4);
