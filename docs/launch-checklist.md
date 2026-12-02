@@ -25,6 +25,8 @@ Run on the production build served by `pnpm cls:serve` (an in-memory stand-in fo
 - `/pregled`, `/potvrdi`, `/dobredojde`, `/odjavi` (and their `/en` twins, `/en/pregled` being a 404 by design) answer `cache-control: no-store`; `/sitemap.xml` has 38 urls, `/robots.txt` 9 disallows and a `Sitemap:` line; `/api/health` answers `{"ok":true,"db":true}`.
 - `pnpm neon:check:local` (the same script as `pnpm neon:check`, against the stand-in) prints `ok`.
 
+- The subrequest budget: `pnpm test --selectProjects db --testPathPattern subrequests` is green. EAS Hosting Free allows a Worker request 10 subrequests (every Neon query and every Resend send is one; the eleventh fails the request with `Too many subrequests`); every request path stays at 7 or fewer, so the site runs on the free plan. The alternative, if a path ever needs more, is upgrading EAS to Starter, which lifts the cap.
+
 What no local proof can show, and the steps below do: the neon-http driver against real Neon, the confirmation email arriving, `deferTask` on EAS Hosting, the request's host on EAS (same-origin checks), the `Origin` and `cf-connecting-ip` headers behind Cloudflare, `no-store` surviving the CDN, and CI on GitHub.
 
 ## 1. Decisions to make first

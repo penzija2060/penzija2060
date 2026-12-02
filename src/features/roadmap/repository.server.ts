@@ -27,6 +27,34 @@ export const demands = (db: AnyDb): Promise<RoadmapItem[]> => itemsOfKind(db, "d
 /** The milestones, in lane and display order. */
 export const milestones = (db: AnyDb): Promise<RoadmapItem[]> => itemsOfKind(db, "milestone");
 
+export type RoadmapSnapshot = {
+  milestones: RoadmapItem[];
+  demands: RoadmapItem[];
+  // When the latest status changed, as an ISO timestamp; null while the table is empty.
+  updatedAt: string | null;
+};
+
+/**
+ * Both kinds and `lastUpdated` from ONE query, for the pages that show the whole roadmap: on EAS
+ * Hosting every query is a subrequest of the Worker, and a request is allowed ten.
+ */
+export async function roadmapSnapshot(db: AnyDb): Promise<RoadmapSnapshot> {
+  const rows = await db
+    .select()
+    .from(roadmapItems)
+    .orderBy(asc(roadmapItems.lane), asc(roadmapItems.order));
+  const of = (kind: RoadmapKind) => rows.filter((row) => row.kind === kind).map(toRoadmapItem);
+  const latest = rows.reduce<Date | null>(
+    (max, row) => (max === null || row.updatedAt > max ? row.updatedAt : max),
+    null,
+  );
+  return {
+    milestones: of("milestone"),
+    demands: of("demand"),
+    updatedAt: latest?.toISOString() ?? null,
+  };
+}
+
 // The value an INSERT proposed for a column, which ON CONFLICT DO UPDATE can read as `excluded`.
 const proposed = (column: PgColumn) => sql.raw(`excluded."${column.name}"`);
 

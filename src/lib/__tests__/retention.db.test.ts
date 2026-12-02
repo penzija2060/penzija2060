@@ -104,6 +104,26 @@ describe("runRetention: the rest of what the privacy page promises", () => {
     expect(await db.select().from(reviewAccounts)).toHaveLength(1);
   });
 
+  it("is one statement, whatever is due", async () => {
+    await seedSupporter(db, { confirmExpiresAt: ago(1000) });
+    await db.insert(rateLimits).values({ key: "ended", count: 4, resetAt: ago(1000) });
+    const execute = jest.spyOn(db, "execute");
+    const select = jest.spyOn(db, "select");
+    const remove = jest.spyOn(db, "delete");
+
+    expect(await runRetention(db, now)).toEqual({
+      pledges: 1,
+      endorsements: 0,
+      limits: 1,
+      sessions: 0,
+    });
+
+    expect(execute).toHaveBeenCalledTimes(1);
+    expect(select).not.toHaveBeenCalled();
+    expect(remove).not.toHaveBeenCalled();
+    jest.restoreAllMocks();
+  });
+
   it("reports zeros, and changes nothing, when nothing is due", async () => {
     await seedEndorsement(db, { createdAt: ago(DAY_MS) });
     expect(await runRetention(db, now)).toEqual({
@@ -123,7 +143,7 @@ describe("tryRetention: housekeeping never fails the request that triggered it",
 
   it("swallows a failure and logs only its name and SQLSTATE", async () => {
     const failing = {
-      delete: () => {
+      execute: () => {
         throw Object.assign(new Error("secret@example.test"), { code: "57P01" });
       },
     } as unknown as AnyDb;
@@ -165,7 +185,7 @@ describe("retentionGuard: at most once an hour", () => {
     const remove = jest.fn(() => {
       throw new Error("down");
     });
-    const failing = { delete: remove } as unknown as AnyDb;
+    const failing = { execute: remove } as unknown as AnyDb;
 
     await expect(touch(failing, now)).resolves.toBeNull();
     const attempts = remove.mock.calls.length;

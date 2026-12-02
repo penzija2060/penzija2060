@@ -15,12 +15,6 @@ import type { PledgeOutcome } from "./utils/state";
 export const PLEDGE_CONSENT_VERSION = "2026-11-28";
 
 const CONFIRM_VALID_MS = 7 * 24 * 60 * 60 * 1000;
-const PURGE_EVERY = 50;
-
-// Counts pledges in this isolate; every 50th also purges. Approximate on purpose: Workers recycle
-// isolates, and an expired row left over for a while is harmless (the privacy page promises 7
-// days; the confirm check already refuses an expired token).
-let pledges = 0;
 
 const toLanguage = (value: string): Language => (isLanguage(value) ? value : defaultLanguage);
 
@@ -47,7 +41,11 @@ export async function createPledge(
   const confirmTokenHash = await sha256(confirmToken);
   const confirmExpiresAt = new Date(now.getTime() + CONFIRM_VALID_MS);
 
-  const result = await settlePledge(db, {
+  // Expired pending rows are deleted by `runRetention` (the home page and the health probe run it
+  // hourly), not here: on EAS Hosting every query is a subrequest of the Worker, and a request is
+  // allowed ten, so a pledge spends none of its own on housekeeping. The confirm check refuses an
+  // expired token on its own.
+  return settlePledge(db, {
     address,
     addressHmac,
     confirmToken,
@@ -56,17 +54,6 @@ export async function createPledge(
     language,
     source,
   });
-
-  pledges += 1;
-  if (pledges % PURGE_EVERY === 0) {
-    // Best effort: a failed purge must not fail the pledge that happened to trigger it.
-    try {
-      await purgeExpiredPending(db, now);
-    } catch (error) {
-      console.error("purgeExpiredPending failed:", error instanceof Error ? error.name : "unknown");
-    }
-  }
-  return result;
 }
 
 type Settle = {
@@ -79,9 +66,10 @@ type Settle = {
   source: string;
 };
 
-// Each statement is atomic on its own, which is all neon-http offers: insert unless the address is
-// taken, else replace the token of a pending row, else the row is confirmed. The loop only repeats
-// if the row disappears between the statements (purged, or deleted).
+// ONE upsert settles a new and a pending address: insert, or on the taken `email_hmac` replace the
+// token of the row if it is still pending (`setWhere`); `xmax = 0` tells an inserted row from an
+// updated one. A confirmed row is left alone and returns nothing, and one more read says so. The
+// loop only repeats if that row disappears between the two statements (deleted), and once.
 async function settlePledge(db: AnyDb, pledge: Settle): Promise<PledgeResult> {
   // What a resend replaces: the token and its 7 days, the language of the email now being sent and
   // the consent text just agreed to. The `source` stays the page where the person first joined.
@@ -91,8 +79,8 @@ async function settlePledge(db: AnyDb, pledge: Settle): Promise<PledgeResult> {
     language: pledge.language,
     consentVersion: PLEDGE_CONSENT_VERSION,
   };
-  for (let attempt = 0; attempt < 3; attempt += 1) {
-    const inserted = await db
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    const [settled] = await db
       .insert(supporters)
       .values({
         ...resendFields,
@@ -100,16 +88,18 @@ async function settlePledge(db: AnyDb, pledge: Settle): Promise<PledgeResult> {
         email: pledge.address,
         emailHmac: pledge.addressHmac,
       })
-      .onConflictDoNothing({ target: supporters.emailHmac })
-      .returning({ id: supporters.id });
-    if (inserted.length > 0) return { outcome: "created", confirmToken: pledge.confirmToken };
-
-    const resent = await db
-      .update(supporters)
-      .set(resendFields)
-      .where(and(eq(supporters.emailHmac, pledge.addressHmac), eq(supporters.status, "pending")))
-      .returning({ id: supporters.id });
-    if (resent.length > 0) return { outcome: "resent", confirmToken: pledge.confirmToken };
+      .onConflictDoUpdate({
+        target: supporters.emailHmac,
+        set: resendFields,
+        setWhere: eq(supporters.status, "pending"),
+      })
+      .returning({ inserted: sql<boolean>`(xmax = 0)` });
+    if (settled) {
+      return {
+        outcome: settled.inserted ? "created" : "resent",
+        confirmToken: pledge.confirmToken,
+      };
+    }
 
     const [existing] = await db
       .select({ status: supporters.status })
@@ -292,7 +282,8 @@ export async function supporterCounts(
 
 /**
  * Deletes pending pledges whose confirmation window ended: the 7 days the privacy page states.
- * Returns how many it deleted.
+ * Returns how many it deleted. (`runRetention` does the same in its one statement; this is the
+ * statement on its own.)
  */
 export async function purgeExpiredPending(db: AnyDb, now: Date): Promise<number> {
   const deleted = await db

@@ -1,14 +1,13 @@
 import { createServerLoader } from "expo-server";
 
-import { approvedCount } from "@/features/allies/repository.server";
-import { mpTally } from "@/features/mps/repository.server";
 import { sampleData } from "@/features/sample/sample.server";
-import { joinFormData } from "@/features/supporters/joinData.server";
-import { confirmedCount } from "@/features/supporters/repository.server";
+import { joinFormData, joinFormOptions } from "@/features/supporters/joinData.server";
+import { nextNumber } from "@/features/supporters/utils/counts";
 import { languageFromRequest } from "@/i18n/route";
 import { requireDb, serverEnv } from "@/lib/env.server";
+import { siteCounts } from "@/lib/siteCounts.server";
 
-import { demands, lastUpdated, milestones } from "./repository.server";
+import { roadmapSnapshot } from "./repository.server";
 import type { PathData } from "./types";
 import { byLaneAndOrder, toRoadmapItem, withLiveProgress } from "./utils/items";
 
@@ -40,22 +39,19 @@ export const pathLoader = createServerLoader(async (request): Promise<PathData> 
   }
 
   const db = requireDb();
-  const [supporters, organisations, tally, milestoneItems, demandItems, updatedAt, join] =
-    await Promise.all([
-      confirmedCount(db),
-      approvedCount(db, "organisation"),
-      mpTally(db),
-      milestones(db),
-      demands(db),
-      lastUpdated(db),
-      joinFormData(),
-    ]);
+  // Two statements (the counts, the join form's next number included, and the items): on EAS
+  // Hosting every query is a subrequest of the Worker, and a request is allowed ten.
+  const [counts, roadmap] = await Promise.all([siteCounts(db), roadmapSnapshot(db)]);
   return {
     language,
     isSample: false,
-    milestones: withLiveProgress(milestoneItems, { supporters, organisations, mps: tally.for }),
-    demands: demandItems,
-    updatedAt,
-    join,
+    milestones: withLiveProgress(roadmap.milestones, {
+      supporters: counts.confirmed,
+      organisations: counts.organisations,
+      mps: counts.mpsFor,
+    }),
+    demands: roadmap.demands,
+    updatedAt: roadmap.updatedAt,
+    join: { nextNumber: nextNumber(counts.lastNumber), ...joinFormOptions(env) },
   };
 });

@@ -1,17 +1,15 @@
 import { createServerLoader } from "expo-server";
 
-import { approvedCount } from "@/features/allies/repository.server";
 import { inputsFromSearchParams } from "@/features/calculator/utils/params";
 import { ASSEMBLY_SEATS } from "@/features/mps/data/assembly";
-import { mpTally } from "@/features/mps/repository.server";
 import { demands } from "@/features/roadmap/repository.server";
 import { byLaneAndOrder, toRoadmapItem } from "@/features/roadmap/utils/items";
 import { sampleData } from "@/features/sample/sample.server";
 import { joinFormOptions } from "@/features/supporters/joinData.server";
-import { confirmedCount, lastAssignedNumber } from "@/features/supporters/repository.server";
 import { languageFromRequest } from "@/i18n/route";
 import { requireDb, serverEnv } from "@/lib/env.server";
 import { touchRetention } from "@/lib/retention.server";
+import { siteCounts } from "@/lib/siteCounts.server";
 
 import type { HomeCounts, HomeData } from "./types";
 
@@ -50,18 +48,22 @@ export const homeLoader = createServerLoader(async (request): Promise<HomeData> 
   // The home page is the one every visitor loads, so it carries the housekeeping the privacy page
   // promises (expired pledges and the rest are deleted); at most once an hour, and never a failure.
   // It runs beside the count queries rather than before them, so a visitor who happens to be the
-  // one it is due for does not wait for it.
-  const [supporters, lastNumber, organisations, tally, demandItems] = await Promise.all([
-    confirmedCount(db),
-    lastAssignedNumber(db),
-    approvedCount(db, "organisation"),
-    mpTally(db),
+  // one it is due for does not wait for it. The counts are one statement and the demands another:
+  // with the housekeeping, three of the ten subrequests EAS Hosting allows a request.
+  const [counts, demandItems] = await Promise.all([
+    siteCounts(db),
     demands(db),
     touchRetention(db),
   ]);
   return {
     ...page,
-    counts: { supporters, lastNumber, organisations, mpsFor: tally.for, mpsTotal: ASSEMBLY_SEATS },
+    counts: {
+      supporters: counts.confirmed,
+      lastNumber: counts.lastNumber,
+      organisations: counts.organisations,
+      mpsFor: counts.mpsFor,
+      mpsTotal: ASSEMBLY_SEATS,
+    },
     demands: demandItems,
   };
 });

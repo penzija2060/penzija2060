@@ -322,8 +322,9 @@ describe("POST /api/endorse: a failure in the database", () => {
       ["Тајно Име", "tajna@example.test"],
       Object.assign(new Error("boom"), { code: "42P01" }),
     );
-  // A database where the named method fails and everything else works.
-  const failingAt = (method: "insert" | "select") =>
+  // A database where the named method fails and everything else works: `insert` is the rate
+  // limit's upsert, `execute` the endorsement's insert.
+  const failingAt = (method: "insert" | "execute") =>
     new Proxy(db, {
       get: (target, property, receiver) =>
         property === method
@@ -333,7 +334,7 @@ describe("POST /api/endorse: a failure in the database", () => {
           : Reflect.get(target, property, receiver),
     });
 
-  it.each(["insert", "select"] as const)(
+  it.each(["insert", "execute"] as const)(
     "answers 500 with the generic message when `%s` fails, and logs the error's name only",
     async (method) => {
       const response = await endorse(

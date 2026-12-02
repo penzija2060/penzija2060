@@ -76,7 +76,8 @@ describe("homeLoader: the housekeeping the privacy page promises", () => {
       (row) => row.status === "confirmed",
     );
     const log = jest.spyOn(console, "error").mockImplementation(() => undefined);
-    jest.spyOn(mockDb, "delete").mockImplementation(() => {
+    // The retention is the one `execute` of this page; the counts go through `select`.
+    jest.spyOn(mockDb, "execute").mockImplementation(() => {
       throw new Error("boom");
     });
 

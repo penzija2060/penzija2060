@@ -1,10 +1,9 @@
+import { sql } from "drizzle-orm";
+
 import type { AnyDb } from "@/db/atomic.server";
-import { purgeStalePending } from "@/features/allies/repository.server";
-import { deleteExpiredSessions } from "@/features/review/session.server";
-import { purgeExpiredPending } from "@/features/supporters/repository.server";
+import { stalePendingCutoff } from "@/features/allies/repository.server";
 
 import { errorLabel } from "./http.server";
-import { deleteExpiredLimits } from "./rateLimit.server";
 
 // What the privacy page promises, kept by a mechanism rather than a hope: pending pledges are
 // deleted 7 days after their last confirmation email, pending endorsements nobody decided after 30
@@ -12,8 +11,11 @@ import { deleteExpiredLimits } from "./rateLimit.server";
 // is no scheduler on the site and nothing here calls out, so the work rides on requests that
 // happen anyway: `runRetention` (through `tryRetention`) is called by the review route and page once
 // somebody has signed in, never by a visitor who has proved nothing, and `touchRetention` by the
-// home page and `GET /api/health`, so an uptime probe keeps it running. The every-50th-call
-// cleanups in `createPledge` and `checkRateLimit` stay: they only make it sooner.
+// home page and `GET /api/health`, so an uptime probe keeps it running.
+//
+// The four deletes are ONE statement, because on EAS Hosting every query is a subrequest of the
+// Worker and a request is allowed ten (see `src/lib/__tests__/subrequests.db.test.ts`): a page that
+// ran them as four would spend half its budget on housekeeping.
 
 export type RetentionResult = {
   pledges: number;
@@ -22,15 +24,41 @@ export type RetentionResult = {
   sessions: number;
 };
 
-/** Deletes everything past its retention, and says how many rows of each kind. Throws on failure. */
+// A bigint count arrives as a string from neon-http and as a number or bigint from PGlite.
+const asCount = (value: unknown) => Number(value ?? 0);
+
+/**
+ * Deletes everything past its retention, in one statement, and says how many rows of each kind.
+ * Throws on failure. (Plain SQL: the query builder has no statement with several deletes; the
+ * result is read as `recordLetter` reads one, through `rows`.)
+ */
 export async function runRetention(db: AnyDb, now: Date): Promise<RetentionResult> {
-  const [pledges, endorsements, limits, sessions] = await Promise.all([
-    purgeExpiredPending(db, now),
-    purgeStalePending(db, now),
-    deleteExpiredLimits(db, now),
-    deleteExpiredSessions(db, now),
-  ]);
-  return { pledges, endorsements, limits, sessions };
+  const at = sql`${now.toISOString()}::timestamptz`;
+  const cutoff = sql`${stalePendingCutoff(now).toISOString()}::timestamptz`;
+  const result = await db.execute(sql`
+    with
+      pledges as (
+        delete from supporters where status = 'pending' and confirm_expires_at < ${at} returning id
+      ),
+      endorsements as (
+        delete from endorsements where status = 'pending' and created_at < ${cutoff} returning id
+      ),
+      limits as (delete from rate_limits where reset_at < ${at} returning key),
+      sessions as (delete from review_sessions where expires_at < ${at} returning id)
+    select
+      (select count(*) from pledges) as pledges,
+      (select count(*) from endorsements) as endorsements,
+      (select count(*) from limits) as limits,
+      (select count(*) from sessions) as sessions
+  `);
+  const [row] = (result as { rows: Record<string, unknown>[] }).rows;
+  if (!row) throw new Error("runRetention: the statement returned no row");
+  return {
+    pledges: asCount(row.pledges),
+    endorsements: asCount(row.endorsements),
+    limits: asCount(row.limits),
+    sessions: asCount(row.sessions),
+  };
 }
 
 /**

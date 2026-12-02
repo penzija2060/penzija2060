@@ -6,12 +6,6 @@ import { rateLimits } from "@/db/schema";
 import { normaliseEmail } from "./emailAddress";
 import { hmac } from "./hash";
 
-const CLEAN_EVERY = 50;
-
-// Counts calls in this isolate; every 50th also cleans up. Approximate on purpose: Workers recycle
-// isolates, and a row left over for a while is harmless (it carries only an HMAC and a count).
-let calls = 0;
-
 export type RateLimit = { allowed: boolean; retryAfterSeconds: number };
 
 /**
@@ -41,16 +35,9 @@ export async function checkRateLimit(
     })
     .returning({ count: rateLimits.count, resetAt: rateLimits.resetAt });
   if (!row) throw new Error("checkRateLimit: the upsert returned no row");
-
-  calls += 1;
-  if (calls % CLEAN_EVERY === 0) {
-    // Best effort: a failed cleanup must not fail the request that happened to trigger it.
-    try {
-      await deleteExpiredLimits(db, now);
-    } catch (error) {
-      console.error("rate limit cleanup failed:", error instanceof Error ? error.name : "unknown");
-    }
-  }
+  // Rows whose window ended are deleted by `runRetention` (hourly, from the home page and the
+  // health probe), not here: on EAS Hosting every query is a subrequest of the Worker, and a
+  // request is allowed ten. A row left over for a while carries only an HMAC and a count.
 
   if (row.count <= limit) return { allowed: true, retryAfterSeconds: 0 };
   const wait = Math.ceil((row.resetAt.getTime() - now.getTime()) / 1000);
@@ -59,7 +46,8 @@ export async function checkRateLimit(
 
 /**
  * Deletes the rows whose window has ended, so a row lives at most its own window (the privacy page
- * says up to a day, and the longest window is a day). Returns how many it deleted.
+ * says up to a day, and the longest window is a day). Returns how many it deleted. (`runRetention`
+ * does the same in its one statement; this is the statement on its own.)
  */
 export async function deleteExpiredLimits(db: AnyDb, now: Date): Promise<number> {
   const deleted = await db

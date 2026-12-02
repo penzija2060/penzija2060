@@ -246,18 +246,13 @@ describe("what is stored", () => {
   });
 });
 
-test("every 50th pledge purges the expired pending rows", async () => {
+test("a pledge never purges on the way: the expired rows are the retention's (it spends no subrequest of its own)", async () => {
   const expired = await seedSupporter(db, {
     confirmExpiresAt: new Date(now.getTime() - DAY_MS),
   });
-  const confirmed = await seedSupporter(db, {
-    status: "confirmed",
-    number: 99,
-    confirmExpiresAt: new Date(now.getTime() - DAY_MS),
-  });
   for (let n = 0; n < 50; n += 1) await pledge(`person-${n}@example.com`);
-  expect(await db.select().from(supporters).where(eq(supporters.id, expired.id))).toHaveLength(0);
-  expect(await db.select().from(supporters).where(eq(supporters.id, confirmed.id))).toHaveLength(1);
+  expect(await db.select().from(supporters).where(eq(supporters.id, expired.id))).toHaveLength(1);
+  expect(await purgeExpiredPending(db, now)).toBe(1);
 });
 
 test("supporterCounts: confirmed, pending and deleted in one query, zero when there are none", async () => {

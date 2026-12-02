@@ -1,4 +1,4 @@
-import { and, asc, count, eq, like, lt, or, sql } from "drizzle-orm";
+import { and, asc, count, eq, lt, sql } from "drizzle-orm";
 
 import type { AnyDb } from "@/db/atomic.server";
 import { endorsements, type Endorsement } from "@/db/schema";
@@ -34,28 +34,19 @@ export async function approvedCount(db: AnyDb, kind: EndorsementKind): Promise<n
 
 // For a name with no letter or digit a slug could keep.
 const FALLBACK_SLUG = "potpis";
-const MAX_SLUG_ATTEMPTS = 20;
-
-// The first free slug: `base`, then `base-2`, `base-3` … Rows of every status count, because the
-// unique index does.
-async function freeSlug(db: AnyDb, base: string): Promise<string> {
-  const rows = await db
-    .select({ slug: endorsements.slug })
-    .from(endorsements)
-    .where(or(eq(endorsements.slug, base), like(endorsements.slug, `${base}-%`)));
-  const taken = new Set(rows.map((row) => row.slug));
-  if (!taken.has(base)) return base;
-  for (let n = 2; ; n += 1) {
-    if (!taken.has(`${base}-${n}`)) return `${base}-${n}`;
-  }
-}
+// A lost race for a slug is two submissions of one name in the same instant; three in a row is not
+// a thing that happens, and on EAS Hosting every statement is a subrequest of a budget of ten.
+const MAX_SLUG_ATTEMPTS = 3;
 
 /**
  * Stores a pending endorsement and returns its id and slug. The slug is `slugify(name)`, then
- * `-2`, `-3` … when taken. Two simultaneous submissions of one name cannot both get the same slug:
- * the insert goes through the unique index (`ON CONFLICT DO NOTHING`, which reports a taken slug as
- * "no row" on every driver, where a unique-violation error is shaped differently on neon-http and
- * PGlite), and a lost race looks for the next free slug and tries again, up to 20 times.
+ * `-2`, `-3` … when taken, found and written in ONE statement: the insert selects the first
+ * candidate no row of any status has (the unique index counts them all), from `base` and as many
+ * numbered ones as there are rows that start with it. Two simultaneous submissions of one name
+ * cannot both get the same slug: the insert goes through the unique index (`ON CONFLICT DO
+ * NOTHING`, which reports a taken slug as "no row" on every driver, where a unique-violation error
+ * is shaped differently on neon-http and PGlite), and a lost race tries again, up to 3 times.
+ * (Plain SQL, as `recordLetter`: the query builder has no insert that selects its own slug.)
  *
  * Throws without the current consent version: nothing is stored that the submitter did not agree
  * to have published.
@@ -68,24 +59,37 @@ export async function createEndorsement(
     throw new Error("createEndorsement: the publish consent version is missing or out of date");
   }
   const base = slugify(input.name) || FALLBACK_SLUG;
+  const text = (value: string | null) => sql`${value}::text`;
 
   for (let attempt = 0; attempt < MAX_SLUG_ATTEMPTS; attempt += 1) {
-    const slug = await freeSlug(db, base);
-    const [row] = await db
-      .insert(endorsements)
-      .values({
-        kind: input.kind,
-        name: input.name,
-        slug,
-        title: input.title || null,
-        website: input.website || null,
-        quote: input.quote || null,
-        contactEmail: normaliseEmail(input.contactEmail),
-        publishConsentVersion: input.publishConsentVersion,
-      })
-      .onConflictDoNothing({ target: endorsements.slug })
-      .returning({ id: endorsements.id, slug: endorsements.slug });
-    if (row) return row;
+    const result = await db.execute(sql`
+      insert into endorsements
+        (kind, name, slug, title, website, quote, contact_email, publish_consent_version)
+      select
+        ${input.kind}::endorsement_kind, ${text(input.name)}, free.slug, ${text(input.title || null)},
+        ${text(input.website || null)}, ${text(input.quote || null)},
+        ${text(normaliseEmail(input.contactEmail))}, ${text(input.publishConsentVersion)}
+      from (
+        select candidate.slug
+        from (
+          select ${text(base)} as slug, 1 as n
+          union all
+          select ${text(base)} || '-' || n, n
+          from generate_series(
+            2,
+            (select count(*) + 2 from endorsements
+              where slug = ${text(base)} or slug like ${text(base)} || '-%')
+          ) as n
+        ) as candidate
+        where not exists (select 1 from endorsements e where e.slug = candidate.slug)
+        order by candidate.n
+        limit 1
+      ) as free
+      on conflict (slug) do nothing
+      returning id, slug
+    `);
+    const [row] = (result as { rows: { id: number; slug: string }[] }).rows;
+    if (row) return { id: row.id, slug: row.slug };
   }
   throw new Error(`createEndorsement: no free slug in ${MAX_SLUG_ATTEMPTS} attempts`);
 }
@@ -215,12 +219,17 @@ export async function decideEndorsement(db: AnyDb, input: DecideInput): Promise<
 
 const PENDING_KEPT_DAYS = 30;
 
+/** A pending endorsement created before this moment has gone undecided for 30 days. */
+export const stalePendingCutoff = (now: Date): Date =>
+  new Date(now.getTime() - PENDING_KEPT_DAYS * 24 * 60 * 60 * 1000);
+
 /**
  * Deletes pending endorsements nobody decided in 30 days: the retention the privacy page states.
- * A decided row is never deleted here. Returns how many rows it deleted.
+ * A decided row is never deleted here. Returns how many rows it deleted. (`runRetention` does the
+ * same in its one statement; this is the statement on its own.)
  */
 export async function purgeStalePending(db: AnyDb, now: Date): Promise<number> {
-  const cutoff = new Date(now.getTime() - PENDING_KEPT_DAYS * 24 * 60 * 60 * 1000);
+  const cutoff = stalePendingCutoff(now);
   const deleted = await db
     .delete(endorsements)
     .where(and(eq(endorsements.status, "pending"), lt(endorsements.createdAt, cutoff)))

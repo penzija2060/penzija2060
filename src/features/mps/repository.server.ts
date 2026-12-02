@@ -2,14 +2,14 @@ import { and, count, eq, inArray, max, notInArray, sql } from "drizzle-orm";
 import type { PgColumn } from "drizzle-orm/pg-core";
 
 import { runAtomic, type AnyDb } from "@/db/atomic.server";
-import { mpPositions, mps } from "@/db/schema";
+import { type Mp, mpPositions, mps } from "@/db/schema";
 import { isDay } from "@/lib/day";
 import { RuleError } from "@/lib/rules";
 import { isWebAddress } from "@/lib/webAddress";
 
 import { ASSEMBLY_SEATS } from "./data/assembly";
 import type { MpInput, MpRow, PositionInput } from "./types";
-import { toMpRows } from "./utils/rows";
+import { type PositionRow, toMpRows } from "./utils/rows";
 
 // Errors thrown here carry no name and no address: they end up in logs and on the review page.
 
@@ -116,24 +116,48 @@ export async function upsertMps(
  * `tally`, the same numbers as `mpTally` on the home page.
  */
 export async function mpsWithLatestPosition(db: AnyDb): Promise<MpRow[]> {
-  const [members, positions] = await Promise.all([
-    db
-      .select({ id: mps.id, name: mps.name, party: mps.party, constituency: mps.constituency })
-      .from(mps)
-      .where(eq(mps.active, true)),
-    // Not the note and not the reviewer: neither is a visitor's business.
-    db
-      .select({
-        id: mpPositions.id,
-        mpId: mpPositions.mpId,
-        position: mpPositions.position,
-        date: mpPositions.date,
-        sourceUrl: mpPositions.sourceUrl,
-        letterSentAt: mpPositions.letterSentAt,
-      })
-      .from(mpPositions),
-  ]);
-  return toMpRows(members, positions);
+  // One query, a member and each of their positions (or one row with none): on EAS Hosting every
+  // query is a subrequest of the Worker, and a request is allowed ten. Not the note and not the
+  // reviewer: neither is a visitor's business.
+  const rows = await db
+    .select({
+      id: mps.id,
+      name: mps.name,
+      party: mps.party,
+      constituency: mps.constituency,
+      positionId: mpPositions.id,
+      position: mpPositions.position,
+      date: mpPositions.date,
+      sourceUrl: mpPositions.sourceUrl,
+      letterSentAt: mpPositions.letterSentAt,
+    })
+    .from(mps)
+    .leftJoin(mpPositions, eq(mpPositions.mpId, mps.id))
+    .where(eq(mps.active, true));
+
+  const members = new Map<string, Pick<Mp, "id" | "name" | "party" | "constituency">>();
+  const positions: PositionRow[] = [];
+  for (const row of rows) {
+    if (!members.has(row.id)) {
+      members.set(row.id, {
+        id: row.id,
+        name: row.name,
+        party: row.party,
+        constituency: row.constituency,
+      });
+    }
+    if (row.positionId !== null && row.position !== null) {
+      positions.push({
+        id: row.positionId,
+        mpId: row.id,
+        position: row.position,
+        date: row.date,
+        sourceUrl: row.sourceUrl,
+        letterSentAt: row.letterSentAt,
+      });
+    }
+  }
+  return toMpRows([...members.values()], positions);
 }
 
 async function activeMemberCount(db: AnyDb, ids: string[]): Promise<number> {

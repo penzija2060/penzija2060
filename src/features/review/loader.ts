@@ -1,13 +1,12 @@
 import { createServerLoader } from "expo-server";
 
-import { approvedCount, pendingEndorsements } from "@/features/allies/repository.server";
-import { mpsWithLatestPosition, mpTally } from "@/features/mps/repository.server";
+import { pendingEndorsements } from "@/features/allies/repository.server";
+import { mpsWithLatestPosition } from "@/features/mps/repository.server";
 import { LIVE_PROGRESS } from "@/features/roadmap/data/live";
-import { demands, milestones } from "@/features/roadmap/repository.server";
-import { supporterCounts } from "@/features/supporters/repository.server";
+import { roadmapSnapshot } from "@/features/roadmap/repository.server";
 import { requireDb, serverEnv } from "@/lib/env.server";
-import { retryRead } from "@/lib/retry.server";
 import { tryRetention } from "@/lib/retention.server";
+import { siteCounts } from "@/lib/siteCounts.server";
 
 import { reviewerFromRequest } from "./session.server";
 import type { ReviewData, ReviewRoadmapItem } from "./types";
@@ -28,33 +27,30 @@ export const reviewLoader = createServerLoader(async (request): Promise<ReviewDa
   if (!reviewer) return { state: "login" };
   await tryRetention(db, now);
 
-  // Two batches, never more than four queries in flight: a Cloudflare Worker keeps six connections
-  // open at once and this page asks for more than any other; a failure names its cause (no
-  // parameters) in the log, which the thrown DrizzleQueryError does not.
-  const [pending, milestoneItems, demandItems, mps] = await retryRead("review loader", () =>
-    Promise.all([pendingEndorsements(db), milestones(db), demands(db), mpsWithLatestPosition(db)]),
-  );
-  const [tally, pledges, organisations, experts] = await retryRead("review loader", () =>
-    Promise.all([
-      mpTally(db),
-      supporterCounts(db),
-      approvedCount(db, "organisation"),
-      approvedCount(db, "person"),
-    ]),
-  );
+  // Four reads, each one statement: with the session and the retention this page sends six, of
+  // the ten subrequests EAS Hosting allows a request (`src/lib/__tests__/subrequests.db.test.ts`
+  // keeps every path at seven or fewer).
+  const [pending, roadmapItems, mps, counts] = await Promise.all([
+    pendingEndorsements(db),
+    roadmapSnapshot(db),
+    mpsWithLatestPosition(db),
+    siteCounts(db),
+  ]);
 
-  const roadmap = [...milestoneItems, ...demandItems].map((item): ReviewRoadmapItem => ({
-    key: item.key,
-    kind: item.kind,
-    lane: item.lane,
-    order: item.order,
-    title: item.title.mk,
-    status: item.status,
-    progress: item.progress ?? null,
-    date: item.date ?? null,
-    target: item.target ?? null,
-    live: LIVE_PROGRESS[item.key] !== undefined,
-  }));
+  const roadmap = [...roadmapItems.milestones, ...roadmapItems.demands].map(
+    (item): ReviewRoadmapItem => ({
+      key: item.key,
+      kind: item.kind,
+      lane: item.lane,
+      order: item.order,
+      title: item.title.mk,
+      status: item.status,
+      progress: item.progress ?? null,
+      date: item.date ?? null,
+      target: item.target ?? null,
+      live: LIVE_PROGRESS[item.key] !== undefined,
+    }),
+  );
 
   return {
     state: "review",
@@ -71,6 +67,14 @@ export const reviewLoader = createServerLoader(async (request): Promise<ReviewDa
     })),
     roadmap,
     mps,
-    counts: { ...pledges, organisations, experts, mpsFor: tally.for, mpsTotal: tally.total },
+    counts: {
+      confirmed: counts.confirmed,
+      pending: counts.pending,
+      deleted: counts.deleted,
+      organisations: counts.organisations,
+      experts: counts.experts,
+      mpsFor: counts.mpsFor,
+      mpsTotal: counts.mpsTotal,
+    },
   };
 });
