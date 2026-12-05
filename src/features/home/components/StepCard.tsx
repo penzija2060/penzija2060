@@ -10,6 +10,7 @@ import { useHover } from "@/hooks/useHover";
 import type { Step } from "@/features/recipe/data/types";
 import { sourceById } from "@/features/sources/data/sources";
 import { shortCitation } from "@/features/sources/utils/citation";
+import { useFormat } from "@/i18n/format";
 import { useLanguage } from "@/i18n/provider";
 import { localizedHref } from "@/i18n/route";
 import { scaleSizes, tracking } from "@/theme/responsive";
@@ -24,12 +25,26 @@ export default function StepCard({ step }: { step: Step }) {
   const { t } = useTranslation();
   const language = useLanguage();
   const { hovered, hoverProps } = useHover();
-  // The card has room for a citation, not a title: each source by its short form.
+  const { date } = useFormat();
+  // The card has room for a citation, not a title: one sentence naming each source by its short
+  // form, with the day they were checked (once when they share it, after each when they differ).
   const sources = step.summarySourceIds
     .map((id) => sourceById(id))
-    .filter((source) => source !== undefined)
-    .map((source) => shortCitation(source, language))
-    .join(" · ");
+    .filter((source) => source !== undefined);
+  const dates = new Set(sources.map((source) => source.checkedOn));
+  const line =
+    sources.length === 0
+      ? null
+      : dates.size === 1
+        ? t("recipe.sourcesLine", {
+            sources: sources.map((source) => shortCitation(source, language)).join("; "),
+            date: date(sources[0]?.checkedOn ?? ""),
+          })
+        : t("recipe.sourcesLineDated", {
+            sources: sources
+              .map((source) => `${shortCitation(source, language)} (${date(source.checkedOn)})`)
+              .join("; "),
+          });
 
   return (
     <Link href={localizedHref(`/recept/${step.n}`, language) as Href} asChild>
@@ -46,11 +61,7 @@ export default function StepCard({ step }: { step: Step }) {
             label={step.done ? t("home.stepDone") : t("home.stepNotYet")}
           />
           <Text style={styles.summary}>{step.summary[language]}</Text>
-          {sources ? (
-            <Text variant="mono" style={styles.sources}>
-              {sources}
-            </Text>
-          ) : null}
+          {line ? <Text variant="caption">{line}</Text> : null}
         </View>
       </Pressable>
     </Link>
@@ -101,9 +112,5 @@ const styles = StyleSheet.create((theme) => ({
   },
   summary: {
     color: theme.colors.body,
-  },
-  sources: {
-    ...theme.typography.micro,
-    color: theme.colors.muted,
   },
 }));

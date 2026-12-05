@@ -34,7 +34,7 @@ export default function LawCards() {
           ))}
         </Grid>
       </View>
-      <Text variant="mono" style={styles.note}>
+      <Text variant="caption" style={styles.note}>
         {LAW_NOTE[language]}
       </Text>
     </View>
@@ -51,16 +51,15 @@ const styles = StyleSheet.create((theme) => ({
     gap: theme.space.s2,
   },
   articles: {
-    ...theme.typography.micro,
     color: theme.colors.muted,
   },
   title: {
     fontWeight: "700",
     color: theme.colors.ink,
   },
+  // A footnote is a sentence: Onest at the caption size, at a reading width.
   note: {
-    ...theme.typography.micro,
     marginTop: theme.space.s4,
-    color: theme.colors.muted,
+    maxWidth: 640,
   },
 }));

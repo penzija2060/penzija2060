@@ -36,6 +36,11 @@ const pairs: [string, string, string][] = [
   ["onPrimary on primary", colors.onPrimary, colors.primary],
   ["onPrimaryMuted on primary", colors.onPrimaryMuted, colors.primary],
   ["good ink on background", tones.good.ink, colors.background],
+  // The "instead" box on the step pages is the teal surface; its source list has `primary` links,
+  // `muted` dates and `ink` text.
+  ["primary on good surface", colors.primary, tones.good.surface],
+  ["muted on good surface", colors.muted, tones.good.surface],
+  ["ink on good surface", colors.ink, tones.good.surface],
   ...(Object.keys(tones) as Tone[]).map((tone): [string, string, string] => [
     `${tone} ink on ${tone} surface`,
     tones[tone].ink,

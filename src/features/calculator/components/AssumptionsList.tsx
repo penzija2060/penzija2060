@@ -97,8 +97,9 @@ function Presets() {
 }
 
 // Links to the registry, each with the date the source was checked; an entry with no source is the
-// model's own assumption and says so. Set small and in mono, muted, set off by a rule: evidence
-// under the claim, not part of it. `bare` drops the rule (the presets' rows have their own).
+// model's own assumption and says so. The title at the caption size in Onest (it is a sentence), the
+// date in mono, set off by a rule: evidence under the claim, not part of it. `bare` drops the rule
+// (the presets' rows have their own).
 function Sources({ ids, bare = false }: { ids: string[]; bare?: boolean }) {
   const { t } = useTranslation();
   const { date } = useFormat();
@@ -115,7 +116,7 @@ function Sources({ ids, bare = false }: { ids: string[]; bare?: boolean }) {
         return (
           <View key={id} style={styles.source}>
             <Link href={localizedHref(`/izvori#${id}`, language) as Href}>
-              <Text variant="mono" style={styles.link}>
+              <Text variant="caption" style={styles.link}>
                 {localize(source.title)}
               </Text>
             </Link>
@@ -185,13 +186,10 @@ const styles = StyleSheet.create((theme) => ({
     gap: theme.space.s1,
   },
   link: {
-    ...theme.typography.micro,
     color: theme.colors.primary,
-    textDecorationLine: "underline",
-    textDecorationColor: theme.colors.faint,
+    _web: { textDecorationLine: "underline", cursor: "pointer" },
   },
   date: {
-    ...theme.typography.micro,
     color: theme.colors.muted,
   },
 }));

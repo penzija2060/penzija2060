@@ -152,6 +152,8 @@ export const mk: Translation = {
     since: "од {{year}}, уште трае",
     factsTitle: "Македонија денес",
     sourcesLine: "Извори: {{sources}}. Проверено {{date}}.",
+    // When the sources were checked on different days, each carries its own date in brackets.
+    sourcesLineDated: "Извори: {{sources}}.",
     whyTitle: "Зошто е ова чекор кон уништување",
     costTitle: "Колку те чини тебе, со твоите бројки од калкулаторот",
     cost: {

@@ -55,7 +55,8 @@ const styles = StyleSheet.create((theme) => ({
     alignItems: "center",
     gap: theme.space.s3,
   },
-  // A label and its value side by side from `md`, one over the other on a phone.
+  // A label and its value side by side from `md` (the value, which is the longer text, takes three
+  // fifths), one over the other on a phone.
   row: {
     flexDirection: { xs: "column", md: "row" },
     gap: { xs: theme.space.s1, md: theme.space.s4 },
@@ -64,14 +65,14 @@ const styles = StyleSheet.create((theme) => ({
     borderTopColor: theme.colors.soft,
   },
   label: {
-    flexGrow: 1,
+    flexGrow: { xs: 1, md: 2 },
     flexShrink: 1,
     flexBasis: { xs: "auto", md: 0 },
     minWidth: 0,
     color: theme.colors.body,
   },
   value: {
-    flexGrow: 1,
+    flexGrow: { xs: 1, md: 3 },
     flexShrink: 1,
     flexBasis: { xs: "auto", md: 0 },
     minWidth: 0,

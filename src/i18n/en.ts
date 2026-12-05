@@ -153,6 +153,7 @@ export const en = {
     since: "since {{year}}, still in force",
     factsTitle: "Macedonia today",
     sourcesLine: "Sources: {{sources}}. Checked {{date}}.",
+    sourcesLineDated: "Sources: {{sources}}.",
     whyTitle: "Why this is a step towards ruin",
     costTitle: "What it costs you, with your numbers from the calculator",
     cost: {

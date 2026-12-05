@@ -11,7 +11,8 @@ import { localizedHref } from "@/i18n/route";
 
 // The sources behind a block, once: each by its full title (a page has the room; the cards use the
 // short form), linking to its entry on the sources page, with the date it was checked. One date
-// when the sources share it, each one's own when they differ.
+// when the sources share it, each one's own when they differ. A title is a sentence, so it is set
+// in Onest at the caption size like every other link; mono is for the date only.
 export default function SourceList({ ids }: { ids: string[] }) {
   const { t } = useTranslation();
   const language = useLanguage();
@@ -30,7 +31,7 @@ export default function SourceList({ ids }: { ids: string[] }) {
       {sources.map((source) => (
         <View key={source.id} style={styles.row}>
           <Link href={localizedHref(`/izvori#${source.id}`, language) as Href}>
-            <Text variant="mono" style={styles.link}>
+            <Text variant="caption" style={styles.link}>
               {source.title[language]}
             </Text>
           </Link>
@@ -62,14 +63,11 @@ const styles = StyleSheet.create((theme) => ({
     rowGap: theme.space.s1,
   },
   link: {
-    ...theme.typography.micro,
     flexShrink: 1,
     color: theme.colors.primary,
-    textDecorationLine: "underline",
-    textDecorationColor: theme.colors.faint,
+    _web: { textDecorationLine: "underline", cursor: "pointer" },
   },
   date: {
-    ...theme.typography.micro,
     color: theme.colors.muted,
   },
 }));
