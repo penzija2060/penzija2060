@@ -1,7 +1,6 @@
 import { Link, type Href } from "expo-router";
-import { createElement } from "react";
 import { useTranslation } from "react-i18next";
-import { Platform, View } from "react-native";
+import { View } from "react-native";
 import { StyleSheet } from "react-native-unistyles";
 
 import SectionHead from "@/components/layout/SectionHead";
@@ -22,44 +21,28 @@ import { splitLead } from "../utils/lead";
 const ANCHOR = "pretpostavki";
 const NBSP = "\u00a0";
 
-// Every number the calculator rests on. By default a closed <details> under the result; `full` is
-// the page's own section, always open, with each entry's sources linked to the registry.
-export default function AssumptionsList({ full = false }: { full?: boolean }) {
+// Every number the calculator rests on, the page's own section, always open, with each entry's
+// sources linked to the registry. The home page's panel links here (`#pretpostavki`) instead of
+// listing them.
+export default function AssumptionsList() {
   const { t } = useTranslation();
 
-  if (full) {
-    return (
-      <View nativeID={ANCHOR}>
-        <SectionHead
-          title={t("calculator.assumptionsTitle")}
-          lead={t("calculator.assumptionsIntro")}
-        />
-        <Items full />
-      </View>
-    );
-  }
-
-  // <details> is the browser's own disclosure: it works before the page's script has loaded, and
-  // is not a React Native component, so the View around it carries the text styles it inherits.
-  return Platform.OS === "web" ? (
-    <View style={styles.details}>
-      {createElement(
-        "details",
-        null,
-        createElement("summary", null, t("calculator.assumptionsTitle")),
-        <Items full={false} />,
-      )}
+  return (
+    <View nativeID={ANCHOR}>
+      <SectionHead
+        title={t("calculator.assumptionsTitle")}
+        lead={t("calculator.assumptionsIntro")}
+      />
+      <Items />
     </View>
-  ) : (
-    <Items full={false} />
   );
 }
 
-function Items({ full }: { full: boolean }) {
+function Items() {
   const localize = useLocalize();
 
   return (
-    <View role="list" style={full ? styles.card : styles.list}>
+    <View role="list" style={styles.card}>
       {ASSUMPTIONS.map((assumption, index) => {
         const text = localize(assumption.text);
         const { lead, rest } = splitLead(text);
@@ -68,23 +51,19 @@ function Items({ full }: { full: boolean }) {
           <View
             key={assumption.id}
             role="listitem"
-            style={full ? [styles.entry, index > 0 && styles.divided] : undefined}
+            style={[styles.entry, index > 0 && styles.divided]}
           >
-            {full ? (
-              <Text style={styles.text}>
-                <Text variant="strong" style={styles.lead}>
-                  {lead}
-                </Text>
-                {rest}
+            <Text style={styles.text}>
+              <Text variant="strong" style={styles.lead}>
+                {lead}
               </Text>
-            ) : (
-              <Text style={styles.itemText}>{text}</Text>
-            )}
-            {full ? <Sources ids={assumption.sourceIds} /> : null}
+              {rest}
+            </Text>
+            <Sources ids={assumption.sourceIds} />
           </View>
         );
       })}
-      {full ? <Presets /> : null}
+      <Presets />
     </View>
   );
 }
@@ -151,26 +130,6 @@ function Sources({ ids, bare = false }: { ids: string[]; bare?: boolean }) {
 }
 
 const styles = StyleSheet.create((theme) => ({
-  details: {
-    _web: {
-      color: theme.colors.primary,
-      cursor: "pointer",
-      fontFamily: theme.fonts.body,
-      fontSize: theme.typography.caption.fontSize,
-      fontWeight: 600,
-      lineHeight: "32px",
-    },
-  },
-  list: {
-    marginTop: theme.space.s2,
-    gap: theme.space.s2,
-    paddingLeft: theme.space.s4,
-    _web: { cursor: "auto" },
-  },
-  itemText: {
-    ...theme.typography.caption,
-    color: theme.colors.muted,
-  },
   card: {
     ...theme.surfaces.card,
     borderRadius: theme.radius.panel,

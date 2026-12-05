@@ -9,7 +9,6 @@ import LanguageProvider from "@/i18n/provider";
 import { must } from "@/test/must";
 
 import AssumptionsList from "../components/AssumptionsList";
-import { ASSUMPTIONS } from "../data/assumptions";
 import { PRESETS } from "../data/presets";
 
 jest.mock("expo-router", () => ({
@@ -21,7 +20,7 @@ async function renderFull() {
   jest.mocked(usePathname).mockReturnValue("/en/presmetaj");
   await render(
     <LanguageProvider>
-      <AssumptionsList full />
+      <AssumptionsList />
     </LanguageProvider>,
   );
 }
@@ -63,20 +62,4 @@ test("the example salary has no source and says so in its label", async () => {
   );
   expect(example.label.en).toContain("example");
   expect(block.getByText(`${example.label.en}\u00a0MKD`)).toBeTruthy();
-});
-
-test("the short list shows the assumptions without their sources or the presets", async () => {
-  jest.mocked(usePathname).mockReturnValue("/en/presmetaj");
-  await render(
-    <LanguageProvider>
-      <AssumptionsList />
-    </LanguageProvider>,
-  );
-
-  // Away from the web there is no <details>, so the entries are on show.
-  for (const assumption of ASSUMPTIONS) {
-    expect(screen.getByText(assumption.text.en)).toBeTruthy();
-  }
-  expect(screen.queryByText("Presets")).toBeNull();
-  expect(screen.queryByText(/^Checked /)).toBeNull();
 });

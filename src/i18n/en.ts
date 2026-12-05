@@ -129,6 +129,7 @@ export const en = {
     assumptionsTitle: "Assumptions and sources",
     assumptionsIntro:
       "Every number the calculator rests on, with its source. The return assumptions are the model's own, documented here; changing one is an entry in the mistakes log.",
+    allAssumptions: "Every assumption and its source",
     assumptionsNoSource: "The model's assumption",
     openModel: "The model is open source",
     fullCalculator: "Full calculator",

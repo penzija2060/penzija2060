@@ -29,7 +29,7 @@ export default function CalculatorScreen({ initial, fromUrl }: Props) {
           standalone
         />
       </View>
-      <AssumptionsList full />
+      <AssumptionsList />
     </Page>
   );
 }

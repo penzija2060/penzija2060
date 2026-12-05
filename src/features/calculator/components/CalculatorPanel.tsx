@@ -1,6 +1,9 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { View } from "react-native";
+import { useTranslation } from "react-i18next";
 import { StyleSheet } from "react-native-unistyles";
+
+import TextLink from "@/components/ui/TextLink";
 
 import { useConcealed } from "@/hooks/useConcealed";
 
@@ -8,7 +11,6 @@ import { compare, type Inputs } from "../model";
 import { useCalculatorStore } from "../store";
 import { createAddressWriter } from "../utils/address";
 import { resolveInputs } from "../utils/params";
-import AssumptionsList from "./AssumptionsList";
 import CalculatorInputs from "./CalculatorInputs";
 import Difference from "./Difference";
 import ResultBars from "./ResultBars";
@@ -19,7 +21,7 @@ type Props = {
   initial: Inputs;
   // Whether `initial` came from the address. When it did not, `initial` is the defaults.
   fromUrl: boolean;
-  // The home page's panel: the assumptions folded under the result.
+  // The home page's panel: a footnote link to the assumptions after the children (the join form), not the list.
   compact?: boolean;
   // The calculator's own page: the address follows the inputs (so the language toggle and a copied
   // link carry them) and a link to the calculation is offered under the panel.
@@ -39,6 +41,7 @@ export default function CalculatorPanel({
   standalone = false,
   children,
 }: Props) {
+  const { t } = useTranslation();
   const storedInputs = useCalculatorStore((state) => state.inputs);
   const setInputs = useCalculatorStore((state) => state.set);
   // False for the server HTML and the first client render.
@@ -122,10 +125,14 @@ export default function CalculatorPanel({
               served={served}
               concealed={concealed}
             />
-            {compact ? <AssumptionsList /> : null}
           </View>
         </View>
         {children ? <View style={styles.extra}>{children}</View> : null}
+        {compact ? (
+          <View style={styles.footnote}>
+            <TextLink href="/presmetaj#pretpostavki" label={t("calculator.allAssumptions")} quiet />
+          </View>
+        ) : null}
       </View>
       {standalone ? <ShareRow inputs={inputs} sharedLink={fromUrl && !edited} /> : null}
     </View>
@@ -156,6 +163,10 @@ const styles = StyleSheet.create((theme) => ({
     flexBasis: { xs: "auto", lg: 0 },
     minWidth: 0,
     gap: theme.space.s4,
+  },
+  // The panel's last line, after the join form; a smaller gap above it than between the blocks.
+  footnote: {
+    marginTop: -theme.space.s2,
   },
   extra: {
     paddingTop: theme.space.s5,

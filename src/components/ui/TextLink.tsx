@@ -12,16 +12,18 @@ type Props = {
   // to the page in the language the visitor is reading.
   href: string;
   label: string;
+  // A footnote: caption size, muted, still underlined (4.5:1 on the card, in the contrast test).
+  quiet?: boolean;
 };
 
 // A link to another page of this site, set as a line of text.
-export default function TextLink({ href, label }: Props) {
+export default function TextLink({ href, label, quiet = false }: Props) {
   const language = useLanguage();
 
   return (
     <Link href={localizedHref(href, language) as Href} asChild>
       <Pressable role="link" style={styles.link}>
-        <Text variant="label" style={styles.label}>
+        <Text variant={quiet ? "caption" : "label"} style={quiet ? styles.quiet : styles.label}>
           {label}
         </Text>
       </Pressable>
@@ -37,6 +39,10 @@ const styles = StyleSheet.create((theme) => ({
   },
   label: {
     color: theme.colors.primary,
+    _web: { textDecorationLine: "underline", cursor: "pointer" },
+  },
+  quiet: {
+    color: theme.colors.muted,
     _web: { textDecorationLine: "underline", cursor: "pointer" },
   },
 }));
