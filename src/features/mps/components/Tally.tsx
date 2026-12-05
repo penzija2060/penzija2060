@@ -19,7 +19,8 @@ type Props = {
 // Four tiles, one per answer, never merged: for (teal), against (oxblood), partly (copper) and no
 // reply (plain ink: silence is neither good nor bad). Every tile is set the same way, so the four
 // numbers can be compared at a glance. The letter's date sits under the last tile, because "no
-// reply" only means something once a letter has gone out.
+// reply" only means something once a letter has gone out; while none has, the page says so once,
+// above the table.
 export default function Tally({ counts, letterSentAt }: Props) {
   const { t } = useTranslation();
   const { date } = useFormat();
@@ -32,9 +33,7 @@ export default function Tally({ counts, letterSentAt }: Props) {
       <Tile
         value={counts.noReply}
         label={t("mps.tally.noReply")}
-        caption={
-          letterSentAt ? t("mps.letterSent", { date: date(letterSentAt) }) : t("mps.noLetterYet")
-        }
+        caption={letterSentAt ? t("mps.letterSent", { date: date(letterSentAt) }) : undefined}
       />
     </Grid>
   );

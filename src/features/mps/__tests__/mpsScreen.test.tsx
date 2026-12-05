@@ -145,9 +145,16 @@ describe("the four tiles", () => {
     expect(screen.getByText("писмото испратено 03.12.2026")).toBeTruthy();
   });
 
-  it("say that no letter has gone out yet", async () => {
-    await renderMps(data([row("no_reply")]));
-    expect(screen.getAllByText("писмото уште не е испратено").length).toBeGreaterThan(0);
+  it("carry no letter line while none has gone out: the page says that once, above the table", async () => {
+    await renderMps(data([row("no_reply"), row("no_reply")]));
+
+    expect(screen.getAllByText("писмото уште не е испратено")).toHaveLength(1);
+    expect(within(table()).queryByText("писмото уште не е испратено")).toBeNull();
+  });
+
+  it("do not repeat that once a letter has gone out", async () => {
+    await renderMps(data(MIXED));
+    expect(screen.queryByText("писмото уште не е испратено")).toBeNull();
   });
 });
 
@@ -235,12 +242,40 @@ describe("the party chips", () => {
 });
 
 describe("the table", () => {
-  it("has the five column headers", async () => {
+  it("has the four column headers; the group is a heading row, not a column", async () => {
     await renderMps(data(MIXED));
 
-    for (const heading of ["Пратеник", "Група", "Изборна единица", "Став", "Датум · извор"]) {
+    for (const heading of ["Пратеник", "Изборна единица", "Став", "Датум · извор"]) {
       expect(screen.getByRole("columnheader", { name: heading })).toBeTruthy();
     }
+    expect(screen.queryByRole("columnheader", { name: "Група" })).toBeNull();
+  });
+
+  it("groups the members under their parties, alphabetically, each with its count", async () => {
+    await renderMps(
+      data([
+        answer("for", { party: "Левица" }),
+        answer("for", { party: "ВЛЕН" }),
+        row("no_reply", { party: "ВЛЕН" }),
+        answer("for", { party: "Европски фронт" }),
+      ]),
+    );
+
+    const groups = within(table()).getAllByRole("rowheader");
+    expect(groups.map((node) => node.props.children)).toEqual(["ВЛЕН", "Европски фронт", "Левица"]);
+    expect(within(table()).getByText("2 пратеници")).toBeTruthy();
+    expect(within(table()).getAllByText("1 пратеник")).toHaveLength(2);
+    // The rows of a group follow its heading in the group's own row group: the heading row and
+    // the group's two members.
+    const rowGroup = must(groups[0]?.parent?.parent);
+    expect(rowGroup.props.role).toBe("rowgroup");
+    expect(rowGroup.children).toHaveLength(3);
+    expect(within(rowGroup).getAllByText(/^Име Презиме/)).toHaveLength(2);
+  });
+
+  it("counts the members of a group in English too", async () => {
+    await renderMps(data([answer("for"), answer("for")], { language: "en" }), "/en/pratenici");
+    expect(within(screen.getByLabelText("MPs")).getByText("2 MPs")).toBeTruthy();
   });
 
   it("gives every position a chip with a word in it, never a colour alone", async () => {
@@ -251,15 +286,18 @@ describe("the table", () => {
     }
   });
 
-  it("shows the name, the group and the constituency of a member", async () => {
+  it("shows the name and the constituency of a member under the heading of their group", async () => {
     await renderMps(
       data([answer("for", { name: "Ана Аноска", party: "Левица", constituency: "ИЕ 5" })]),
     );
 
     expect(screen.getByText("Ана Аноска")).toBeTruthy();
     const line = must(screen.getByText("Ана Аноска").parent?.parent);
-    expect(within(line).getByText("Левица")).toBeTruthy();
-    expect(within(line).getByText("ИЕ 5")).toBeTruthy();
+    // Once under the name (the phone layout) and once in its own column (from md): the two are
+    // in the HTML and a media query shows one.
+    expect(within(line).getAllByText("ИЕ 5")).toHaveLength(2);
+    expect(within(line).queryByText("Левица")).toBeNull();
+    expect(within(table()).getByRole("rowheader", { name: "Левица" })).toBeTruthy();
   });
 
   it("shows the date and links the source of an answer", async () => {
@@ -287,10 +325,13 @@ describe("the table", () => {
     expect(screen.getByText("писмо 03.12.2026")).toBeTruthy();
   });
 
-  it("says that no letter has gone out for one it has not been sent to", async () => {
-    await renderMps(data([row("no_reply")]));
+  it("leaves the source cell empty for one the letter has not reached, instead of repeating it", async () => {
+    await renderMps(
+      data([row("no_reply"), row("no_reply", { letterSentAt: "2026-12-03T10:00:00.000Z" })]),
+    );
 
-    expect(within(table()).getByText("писмото уште не е испратено")).toBeTruthy();
+    expect(within(table()).queryByText("писмото уште не е испратено")).toBeNull();
+    expect(within(table()).getAllByText(/^писмо/)).toHaveLength(1);
   });
 
   it("has no letter line for a member who answered, whatever their rows say", async () => {

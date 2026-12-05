@@ -7,6 +7,7 @@ import Chip from "@/components/ui/Chip";
 import Text from "@/components/ui/Text";
 import { displayHost, isWebAddress } from "@/lib/webAddress";
 import { useFormat } from "@/i18n/format";
+import { compareText } from "@/lib/compareText";
 import type { Tone } from "@/theme/theme";
 
 import type { MpRow, Position } from "../types";
@@ -30,10 +31,23 @@ const LABEL = {
   no_reply: "mps.position.noReply",
 } as const;
 
-// The members as a table: name, group, constituency, position, and the date and source of the
-// position. Div-based rows with table roles, because the cells hold components. The constituency
-// and the date and source go at 721 px and wider; below that the date and source of an answer sit
-// under its chip, so a phone never shows an answer without where it was given.
+// The rows under their parties, alphabetical (`compareText`, the same on the server and in the
+// browser), each party once with its members in the order they came.
+function groupByParty(rows: MpRow[]): { party: string; rows: MpRow[] }[] {
+  const groups = new Map<string, MpRow[]>();
+  for (const row of rows) groups.set(row.party, [...(groups.get(row.party) ?? []), row]);
+  return [...groups.keys()]
+    .sort(compareText)
+    .map((party) => ({ party, rows: groups.get(party) ?? [] }));
+}
+
+// The members as a table grouped by parliamentary group: a heading row per group (the party and
+// how many members it has), then a row per member with the name, the constituency, the position
+// and the date and source of the position. Div-based rows with table roles, because the cells hold
+// components. The constituency and the date and source have columns of their own at 721 px and
+// wider; below that the constituency sits under the name and the date and source of an answer
+// under its chip, so a phone never shows an answer without where it was given. A member the letter
+// has not reached yet has an empty source cell: the page says so once, above the table.
 export default function MpTable({ rows }: { rows: MpRow[] }) {
   const { t } = useTranslation();
 
@@ -41,42 +55,47 @@ export default function MpTable({ rows }: { rows: MpRow[] }) {
     <View role="table" aria-label={t("mps.title")} style={styles.table}>
       <View role="rowgroup">
         <View role="row" style={[styles.row, styles.head]}>
-          <Text role="columnheader" variant="small" style={[styles.th, styles.name]}>
+          <Text role="columnheader" variant="label" style={[styles.th, styles.name]}>
             {t("mps.columns.name")}
           </Text>
-          <Text role="columnheader" variant="small" style={[styles.th, styles.party]}>
-            {t("mps.columns.party")}
-          </Text>
-          <Text role="columnheader" variant="small" style={[styles.th, styles.constituency]}>
+          <Text role="columnheader" variant="label" style={[styles.th, styles.constituency]}>
             {t("mps.columns.constituency")}
           </Text>
-          <Text role="columnheader" variant="small" style={[styles.th, styles.position]}>
+          <Text role="columnheader" variant="label" style={[styles.th, styles.position]}>
             {t("mps.columns.position")}
           </Text>
-          <Text role="columnheader" variant="small" style={[styles.th, styles.source]}>
+          <Text role="columnheader" variant="label" style={[styles.th, styles.source]}>
             {t("mps.columns.dateSource")}
           </Text>
         </View>
       </View>
-      <View role="rowgroup">
-        {rows.map((row, index) => (
-          <Line key={row.id} row={row} last={index === rows.length - 1} />
-        ))}
-      </View>
+      {groupByParty(rows).map((group) => (
+        <View key={group.party} role="rowgroup">
+          <View role="row" style={[styles.row, styles.group]}>
+            <Text role="rowheader" variant="label" style={styles.party}>
+              {group.party}
+            </Text>
+            <Text variant="caption">{t("mps.groupCount", { count: group.rows.length })}</Text>
+          </View>
+          {group.rows.map((row) => (
+            <Line key={row.id} row={row} />
+          ))}
+        </View>
+      ))}
     </View>
   );
 }
 
-function Line({ row, last }: { row: MpRow; last: boolean }) {
+function Line({ row }: { row: MpRow }) {
   const { t } = useTranslation();
 
   return (
-    <View role="row" style={[styles.row, !last && styles.divided]}>
+    <View role="row" style={[styles.row, styles.divided]}>
       <View role="cell" style={styles.name}>
-        <Text variant="strong">{row.name}</Text>
-      </View>
-      <View role="cell" style={styles.party}>
-        <Text>{row.party}</Text>
+        <Text style={styles.member}>{row.name}</Text>
+        <Text variant="caption" style={styles.underName}>
+          {row.constituency}
+        </Text>
       </View>
       <View role="cell" style={styles.constituency}>
         <Text>{row.constituency}</Text>
@@ -97,19 +116,15 @@ function Line({ row, last }: { row: MpRow; last: boolean }) {
 }
 
 // The date and the source of the position, in mono: "12.12.2026 · parlament.example". An answer
-// links its source; "no reply" says when the letter went out, or that it has not yet (the phone
-// layout leaves the line out for those: `letter` is only set in the wide column).
+// links its source; "no reply" says when the letter went out, if it has (the phone layout leaves
+// the line out for those: `letter` is only set in the wide column).
 function Evidence({ row, letter = false }: { row: MpRow; letter?: boolean }) {
   const { t } = useTranslation();
   const { date } = useFormat();
 
   if (row.position === "no_reply") {
-    if (!letter) return null;
-    return row.letterSentAt ? (
-      <Text variant="mono">{t("mps.letterSource", { date: date(row.letterSentAt) })}</Text>
-    ) : (
-      <Text variant="small">{t("mps.noLetterYet")}</Text>
-    );
+    if (!letter || !row.letterSentAt) return null;
+    return <Text variant="mono">{t("mps.letterSource", { date: date(row.letterSentAt) })}</Text>;
   }
 
   return (
@@ -158,7 +173,14 @@ const styles = StyleSheet.create((theme) => ({
     paddingHorizontal: { xs: theme.space.s3, md: theme.space.s4 },
   },
   head: {
-    paddingVertical: theme.space.s3,
+    backgroundColor: theme.colors.tableHead,
+    borderBottomWidth: 1,
+    borderBottomColor: theme.colors.line,
+  },
+  // A group's heading row: the party in ink and the count beside it, on the table head's ground.
+  group: {
+    flexWrap: "wrap",
+    alignItems: "baseline",
     backgroundColor: theme.colors.tableHead,
     borderBottomWidth: 1,
     borderBottomColor: theme.colors.line,
@@ -168,28 +190,33 @@ const styles = StyleSheet.create((theme) => ({
     borderBottomColor: theme.colors.soft,
   },
   th: {
-    fontWeight: "700",
+    color: theme.colors.muted,
+  },
+  party: {
+    color: theme.colors.ink,
   },
   // The column widths: the same on the header and on every line. Cells never grow past their
-  // share, so a long name wraps instead of pushing the chip out.
+  // share, so a long name wraps at a space instead of pushing the chip out; a word is never broken
+  // (the party, which did break on phones, has its own row now).
   name: {
     flexGrow: 5,
     flexShrink: 1,
     flexBasis: 0,
-    minWidth: 0,
+    gap: 2,
   },
-  party: {
-    flexGrow: 4,
-    flexShrink: 1,
-    flexBasis: 0,
-    minWidth: 0,
+  member: {
+    fontWeight: "600",
+    _web: { overflowWrap: "normal" },
+  },
+  // The constituency under the name on a phone, in its own column from `md`.
+  underName: {
+    display: { xs: "flex", md: "none" },
   },
   constituency: {
     display: { xs: "none", md: "flex" },
     flexGrow: 2,
     flexShrink: 1,
     flexBasis: 0,
-    minWidth: 0,
   },
   position: {
     flexGrow: 0,
@@ -202,7 +229,6 @@ const styles = StyleSheet.create((theme) => ({
     flexGrow: 5,
     flexShrink: 1,
     flexBasis: 0,
-    minWidth: 0,
   },
   underChip: {
     display: { xs: "flex", md: "none" },

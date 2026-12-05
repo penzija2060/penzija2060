@@ -23,6 +23,9 @@ const AA = 4.5;
 const pairs: [string, string, string][] = [
   ["body on card", colors.body, colors.card],
   ["body on the table head", colors.body, colors.tableHead],
+  // The MPs table's column headers and the count beside a party's name.
+  ["muted on the table head", colors.muted, colors.tableHead],
+  ["ink on the table head", colors.ink, colors.tableHead],
   ["ink on background", colors.ink, colors.background],
   ["ink on card", colors.ink, colors.card],
   // The assumptions list: the sources' links are `primary` on the white card, their dates `muted`.

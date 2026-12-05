@@ -279,9 +279,11 @@ export const mk: Translation = {
     noLetterYet: "писмото уште не е испратено",
     allParties: "Сите групи",
     filterLabel: "Пратеничка група",
+    // The heading row of a parliamentary group: how many members it has.
+    groupCount_one: "{{count}} пратеник",
+    groupCount_other: "{{count}} пратеници",
     columns: {
       name: "Пратеник",
-      party: "Група",
       constituency: "Изборна единица",
       position: "Став",
       dateSource: "Датум · извор",

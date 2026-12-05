@@ -24,6 +24,7 @@ export default function MpsScreen({ data }: { data: MpsData }) {
   const counts = tally(data.rows);
   const answered = onRecord(counts);
   const shown = data.party ? data.rows.filter((row) => row.party === data.party) : data.rows;
+  const letterSentAt = lastLetter(data.rows);
 
   return (
     <Page>
@@ -33,12 +34,16 @@ export default function MpsScreen({ data }: { data: MpsData }) {
           <Text style={styles.lead}>{t("mps.intro")}</Text>
           {data.isSample ? <Text variant="small">{t("mps.sample")}</Text> : null}
         </View>
-        <Tally counts={counts} letterSentAt={lastLetter(data.rows)} />
+        <Tally counts={counts} letterSentAt={letterSentAt} />
         <View style={styles.list}>
           <PartyFilter parties={parties(data.rows)} current={data.party} />
           <Text variant="caption">
             {answered > 0 ? t("mps.onRecord", { count: answered }) : t("mps.noneYet")}
           </Text>
+          {/* True of every row while no letter has gone out, so said once here, not per row. */}
+          {letterSentAt === undefined ? (
+            <Text variant="caption">{t("mps.noLetterYet")}</Text>
+          ) : null}
           <MpTable rows={shown} />
           <DownloadLink party={data.party} />
         </View>

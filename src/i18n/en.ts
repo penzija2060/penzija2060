@@ -277,9 +277,10 @@ export const en = {
     noLetterYet: "letter not sent yet",
     allParties: "All groups",
     filterLabel: "Parliamentary group",
+    groupCount_one: "{{count}} MP",
+    groupCount_other: "{{count}} MPs",
     columns: {
       name: "MP",
-      party: "Group",
       constituency: "Constituency",
       position: "Position",
       dateSource: "Date · source",
