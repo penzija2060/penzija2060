@@ -3,7 +3,10 @@ import type { LocalizedText } from "@/i18n/languages";
 // One row of the "Македонија денес" table: a labelled value with the registry ids that back it.
 export type Fact = { label: LocalizedText; value: LocalizedText; sourceIds: string[] };
 
-export type Country = { name: LocalizedText; what: LocalizedText };
+// The two-letter code names the flag file, `public/flags/<code>.svg`.
+export type CountryCode = "au" | "cl" | "dk" | "gb" | "nl" | "nz" | "se" | "sg";
+
+export type Country = { name: LocalizedText; code: CountryCode; what: LocalizedText };
 
 // Where the government's current drafts stand against the step's "instead" rule.
 export type DraftStatus = "none" | "draft" | "partial" | "here";

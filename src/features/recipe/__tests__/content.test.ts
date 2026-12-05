@@ -42,6 +42,12 @@ test("ten steps, numbered 1..10, nine done", () => {
   expect(stepByNumber(11)).toBeUndefined();
 });
 
+test("every country a step names has a flag file under public/flags", () => {
+  const codes = new Set(STEPS.flatMap((s) => s.instead.countries.map((c) => c.code)));
+  const missing = [...codes].filter((code) => !existsSync(join("public", "flags", `${code}.svg`)));
+  expect(missing).toEqual([]);
+});
+
 test("every step has three to five facts, a summary and two countries", () => {
   expect(STEPS.filter((s) => s.facts.length < 3 || s.facts.length > 5).map((s) => s.n)).toEqual([]);
   expect(STEPS.filter((s) => s.instead.countries.length !== 2).map((s) => s.n)).toEqual([]);

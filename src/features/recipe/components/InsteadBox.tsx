@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { View } from "react-native";
+import { Image, View } from "react-native";
 import { StyleSheet } from "react-native-unistyles";
 
 import Chip from "@/components/ui/Chip";
@@ -13,8 +13,10 @@ import SourceList from "./SourceList";
 
 // "Наместо тоа": the rule, the two countries that run it, where the government's drafts stand
 // against it (a chip with a word in it: oxblood none, copper in draft or partly, teal here), and
-// the sources. On the teal surface, because this is the blueprint. A country gets a neutral colour
-// square, never a flag.
+// the sources. On the teal surface, because this is the blueprint. A country gets a small SVG flag
+// (`public/flags`, never an emoji: Windows draws those as letters), set at a fixed size so nothing
+// moves when it loads; the name beside it carries the meaning, so the flag is hidden from
+// assistive technology.
 export default function InsteadBox({ step }: { step: Step }) {
   const { t } = useTranslation();
   const language = useLanguage();
@@ -29,9 +31,17 @@ export default function InsteadBox({ step }: { step: Step }) {
       <View role="list" style={styles.countries}>
         {countries.map((country) => (
           <View role="listitem" key={country.name.en} style={styles.country}>
-            <View aria-hidden style={styles.swatch} />
+            <Image
+              aria-hidden
+              accessibilityElementsHidden
+              source={{ uri: `/flags/${country.code}.svg` }}
+              resizeMode="stretch"
+              style={styles.flag}
+            />
             <Text style={styles.countryText}>
-              <Text variant="strong">{country.name[language]}</Text>
+              <Text variant="strong" style={styles.countryName}>
+                {country.name[language]}
+              </Text>
               {`: ${country.what[language]}`}
             </Text>
           </View>
@@ -73,13 +83,20 @@ const styles = StyleSheet.create((theme) => ({
     alignItems: "flex-start",
     gap: theme.space.s3,
   },
-  // Where a flag would be: the same size, no flag.
-  swatch: {
-    width: 36,
-    height: 24,
-    marginTop: 2,
-    borderRadius: theme.radius.xs,
-    backgroundColor: theme.tones.neutral.mark,
+  // 20 by 14 (the line's 25 leaves 5 above and below), rounded, with a hairline so a white flag
+  // shows against the teal surface.
+  flag: {
+    width: 20,
+    height: 14,
+    marginTop: 5,
+    borderRadius: 2,
+    borderWidth: 1,
+    borderColor: theme.colors.line,
+    overflow: "hidden",
+  },
+  countryName: {
+    fontWeight: "800",
+    color: theme.tones.good.ink,
   },
   countryText: {
     flexShrink: 1,

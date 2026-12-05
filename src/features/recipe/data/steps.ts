@@ -90,6 +90,7 @@ export const STEPS: Step[] = [
       countries: [
         {
           name: t("Шведска", "Sweden"),
+          code: "se",
           what: t(
             "Автоматско балансирање („сопирачка“): кога обврските ги надминуваат средствата, индексацијата се прилагодува механички.",
             "Automatic balancing (the ‘brake’): when liabilities exceed assets, indexation adjusts mechanically.",
@@ -97,6 +98,7 @@ export const STEPS: Step[] = [
         },
         {
           name: t("Австралија", "Australia"),
+          code: "au",
           what: t(
             "Придонесот е сопственост на работникот во одделен фонд; пониска стапка е видливо пониска сметка, не скриен дефицит.",
             "The contribution is the worker's property in a segregated fund; a lower rate is a visibly lower account, not a hidden deficit.",
@@ -189,6 +191,7 @@ export const STEPS: Step[] = [
       countries: [
         {
           name: t("Шведска", "Sweden"),
+          code: "se",
           what: t(
             "Автоматското балансирање ги усогласува правата со средствата без парламентарна одлука.",
             "Automatic balancing aligns rights with assets without a parliamentary decision.",
@@ -196,6 +199,7 @@ export const STEPS: Step[] = [
         },
         {
           name: t("Данска", "Denmark"),
+          code: "dk",
           what: t(
             "Клучните параметри се менуваат механички по закон; квалификувано мнозинство треба за да се блокира промената, не за да се донесе.",
             "Key parameters change mechanically by law; a supermajority is needed to block the change, not to pass it.",
@@ -288,6 +292,7 @@ export const STEPS: Step[] = [
       countries: [
         {
           name: t("Чиле", "Chile"),
+          code: "cl",
           what: t(
             "Новите вработени автоматски одат во фондот што понудил најниска провизија на затворена аукција, на секои две години.",
             "New workers are automatically assigned to the fund that offered the lowest fee at a blind auction, every two years.",
@@ -295,6 +300,7 @@ export const STEPS: Step[] = [
         },
         {
           name: t("Шведска", "Sweden"),
+          code: "se",
           what: t(
             "Јавниот фонд AP7 Såfa е евтин пасивен избор по подразбирање и директно се натпреварува со приватните фондови.",
             "The public AP7 Såfa fund is a low-cost passive default that competes directly with the private funds.",
@@ -390,6 +396,7 @@ export const STEPS: Step[] = [
       countries: [
         {
           name: t("Шведска", "Sweden"),
+          code: "se",
           what: t(
             "AP7 Såfa, фондот по подразбирање, е глобален индексен фонд со многу ниска цена.",
             "AP7 Såfa, the default fund, is a global index fund at a very low cost.",
@@ -397,6 +404,7 @@ export const STEPS: Step[] = [
         },
         {
           name: t("Обединето Кралство", "United Kingdom"),
+          code: "gb",
           what: t(
             "NEST ги инвестира младите во глобални акции и постепено преминува кон обврзници пред пензија.",
             "NEST invests the young in global equities and shifts gradually to bonds before retirement.",
@@ -473,6 +481,7 @@ export const STEPS: Step[] = [
       countries: [
         {
           name: t("Обединето Кралство", "United Kingdom"),
+          code: "gb",
           what: t(
             "NEST: фондови по година на раѓање што автоматски преминуваат од глобални акции кон обврзници пред пензија.",
             "NEST: funds by birth year that shift automatically from global equities to bonds before retirement.",
@@ -480,6 +489,7 @@ export const STEPS: Step[] = [
         },
         {
           name: t("Чиле", "Chile"),
+          code: "cl",
           what: t(
             "Фонд по подразбирање според возраста на членот; никој не мора да избира за да биде правилно распределен.",
             "A default fund by the member's age; nobody has to choose to be allocated properly.",
@@ -555,6 +565,7 @@ export const STEPS: Step[] = [
       countries: [
         {
           name: t("Австралија", "Australia"),
+          code: "au",
           what: t(
             "Payday Super: придонесот задолжително се уплаќа на денот кога се исплаќа платата.",
             "Payday Super: the contribution must be paid on the day wages are paid.",
@@ -562,6 +573,7 @@ export const STEPS: Step[] = [
         },
         {
           name: t("Чиле", "Chile"),
+          code: "cl",
           what: t(
             "Индивидуални сметки: уплатата е сопственост на работникот од моментот кога е платена, не на државата.",
             "Individual accounts: the contribution is the worker's property from the moment it is paid, not the state's.",
@@ -661,6 +673,7 @@ export const STEPS: Step[] = [
       countries: [
         {
           name: t("Австралија", "Australia"),
+          code: "au",
           what: t(
             "Законска приватна сопственост на средствата во независни фондови, надвор од билансот на државата.",
             "Legal private ownership of the assets in independent funds, outside the state's balance sheet.",
@@ -668,6 +681,7 @@ export const STEPS: Step[] = [
         },
         {
           name: t("Чиле", "Chile"),
+          code: "cl",
           what: t(
             "Индивидуални сметки: средствата му припаѓаат на работникот без оглед на годината на раѓање.",
             "Individual accounts: the assets belong to the worker regardless of birth year.",
@@ -756,6 +770,7 @@ export const STEPS: Step[] = [
       countries: [
         {
           name: t("Данска", "Denmark"),
+          code: "dk",
           what: t(
             "Границата се усогласува механички со животниот век на секои пет години; за да се блокира треба квалификувано мнозинство.",
             "The age is adjusted mechanically to life expectancy every five years; blocking it takes a supermajority.",
@@ -763,6 +778,7 @@ export const STEPS: Step[] = [
         },
         {
           name: t("Шведска", "Sweden"),
+          code: "se",
           what: t(
             "Автоматски стабилизатори го држат системот во рамнотежа без одлука пред избори.",
             "Automatic stabilisers keep the system in balance without a decision before an election.",
@@ -854,6 +870,7 @@ export const STEPS: Step[] = [
       countries: [
         {
           name: t("Холандија", "Netherlands"),
+          code: "nl",
           what: t(
             "Колективно здружување на ризикот од долговечност: оние што живеат пократко ги финансираат оние што живеат подолго, во ист пул.",
             "Collective longevity risk-pooling: those who live shorter lives fund those who live longer, in one pool.",
@@ -861,6 +878,7 @@ export const STEPS: Step[] = [
         },
         {
           name: t("Данска", "Denmark"),
+          code: "dk",
           what: t(
             "Доживотна исплата е стандардот; заедно со холандскиот модел е основата на вториот слој од нацртот.",
             "Lifelong pay-out is the standard; together with the Dutch model it is the basis of the blueprint's second layer.",
@@ -958,6 +976,7 @@ export const STEPS: Step[] = [
       countries: [
         {
           name: t("Нов Зеланд", "New Zealand"),
+          code: "nz",
           what: t(
             "KiwiSaver: законска забрана за општи повлекувања; ран пристап само при терминална болест или тешка состојба потврдена на суд.",
             "KiwiSaver: a statutory ban on blanket withdrawals; early access only for terminal illness or severe hardship confirmed in court.",
@@ -965,6 +984,7 @@ export const STEPS: Step[] = [
         },
         {
           name: t("Сингапур", "Singapore"),
+          code: "sg",
           what: t(
             "CPF: пензиското штедење е одделена сметка, строго разделена од сè друго за што може да се трошат средствата.",
             "CPF: the retirement savings sit in a partitioned account, strictly separated from anything else the funds may be spent on.",
