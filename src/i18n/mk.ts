@@ -40,6 +40,8 @@ export const mk: Translation = {
     close: "Затвори",
     back: "Назад",
     external: "се отвора во нов таб",
+    // Joins the last two items of a list: "МАПАС, ПИОМ и ДЗР".
+    and: "и",
   },
   footer: {
     about:
@@ -49,7 +51,7 @@ export const mk: Translation = {
     funding: "Како сме финансирани",
     changelog: "Грешки и промени",
     privacy: "Приватност",
-    licence: "Содржина CC BY 4.0 · код MIT",
+    licence: "Содржината е CC BY 4.0, кодот MIT.",
   },
   notFound: {
     title: "Страницата не е пронајдена",
@@ -57,13 +59,16 @@ export const mk: Translation = {
     description: "Оваа адреса не постои. Рецептот има десет чекори, нумерирани од 1 до 10.",
   },
   home: {
-    kicker: "Нацрт-закон на ЕНЕР · {{date}} · расправа отворена",
+    kicker: "Нацрт-закон на ЕНЕР, {{date}} — расправата е отворена",
     headlineSentence: "Твојата пензија се одлучува оваа зима.",
     headlineMark: "оваа зима",
     headlineDisplayPrefix: "Не во",
     headlineDisplay: "Не во 2060.",
     lead: "Пензискиот систем не се руши одеднаш. Се руши со десет разумни одлуки. Македонија донесе девет. Еве колку те чинат, и што би имал ако ги поправиме.",
-    dataSources: "Податоци: {{sources}}",
+    // The agencies and the day their data was checked: one date when they share it ("МАПАС, ПИОМ
+    // и ДЗР, проверени 27.11.2026"), each with its own in brackets when they differ.
+    dataChecked: "Податоци: {{sources}}, проверени {{date}}.",
+    dataSources: "Податоци: {{sources}}.",
     sampleData:
       "Примерни податоци: бројките на оваа страница се привремени додека не се поврзе базата.",
     supporters_one: "{{count}} поддржувач",
@@ -144,7 +149,8 @@ export const mk: Translation = {
     title: "Рецептот",
     intro:
       "Ниту еден не бил злонамерен. Секој изгледал разумно во моментот. Секој може да се поправи. Бројката зборува сама, изворот е под неа.",
-    crumb: "Рецептот · чекор {{n}} од 10",
+    // Beside a link to the recipe.
+    crumb: "Чекор {{n}} од 10",
     stepLabel: "Чекор {{n}}",
     navLabel: "Чекори",
     done: "Направено",
@@ -286,7 +292,7 @@ export const mk: Translation = {
       name: "Пратеник",
       constituency: "Изборна единица",
       position: "Став",
-      dateSource: "Датум · извор",
+      dateSource: "Датум и извор",
     },
     letterSource: "писмо {{date}}",
     more: "… уште {{count}}",

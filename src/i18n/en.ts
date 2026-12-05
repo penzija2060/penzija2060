@@ -41,6 +41,7 @@ export const en = {
     close: "Close",
     back: "Back",
     external: "opens in a new tab",
+    and: "and",
   },
   footer: {
     about:
@@ -50,7 +51,7 @@ export const en = {
     funding: "How we are funded",
     changelog: "Mistakes and changes",
     privacy: "Privacy",
-    licence: "Content CC BY 4.0 · code MIT",
+    licence: "The content is CC BY 4.0, the code MIT.",
   },
   notFound: {
     title: "Page not found",
@@ -58,13 +59,14 @@ export const en = {
     description: "This address does not exist. The recipe has ten steps, numbered 1 to 10.",
   },
   home: {
-    kicker: "Draft law on ENER · {{date}} · consultation open",
+    kicker: "Draft law on ENER, {{date}} — the consultation is open",
     headlineSentence: "Your pension is being decided this winter.",
     headlineMark: "this winter",
     headlineDisplayPrefix: "Not in",
     headlineDisplay: "Not in 2060.",
     lead: "A pension system does not collapse all at once. It collapses through ten reasonable decisions. Macedonia has taken nine. Here is what they cost you, and what you would have if we fixed them.",
-    dataSources: "Data: {{sources}}",
+    dataChecked: "Data: {{sources}}, checked {{date}}.",
+    dataSources: "Data: {{sources}}.",
     sampleData:
       "Sample data: the counts on this page are placeholders until the database is connected.",
     supporters_one: "{{count}} supporter",
@@ -145,7 +147,7 @@ export const en = {
     title: "The recipe",
     intro:
       "None of them was ill-intentioned. Each looked reasonable at the time. Each can be fixed. The number speaks for itself; the source is under it.",
-    crumb: "The recipe · step {{n}} of 10",
+    crumb: "Step {{n}} of 10",
     stepLabel: "Step {{n}}",
     navLabel: "Steps",
     done: "Done",
@@ -283,7 +285,7 @@ export const en = {
       name: "MP",
       constituency: "Constituency",
       position: "Position",
-      dateSource: "Date · source",
+      dateSource: "Date and source",
     },
     letterSource: "letter {{date}}",
     more: "… {{count}} more",

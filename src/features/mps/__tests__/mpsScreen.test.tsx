@@ -245,7 +245,7 @@ describe("the table", () => {
   it("has the four column headers; the group is a heading row, not a column", async () => {
     await renderMps(data(MIXED));
 
-    for (const heading of ["Пратеник", "Изборна единица", "Став", "Датум · извор"]) {
+    for (const heading of ["Пратеник", "Изборна единица", "Став", "Датум и извор"]) {
       expect(screen.getByRole("columnheader", { name: heading })).toBeTruthy();
     }
     expect(screen.queryByRole("columnheader", { name: "Група" })).toBeNull();
@@ -307,7 +307,7 @@ describe("the table", () => {
       ]),
     );
 
-    expect(screen.getAllByText("12.12.2026 ·").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("12.12.2026,").length).toBeGreaterThan(0);
     const link = must(screen.getAllByRole("link", { name: /parlament\.example/ })[0]);
     expect(hrefOf(link)).toBe("https://www.parlament.example/izjava");
     expect(link.props.hrefAttrs).toEqual({ target: "_blank", rel: "noopener noreferrer" });

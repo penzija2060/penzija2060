@@ -209,7 +209,7 @@ test("the fixed home and calculator strings", () => {
   expect(en.home.headlineSentence).toContain(en.home.headlineMark);
   expect(mk.home.headlineDisplay).toBe("Не во 2060.");
   expect(mk.home.headlineDisplayPrefix).toBe("Не во");
-  expect(mk.home.kicker).toBe("Нацрт-закон на ЕНЕР · {{date}} · расправа отворена");
+  expect(mk.home.kicker).toBe("Нацрт-закон на ЕНЕР, {{date}} — расправата е отворена");
   expect(mk.home.recipeTitle).toBe("Десет начини да се уништи пензиски систем.");
   expect(mk.home.recipeTitleSecond).toBe("Македонија ги направи девет.");
   // The count and "од" are glued with a no-break space (U+00A0), like every number and its unit.

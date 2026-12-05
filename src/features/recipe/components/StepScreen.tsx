@@ -5,6 +5,7 @@ import { StyleSheet } from "react-native-unistyles";
 import Page from "@/components/layout/Page";
 import Heading from "@/components/ui/Heading";
 import Text from "@/components/ui/Text";
+import TextLink from "@/components/ui/TextLink";
 import type { Inputs } from "@/features/calculator/model";
 import { useLanguage } from "@/i18n/provider";
 
@@ -34,7 +35,10 @@ export default function StepScreen({ step, inputs, fromUrl }: Props) {
     <Page>
       <View style={styles.page}>
         <View style={styles.head}>
-          <Text variant="caption">{t("recipe.crumb", { n: step.n })}</Text>
+          <View style={styles.crumb}>
+            <TextLink href="/recept" label={t("recipe.title")} quiet />
+            <Text variant="caption">{t("recipe.crumb", { n: step.n })}</Text>
+          </View>
           <StepNav current={step.n} />
           <Heading level="h1">{step.title[language]}</Heading>
           <Text style={styles.lead}>{step.definition[language]}</Text>
@@ -68,6 +72,13 @@ const styles = StyleSheet.create((theme) => ({
   head: {
     maxWidth: 760,
     gap: theme.space.s3,
+  },
+  // Where you are: the recipe (a link) and the step's place in it, one line.
+  crumb: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    alignItems: "center",
+    columnGap: theme.space.s3,
   },
   lead: {
     ...theme.typography.lead,

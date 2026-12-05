@@ -115,7 +115,7 @@ function Line({ row }: { row: MpRow }) {
   );
 }
 
-// The date and the source of the position, in mono: "12.12.2026 · parlament.example". An answer
+// The date and the source of the position, in mono: "12.12.2026, parlament.example". An answer
 // links its source; "no reply" says when the letter went out, if it has (the phone layout leaves
 // the line out for those: `letter` is only set in the wide column).
 function Evidence({ row, letter = false }: { row: MpRow; letter?: boolean }) {
@@ -130,7 +130,7 @@ function Evidence({ row, letter = false }: { row: MpRow; letter?: boolean }) {
   return (
     <View style={styles.evidence}>
       {row.date ? (
-        <Text variant="mono">{row.sourceUrl ? `${date(row.date)} ·` : date(row.date)}</Text>
+        <Text variant="mono">{row.sourceUrl ? `${date(row.date)},` : date(row.date)}</Text>
       ) : null}
       {row.sourceUrl ? <Source url={row.sourceUrl} /> : null}
     </View>

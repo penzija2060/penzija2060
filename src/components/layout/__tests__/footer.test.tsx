@@ -72,7 +72,7 @@ describe("SiteFooter", () => {
     ]) {
       expect(screen.getByText(label)).toBeTruthy();
     }
-    expect(screen.getByText("Содржина CC BY 4.0 · код MIT")).toBeTruthy();
+    expect(screen.getByText("Содржината е CC BY 4.0, кодот MIT.")).toBeTruthy();
   });
 
   it("links to the English pages under /en, keeping each anchor", async () => {
@@ -86,6 +86,6 @@ describe("SiteFooter", () => {
       "/en/privatnost",
     ]);
     expect(screen.getByText("Mistakes and changes")).toBeTruthy();
-    expect(screen.getByText("Content CC BY 4.0 · code MIT")).toBeTruthy();
+    expect(screen.getByText("The content is CC BY 4.0, the code MIT.")).toBeTruthy();
   });
 });

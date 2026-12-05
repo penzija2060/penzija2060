@@ -15,17 +15,25 @@ type Stat = { strong: string; text: string };
 
 type Props = { counts: HomeCounts; isSample: boolean };
 
-// The line under the hero: where the numbers come from and when each source was last checked, then
-// the three public counts. A count that has not started is framed as what is open ("10 места",
-// "0 од 120"), never a bare zero.
+// The line under the hero: where the numbers come from and when they were last checked, as one
+// sentence ("Податоци: МАПАС, ПИОМ и ДЗР, проверени 27.11.2026."; a date after each agency when
+// they differ), then the three public counts. A count that has not started is framed as what is
+// open ("10 места", "0 од 120"), never a bare zero.
 export default function DataStrip({ counts, isSample }: Props) {
   const { t } = useTranslation();
   const language = useLanguage();
   const { date } = useFormat();
 
-  const sources = dataDates(language)
-    .map(({ name, checkedOn }) => `${name} ${date(checkedOn)}`)
-    .join(" · ");
+  const dates = dataDates(language);
+  const checked = new Set(dates.map(({ checkedOn }) => checkedOn));
+  const shared = checked.size === 1 ? [...checked][0] : undefined;
+  const names = dates.map(({ name, checkedOn }) =>
+    shared ? name : `${name} (${date(checkedOn)})`,
+  );
+  const sources =
+    names.length > 1
+      ? `${names.slice(0, -1).join(", ")} ${t("common.and")} ${names.at(-1)}`
+      : (names[0] ?? "");
   const supporters = supporterLabel(counts.supporters, language);
   const organisations =
     counts.organisations >= 1
@@ -48,7 +56,11 @@ export default function DataStrip({ counts, isSample }: Props) {
       <View style={styles.strip}>
         <View style={styles.item}>
           <View aria-hidden style={styles.dot} />
-          <Text variant="caption">{t("home.dataSources", { sources })}</Text>
+          <Text variant="caption">
+            {shared
+              ? t("home.dataChecked", { sources, date: date(shared) })
+              : t("home.dataSources", { sources })}
+          </Text>
         </View>
         {stats.map(({ strong, text }) => (
           <Text key={strong} variant="caption">

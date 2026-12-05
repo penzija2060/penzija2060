@@ -135,8 +135,8 @@ export const ROADMAP_SEED: RoadmapSeedItem[] = [
     "next",
     t("Петте барања влезени во законот", "The five demands in the law"),
     t(
-      "6% во закон · уплата на денот на платата · лимит на провизиите · фондови по генерација · јавен калкулатор.",
-      "6% in the law · payment on payday · a fee cap · funds by generation · a public calculator.",
+      "Шест проценти во закон, уплата на денот на платата, лимит на провизиите, фондови по генерација и јавен калкулатор.",
+      "Six percent in the law, payment on payday, a fee cap, funds by generation and a public calculator.",
     ),
   ),
   // Milestones, "later": 2027-2035, the window for reform.
