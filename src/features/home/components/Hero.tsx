@@ -19,13 +19,14 @@ import Kicker from "./Kicker";
 
 type Props = {
   data: HomeData;
-  // Sits under the two columns, inside the same band (the data strip).
+  // Sits under the copy and the panel, inside the same band (the data strip).
   children?: ReactNode;
 };
 
-// The band across the top of the home page: copy on the left (kicker, headline, lead), the
-// calculator with the join form on the right from `lg`, stacked below. The three copy blocks and
-// the panel rise in one after another. The ghost year sits behind it and the band crops it.
+// The band across the top of the home page, stacked at every width like the calculator page: the
+// copy (kicker, headline, lead), then the calculator with the join form, full width. The three copy
+// blocks and the panel rise in one after another. The ghost year sits behind it and the band crops
+// it.
 export default function Hero({ data, children }: Props) {
   const { t } = useTranslation();
   const { counts, inputs, fromUrl } = data;
@@ -47,29 +48,27 @@ export default function Hero({ data, children }: Props) {
               <Text style={styles.lead}>{t("home.lead")}</Text>
             </Rise>
           </View>
-          <View style={styles.panel}>
-            <Rise delayMs={240}>
-              <CalculatorPanel
-                key={`${fromUrl}:${initial.age}:${initial.salary}`}
-                initial={initial}
-                fromUrl={fromUrl}
-                compact
-              >
-                <View style={styles.join}>
-                  <View nativeID={JOIN_ID}>
-                    <JoinForm
-                      nextNumber={nextNumber(counts.lastNumber)}
-                      emailAvailable={data.emailAvailable}
-                      emailSenderIsTest={data.emailSenderIsTest}
-                      viberUrl={data.viberUrl}
-                      source="/"
-                    />
-                  </View>
-                  <FundCheckLink />
+          <Rise delayMs={240}>
+            <CalculatorPanel
+              key={`${fromUrl}:${initial.age}:${initial.salary}`}
+              initial={initial}
+              fromUrl={fromUrl}
+              compact
+            >
+              <View style={styles.join}>
+                <View nativeID={JOIN_ID}>
+                  <JoinForm
+                    nextNumber={nextNumber(counts.lastNumber)}
+                    emailAvailable={data.emailAvailable}
+                    emailSenderIsTest={data.emailSenderIsTest}
+                    viberUrl={data.viberUrl}
+                    source="/"
+                  />
                 </View>
-              </CalculatorPanel>
-            </Rise>
-          </View>
+                <FundCheckLink />
+              </View>
+            </CalculatorPanel>
+          </Rise>
         </View>
         {children}
       </View>
@@ -94,26 +93,12 @@ const styles = StyleSheet.create((theme) => ({
   // 64 from the header on desktop, 48 on tablet, 32 on phones; copy and panel 48 apart (32 on
   // phones).
   hero: {
-    flexDirection: { xs: "column", lg: "row" },
-    alignItems: { xs: "stretch", lg: "center" },
     gap: { xs: theme.space.s6, md: theme.space.s7 },
     paddingTop: { xs: theme.space.s6, md: theme.space.s7, lg: theme.space.s8 },
   },
-  // Equal-ish columns side by side (copy 1, panel 1.2). The basis stays `auto` while they stack:
-  // a zero basis in a column collapses them.
   copy: {
-    flexGrow: { xs: 0, lg: 1 },
-    flexShrink: 1,
-    flexBasis: { xs: "auto", lg: 0 },
-    minWidth: 0,
     // 20 between the blocks (headline and lead), 16 on phones.
     gap: { xs: theme.space.s4, md: 20 },
-  },
-  panel: {
-    flexGrow: { xs: 0, lg: 1.2 },
-    flexShrink: 1,
-    flexBasis: { xs: "auto", lg: 0 },
-    minWidth: 0,
   },
   lead: {
     ...theme.typography.lead,

@@ -19,7 +19,7 @@ type Props = {
   initial: Inputs;
   // Whether `initial` came from the address. When it did not, `initial` is the defaults.
   fromUrl: boolean;
-  // The home page's panel: one column at every width, with the assumptions folded under the result.
+  // The home page's panel: the assumptions folded under the result.
   compact?: boolean;
   // The calculator's own page: the address follows the inputs (so the language toggle and a copied
   // link carry them) and a link to the calculation is offered under the panel.
@@ -99,8 +99,8 @@ export default function CalculatorPanel({
   return (
     <View style={styles.root}>
       <View style={styles.panel}>
-        <View style={styles.body(compact)}>
-          <View style={styles.column(compact)}>
+        <View style={styles.body}>
+          <View style={styles.column}>
             <CalculatorInputs
               inputs={inputs}
               served={servedInputs}
@@ -108,7 +108,7 @@ export default function CalculatorPanel({
               onChange={change}
             />
           </View>
-          <View style={styles.column(compact)}>
+          <View style={styles.column}>
             <ResultBars
               today={comparison.today}
               blueprint={comparison.blueprint}
@@ -143,20 +143,20 @@ const styles = StyleSheet.create((theme) => ({
     gap: theme.space.s5,
     _web: { boxShadow: "0 1px 2px rgba(31,35,40,0.05), 0 16px 40px rgba(31,35,40,0.10)" },
   },
-  // One column on phones and tablets and in the compact panel; two from `lg` otherwise.
-  body: (compact: boolean) => ({
-    flexDirection: compact ? { xs: "column" } : { xs: "column", lg: "row" },
-    gap: compact ? { xs: theme.space.s5 } : { xs: theme.space.s5, lg: theme.space.s7 },
-  }),
+  // One column on phones and tablets; two from `lg`.
+  body: {
+    flexDirection: { xs: "column", lg: "row" },
+    gap: { xs: theme.space.s5, lg: theme.space.s7 },
+  },
   // Equal columns when side by side. The basis stays `auto` while they stack: a zero basis in a
   // column collapses them.
-  column: (compact: boolean) => ({
+  column: {
     flexGrow: 1,
     flexShrink: 1,
-    flexBasis: compact ? { xs: "auto" } : { xs: "auto", lg: 0 },
+    flexBasis: { xs: "auto", lg: 0 },
     minWidth: 0,
     gap: theme.space.s4,
-  }),
+  },
   extra: {
     paddingTop: theme.space.s5,
     borderTopWidth: 1,
