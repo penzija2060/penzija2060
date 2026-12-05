@@ -6,6 +6,7 @@ import { StyleSheet } from "react-native-unistyles";
 
 import SectionHead from "@/components/layout/SectionHead";
 import Chip from "@/components/ui/Chip";
+import Heading from "@/components/ui/Heading";
 import Text from "@/components/ui/Text";
 import { sourceById } from "@/features/sources/data/sources";
 import { useFormat } from "@/i18n/format";
@@ -15,6 +16,7 @@ import { localizedHref } from "@/i18n/route";
 
 import { ASSUMPTIONS } from "../data/assumptions";
 import { PRESETS } from "../data/presets";
+import { splitLead } from "../utils/lead";
 
 // The anchor the footer links to (`/presmetaj#pretpostavki`).
 const ANCHOR = "pretpostavki";
@@ -58,47 +60,67 @@ function Items({ full }: { full: boolean }) {
 
   return (
     <View role="list" style={full ? styles.card : styles.list}>
-      {ASSUMPTIONS.map((assumption, index) => (
-        <View
-          key={assumption.id}
-          role="listitem"
-          style={full ? [styles.entry, index > 0 && styles.divided] : undefined}
-        >
-          <Text style={full ? styles.text : styles.itemText}>{localize(assumption.text)}</Text>
-          {full ? <Sources ids={assumption.sourceIds} /> : null}
-        </View>
-      ))}
+      {ASSUMPTIONS.map((assumption, index) => {
+        const text = localize(assumption.text);
+        const { lead, rest } = splitLead(text);
+
+        return (
+          <View
+            key={assumption.id}
+            role="listitem"
+            style={full ? [styles.entry, index > 0 && styles.divided] : undefined}
+          >
+            {full ? (
+              <Text style={styles.text}>
+                <Text variant="strong" style={styles.lead}>
+                  {lead}
+                </Text>
+                {rest}
+              </Text>
+            ) : (
+              <Text style={styles.itemText}>{text}</Text>
+            )}
+            {full ? <Sources ids={assumption.sourceIds} /> : null}
+          </View>
+        );
+      })}
       {full ? <Presets /> : null}
     </View>
   );
 }
 
-// The three salaries the chips offer, each with its source. A round-number example has none, and
-// its label says "example".
+// The three salaries the chips offer, under their own heading as a compact list: the salary in
+// bold, its source and the date beside it. A round-number example has none, and its label says
+// "example".
 function Presets() {
   const { t } = useTranslation();
   const localize = useLocalize();
 
   return (
     <View role="listitem" style={[styles.entry, styles.divided]}>
-      <Text variant="label">{t("calculator.presetsLabel")}</Text>
-      {PRESETS.map((preset) => (
-        <View key={preset.key} style={styles.preset}>
-          <Text style={styles.text}>
-            {localize(preset.label)}
-            {NBSP}
-            {t("calculator.salaryUnit")}
-          </Text>
-          {preset.sourceIds.length > 0 ? <Sources ids={preset.sourceIds} /> : null}
-        </View>
-      ))}
+      <Heading level="h3">{t("calculator.presetsLabel")}</Heading>
+      <View style={styles.presets}>
+        {PRESETS.map((preset, index) => (
+          <View key={preset.key} style={[styles.preset, index > 0 && styles.presetDivided]}>
+            <Text variant="strong" style={styles.presetLabel}>
+              {localize(preset.label)}
+              {NBSP}
+              {t("calculator.salaryUnit")}
+            </Text>
+            <View style={styles.presetSources}>
+              {preset.sourceIds.length > 0 ? <Sources ids={preset.sourceIds} bare /> : null}
+            </View>
+          </View>
+        ))}
+      </View>
     </View>
   );
 }
 
 // Links to the registry, each with the date the source was checked; an entry with no source is the
-// model's own assumption and says so.
-function Sources({ ids }: { ids: string[] }) {
+// model's own assumption and says so. Set small and in mono, muted, set off by a rule: evidence
+// under the claim, not part of it. `bare` drops the rule (the presets' rows have their own).
+function Sources({ ids, bare = false }: { ids: string[]; bare?: boolean }) {
   const { t } = useTranslation();
   const { date } = useFormat();
   const language = useLanguage();
@@ -107,16 +129,20 @@ function Sources({ ids }: { ids: string[] }) {
   if (ids.length === 0) return <Chip label={t("calculator.assumptionsNoSource")} />;
 
   return (
-    <View style={styles.sources}>
+    <View style={bare ? styles.sourcesBare : styles.sources}>
       {ids.map((id) => {
         const source = sourceById(id);
         if (!source) return null;
         return (
           <View key={id} style={styles.source}>
             <Link href={localizedHref(`/izvori#${id}`, language) as Href}>
-              <Text style={styles.link}>{localize(source.title)}</Text>
+              <Text variant="mono" style={styles.link}>
+                {localize(source.title)}
+              </Text>
             </Link>
-            <Text variant="small">{t("common.checkedOn", { date: date(source.checkedOn) })}</Text>
+            <Text variant="mono" style={styles.date}>
+              {t("common.checkedOn", { date: date(source.checkedOn) })}
+            </Text>
           </View>
         );
       })}
@@ -150,6 +176,7 @@ const styles = StyleSheet.create((theme) => ({
     borderRadius: theme.radius.panel,
     overflow: "hidden",
   },
+  // Between two entries the gap is the padding of both (40 to 64), far more than the 12 inside one.
   entry: {
     gap: theme.space.s3,
     padding: theme.layout.panelPad,
@@ -161,20 +188,51 @@ const styles = StyleSheet.create((theme) => ({
   text: {
     color: theme.colors.body,
   },
+  lead: {
+    color: theme.colors.ink,
+  },
+  presets: {
+    marginTop: theme.space.s1,
+  },
   preset: {
-    gap: theme.space.s1,
+    flexDirection: { xs: "column", md: "row" },
+    alignItems: { xs: "stretch", md: "flex-start" },
+    gap: { xs: theme.space.s2, md: theme.space.s5 },
+    paddingVertical: theme.space.s3,
+  },
+  presetDivided: {
+    borderTopWidth: 1,
+    borderTopColor: theme.colors.soft,
+  },
+  presetLabel: {
+    color: theme.colors.ink,
+    width: { xs: "auto", md: 200 },
+  },
+  presetSources: {
+    flexShrink: 1,
+    flexGrow: 1,
+    minWidth: 0,
   },
   sources: {
     gap: theme.space.s2,
+    paddingLeft: theme.space.s3,
+    borderLeftWidth: 2,
+    borderLeftColor: theme.colors.line,
+  },
+  sourcesBare: {
+    gap: theme.space.s2,
   },
   source: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    columnGap: theme.space.s3,
+    gap: theme.space.s1,
   },
   link: {
-    ...theme.typography.caption,
+    ...theme.typography.micro,
     color: theme.colors.primary,
     textDecorationLine: "underline",
+    textDecorationColor: theme.colors.faint,
+  },
+  date: {
+    ...theme.typography.micro,
+    color: theme.colors.muted,
   },
 }));

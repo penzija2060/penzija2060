@@ -24,6 +24,9 @@ const pairs: [string, string, string][] = [
   ["body on card", colors.body, colors.card],
   ["body on the table head", colors.body, colors.tableHead],
   ["ink on background", colors.ink, colors.background],
+  ["ink on card", colors.ink, colors.card],
+  // The assumptions list: the sources' links are `primary` on the white card, their dates `muted`.
+  ["primary on card", colors.primary, colors.card],
   ["muted on card", colors.muted, colors.card],
   ["muted on background", colors.muted, colors.background],
   // The hint in the join form's email box and in the review page's text boxes (`placeholderTextColor`
