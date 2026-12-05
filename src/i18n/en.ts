@@ -405,6 +405,7 @@ export const en = {
     checkedOn: "Checked {{date}}",
     usedOn: "Used on",
     open: "Open the source",
+    copyAddress: "Copy the address",
     // The home page, among the pages a source is used on (the steps, the calculator and the path
     // are named by `recipe.stepLabel`, `nav.calculator` and `nav.path`).
     usageHome: "Home",

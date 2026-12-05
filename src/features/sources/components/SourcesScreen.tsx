@@ -3,6 +3,7 @@ import { View } from "react-native";
 import { StyleSheet } from "react-native-unistyles";
 
 import Page from "@/components/layout/Page";
+import CopyButton from "@/components/ui/CopyButton";
 import Heading from "@/components/ui/Heading";
 import SiteLink from "@/components/ui/SiteLink";
 import Text from "@/components/ui/Text";
@@ -10,15 +11,20 @@ import TextLink from "@/components/ui/TextLink";
 import { useFormat } from "@/i18n/format";
 import { useLocalize } from "@/i18n/localize";
 import { useLanguage } from "@/i18n/provider";
-import { isWebAddress } from "@/lib/webAddress";
+import { displayHost, isWebAddress } from "@/lib/webAddress";
+import { scaleSizes, tracking } from "@/theme/responsive";
 
 import { SOURCES, type Source } from "../data/sources";
 import { sortSources } from "../utils/order";
 import { sourceUsage } from "../utils/usage";
 
+const TITLE_SIZE = { xs: 20, lg: 20 } as const;
+
 // /izvori: every source the site cites, by publisher. Each card is an anchor (`/izvori#<id>`, which
-// the step cards and the list of assumptions link to) with the full title, the publisher, the
-// address, the day it was checked and the pages that cite it. Static: the registry is typed data.
+// the step cards and the list of assumptions link to) with the full title, the publisher, a link
+// that opens the source with the host it is on and a button that copies the full address (nobody
+// reads a percent-encoded path), the day it was checked and the pages that cite it. Static: the
+// registry is typed data.
 export default function SourcesScreen() {
   const { t } = useTranslation();
   const language = useLanguage();
@@ -50,20 +56,25 @@ function SourceCard({ source }: { source: Source }) {
   return (
     <View nativeID={source.id} style={styles.card}>
       <View style={styles.titles}>
-        <Text role="heading" aria-level={2} variant="strong" style={styles.title}>
+        <Heading level="h3" aria-level={2} style={styles.title}>
           {title}
-        </Text>
+        </Heading>
         <Text variant="caption">{`${t("sources.publisher")}: ${source.publisher}`}</Text>
       </View>
       <View style={styles.where}>
-        <SiteLink url={source.url} label={t("sources.open")} description={title} />
-        {/* The address itself, so it can be read and copied; a repository path is already shown
-            as it is by the link above. */}
-        {isWebAddress(source.url) ? (
-          <Text variant="mono" style={styles.url}>
-            {source.url}
-          </Text>
-        ) : null}
+        <View style={styles.address}>
+          <SiteLink url={source.url} label={t("sources.open")} description={title} />
+          {/* The host, so the reader knows where the link goes, and the full address for the
+              clipboard; a repository path is already shown as it is by the link above. */}
+          {isWebAddress(source.url) ? (
+            <>
+              <Text variant="mono" style={styles.host}>
+                {displayHost(source.url)}
+              </Text>
+              <CopyButton value={source.url} label={t("sources.copyAddress")} />
+            </>
+          ) : null}
+        </View>
         <Text variant="mono" style={styles.checked}>
           {t("sources.checkedOn", { date: date(source.checkedOn) })}
         </Text>
@@ -106,14 +117,25 @@ const styles = StyleSheet.create((theme) => ({
   titles: {
     gap: theme.space.s1,
   },
-  // The title is the card's heading at the size of the text around it, in bold.
+  // The card's heading, at 20 px at every width so it is found when scanning sixty cards (the h3
+  // token grows to 24 on desktop, too big for a card). Unistyles merges breakpoint objects key by
+  // key, so every breakpoint the heading sets is set here too.
   title: {
-    fontWeight: "700",
+    fontSize: TITLE_SIZE,
+    lineHeight: scaleSizes(TITLE_SIZE, 1.25),
+    letterSpacing: tracking(TITLE_SIZE, 0),
   },
   where: {
     gap: theme.space.s1,
   },
-  url: {
+  address: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    alignItems: "center",
+    columnGap: theme.space.s3,
+    rowGap: theme.space.s1,
+  },
+  host: {
     color: theme.colors.muted,
     _web: { overflowWrap: "anywhere" },
   },

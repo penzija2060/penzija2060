@@ -7,6 +7,8 @@ import "@/bootstrap";
 import LanguageProvider from "@/i18n/provider";
 import { must } from "@/test/must";
 
+import { displayHost } from "@/lib/webAddress";
+
 import SourcesScreen from "../components/SourcesScreen";
 import { SOURCES, sourceById } from "../data/sources";
 import { sortSources } from "../utils/order";
@@ -88,7 +90,7 @@ describe("the sources page", () => {
     expect(anchors()).toEqual(expected);
   });
 
-  it("gives each card the full title as an h2, the publisher, the day it was checked and a link that opens the source", async () => {
+  it("gives each card the full title as an h2, the publisher, the day it was checked, a link that opens the source with its host, and a button that copies the address", async () => {
     await renderSources();
     const source = must(sourceById("mapas-ar-2024"));
     const card = cardOf("mapas-ar-2024");
@@ -97,7 +99,12 @@ describe("the sources page", () => {
     expect(text).toContain(source.title.mk);
     expect(text).toContain(`Издавач: ${source.publisher}`);
     expect(text).toContain("Проверено 27.11.2026");
-    expect(text).toContain(source.url);
+    // The host is read; the full address is for the link and the clipboard.
+    expect(text).toContain(displayHost(source.url));
+    expect(text).not.toContain(source.url);
+    expect(screen.getAllByRole("button", { name: "Копирај ја адресата" }).length).toBeGreaterThan(
+      0,
+    );
     expect(hrefsIn(card)).toContain(source.url);
     const heading = nodes(card).find((node) => node.props?.["aria-level"] === 2);
     expect(textIn(must(heading))).toBe(source.title.mk);

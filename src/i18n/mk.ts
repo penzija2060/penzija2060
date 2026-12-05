@@ -414,6 +414,7 @@ export const mk: Translation = {
     checkedOn: "Проверено {{date}}",
     usedOn: "Користен на",
     open: "Отвори го изворот",
+    copyAddress: "Копирај ја адресата",
     // The home page, among the pages a source is used on (the steps, the calculator and the path
     // are named by `recipe.stepLabel`, `nav.calculator` and `nav.path`).
     usageHome: "Почетна",
