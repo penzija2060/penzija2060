@@ -17,7 +17,7 @@ export default function MistakeCard({ contactEmail }: { contactEmail: string | n
 
   return (
     <InfoCard title={t("about.mistakeTitle")} anchor="greska" size="small">
-      <Text variant="caption">{t("about.mistakeText")}</Text>
+      <Text style={styles.text}>{t("about.mistakeText")}</Text>
       {contactEmail ? (
         <View style={styles.contact}>
           <Link href={mailto(contactEmail, t("about.mistakeSubject")) as Href} asChild>
@@ -37,6 +37,9 @@ export default function MistakeCard({ contactEmail }: { contactEmail: string | n
 }
 
 const styles = StyleSheet.create((theme) => ({
+  text: {
+    color: theme.colors.body,
+  },
   contact: {
     flexDirection: "row",
     flexWrap: "wrap",

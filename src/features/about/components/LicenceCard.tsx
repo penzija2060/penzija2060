@@ -1,5 +1,7 @@
 import { useTranslation } from "react-i18next";
 
+import { StyleSheet } from "react-native-unistyles";
+
 import SiteLink from "@/components/ui/SiteLink";
 import Text from "@/components/ui/Text";
 
@@ -12,8 +14,14 @@ export default function LicenceCard({ repositoryUrl }: { repositoryUrl: string |
 
   return (
     <InfoCard title={t("about.licenceTitle")} size="small">
-      <Text variant="caption">{t("about.licenceText")}</Text>
+      <Text style={styles.text}>{t("about.licenceText")}</Text>
       {repositoryUrl ? <SiteLink url={repositoryUrl} label={t("about.repository")} /> : null}
     </InfoCard>
   );
 }
+
+const styles = StyleSheet.create((theme) => ({
+  text: {
+    color: theme.colors.body,
+  },
+}));

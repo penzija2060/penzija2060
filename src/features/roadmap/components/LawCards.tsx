@@ -29,7 +29,7 @@ export default function LawCards() {
               <Text variant="label" style={styles.title}>
                 {step.title[language]}
               </Text>
-              <Text variant="small">{step.text[language]}</Text>
+              <Text style={styles.text}>{step.text[language]}</Text>
             </View>
           ))}
         </Grid>
@@ -56,6 +56,9 @@ const styles = StyleSheet.create((theme) => ({
   title: {
     fontWeight: "700",
     color: theme.colors.ink,
+  },
+  text: {
+    color: theme.colors.body,
   },
   // A footnote is a sentence: Onest at the caption size, at a reading width.
   note: {

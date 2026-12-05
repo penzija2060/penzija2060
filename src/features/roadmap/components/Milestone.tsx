@@ -49,9 +49,7 @@ export default function Milestone({ item }: { item: RoadmapItem }) {
             <Chip tone={tone} label={statusLabel("milestone", item.status, language)} />
           ) : null}
         </View>
-        <Text variant="caption" style={styles.text}>
-          {item.text[language]}
-        </Text>
+        <Text style={styles.text}>{item.text[language]}</Text>
         {item.target !== undefined && item.progress !== undefined ? (
           <Progress title={item.title[language]} progress={item.progress} target={item.target} />
         ) : null}
@@ -144,8 +142,10 @@ const styles = StyleSheet.create((theme) => ({
     lineHeight: scaleSizes(TITLE_SIZE, 1.25),
     letterSpacing: tracking(TITLE_SIZE, 0),
   },
+  // What the milestone is, a sentence to read: body size, not a caption.
   text: {
-    color: theme.colors.muted,
+    maxWidth: theme.layout.measure,
+    color: theme.colors.body,
   },
   progress: {
     gap: theme.space.s2,
