@@ -9,8 +9,12 @@ type Level = "display" | "h1" | "h2" | "h3";
 
 const ARIA_LEVEL: Record<Level, number> = { display: 1, h1: 1, h2: 2, h3: 3 };
 
-// Letter-spacing in em (spec section 6: -0.02 to -0.025), so it follows the responsive size.
-const TRACKING: Record<Level, number> = { display: -0.025, h1: -0.025, h2: -0.02, h3: -0.02 };
+// Letter-spacing in em (spec section 6: -0.02 to -0.025 at display sizes), so it follows the
+// responsive size. Below 24 px tight tracking pushes the verticals of Cyrillic letters together, so
+// h3 is tracked lightly and set at 700, not 800: 800 is drawn for display sizes, and at 20 px the
+// counters of в, з, я and ф fill in.
+const TRACKING: Record<Level, number> = { display: -0.025, h1: -0.025, h2: -0.015, h3: -0.01 };
+const WEIGHT: Record<Level, "700" | "800"> = { display: "800", h1: "800", h2: "800", h3: "700" };
 
 export default function Heading({ level, style, ...props }: TextProps & { level: Level }) {
   return (
@@ -26,7 +30,7 @@ export default function Heading({ level, style, ...props }: TextProps & { level:
 const styles = StyleSheet.create((theme) => ({
   heading: (level: Level) => ({
     ...theme.typography[level],
-    fontWeight: "800",
+    fontWeight: WEIGHT[level],
     letterSpacing: tracking(theme.typography[level].fontSize, TRACKING[level]),
     color: theme.colors.ink,
   }),

@@ -23,9 +23,10 @@ const styles = StyleSheet.create((theme) => ({
     borderRadius: theme.radius.pill,
     backgroundColor: theme.tones[tone].surface,
   }),
+  // 600: at 13 px a heavier weight fills the counters of the Cyrillic letters in.
   label: (tone: Tone) => ({
     ...theme.typography.small,
-    fontWeight: "700",
+    fontWeight: "600",
     color: theme.tones[tone].ink,
   }),
 }));

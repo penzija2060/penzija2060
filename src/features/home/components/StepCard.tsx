@@ -102,13 +102,14 @@ const styles = StyleSheet.create((theme) => ({
     minWidth: 0,
     gap: theme.space.s2,
   },
-  // 20 px at every width, as in the mock (the h3 token grows to 24 on desktop, too big for a card).
-  // Unistyles merges breakpoint objects key by key, so every breakpoint the heading sets (xs and
-  // lg for its size, line height and letter-spacing) is set here too.
+  // 20 px at every width, as in the mock (the h3 token grows to 24 on desktop, too big for a card),
+  // with no tracking: an item title, not a display line. Unistyles merges breakpoint objects key
+  // by key, so every breakpoint the heading sets (xs and lg for its size, line height and
+  // letter-spacing) is set here too.
   title: {
     fontSize: TITLE_SIZE,
     lineHeight: scaleSizes(TITLE_SIZE, 1.25),
-    letterSpacing: tracking(TITLE_SIZE, -0.02),
+    letterSpacing: tracking(TITLE_SIZE, 0),
   },
   summary: {
     color: theme.colors.body,

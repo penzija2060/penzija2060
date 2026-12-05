@@ -108,7 +108,7 @@ const styles = StyleSheet.create((theme) => ({
   },
   // The title is the card's heading at the size of the text around it, in bold.
   title: {
-    fontWeight: "800",
+    fontWeight: "700",
   },
   where: {
     gap: theme.space.s1,

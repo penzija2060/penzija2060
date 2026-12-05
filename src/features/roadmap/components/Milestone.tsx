@@ -135,14 +135,14 @@ const styles = StyleSheet.create((theme) => ({
     columnGap: theme.space.s3,
     rowGap: theme.space.s2,
   },
-  // 17 px at every width, as in the mock. Unistyles merges breakpoint objects key by key, so every
-  // breakpoint the heading sets is set here too.
+  // 17 px at every width, as in the mock, with no tracking (an item title). Unistyles merges
+  // breakpoint objects key by key, so every breakpoint the heading sets is set here too.
   title: {
     flexShrink: 1,
     minWidth: 0,
     fontSize: TITLE_SIZE,
     lineHeight: scaleSizes(TITLE_SIZE, 1.25),
-    letterSpacing: tracking(TITLE_SIZE, -0.02),
+    letterSpacing: tracking(TITLE_SIZE, 0),
   },
   text: {
     color: theme.colors.muted,

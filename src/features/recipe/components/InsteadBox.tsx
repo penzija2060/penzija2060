@@ -116,7 +116,6 @@ const styles = StyleSheet.create((theme) => ({
     overflow: "hidden",
   },
   countryName: {
-    fontWeight: "800",
     color: theme.tones.good.ink,
   },
   countryText: {

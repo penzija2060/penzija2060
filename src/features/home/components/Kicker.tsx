@@ -52,7 +52,7 @@ const styles = StyleSheet.create((theme) => ({
   label: {
     flexShrink: 1,
     ...theme.typography.small,
-    fontWeight: "700",
+    fontWeight: "600",
     color: theme.tones.mid.ink,
   },
   date: {

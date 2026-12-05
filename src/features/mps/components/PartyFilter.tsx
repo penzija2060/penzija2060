@@ -67,7 +67,7 @@ const styles = StyleSheet.create((theme) => ({
   }),
   label: (selected: boolean) => ({
     ...theme.typography.small,
-    fontWeight: "700",
+    fontWeight: "600",
     color: selected ? theme.colors.onPrimary : theme.tones.neutral.ink,
   }),
 }));
