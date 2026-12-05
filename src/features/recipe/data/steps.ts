@@ -864,7 +864,7 @@ export const STEPS: Step[] = [
     ),
     instead: {
       rule: t(
-        "Заеднички фонд за долговечност: при пензионирање заштедата влегува во колективен пул што плаќа доживотна месечна пензија; ризикот од долг живот се дели во генерацијата, без високи маржи на приватни ануитети.",
+        "Заеднички фонд за долговечност: при пензионирање заштедата се здружува со заштедите на целата генерација, а фондот плаќа доживотна месечна пензија; ризикот од долг живот се дели во генерацијата, без високи маржи на приватни ануитети.",
         "A collective longevity pool: at retirement the savings enter a shared pool that pays a lifelong monthly pension; the risk of a long life is shared within the cohort, without the high margins of private annuities.",
       ),
       countries: [
@@ -872,7 +872,7 @@ export const STEPS: Step[] = [
           name: t("Холандија", "Netherlands"),
           code: "nl",
           what: t(
-            "Колективно здружување на ризикот од долговечност: оние што живеат пократко ги финансираат оние што живеат подолго, во ист пул.",
+            "Колективно здружување на ризикот од долговечност: оние што живеат пократко ги финансираат оние што живеат подолго, од истите здружени средства.",
             "Collective longevity risk-pooling: those who live shorter lives fund those who live longer, in one pool.",
           ),
         },
