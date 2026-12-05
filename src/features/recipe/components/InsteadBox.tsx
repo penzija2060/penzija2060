@@ -25,7 +25,7 @@ export default function InsteadBox({ step }: { step: Step }) {
 
   return (
     <View style={styles.box}>
-      <Heading level="h3" style={styles.title}>
+      <Heading level="h3" aria-level={2} style={styles.title}>
         {t("recipe.insteadTitle")}
       </Heading>
       <Text style={styles.text}>{rule[language]}</Text>

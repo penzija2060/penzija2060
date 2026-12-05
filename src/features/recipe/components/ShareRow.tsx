@@ -36,7 +36,9 @@ export default function ShareRow({ step }: { step: Step }) {
 
   return (
     <View style={styles.card}>
-      <Heading level="h3">{t("recipe.shareTitle")}</Heading>
+      <Heading level="h3" aria-level={2}>
+        {t("recipe.shareTitle")}
+      </Heading>
       <View style={styles.row}>
         <View style={styles.preview}>
           {Platform.OS === "web"

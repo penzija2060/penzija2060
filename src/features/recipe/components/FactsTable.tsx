@@ -27,7 +27,9 @@ export default function FactsTable({ step }: { step: Step }) {
           <Text variant="caption">{t("recipe.since", { year: step.since })}</Text>
         ) : null}
       </View>
-      <Heading level="h2">{t("recipe.factsTitle")}</Heading>
+      <Heading level="h3" aria-level={2}>
+        {t("recipe.factsTitle")}
+      </Heading>
       <View role="list">
         {step.facts.map((fact) => (
           <View role="listitem" key={fact.label.en} style={styles.row}>

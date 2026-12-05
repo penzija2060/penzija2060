@@ -40,7 +40,7 @@ const styles = StyleSheet.create((theme) => ({
     flexShrink: 1,
     minWidth: 0,
     gap: theme.space.s3,
-    maxWidth: 640,
+    maxWidth: theme.layout.measure,
   },
   lead: {
     ...theme.typography.lead,

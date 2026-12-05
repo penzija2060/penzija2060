@@ -24,7 +24,8 @@ type Props = {
 
 // One step of the recipe, in the order of the mock: where you are, the step and what it means, then
 // two columns from `lg`: the facts and why this is a step towards ruin, beside what it costs you
-// and the rule that would replace it. The share card closes the page.
+// and the rule that would replace it. The share card closes the page. The cards are of one rank:
+// every title is an h2 in the outline, set at the h3 size so none competes with the page's title.
 export default function StepScreen({ step, inputs, fromUrl }: Props) {
   const { t } = useTranslation();
   const language = useLanguage();
@@ -42,7 +43,9 @@ export default function StepScreen({ step, inputs, fromUrl }: Props) {
           <View style={styles.main}>
             <FactsTable step={step} />
             <View style={styles.why}>
-              <Heading level="h2">{t("recipe.whyTitle")}</Heading>
+              <Heading level="h3" aria-level={2}>
+                {t("recipe.whyTitle")}
+              </Heading>
               <Text style={styles.whyText}>{step.why[language]}</Text>
             </View>
           </View>
@@ -97,6 +100,7 @@ const styles = StyleSheet.create((theme) => ({
     gap: theme.space.s3,
   },
   whyText: {
+    maxWidth: theme.layout.measure,
     color: theme.colors.body,
   },
 }));

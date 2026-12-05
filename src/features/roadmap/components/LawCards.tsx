@@ -60,6 +60,6 @@ const styles = StyleSheet.create((theme) => ({
   // A footnote is a sentence: Onest at the caption size, at a reading width.
   note: {
     marginTop: theme.space.s4,
-    maxWidth: 640,
+    maxWidth: theme.layout.measure,
   },
 }));

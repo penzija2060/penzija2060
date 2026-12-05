@@ -98,6 +98,10 @@ export const lightTheme = {
   },
   layout: {
     maxWidth: 1240,
+    // The widest a run of text gets (a lead, a paragraph in a card, a footnote): about 66 Cyrillic
+    // characters at 16 px, so a line can be read without losing the return sweep. The card around
+    // it keeps its width.
+    measure: 640,
     gutter: { xs: 16, sm: 24, md: 32 },
     // Space between page sections: phone, tablet, desktop.
     section: { xs: 56, md: 72, lg: 96 },

@@ -146,6 +146,7 @@ const styles = StyleSheet.create((theme) => ({
     borderTopColor: theme.colors.line,
   },
   text: {
+    maxWidth: theme.layout.measure,
     color: theme.colors.body,
   },
   lead: {
@@ -174,6 +175,7 @@ const styles = StyleSheet.create((theme) => ({
     minWidth: 0,
   },
   sources: {
+    maxWidth: theme.layout.measure,
     gap: theme.space.s2,
     paddingLeft: theme.space.s3,
     borderLeftWidth: 2,

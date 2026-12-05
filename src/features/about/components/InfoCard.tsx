@@ -16,7 +16,8 @@ type Props = {
 };
 
 // A white card with a title: the building block of the About and Privacy pages. Every title is an
-// h2, whatever its size, so the headings stay in order under the page's h1.
+// h2, whatever its size, so the headings stay in order under the page's h1. The content is capped
+// at the reading measure; the card keeps its width, so the columns stay aligned.
 export default function InfoCard({ title, anchor, size = "large", dark = false, children }: Props) {
   return (
     <View nativeID={anchor} style={styles.card(dark)}>
@@ -27,7 +28,7 @@ export default function InfoCard({ title, anchor, size = "large", dark = false, 
       >
         {title}
       </Heading>
-      {children}
+      <View style={styles.content}>{children}</View>
     </View>
   );
 }
@@ -41,6 +42,10 @@ const styles = StyleSheet.create((theme) => ({
     backgroundColor: dark ? theme.colors.primary : theme.colors.card,
     borderColor: dark ? theme.colors.primary : theme.colors.line,
   }),
+  content: {
+    maxWidth: theme.layout.measure,
+    gap: theme.space.s3,
+  },
   onDark: {
     color: theme.colors.onPrimary,
   },
