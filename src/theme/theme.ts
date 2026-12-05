@@ -115,8 +115,10 @@ export const lightTheme = {
     // Side-by-side hero: the sentence next to the big "Не во 2060." line.
     heroSentence: scaled({ xs: 36, md: 44, lg: 48 }, 1.05),
     heroDisplay: scaled({ xs: 60, md: 72, lg: 88 }, 0.95),
-    h1: scaled({ xs: 34, md: 44, lg: 52 }, 1.08),
-    h2: scaled({ xs: 26, md: 32, lg: 36 }, 1.15),
+    // Phone and tablet headings run to three lines in a narrow column, so their leading is looser
+    // (1.12 and 1.2) than the desktop's (1.08 and 1.15), where a heading rarely stacks that deep.
+    h1: { fontSize: { xs: 34, md: 44, lg: 52 }, lineHeight: { xs: 38, md: 49, lg: 56 } },
+    h2: { fontSize: { xs: 26, md: 32, lg: 36 }, lineHeight: { xs: 31, md: 38, lg: 41 } },
     h3: scaled({ xs: 20, lg: 24 }, 1.2),
     stat: scaled({ xs: 30, lg: 40 }, 1.1),
     lead: scaled({ xs: 17, lg: 19 }, 1.55),
