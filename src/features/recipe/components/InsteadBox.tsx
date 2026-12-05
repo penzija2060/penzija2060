@@ -1,5 +1,6 @@
+import { createElement } from "react";
 import { useTranslation } from "react-i18next";
-import { Image, View } from "react-native";
+import { Image, Platform, View } from "react-native";
 import { StyleSheet } from "react-native-unistyles";
 
 import Chip from "@/components/ui/Chip";
@@ -31,13 +32,27 @@ export default function InsteadBox({ step }: { step: Step }) {
       <View role="list" style={styles.countries}>
         {countries.map((country) => (
           <View role="listitem" key={country.name.en} style={styles.country}>
-            <Image
-              aria-hidden
-              accessibilityElementsHidden
-              source={{ uri: `/flags/${country.code}.svg` }}
-              resizeMode="stretch"
-              style={styles.flag}
-            />
+            <View aria-hidden style={styles.flag}>
+              {Platform.OS === "web" ? (
+                // A plain img: server-rendered with its address, so the flag is in the first paint
+                // (React Native's Image sets its source only after hydration).
+                createElement("img", {
+                  src: `/flags/${country.code}.svg`,
+                  alt: "",
+                  "aria-hidden": true,
+                  width: FLAG_WIDTH,
+                  height: FLAG_HEIGHT,
+                  style: FLAG_IMAGE_STYLE,
+                })
+              ) : (
+                <Image
+                  accessibilityElementsHidden
+                  source={{ uri: `/flags/${country.code}.svg` }}
+                  resizeMode="stretch"
+                  style={FLAG_SIZE}
+                />
+              )}
+            </View>
             <Text style={styles.countryText}>
               <Text variant="strong" style={styles.countryName}>
                 {country.name[language]}
@@ -61,6 +76,12 @@ export default function InsteadBox({ step }: { step: Step }) {
     </View>
   );
 }
+
+// Inside the 1 px border of `styles.flag` (20 × 14 with the border).
+const FLAG_WIDTH = 18;
+const FLAG_HEIGHT = 12;
+const FLAG_SIZE = { width: FLAG_WIDTH, height: FLAG_HEIGHT } as const;
+const FLAG_IMAGE_STYLE = { display: "block", ...FLAG_SIZE } as const;
 
 const styles = StyleSheet.create((theme) => ({
   box: {
