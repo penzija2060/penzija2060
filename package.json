@@ -13,6 +13,7 @@
     "fmt:check": "oxfmt --check",
     "fonts": "tsx scripts/fonts.ts",
     "share:render": "tsx scripts/share/render.ts",
+    "favicon": "tsx scripts/favicon.tsx",
     "cls": "tsx scripts/cls.ts",
     "en:audit": "tsx scripts/en-audit.ts",
     "cls:serve": "tsx scripts/cls-serve.ts",
