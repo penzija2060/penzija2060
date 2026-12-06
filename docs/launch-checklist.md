@@ -6,7 +6,8 @@
 > - **Step 8 (preview):** `pnpm deploy:web` = `vercel build` + `vercel deploy --prebuilt`; the CLI prints the deployment's address, which is `P`. Trap 2 no longer applies (Vercel embeds no local file; the build runs with `EXPO_NO_DOTENV=1` anyway).
 > - **Step 10b (production):** `pnpm deploy:web:prod`, then the step 8 block against `https://penzija2060.com`. Rollback: `vercel rollback` or `vercel promote <previous deployment>`.
 > - **DNS (Cloudflare, DNS-only, never proxied):** `A @ 76.76.21.21` and `CNAME www cname.vercel-dns.com`, as the Vercel dashboard lists them; `www` redirects to the bare domain.
-> - Everything about `eas env`, `eas deploy`, aliases and the subrequest cap below is history.
+> - **Vercel facts learned on the day:** the project's *first* deployment is production whatever the command (`vercel deploy --prebuilt` without `--prod` created it; every later one without `--prod` is a preview, as `vercel ls` shows in its Environment column). Preview deployments are behind Vercel Authentication until Deployment Protection is disabled in the project settings (done on 2026-12-06, so previews are public as the EAS preview was). The function runs where `vercel.json` says (`fra1`); the project setting "Region" is only the default. The Node.js version of a prebuilt function is the project setting (26.x on creation), not `engines`.
+> - Everything about `eas env`, `eas deploy`, aliases and the subrequest cap below is history. The EAS production deployment is deleted from the Expo dashboard (Hosting → Deployments) so `penzija2060.expo.app` no longer serves a second copy of the site; the `preview` alias there may stay or go.
 
 Everything that can be built and proven on a laptop is done (section 0). What is left is outward-facing: accounts, keys, a database, two deployments, a public repository. Each step below has what it needs decided, the commands, the values and where they go, and the check that proves it. Nothing here has been run.
 

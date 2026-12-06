@@ -9,6 +9,14 @@
       "includeFiles": "dist/server/**"
     }
   },
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.penzija2060.com" }],
+      "destination": "https://penzija2060.com/:path*",
+      "permanent": true
+    }
+  ],
   "rewrites": [{ "source": "/(.*)", "destination": "/api/index" }],
   "headers": [
     {
