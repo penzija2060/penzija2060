@@ -60,3 +60,13 @@ test("contrastRatio follows the WCAG definition", () => {
 test.each(pairs)("%s is at least 4.5:1", (_name, foreground, background) => {
   expect(contrastRatio(foreground, background)).toBeGreaterThanOrEqual(AA);
 });
+
+// WCAG 1.4.11 (non-text contrast) for the edge of a text input.
+const NON_TEXT = 3;
+
+test.each([
+  ["lineStrong on card", colors.lineStrong, colors.card],
+  ["lineStrong on background", colors.lineStrong, colors.background],
+])("%s is at least 3:1", (_name, foreground, background) => {
+  expect(contrastRatio(foreground, background)).toBeGreaterThanOrEqual(NON_TEXT);
+});

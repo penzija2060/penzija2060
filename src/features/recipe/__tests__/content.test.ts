@@ -193,11 +193,11 @@ test("assumptions describe every constant of the model, once", () => {
   );
 });
 
-test("the agreement is five sentences and the changelog starts with this week's corrections", () => {
+test("the agreement is five sentences and the changelog is dated, newest first", () => {
   expect(AGREEMENT).toHaveLength(5);
-  expect(CHANGELOG).toHaveLength(5);
+  expect(CHANGELOG).toHaveLength(6);
   const dates = CHANGELOG.map((c) => c.date);
-  expect(dates[0]).toBe("2026-11-28");
+  expect(dates[0]).toBe("2026-12-06");
   expect([...dates].sort().reverse()).toEqual(dates);
   expect(dates.filter((d) => d === "2026-11-27")).toHaveLength(3);
 });
@@ -209,7 +209,7 @@ test("the fixed home and calculator strings", () => {
   expect(en.home.headlineSentence).toContain(en.home.headlineMark);
   expect(mk.home.headlineDisplay).toBe("Не во 2060.");
   expect(mk.home.headlineDisplayPrefix).toBe("Не во");
-  expect(mk.home.kicker).toBe("Нацрт-закон на ЕНЕР, {{date}} — расправата е отворена");
+  expect(mk.home.kicker).toBe("Нацрт-закон на ЕНЕР, {{date}} — коментари до {{deadline}}");
   expect(mk.home.recipeTitle).toBe("Десет начини да се уништи пензиски систем.");
   expect(mk.home.recipeTitleSecond).toBe("Македонија ги направи девет.");
   // The count and "од" are glued with a no-break space (U+00A0), like every number and its unit.

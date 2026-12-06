@@ -22,7 +22,7 @@ export default function Changelog() {
   const localize = useLocalize();
 
   return (
-    <InfoCard title={t("about.changelogTitle")}>
+    <InfoCard title={t("about.changelogTitle")} anchor="dnevnik">
       <Text variant="caption">{t("about.changelogIntro")}</Text>
       <View role="list">
         {NEWEST_FIRST.map((entry, index) => (

@@ -67,11 +67,11 @@ describe("sourceUsage", () => {
   });
 
   it("sends the draft law's source (the kicker) and the data strip's sources to the home page", () => {
-    expect(hrefs("ener-2026-11-22")).toContain("/");
+    expect(hrefs("ener-2026-11-10")).toContain("/");
     const strip = dataStripSourceIds();
     expect(strip.length).toBeGreaterThanOrEqual(3);
     for (const id of strip) expect(hrefs(id)).toContain("/");
-    expect(must(sourceUsage("ener-2026-11-22").find((u) => u.href === "/")).label).toEqual({
+    expect(must(sourceUsage("ener-2026-11-10").find((u) => u.href === "/")).label).toEqual({
       mk: "Почетна",
       en: "Home",
     });

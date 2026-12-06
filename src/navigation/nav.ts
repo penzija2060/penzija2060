@@ -21,6 +21,6 @@ export const FOOTER: { label: ParseKeys; href: string }[] = [
   { label: "footer.assumptions", href: "/presmetaj#pretpostavki" },
   { label: "footer.sources", href: "/izvori" },
   { label: "footer.funding", href: "/za-nas#finansii" },
-  { label: "footer.changelog", href: "/za-nas#greska" },
+  { label: "footer.changelog", href: "/za-nas#dnevnik" },
   { label: "footer.privacy", href: "/privatnost" },
 ];

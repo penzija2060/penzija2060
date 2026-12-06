@@ -45,7 +45,7 @@ describe("FOOTER", () => {
       { label: "footer.assumptions", href: "/presmetaj#pretpostavki" },
       { label: "footer.sources", href: "/izvori" },
       { label: "footer.funding", href: "/za-nas#finansii" },
-      { label: "footer.changelog", href: "/za-nas#greska" },
+      { label: "footer.changelog", href: "/za-nas#dnevnik" },
       { label: "footer.privacy", href: "/privatnost" },
     ]);
   });
@@ -60,7 +60,7 @@ describe("SiteFooter", () => {
       "/presmetaj#pretpostavki",
       "/izvori",
       "/za-nas#finansii",
-      "/za-nas#greska",
+      "/za-nas#dnevnik",
       "/privatnost",
     ]);
     for (const label of [
@@ -82,7 +82,7 @@ describe("SiteFooter", () => {
       "/en/presmetaj#pretpostavki",
       "/en/izvori",
       "/en/za-nas#finansii",
-      "/en/za-nas#greska",
+      "/en/za-nas#dnevnik",
       "/en/privatnost",
     ]);
     expect(screen.getByText("Mistakes and changes")).toBeTruthy();

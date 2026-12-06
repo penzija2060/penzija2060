@@ -74,7 +74,7 @@ describe("the page", () => {
     await renderPath("/en/patot", data({ language: "en" }));
 
     expect(texts("The path. What we do, in order, and where we are.")).toHaveLength(1);
-    expect(texts("Updated 28.11.2026")).toHaveLength(1);
+    expect(texts("Updated 28 November 2026")).toHaveLength(1);
     expect(texts("Now").length).toBeGreaterThanOrEqual(1);
     expect(texts("Later").length).toBeGreaterThanOrEqual(1);
   });
@@ -118,7 +118,9 @@ describe("the milestones", () => {
     await renderPath("/patot", data());
 
     // Milestones 3, 9 and 10 cite a source in the seed; the others have none.
-    expect(hrefOf("ener.gov.mk")).toBe("https://ener.gov.mk/");
+    expect(hrefOf("ener.gov.mk")).toBe(
+      "https://ener.gov.mk/Default.aspx?item=pub_regulation&subitem=view_reg_detail&itemid=124648",
+    );
     expect(hrefOf("wipo.int")).toBe("https://www.wipo.int/wipolex/en/text/437774");
     expect(hrefOf("publikum.mk")).toBe(
       "https://www.publikum.mk/bran-na-penzioneri-od-vtoriot-penziski-stolb/",
@@ -155,8 +157,8 @@ describe("the milestones", () => {
     );
     await renderPath("/en/patot", data({ language: "en", milestones }));
 
-    expect(texts("since 12.12.2026")).toHaveLength(1);
-    expect(texts("12.12.2026")).toHaveLength(0);
+    expect(texts("since 12 December 2026")).toHaveLength(1);
+    expect(texts("12 December 2026")).toHaveLength(0);
   });
 
   it("shows 'N of target' for the ones with a target, from day one, and a done one with a check", async () => {
@@ -218,7 +220,9 @@ describe("what you can do now", () => {
 
     expect(hrefOf("Прашај го твојот пратеник")).toBe("/pratenici");
     expect(hrefOf("Подели еден чекор")).toBe("/recept");
-    expect(hrefOf("Коментирај го нацртот на ЕНЕР")).toBe("https://ener.gov.mk/");
+    expect(hrefOf("Коментирај го нацртот на ЕНЕР")).toBe(
+      "https://ener.gov.mk/Default.aspx?item=pub_regulation&subitem=view_reg_detail&itemid=124648",
+    );
     expect(texts("Приклучи се, со број")).toHaveLength(1);
     expect(screen.getByLabelText("Твојата е-пошта")).toBeTruthy();
     expect(texts(/Ти би бил поддржувач #1\.248/)).toHaveLength(1);
@@ -229,7 +233,9 @@ describe("what you can do now", () => {
 
     expect(hrefOf("Ask your MP")).toBe("/en/pratenici");
     expect(hrefOf("Share one step")).toBe("/en/recept");
-    expect(hrefOf("Comment on the ENER draft")).toBe("https://ener.gov.mk/");
+    expect(hrefOf("Comment on the ENER draft")).toBe(
+      "https://ener.gov.mk/Default.aspx?item=pub_regulation&subitem=view_reg_detail&itemid=124648",
+    );
   });
 
   it("replaces the form with its notice when mail cannot be sent, as everywhere else", async () => {

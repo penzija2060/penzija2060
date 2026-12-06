@@ -582,10 +582,10 @@ export const STEPS: Step[] = [
       ],
       draftStatus: "draft",
       draftNote: t(
-        "Нацртот на ЕНЕР (22.11.2026, пренесено од ТРН): УЈП ги префрла придонесите следниот работен ден; ПИОМ ги подмирува заостанатите во рок од три месеци или плаќа надомест. Стапува во сила на 1 јули 2027.",
-        "The ENER draft (22.11.2026, as reported by TRN): the Public Revenue Office transfers contributions the next working day; PIOM settles arrears within three months or pays compensation. In force from 1 July 2027.",
+        "Нацртот на ЕНЕР (10.11.2026, пренесено од ТРН): УЈП ги префрла придонесите следниот работен ден; ПИОМ ги подмирува заостанатите во рок од три месеци или плаќа надомест. Стапува во сила на 1 јули 2027.",
+        "The ENER draft (10.11.2026, as reported by TRN): the Public Revenue Office transfers contributions the next working day; PIOM settles arrears within three months or pays compensation. In force from 1 July 2027.",
       ),
-      sourceIds: ["ener-2026-11-22", "trn-2026-11-22"],
+      sourceIds: ["ener-2026-11-10", "trn-2026-11-22"],
     },
     cost: "delay",
   },
@@ -604,7 +604,7 @@ export const STEPS: Step[] = [
       "2019: цели генерации вратени во ПИОМ. 2026: членот 120 се брише.",
       "2019: whole generations moved back to PIOM. 2026: Article 120 is being deleted.",
     ),
-    summarySourceIds: ["gazette-245-2018", "ener-2026-11-22"],
+    summarySourceIds: ["gazette-245-2018", "ener-2026-11-10"],
     done: true,
     since: "2019",
     facts: [
@@ -632,14 +632,14 @@ export const STEPS: Step[] = [
       },
       {
         label: t(
-          "Нацрт-закон на ЕНЕР, 22.11.2026 (пренесено од ТРН)",
-          "ENER draft law, 22.11.2026 (as reported by TRN)",
+          "Нацрт-закон на ЕНЕР, 10.11.2026 (пренесено од ТРН)",
+          "ENER draft law, 10.11.2026 (as reported by TRN)",
         ),
         value: t(
-          "Го брише членот 120; министерот вели дека стапката се пренесува во нов член 52-а од Законот за придонеси",
-          "Deletes Article 120; the minister says the rate moves to a new Article 52-a of the Law on Contributions",
+          "Го брише членот 120; министерот вели дека стапката се пренесува во нов член 25-а од Законот за придонеси",
+          "Deletes Article 120; the minister says the rate moves to a new Article 25-a of the Law on Contributions",
         ),
-        sourceIds: ["ener-2026-11-22", "trn-2026-11-22"],
+        sourceIds: ["ener-2026-11-10", "trn-2026-11-22"],
       },
       {
         label: t(
@@ -690,10 +690,10 @@ export const STEPS: Step[] = [
       ],
       draftStatus: "draft",
       draftNote: t(
-        "Нацртот од 22.11.2026 го брише членот 120; министерот вели дека стапката се пренесува во нов член 52-а од Законот за придонеси. Бараме процентот да остане фиксиран во закон, не во одлука на Влада. Што нацртот не прави: не ги одзема заштедите (проверка на Вистиномер).",
-        "The draft of 22.11.2026 deletes Article 120; the minister says the rate moves to a new Article 52-a of the Law on Contributions. We ask that the percentage stay fixed in law, not in a government decision. What the draft does not do: it does not take the savings away (a Vistinomer fact-check).",
+        "Нацртот на ЕНЕР (10.11.2026) го брише членот 120; министерот вели дека стапката се пренесува во нов член 25-а од Законот за придонеси. Бараме процентот да остане фиксиран во закон, не во одлука на Влада. Што нацртот не прави: не ги одзема заштедите (проверка на Вистиномер).",
+        "The ENER draft (10.11.2026) deletes Article 120; the minister says the rate moves to a new Article 25-a of the Law on Contributions. We ask that the percentage stay fixed in law, not in a government decision. What the draft does not do: it does not take the savings away (a Vistinomer fact-check).",
       ),
-      sourceIds: ["ener-2026-11-22", "trn-2026-11-22", "vistinomer-2026-11"],
+      sourceIds: ["ener-2026-11-10", "trn-2026-11-22", "vistinomer-2026-11"],
     },
   },
   {
@@ -921,14 +921,14 @@ export const STEPS: Step[] = [
       },
       {
         label: t(
-          "Нацрт-закон на ЕНЕР, 22.11.2026 (пренесено од ТРН)",
-          "ENER draft law, 22.11.2026 (as reported by TRN)",
+          "Нацрт-закон на ЕНЕР, 10.11.2026 (пренесено од ТРН)",
+          "ENER draft law, 10.11.2026 (as reported by TRN)",
         ),
         value: t(
-          "Го брише членот 120; стапката, според министерот, се пренесува во Законот за придонеси (член 52-а)",
-          "Deletes Article 120; the rate, per the minister, moves to the Law on Contributions (Article 52-a)",
+          "Го брише членот 120; стапката, според министерот, се пренесува во Законот за придонеси (член 25-а)",
+          "Deletes Article 120; the rate, per the minister, moves to the Law on Contributions (Article 25-a)",
         ),
-        sourceIds: ["ener-2026-11-22", "trn-2026-11-22"],
+        sourceIds: ["ener-2026-11-10", "trn-2026-11-22"],
       },
       {
         label: t(
@@ -993,10 +993,10 @@ export const STEPS: Step[] = [
       ],
       draftStatus: "none",
       draftNote: t(
-        "Нацртот на ЕНЕР (22.11.2026) го брише членот 120 и, според министерот, ја сели стапката во Законот за придонеси, а Владата ги разгледува сите опции (30.10.2026). Забрана за посегање нема во ниту еден нацрт.",
-        "The ENER draft (22.11.2026) deletes Article 120 and, per the minister, moves the rate to the Law on Contributions, while the Government reviews every option (30.10.2026). No draft contains a ban on reaching for the accounts.",
+        "Нацртот на ЕНЕР (10.11.2026) го брише членот 120 и, според министерот, ја сели стапката во Законот за придонеси, а Владата ги разгледува сите опции (30.10.2026). Забрана за посегање нема во ниту еден нацрт.",
+        "The ENER draft (10.11.2026) deletes Article 120 and, per the minister, moves the rate to the Law on Contributions, while the Government reviews every option (30.10.2026). No draft contains a ban on reaching for the accounts.",
       ),
-      sourceIds: ["ener-2026-11-22", "trn-2026-11-22", "a1on-2026-10-30"],
+      sourceIds: ["ener-2026-11-10", "trn-2026-11-22", "a1on-2026-10-30"],
     },
   },
 ];

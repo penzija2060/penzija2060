@@ -325,9 +325,9 @@ describe("the MPs table", () => {
 describe("the last-updated line", () => {
   it.each([
     ["mk", "/privatnost", "Последно ажурирано 30.11.2026"],
-    ["en", "/en/privatnost", "Last updated 30.11.2026"],
+    ["en", "/en/privatnost", "Last updated 30 November 2026"],
   ] as const)(
-    "shows the date from the constant, as dd.mm.yyyy (%s)",
+    "shows the date from the constant, in the language's date format (%s)",
     async (_language, pathname, line) => {
       await renderPrivacy(pathname);
 

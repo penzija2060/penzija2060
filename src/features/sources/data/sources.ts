@@ -227,14 +227,14 @@ const REGISTRY: Source[] = [
     "Law on Referendum and Other Forms of Direct Expression of Citizens, Official Gazette 81/2005, Articles 66–73",
     "https://business.gazibaba.gov.mk/media/pdf/zakonska_regulativa/pravni_raboti/neposredno_izjasnuvanje_na_gragjanite/1-referendum-i-drugi-oblici-na-neposredno-izjasnuvanje-na-graganjite.pdf",
   ),
-  // The draft on ENER (the register carries no deep link in the research record; the press below
-  // reports it).
+  // The draft on ENER: the entry opened on 02.11.2026, the draft text (version 1.1) was uploaded
+  // on 10.11.2026, and the press reported it on 22.11.2026; comments close on 10.12.2026.
   primary(
-    "ener-2026-11-22",
+    "ener-2026-11-10",
     "ЕНЕР — Единствен национален електронски регистар на прописи",
-    "Предлог-закон за изменување и дополнување на Законот за пензиското и инвалидското осигурување, објавен 22.11.2026",
-    "Draft law amending the Law on Pension and Disability Insurance, published 22.11.2026",
-    "https://ener.gov.mk/",
+    "Предлог-закон за изменување и дополнување на Законот за пензиското и инвалидското осигурување (запис од 02.11.2026, текст од 10.11.2026)",
+    "Draft law amending the Law on Pension and Disability Insurance (entry of 02.11.2026, text of 10.11.2026)",
+    "https://ener.gov.mk/Default.aspx?item=pub_regulation&subitem=view_reg_detail&itemid=124648",
   ),
   // Our own documents, by repository path (the repository is public).
   primary(
@@ -403,7 +403,7 @@ const SHORT: Record<string, LocalizedText> = {
     "State Audit Office, PIOM audit, 23.06.2026",
   ),
   "gazette-245-2018": c("Сл. весник 245/2018", "Official Gazette 245/2018"),
-  "ener-2026-11-22": c("ЕНЕР, 22.11.2026", "ENER, 22.11.2026"),
+  "ener-2026-11-10": c("ЕНЕР, 10.11.2026", "ENER, 10.11.2026"),
   "mtsp-system": c(
     "Министерство за социјална политика, системот на ПИО",
     "Ministry of Social Policy, the pension system",

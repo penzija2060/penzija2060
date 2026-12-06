@@ -5,18 +5,24 @@ import { StyleSheet } from "react-native-unistyles";
 import Text from "@/components/ui/Text";
 import { useFormat } from "@/i18n/format";
 
-import { ENER_DRAFT_DATE } from "../data/home";
+import { ENER_COMMENT_DEADLINE, ENER_DRAFT_DATE } from "../data/home";
 
-// A character no translation contains, standing where the date goes so the sentence can be split
-// around it and the date set at the regular weight inside the bold phrase.
+// Characters no translation contains, standing where the dates go so the sentence can be split
+// around them and the dates set at the regular weight inside the bold phrase.
 const DATE_MARKER = "\uE000";
+const DEADLINE_MARKER = "\uE001";
 
-// The copper chip above the headline: a dot and "Draft law on ENER, 22.11.2026 — the consultation
-// is open", one sentence in one face. The dot is decoration; the chip carries its meaning in words.
+// The copper chip above the headline: a dot and "Draft law on ENER, 10.11.2026 — comments until
+// 10.12.2026", one sentence in one face. The dot is decoration; the chip carries its meaning in
+// words.
 export default function Kicker() {
   const { t } = useTranslation();
   const { date } = useFormat();
-  const [before = "", after = ""] = t("home.kicker", { date: DATE_MARKER }).split(DATE_MARKER);
+  const [before = "", rest = ""] = t("home.kicker", {
+    date: DATE_MARKER,
+    deadline: DEADLINE_MARKER,
+  }).split(DATE_MARKER);
+  const [between = "", after = ""] = rest.split(DEADLINE_MARKER);
 
   return (
     <View style={styles.chip}>
@@ -24,6 +30,8 @@ export default function Kicker() {
       <Text style={styles.label}>
         {before}
         <NativeText style={styles.date}>{date(ENER_DRAFT_DATE)}</NativeText>
+        {between}
+        <NativeText style={styles.date}>{date(ENER_COMMENT_DEADLINE)}</NativeText>
         {after}
       </Text>
     </View>

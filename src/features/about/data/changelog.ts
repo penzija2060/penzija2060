@@ -1,10 +1,17 @@
 import type { LocalizedText } from "@/i18n/languages";
 
-// The mistakes-and-changes log on /za-nas#greska, newest first. Every factual correction gets a
+// The mistakes-and-changes log on /za-nas#dnevnik, newest first. Every factual correction gets a
 // dated entry; changing a calculator assumption does too (spec section 8).
 export type ChangelogEntry = { date: string; text: LocalizedText };
 
 export const CHANGELOG: ChangelogEntry[] = [
+  {
+    date: "2026-12-06",
+    text: {
+      mk: "Датумот на нацрт-законот: записот на ЕНЕР е отворен на 02.11.2026, а текстот на нацртот е качен на 10.11.2026, не на 22.11.2026 (тоа е денот кога медиумите пишуваа за него). Рокот за коментари истекува на 10.12.2026. Новиот член во Законот за придонеси, според министерот, е 25-а, не 52-а.",
+      en: "The draft law's date: the ENER entry opened on 02.11.2026 and the draft text was uploaded on 10.11.2026, not 22.11.2026 (the day the press reported it). Comments close on 10.12.2026. The new article in the Law on Contributions, per the minister, is 25-a, not 52-a.",
+    },
+  },
   {
     date: "2026-11-28",
     text: {

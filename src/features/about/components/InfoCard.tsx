@@ -6,7 +6,7 @@ import Heading from "@/components/ui/Heading";
 
 type Props = {
   title: string;
-  // The anchor a link can name (`/za-nas#greska`): the id of the card's outer view.
+  // The anchor a link can name (`/za-nas#dnevnik`, `/za-nas#greska`): the id of the card's outer view.
   anchor?: string;
   // `large` is the title the mock gives the main cards, `small` the one for the cards beside them.
   size?: "large" | "small";

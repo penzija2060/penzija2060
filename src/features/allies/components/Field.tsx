@@ -54,7 +54,7 @@ const styles = StyleSheet.create((theme) => ({
     paddingHorizontal: theme.space.s4,
     paddingVertical: theme.space.s3,
     borderWidth: 1,
-    borderColor: theme.colors.line,
+    borderColor: theme.colors.lineStrong,
     borderRadius: theme.radius.sm,
     backgroundColor: theme.colors.card,
     color: theme.colors.ink,

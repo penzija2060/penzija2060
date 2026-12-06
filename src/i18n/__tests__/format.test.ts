@@ -26,6 +26,13 @@ describe("formatDate", () => {
   it("formats ISO dates the way Macedonian documents do", () => {
     expect(formatDate("2026-11-22")).toBe("22.11.2026");
     expect(formatDate("2026-11-22T12:00:00Z")).toBe("22.11.2026");
+    expect(formatDate("2026-11-22", "mk")).toBe("22.11.2026");
+  });
+
+  it("writes the month out in English, so 06.12 cannot be read as June", () => {
+    expect(formatDate("2026-12-06", "en")).toBe("6 December 2026");
+    expect(formatDate("2026-11-22T12:00:00Z", "en")).toBe("22 November 2026");
+    expect(formatDate("2026-01-01", "en")).toBe("1 January 2026");
   });
 });
 

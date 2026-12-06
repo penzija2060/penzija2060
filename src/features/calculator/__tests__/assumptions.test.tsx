@@ -25,7 +25,7 @@ async function renderFull() {
   );
 }
 
-const CHECKED = (iso: string) => en.common.checkedOn.replace("{{date}}", formatDate(iso));
+const CHECKED = (iso: string) => en.common.checkedOn.replace("{{date}}", formatDate(iso, "en"));
 
 // The presets are one entry of the list, headed by their label: query inside that entry only, so
 // a source that an assumption above also cites cannot satisfy the assertions.

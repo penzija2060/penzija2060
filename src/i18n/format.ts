@@ -18,9 +18,15 @@ export function formatNumber(value: number, { group, decimal }: Separators, frac
   return fraction ? `${sign}${grouped}${decimal}${fraction}` : `${sign}${grouped}`;
 }
 
-// ISO date (yyyy-mm-dd) → dd.mm.yyyy, the format used on Macedonian documents in both languages.
-export const formatDate = (iso: string) => {
+// ISO date (yyyy-mm-dd) → "22.11.2026" in Macedonian (the format of Macedonian documents) and
+// "22 November 2026" in English: a numeric "06.12.2026" reads as June 12 to an American, and the
+// written month is unambiguous for every English reader (launch checklist, C12).
+export const formatDate = (iso: string, language: Language = "mk") => {
   const [year, month, day] = iso.slice(0, 10).split("-");
+  if (language === "en") {
+    const name = en.common.months[Number(month) - 1];
+    return `${Number(day)} ${name} ${year}`;
+  }
   return `${day}.${month}.${year}`;
 };
 
@@ -54,7 +60,7 @@ export function useFormat() {
     percent: (share: number, fractionDigits = 0) =>
       `${formatNumber(share * 100, separators, fractionDigits)}%`,
     denars: (value: number) => t("common.denars", { value: formatNumber(value, separators) }),
-    date: formatDate,
+    date: (iso: string) => formatDate(iso, language),
     years: (value: number) => years(value, language),
     yearsWord: (value: number) => yearsWord(value, language),
   };

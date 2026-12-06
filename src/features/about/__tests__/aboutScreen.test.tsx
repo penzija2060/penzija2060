@@ -130,8 +130,15 @@ describe("the mistakes log", () => {
     await renderAbout(data());
 
     const days = screen.getAllByText(/^\d{2}\.\d{2}\.\d{4}$/).map((day) => day.props.children);
-    expect(days).toEqual(["28.11.2026", "28.11.2026", "27.11.2026", "27.11.2026", "27.11.2026"]);
-    expect(CHANGELOG).toHaveLength(5);
+    expect(days).toEqual([
+      "06.12.2026",
+      "28.11.2026",
+      "28.11.2026",
+      "27.11.2026",
+      "27.11.2026",
+      "27.11.2026",
+    ]);
+    expect(CHANGELOG).toHaveLength(6);
     for (const entry of CHANGELOG) expect(screen.getByText(entry.text.mk)).toBeTruthy();
 
     // The first line of the first entry comes before the first line of the last.
@@ -150,7 +157,7 @@ describe("the mistakes log", () => {
     // The card's title and the footer's link to it.
     expect(screen.getAllByText("Mistakes and changes")).toHaveLength(2);
     expect(screen.getByText(CHANGELOG[0]?.text.en ?? "")).toBeTruthy();
-    expect(screen.getAllByText("28.11.2026")).toHaveLength(2);
+    expect(screen.getAllByText("28 November 2026")).toHaveLength(2);
   });
 });
 

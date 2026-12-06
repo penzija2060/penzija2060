@@ -51,7 +51,9 @@ describe("upsertSeed", () => {
     expect(supporters).toMatchObject({ status: "current", target: 1000, progress: 0, date: null });
     expect(supporters.sourceUrl).toBeNull();
     // Milestone 3 cites the ENER draft first.
-    expect((await row("milestone-3")).sourceUrl).toBe("https://ener.gov.mk/");
+    expect((await row("milestone-3")).sourceUrl).toBe(
+      "https://ener.gov.mk/Default.aspx?item=pub_regulation&subitem=view_reg_detail&itemid=124648",
+    );
   });
 
   it("keeps the status, progress and date a reviewer set, and the row's updated_at", async () => {

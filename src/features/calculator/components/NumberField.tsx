@@ -99,7 +99,7 @@ const styles = StyleSheet.create((theme) => ({
     paddingHorizontal: theme.space.s3,
     paddingVertical: theme.space.s2,
     borderWidth: 1,
-    borderColor: editing ? theme.colors.primary : theme.colors.line,
+    borderColor: editing ? theme.colors.primary : theme.colors.lineStrong,
     borderRadius: theme.radius.sm,
     backgroundColor: theme.colors.card,
     color: theme.colors.ink,

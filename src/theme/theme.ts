@@ -44,6 +44,9 @@ export const lightTheme = {
     background: "#F4F4F2",
     card: card.backgroundColor,
     line: card.borderColor,
+    // Text inputs only: the 1 px `line` is 1.3:1 on white, too faint an edge for low vision;
+    // this is 3.8:1 on white and 3.4:1 on the ground (WCAG 1.4.11 asks 3:1). Launch checklist, C16.
+    lineStrong: "#80848A",
     soft: "#EBEBE7",
     track: "#E9E9E5",
     ink: "#1F2328",

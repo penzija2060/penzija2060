@@ -103,7 +103,7 @@ export const ROADMAP_SEED: RoadmapSeedItem[] = [
       "Нашите пет барања, со бројки, поднесени во јавната расправа. Рокот за коментари се проверува.",
       "Our five demands, with numbers, filed in the public consultation. The comment deadline is being checked.",
     ),
-    ["ener-2026-11-22", "trn-2026-11-22"],
+    ["ener-2026-11-10", "trn-2026-11-22"],
   ),
   milestone(
     4,
@@ -199,10 +199,10 @@ export const ROADMAP_SEED: RoadmapSeedItem[] = [
       "6% fixed in law, not in a government decision",
     ),
     t(
-      "Нацртот од 22.11.2026 го брише членот 120; министерот вели дека стапката се пренесува во нов член 52-а од Законот за придонеси. Бараме процентот да остане фиксиран во закон.",
-      "The draft of 22.11.2026 deletes Article 120; the minister says the rate moves to a new Article 52-a of the Law on Contributions. We ask that the percentage stay fixed in law.",
+      "Нацртот на ЕНЕР (текст од 10.11.2026, коментари до 10.12.2026) го брише членот 120; министерот вели дека стапката се пренесува во нов член 25-а од Законот за придонеси. Бараме процентот да остане фиксиран во закон.",
+      "The ENER draft (text of 10.11.2026, comments until 10.12.2026) deletes Article 120; the minister says the rate moves to a new Article 25-a of the Law on Contributions. We ask that the percentage stay fixed in law.",
     ),
-    ["zpio-art-120", "ener-2026-11-22", "trn-2026-11-22"],
+    ["zpio-art-120", "ener-2026-11-10", "trn-2026-11-22"],
   ),
   demand(
     2,
@@ -213,7 +213,7 @@ export const ROADMAP_SEED: RoadmapSeedItem[] = [
       "Нацртот на ЕНЕР: УЈП префрла следниот работен ден, ПИОМ ги подмирува заостанатите во три месеци. ДЗР: околу два месеца доцнење денес.",
       "The ENER draft: the Public Revenue Office transfers the next working day; PIOM settles arrears within three months. State Audit Office: about two months late today.",
     ),
-    ["ener-2026-11-22", "trn-2026-11-22", "dzr-piom-2024"],
+    ["ener-2026-11-10", "trn-2026-11-22", "dzr-piom-2024"],
   ),
   demand(
     3,
