@@ -14,7 +14,7 @@ That covers:
 You may copy, share and adapt them, including commercially, as long as you give credit, link to the
 licence and say if you changed anything.
 
-Attribution: **Пензија 2060 (penzija2060.expo.app)**
+Attribution: **Пензија 2060 (penzija2060.com)**
 
 Third-party material keeps its own terms: the fonts (Onest, JetBrains Mono, Unbounded) are under
 the SIL Open Font License 1.1, and the figures we cite belong to the sources named next to them.

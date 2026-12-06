@@ -21,7 +21,7 @@ type PageMetadata = {
   // Site-relative path of a 1200×630 card (`/share/step-3.png`). Open Graph wants an absolute URL,
   // so the card is emitted only together with an `origin`.
   image?: string;
-  // The site's origin (`https://penzija2060.expo.app`), from `publicSiteOrigin` in
+  // The site's origin (`https://penzija2060.com`), from `publicSiteOrigin` in
   // lib/origin.server.ts, which a route calls in `generateMetadata` (this module is also in the
   // client bundle and takes no server import). Without it there is nothing to build absolute
   // addresses on: the canonical and language links stay relative and there is no card.

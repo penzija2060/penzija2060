@@ -69,7 +69,7 @@ const post = (path: string, body: unknown, cookie?: string) =>
       "content-type": "application/json",
       origin: ORIGIN,
       "x-penzija-2060": "1",
-      "cf-connecting-ip": "203.0.113.7",
+      "x-real-ip": "203.0.113.7",
       ...(cookie ? { cookie } : {}),
     },
     body: JSON.stringify(body),

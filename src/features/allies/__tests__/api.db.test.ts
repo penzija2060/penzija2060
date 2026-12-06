@@ -203,12 +203,12 @@ describe("POST /api/endorse: the rate limit", () => {
     for (let i = 0; i < 5; i += 1) expect((await endorse(valid({ name: "x" }))).status).toBe(400);
     expect((await endorse(valid())).status).toBe(429);
     // Another client has its own window.
-    const other = await endorse(valid(), { "cf-connecting-ip": "203.0.113.7" });
+    const other = await endorse(valid(), { "x-real-ip": "203.0.113.7" });
     expect(other.status).toBe(200);
   });
 
   it("stores HMACs only, never the address or the IP", async () => {
-    await endorse(valid(), { "cf-connecting-ip": "203.0.113.7" });
+    await endorse(valid(), { "x-real-ip": "203.0.113.7" });
     const stored = JSON.stringify(await db.select().from(rateLimits));
     expect(stored).not.toContain("203.0.113.7");
     expect(stored).not.toContain("example.test");

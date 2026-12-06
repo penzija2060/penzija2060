@@ -2,7 +2,7 @@
 
 A civic campaign site, Macedonian first and English second, for reforming the Macedonian pension system: a calculator, the ten-step recipe, the path, allies and MPs, and a double opt-in supporter pledge. Every number is dated and linked to its source. Not a party, not a pension company, no money from either.
 
-Expo SDK 58 and Expo Router, web only, server-rendered (`web.output: "server"`), hosted on EAS Hosting with Neon Postgres. The Macedonian site is at `/`, the English twin under `/en`. No analytics and no third-party scripts: fonts are self-hosted, and the server calls only Neon and Resend.
+Expo SDK 58 and Expo Router, web only, server-rendered (`web.output: "server"`), served by Vercel (a Node function in Frankfurt) with Neon Postgres. The Macedonian site is at `/`, the English twin under `/en`. No analytics and no third-party scripts: fonts are self-hosted, and the server calls only Neon and Resend.
 
 Design spec: [docs/superpowers/specs/2026-11-28-penzija-2060-design.md](docs/superpowers/specs/2026-11-28-penzija-2060-design.md) (section 13 overrides the earlier sections). Project rules: [CLAUDE.md](CLAUDE.md). Launch steps: [docs/launch-checklist.md](docs/launch-checklist.md).
 
@@ -70,26 +70,26 @@ DATABASE_URL=… pnpm neon:check         # once, on the preview branch: see belo
 
 Variables (`.env.example` lists the names). Development needs none.
 
-| Variable                                       | What it is                                                                                                                                                             |
-| ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `DATABASE_URL`                                 | Neon connection string. Missing in production: every loader and API route answers 503                                                                                  |
-| `RESEND_API_KEY`                               | Resend key. Missing in production: `/api/pledge` answers 503 and the join form is replaced by an "unavailable" notice                                                  |
-| `EMAIL_FROM`                                   | Sender of the confirmation email. A `resend.dev` sender shows the preview notice on the join form                                                                      |
-| `EMAIL_HMAC_KEY`                               | Makes one address one row. 32 random bytes as hex, generated once, never changed                                                                                       |
-| `RATE_LIMIT_SALT`                              | Keys the rate limiter; may rotate                                                                                                                                      |
-| `PUBLIC_ORIGIN`                                | The site's origin, such as `https://penzija2060.expo.app`. It decides every absolute URL: canonical and language links, share images, sitemap, robots.txt, email links |
-| `VIBER_URL`, `CONTACT_EMAIL`, `REPOSITORY_URL` | Shown on the join form, the About and Privacy pages and the licence card                                                                                               |
-| `SAMPLE_DATA`                                  | `1` forces sample data in development; ignored in production                                                                                                           |
+| Variable                                       | What it is                                                                                                                                                        |
+| ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `DATABASE_URL`                                 | Neon connection string. Missing in production: every loader and API route answers 503                                                                             |
+| `RESEND_API_KEY`                               | Resend key. Missing in production: `/api/pledge` answers 503 and the join form is replaced by an "unavailable" notice                                             |
+| `EMAIL_FROM`                                   | Sender of the confirmation email. A `resend.dev` sender shows the preview notice on the join form                                                                 |
+| `EMAIL_HMAC_KEY`                               | Makes one address one row. 32 random bytes as hex, generated once, never changed                                                                                  |
+| `RATE_LIMIT_SALT`                              | Keys the rate limiter; may rotate                                                                                                                                 |
+| `PUBLIC_ORIGIN`                                | The site's origin, such as `https://penzija2060.com`. It decides every absolute URL: canonical and language links, share images, sitemap, robots.txt, email links |
+| `VIBER_URL`, `CONTACT_EMAIL`, `REPOSITORY_URL` | Shown on the join form, the About and Privacy pages and the licence card                                                                                          |
+| `SAMPLE_DATA`                                  | `1` forces sample data in development; ignored in production                                                                                                      |
 
-The build always runs as `NODE_ENV=production`, so there are two EAS environments with the same names and different values: `preview` (a Neon preview branch, the test email sender, the preview address as `PUBLIC_ORIGIN`) and `production`. Secrets live only in `.env*.local` and in EAS environments; nothing but the example is committed.
+The build always runs as `NODE_ENV=production`, so there are two Vercel environments with the same names and different values: `preview` (a Neon preview branch; `PUBLIC_ORIGIN` unset, so a preview deployment uses its own address) and `production` (`https://penzija2060.com`). Secrets live only in `.env*.local` and in Vercel; nothing but the example is committed.
 
 ## Deploy
 
-Deploying is outward-facing and is done only with the maintainer's go-ahead, from a checkout without a `.env.local` and with `EXPO_NO_DOTENV=1`, because `eas deploy` also embeds the values of local `.env` files in the deployment manifest. The steps, values and checks are in [docs/launch-checklist.md](docs/launch-checklist.md).
+Deploying to production is outward-facing and is done only with the maintainer's go-ahead. Both commands build here (`vercel build`, which runs `pnpm vercel-build` = `EXPO_NO_DOTENV=1 pnpm export:web`, so local `.env` files never reach a build) and upload the prebuilt output; Vercel does not build the project itself. The entry is `api/index.ts`, the routing and asset caching are in `vercel.json`. The steps, values and checks are in [docs/launch-checklist.md](docs/launch-checklist.md).
 
 ```bash
-pnpm deploy:web        # export, then deploy with the `preview` EAS environment, as the alias `preview`
-pnpm deploy:web:prod   # export, then deploy to production with the `production` EAS environment
+pnpm deploy:web        # a preview deployment with the `preview` environment's variables
+pnpm deploy:web:prod   # production: https://penzija2060.com
 ```
 
 ## Continuous integration

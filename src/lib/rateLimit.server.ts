@@ -58,12 +58,13 @@ export async function deleteExpiredLimits(db: AnyDb, now: Date): Promise<number>
 }
 
 /**
- * The client's key for a day: an HMAC of the day and `cf-connecting-ip` (EAS Hosting runs on
- * Cloudflare, which sets it; `x-forwarded-for` and the like can be forged and are never read).
- * With no header every client shares the key "unknown", and the limit still applies.
+ * The client's key for a day: an HMAC of the day and `x-real-ip`, which the host's own proxy sets
+ * from the connection and overwrites if a client sends it (Vercel does, and so did EAS Hosting);
+ * `x-forwarded-for` and the like can be forged and are never read. With no header every client
+ * shares the key "unknown", and the limit still applies.
  */
 export function clientKey(request: Request, salt: string, day: string): Promise<string> {
-  const ip = request.headers.get("cf-connecting-ip")?.trim() || "unknown";
+  const ip = request.headers.get("x-real-ip")?.trim() || "unknown";
   return hmac(salt, `${day}:${ip}`);
 }
 

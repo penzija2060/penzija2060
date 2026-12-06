@@ -6,8 +6,8 @@
 // satori lays out plain style objects, not Unistyles, so this is the one place that styles with
 // the theme's token VALUES (read from src/theme/theme.ts, never copied) instead of its stylesheets.
 // Fonts are the Fontsource .woff files (satori reads woff, not woff2), the same families and
-// weights the site ships. The domain below is printed on every card: when it changes (the free
-// expo.app domain is the first one), change SITE_HOST and run `pnpm share:render` again.
+// weights the site ships. The domain below is printed on every card: when it changes (the first
+// one was the free expo.app domain), change SITE_HOST and run `pnpm share:render` again.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -22,7 +22,7 @@ import { languageCodes, type Language } from "@/i18n/languages";
 import { mk } from "@/i18n/mk";
 import { lightTheme, tones } from "@/theme/theme";
 
-export const SITE_HOST = "penzija2060.expo.app";
+export const SITE_HOST = "penzija2060.com";
 
 const { colors } = lightTheme;
 const trees = { mk, en };

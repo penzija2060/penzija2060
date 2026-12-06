@@ -1,5 +1,13 @@
 # Launch checklist
 
+> **Hosting moved to Vercel on 2026-12-06.** The first production deploy on EAS Hosting (10b, same day) answered `CPU time limit exceeded` on every page that was not already in the edge cache: the Free plan allows 10 CPU-ms per request, and loading a route's server chunk alone costs more. The site now runs as a Vercel function in Frankfurt under `https://penzija2060.com` (the domain the maintainer bought at Cloudflare that day; the Expo project and its `preview` alias are kept only as a record). What changes in the steps below:
+>
+> - **Step 6 (environments):** the same names and values live in the Vercel project `penzija2060` (`vercel env add <NAME> <production|preview> --sensitive`; `vercel env ls`). `PUBLIC_ORIGIN` is `https://penzija2060.com` in `production` and unset in `preview`. They were copied from EAS on the day of the move, so `EMAIL_HMAC_KEY` (trap 1) is unchanged.
+> - **Step 8 (preview):** `pnpm deploy:web` = `vercel build` + `vercel deploy --prebuilt`; the CLI prints the deployment's address, which is `P`. Trap 2 no longer applies (Vercel embeds no local file; the build runs with `EXPO_NO_DOTENV=1` anyway).
+> - **Step 10b (production):** `pnpm deploy:web:prod`, then the step 8 block against `https://penzija2060.com`. Rollback: `vercel rollback` or `vercel promote <previous deployment>`.
+> - **DNS (Cloudflare, DNS-only, never proxied):** `A @ 76.76.21.21` and `CNAME www cname.vercel-dns.com`, as the Vercel dashboard lists them; `www` redirects to the bare domain.
+> - Everything about `eas env`, `eas deploy`, aliases and the subrequest cap below is history.
+
 Everything that can be built and proven on a laptop is done (section 0). What is left is outward-facing: accounts, keys, a database, two deployments, a public repository. Each step below has what it needs decided, the commands, the values and where they go, and the check that proves it. Nothing here has been run.
 
 **Rules for whoever runs a step** (the maintainer, or the builder with the maintainer's explicit go-ahead for that step):

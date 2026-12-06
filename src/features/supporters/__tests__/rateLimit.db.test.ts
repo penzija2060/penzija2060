@@ -89,7 +89,7 @@ describe("keys", () => {
     new Request("https://example.test/api/pledge", { method: "POST", headers });
 
   test("the client key changes with the day, so one address is not tracked across days", async () => {
-    const req = request({ "cf-connecting-ip": "203.0.113.7" });
+    const req = request({ "x-real-ip": "203.0.113.7" });
     const monday = await clientKey(req, "salt", "2026-12-01");
     const tuesday = await clientKey(req, "salt", "2026-12-02");
     expect(monday).not.toBe(tuesday);
@@ -97,10 +97,14 @@ describe("keys", () => {
     expect(monday).not.toContain("203.0.113.7");
   });
 
-  test("the client key reads cf-connecting-ip only, and an absent header still gets one shared key", async () => {
-    const a = await clientKey(request({ "cf-connecting-ip": "203.0.113.7" }), "salt", "2026-12-01");
+  test("the client key reads x-real-ip only, and an absent header still gets one shared key", async () => {
+    const a = await clientKey(request({ "x-real-ip": "203.0.113.7" }), "salt", "2026-12-01");
     const spoofed = await clientKey(
-      request({ "cf-connecting-ip": "203.0.113.7", "x-forwarded-for": "198.51.100.1" }),
+      request({
+        "x-real-ip": "203.0.113.7",
+        "x-forwarded-for": "198.51.100.1",
+        "cf-connecting-ip": "198.51.100.2",
+      }),
       "salt",
       "2026-12-01",
     );
