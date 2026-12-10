@@ -7,6 +7,8 @@ import Page from "@/components/layout/Page";
 import Heading from "@/components/ui/Heading";
 import Text from "@/components/ui/Text";
 import UpdatedLine from "@/components/ui/UpdatedLine";
+import WorkedExamples from "@/features/calculator/components/WorkedExamples";
+import { UPDATED as EXAMPLES_UPDATED } from "@/features/calculator/data/examples";
 import SourceList from "@/features/recipe/components/SourceList";
 import { UPDATED as SOURCES_UPDATED } from "@/features/sources/data/sources";
 import { useLanguage } from "@/i18n/provider";
@@ -17,7 +19,7 @@ import { FAQ, faqAnswer, UPDATED } from "../data/faq";
 const PARAGRAPH = "paragraph" as ComponentProps<typeof Text>["role"];
 
 // /prasanja: the questions people ask, each a card with its question (h2), the answer and the
-// sources under it. Each card carries the entry's id, so a question can be linked
+// sources under it; the answer on losses also carries the calculator's worked cases. Each card carries the entry's id, so a question can be linked
 // (`/prasanja#clen-120`). Everything is static: nothing loads after the server's HTML.
 export default function FaqScreen() {
   const { t } = useTranslation();
@@ -38,11 +40,13 @@ export default function FaqScreen() {
             <Text role={PARAGRAPH} style={styles.answer}>
               {faqAnswer(entry, language)}
             </Text>
+            {/* The losses answer quotes the first case; the four cases follow it (spec 5.2, 5.3). */}
+            {entry.id === "kolku-gubam" ? <WorkedExamples /> : null}
             <SourceList ids={entry.sourceIds} />
           </View>
         ))}
       </View>
-      <UpdatedLine dates={[UPDATED, SOURCES_UPDATED]} />
+      <UpdatedLine dates={[UPDATED, SOURCES_UPDATED, EXAMPLES_UPDATED]} />
     </Page>
   );
 }

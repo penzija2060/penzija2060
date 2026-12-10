@@ -4,8 +4,10 @@ import { render, screen } from "@testing-library/react-native";
 import { usePathname } from "expo-router";
 
 import "@/bootstrap";
+import { EXAMPLE_CASES } from "@/features/calculator/data/examples";
 import { sourceById } from "@/features/sources/data/sources";
 import LanguageProvider from "@/i18n/provider";
+import { must } from "@/test/must";
 import { languages, type Language } from "@/i18n/languages";
 
 import FaqScreen from "../components/FaqScreen";
@@ -56,6 +58,17 @@ const updatedLines = (word: string) =>
     .getAllByRole("paragraph")
     .filter((node) => String(node.props.children).startsWith(`${word} `));
 
+// The h2s: every question, and the worked cases' title right after the question on losses.
+const questions = (language: Language) =>
+  FAQ.flatMap((e) =>
+    e.id === "kolku-gubam"
+      ? [
+          e.question[language],
+          language === "en" ? "Four worked cases" : "Четири пресметани примери",
+        ]
+      : [e.question[language]],
+  );
+
 const headings = (level: number) =>
   screen.getAllByRole("heading").filter((node) => node.props["aria-level"] === level);
 
@@ -65,7 +78,29 @@ describe("the FAQ page", () => {
 
     expect(headings(1)).toHaveLength(1);
     expect(headings(1)[0]).toHaveTextContent("Прашања и одговори");
-    expect(headings(2).map((h) => h.props.children)).toEqual(FAQ.map((e) => e.question.mk));
+    expect(headings(2).map((h) => h.props.children)).toEqual(questions("mk"));
+  });
+
+  it("shows the worked cases under the losses answer only, all four", async () => {
+    await renderFaq("mk");
+
+    // A plain View is not an accessibility element to RNTL, so the list is read from the tree:
+    // the worked cases (`#primeri`) appear once, as a list of the four cases.
+    const blocks = nodes(tree()).filter((node) => node.props?.nativeID === "primeri");
+    expect(blocks).toHaveLength(1);
+    const items = nodes(must(blocks[0])).filter((node) => node.props?.role === "listitem");
+    expect(items).toHaveLength(EXAMPLE_CASES.length);
+    expect(EXAMPLE_CASES).toHaveLength(4);
+
+    // The list sits in the kolku-gubam card and in no other.
+    const cardOf = (id: string) =>
+      must(
+        nodes(tree()).find((node) => node.props?.nativeID === id),
+        id,
+      );
+    const holds = (card: Node) => nodes(card).some((node) => node.props?.nativeID === "primeri");
+    for (const entry of FAQ)
+      expect([entry.id, holds(cardOf(entry.id))]).toEqual([entry.id, entry.id === "kolku-gubam"]);
   });
 
   it("gives every question an anchor, once", async () => {
@@ -95,7 +130,7 @@ describe("the FAQ page", () => {
     await renderFaq("en");
 
     expect(headings(1)[0]).toHaveTextContent("Questions and answers");
-    expect(headings(2).map((h) => h.props.children)).toEqual(FAQ.map((e) => e.question.en));
+    expect(headings(2).map((h) => h.props.children)).toEqual(questions("en"));
     expect(prop("testID")).toContain("/en/izvori#mapas-ar-2024");
     expect(updatedLines("Updated")).toHaveLength(1);
 
