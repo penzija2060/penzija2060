@@ -38,7 +38,7 @@ import { MP_LETTER, UPDATED as LETTER_UPDATED } from "@/features/mps/data/letter
 import type { MpRow } from "@/features/mps/types";
 import { mpsCsvHref } from "@/features/mps/utils/csvFile";
 import { lastLetter, onRecord, tally } from "@/features/mps/utils/tally";
-import { formatDate, formatNumberIn } from "@/i18n/format";
+import { formatDate, formatNumberIn, years } from "@/i18n/format";
 import type { Language } from "@/i18n/languages";
 import { compareText } from "@/lib/compareText";
 import { PRATENICI_OFFICES, PRATENICI_OFFICES_DATE } from "@/lib/links";
@@ -295,7 +295,7 @@ export function stepMd(step: Step, ctx: MdContext): string {
           heading(2, t("recipe.costTitle")),
           `≈ ${t("common.denars", { value: formatNumberIn(cost, language) })} ${t(`recipe.cost.${step.cost}`)}`,
           t("recipe.costInputs", {
-            age: `${DEFAULT_INPUTS.age}`,
+            age: years(DEFAULT_INPUTS.age, language),
             salary: t("common.denars", { value: formatNumberIn(DEFAULT_INPUTS.salary, language) }),
           }),
           t("recipe.costNote"),

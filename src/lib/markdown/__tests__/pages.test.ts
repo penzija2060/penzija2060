@@ -188,6 +188,40 @@ describe.each(LANGUAGES)("markdown pages (%s)", (language) => {
   });
 });
 
+describe.each(LANGUAGES)("markdown citations and formats (%s)", (language) => {
+  const output = pages(language);
+
+  it("gives every footnote mark a line with an address, and every cited address its line", () => {
+    for (const [name, text] of Object.entries(output)) {
+      const used = new Set([...text.matchAll(/\[\^(\d+)\](?!:)/g)].map((m) => m[1]));
+      const defined = [...text.matchAll(/^\[\^(\d+)\]: .* · (\S+)$/gm)];
+      for (const mark of used) {
+        const line = defined.find((m) => m[1] === mark);
+        expect([name, mark, line !== undefined]).toEqual([name, mark, true]);
+        expect(must(line)[2]).toMatch(/^https?:\/\/|^docs\//);
+      }
+      expect(defined.length).toBe(used.size);
+    }
+  });
+
+  it("states the calculator and FAQ figures and the allies and about dates in the language's format", () => {
+    const salary = formatNumberIn(72500, language);
+    expect(salary).toBe(language === "mk" ? "72.500" : "72,500");
+    expect(must(output.calculator)).toContain(salary);
+    expect(must(output.faq)).toContain(salary);
+    expect(must(output.faq)).toContain(formatNumberIn(15066, language));
+    const signed = language === "mk" ? "10.12.2026" : "10 December 2026";
+    expect(must(output.allies)).toContain(signed);
+    const changelog = language === "mk" ? "06.12.2026" : "6 December 2026";
+    expect(must(output.about)).toContain(`**${changelog}**`);
+  });
+
+  it("gives the step cost line its age with the unit", () => {
+    const text = must(pages(language).step3);
+    expect(text).toMatch(language === "mk" ? /30\s+години/ : /30\s+years/);
+  });
+});
+
 describe("markdown formatting", () => {
   it("uses Macedonian numbers and dates in mk", () => {
     const text = pages("mk");
