@@ -515,8 +515,10 @@ and `<main>` elements, which is what the design relies on, and the `pnpm readabl
    call the data "licensed"; `data/mps.sources.md` records the basis as it is: the addresses are
    the institutional contacts of public office holders, published by the Assembly on its own portal
    for the public to use, and are reproduced unchanged with the source and date; the portal's
-   contact for questions is `open.data@sobranie.mk`. Whether to write to the portal and ask before
-   release is the maintainer's decision, recorded in the checklist row before Task 14 step 3.
+   contact for questions is `open.data@sobranie.mk`. Decided by the maintainer on 2026-12-10: no
+   enquiry is needed; the members are public office holders and the dataset is public data
+   published by the Assembly itself, so the addresses are reproduced with source and date and
+   nothing more. The checklist row records this decision.
    `scripts/mps-fetch.ts` writes nothing unless the whole dataset passes: 120 members, unique
    `UserId`s, every one of our ids matched, every `Email` present and at `sobranie.mk`, no
    unknown resource format; a non-conforming address (`_`, `+`, another domain) is a maintainer
