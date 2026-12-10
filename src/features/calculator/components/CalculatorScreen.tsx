@@ -4,12 +4,14 @@ import { View } from "react-native";
 import Page from "@/components/layout/Page";
 import UpdatedLine from "@/components/ui/UpdatedLine";
 import { UPDATED as ASSUMPTIONS_UPDATED } from "../data/assumptions";
+import { UPDATED as EXAMPLES_UPDATED } from "../data/examples";
 import { UPDATED as PRESETS_UPDATED } from "../data/presets";
 import SectionHead from "@/components/layout/SectionHead";
 
 import type { Inputs } from "../model";
 import AssumptionsList from "./AssumptionsList";
 import CalculatorPanel from "./CalculatorPanel";
+import WorkedExamples from "./WorkedExamples";
 
 type Props = {
   initial: Inputs;
@@ -32,8 +34,9 @@ export default function CalculatorScreen({ initial, fromUrl }: Props) {
           standalone
         />
       </View>
+      <WorkedExamples />
       <AssumptionsList />
-      <UpdatedLine dates={[ASSUMPTIONS_UPDATED, PRESETS_UPDATED]} />
+      <UpdatedLine dates={[ASSUMPTIONS_UPDATED, PRESETS_UPDATED, EXAMPLES_UPDATED]} />
     </Page>
   );
 }

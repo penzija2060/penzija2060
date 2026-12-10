@@ -9,6 +9,7 @@
 // order; R6 (/pratenici) each address is on one line with the name before it. Exits 1 on any FAIL.
 import { parseHTML } from "linkedom";
 
+import { workedExamples } from "@/features/calculator/data/examples";
 import { STEPS } from "@/features/recipe/data/steps";
 import { sourceById } from "@/features/sources/data/sources";
 import { languageCodes, type Language } from "@/i18n/languages";
@@ -20,15 +21,6 @@ import { extractText, h1Reached, hasOnLine } from "./readable/extract";
 
 const UPDATED_PREFIX: Record<Language, string> = { mk: "Ажурирано", en: "Updated" };
 const norm = (value: string) => value.replace(/\s+/g, " ").trim();
-
-// The shape Task 4's `workedExamples()` returns: one row of the calculator's worked-example table.
-type WorkedExample = {
-  age: number;
-  salary: number;
-  today: number;
-  blueprint: number;
-  difference: number;
-};
 
 function arg(name: string): string | undefined {
   const hit = process.argv.find((a) => a.startsWith(`--${name}=`));
@@ -60,26 +52,12 @@ function memberName(anchor: Element): string {
   return norm(first ?? "");
 }
 
-async function workedExamples(): Promise<WorkedExample[] | undefined> {
-  try {
-    // A variable path, so that a missing module is a run-time miss and not a typecheck error.
-    const path = "@/features/calculator/data/examples";
-    const module = (await import(path)) as { workedExamples: () => WorkedExample[] };
-    return module.workedExamples();
-  } catch (error) {
-    const code = (error as { code?: string }).code;
-    if (code === "ERR_MODULE_NOT_FOUND" || code === "MODULE_NOT_FOUND") return undefined;
-    throw error;
-  }
-}
-
 const failures: string[] = [];
 const fail = (route: string, check: string, detail: string) =>
   failures.push(`FAIL ${route} ${check}: ${detail}`);
 
 async function main() {
-  const examples = await workedExamples();
-  if (!examples) console.log("R5 skipped: no worked examples yet");
+  const examples = workedExamples();
   let mailtoSeen = false;
   const izvori: Partial<Record<Language, string>> = {};
   const izvoriText = async (language: Language) =>
@@ -125,20 +103,20 @@ async function main() {
 
       if (!text.includes(UPDATED_PREFIX[language])) fail(href, "R4", UPDATED_PREFIX[language]);
 
-      if (path === "/presmetaj" && examples) {
-        for (const row of examples) {
+      if (path === "/presmetaj") {
+        for (const { age, preset, comparison } of examples) {
           const f = (n: number) => formatNumberIn(n, language);
           if (
             !hasOnLine(
               text,
-              String(row.age),
-              f(row.salary),
-              f(row.today),
-              f(row.blueprint),
-              f(row.difference),
+              String(age),
+              f(preset.salary),
+              f(comparison.today),
+              f(comparison.blueprint),
+              f(comparison.difference),
             )
           )
-            fail(href, "R5", `age ${row.age}, salary ${f(row.salary)}`);
+            fail(href, "R5", `age ${age}, salary ${f(preset.salary)}`);
         }
       }
 
