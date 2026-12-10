@@ -76,6 +76,29 @@ export const en = {
       "Short answers on Macedonia's second pension pillar, the deletion of Article 120, the entry fee and the five demands, each with its sources and dates.",
     homeLink: "Questions people ask",
   },
+  llms: {
+    pagesHeading: "Pages",
+    fullDescription: "Every page above, in both languages, as one Markdown file.",
+    description:
+      "Pension 2060 (Penzija 2060 in Macedonian) is a civic campaign in Macedonia, started by a programmer who works in Skopje. It argues for reforming the pension system and recruits people to make it happen. It is not a party and takes no money from a party or a pension company. Every number carries a source and a date. Every page below is also available as plain Markdown, in Macedonian and in English.",
+    pageDescriptions: {
+      home: "What the campaign is, the five demands, the live counts and how to join.",
+      calculator:
+        "A calculator that compares a pension from the first pillar alone with one that adds the second pillar, with the assumptions listed.",
+      recipe:
+        "The ten steps by which a pension system is taken apart, and what each country did instead.",
+      path: "What the campaign does, in order, and where each step stands now.",
+      faq: "Short answers on the second pillar, the draft law, the entry fee and the five demands, each with its sources.",
+      allies:
+        "The organisations and experts that have signed the agreement, and the agreement itself.",
+      mps: "Each member of the Assembly with their recorded position, its source and its date.",
+      about: "Who started the campaign, what it is not, how it is funded and how to reach it.",
+      sources:
+        "Every source the site cites, with its publisher, the date it was checked and its address.",
+      privacy:
+        "What the site stores about a person (an email address and little else), for how long, and who processes it.",
+    },
+  },
   notFound: {
     title: "Page not found",
     home: "Back to the home page",

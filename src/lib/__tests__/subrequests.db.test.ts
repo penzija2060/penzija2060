@@ -2,6 +2,7 @@ import type { ImmutableRequest } from "expo-server";
 
 import middleware from "@/app/+middleware";
 import { GET as health } from "@/app/api/health+api";
+import { GET as llmsFull } from "@/app/llms-full.txt+api";
 import type { AnyDb } from "@/db/atomic.server";
 import { handleEndorse, type EndorseDeps } from "@/features/allies/api.server";
 import { AGREEMENT_CONSENT_VERSION } from "@/features/allies/data/agreement";
@@ -188,6 +189,13 @@ describe(`every request path sends at most ${SUBREQUEST_BUDGET} subrequests`, ()
     { path: "/patot.md", run: () => twin("/patot.md") },
     { path: "/sojuznici.md", run: () => twin("/sojuznici.md") },
     { path: "/pratenici.md", run: () => twin("/en/pratenici.md") },
+    {
+      path: "/llms-full.txt",
+      run: async () => {
+        const response = await llmsFull(new Request(`${ORIGIN}/llms-full.txt`));
+        expect(response.status).toBe(200);
+      },
+    },
     {
       path: "/api/csv/pratenici",
       run: () => handleMpsCsv(new Request(`${ORIGIN}/api/csv/pratenici`)),
@@ -425,6 +433,7 @@ describe(`every request path sends at most ${SUBREQUEST_BUDGET} subrequests`, ()
       "/patot.md": 2,
       "/sojuznici.md": 2,
       "/pratenici.md": 1,
+      "/llms-full.txt": 5,
       "/api/csv/pratenici": 1,
       "/potvrdi": 1,
       "/dobredojde": 1,

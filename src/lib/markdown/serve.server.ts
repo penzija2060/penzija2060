@@ -1,12 +1,16 @@
 import type { AnyDb } from "@/db/atomic.server";
-import { sampleEndorsements } from "@/features/allies/loader";
+import type { PublicEndorsement } from "@/features/allies/types";
+import { sampleEndorsements } from "@/features/allies/utils/sample.server";
+import type { HomeCounts } from "@/features/home/types";
+import type { MpRow } from "@/features/mps/types";
+import type { RoadmapItem } from "@/features/roadmap/types";
 import { approvedEndorsements } from "@/features/allies/repository.server";
 import { ASSEMBLY_SEATS } from "@/features/mps/data/assembly";
 import { mpsWithLatestPosition } from "@/features/mps/repository.server";
 import { toMpRows } from "@/features/mps/utils/rows";
 import { stepByNumber } from "@/features/recipe/data/steps";
 import { parseStepNumber } from "@/features/recipe/utils/stepPath";
-import { demands, roadmapSnapshot } from "@/features/roadmap/repository.server";
+import { roadmapSnapshot } from "@/features/roadmap/repository.server";
 import { byLaneAndOrder, toRoadmapItem, withLiveProgress } from "@/features/roadmap/utils/items";
 import { sampleData } from "@/features/sample/sample.server";
 import type { Language } from "@/i18n/languages";
@@ -35,69 +39,85 @@ import {
 // twin reads, it never writes. `db` is for tests; the middleware passes none.
 
 // The database for one twin, or `null` for the sample data (development only).
-const database = (db: AnyDb | undefined): AnyDb | null =>
+export const database = (db: AnyDb | undefined): AnyDb | null =>
   db ?? (serverEnv().sampleMode ? null : requireDb());
+
+// ---------------------------------------------------------------------------------------------
+// One loader per dataset, each a single statement (or the sample data when `source` is null), so
+// a twin asks for what it renders and `llms-full.txt` asks for each dataset once.
 
 const sampleRoadmap = () => sampleData.roadmap.map(toRoadmapItem).sort(byLaneAndOrder);
 
-async function home(db: AnyDb | undefined, ctx: MdContext) {
-  const source = database(db);
+export type SiteCountsData = Omit<HomeCounts, "mpsTotal">;
+export type RoadmapData = {
+  milestones: RoadmapItem[];
+  demands: RoadmapItem[];
+  updatedAt: string | null;
+};
+export type AlliesDataset = { organisations: PublicEndorsement[]; experts: PublicEndorsement[] };
+
+export async function loadCounts(source: AnyDb | null): Promise<SiteCountsData> {
   if (source === null) {
-    return homeMd(
-      {
-        counts: { ...sampleData.counts, mpsTotal: ASSEMBLY_SEATS },
-        demands: sampleRoadmap().filter((item) => item.kind === "demand"),
-      },
-      ctx,
-    );
+    const { supporters, lastNumber, organisations, mpsFor } = sampleData.counts;
+    return { supporters, lastNumber, organisations, mpsFor };
   }
-  // Two statements, as the home page's own (less its housekeeping).
-  const [counts, demandItems] = await Promise.all([siteCounts(source), demands(source)]);
-  return homeMd(
-    {
-      counts: {
-        supporters: counts.confirmed,
-        lastNumber: counts.lastNumber,
-        organisations: counts.organisations,
-        mpsFor: counts.mpsFor,
-        mpsTotal: ASSEMBLY_SEATS,
-      },
-      demands: demandItems,
-    },
-    ctx,
-  );
+  const counts = await siteCounts(source);
+  return {
+    supporters: counts.confirmed,
+    lastNumber: counts.lastNumber,
+    organisations: counts.organisations,
+    mpsFor: counts.mpsFor,
+  };
 }
 
-// The milestones carry the live counts the page shows (`withLiveProgress`), so the twin and the
-// page never disagree: two statements, as the page's loader.
-async function path(db: AnyDb | undefined, ctx: MdContext) {
-  const source = database(db);
+export async function loadRoadmap(source: AnyDb | null): Promise<RoadmapData> {
+  if (source !== null) return roadmapSnapshot(source);
+  const items = sampleRoadmap();
+  return {
+    milestones: items.filter((item) => item.kind === "milestone"),
+    demands: items.filter((item) => item.kind === "demand"),
+    updatedAt: new Date(
+      Math.max(...sampleData.roadmap.map((row) => row.updatedAt.getTime())),
+    ).toISOString(),
+  };
+}
+
+export async function loadAllies(source: AnyDb | null): Promise<AlliesDataset> {
   if (source === null) {
-    const items = sampleRoadmap();
-    const { counts } = sampleData;
-    return pathMd(
-      {
-        milestones: withLiveProgress(
-          items.filter((item) => item.kind === "milestone"),
-          {
-            supporters: counts.supporters,
-            organisations: counts.organisations,
-            mps: counts.mpsFor,
-          },
-        ),
-        demands: items.filter((item) => item.kind === "demand"),
-        updatedAt: new Date(
-          Math.max(...sampleData.roadmap.map((row) => row.updatedAt.getTime())),
-        ).toISOString(),
-      },
-      ctx,
-    );
+    return {
+      organisations: sampleEndorsements("organisation"),
+      experts: sampleEndorsements("person"),
+    };
   }
-  const [counts, roadmap] = await Promise.all([siteCounts(source), roadmapSnapshot(source)]);
-  return pathMd(
+  const [organisations, experts] = await Promise.all([
+    approvedEndorsements(source, "organisation"),
+    approvedEndorsements(source, "person"),
+  ]);
+  return { organisations, experts };
+}
+
+export async function loadMps(source: AnyDb | null): Promise<MpRow[]> {
+  return source === null
+    ? toMpRows(
+        sampleData.mps.filter((mp) => mp.active),
+        sampleData.mpPositions,
+      )
+    : mpsWithLatestPosition(source);
+}
+
+// ---------------------------------------------------------------------------------------------
+// The pages that read data, from data already loaded.
+
+export const homePage = (counts: SiteCountsData, demandItems: RoadmapItem[], ctx: MdContext) =>
+  homeMd({ counts: { ...counts, mpsTotal: ASSEMBLY_SEATS }, demands: demandItems }, ctx);
+
+// The milestones carry the live counts the page shows (`withLiveProgress`), so the twin and the
+// page never disagree.
+export const pathPage = (counts: SiteCountsData, roadmap: RoadmapData, ctx: MdContext) =>
+  pathMd(
     {
       milestones: withLiveProgress(roadmap.milestones, {
-        supporters: counts.confirmed,
+        supporters: counts.supporters,
         organisations: counts.organisations,
         mps: counts.mpsFor,
       }),
@@ -106,41 +126,17 @@ async function path(db: AnyDb | undefined, ctx: MdContext) {
     },
     ctx,
   );
-}
 
-async function allies(db: AnyDb | undefined, ctx: MdContext) {
-  const source = database(db);
-  if (source === null) {
-    return alliesMd(
-      { organisations: sampleEndorsements("organisation"), experts: sampleEndorsements("person") },
-      ctx,
-    );
-  }
-  const [organisations, experts] = await Promise.all([
-    approvedEndorsements(source, "organisation"),
-    approvedEndorsements(source, "person"),
-  ]);
-  return alliesMd({ organisations, experts }, ctx);
-}
+export const alliesPage = (allies: AlliesDataset, ctx: MdContext) => alliesMd(allies, ctx);
 
-async function mps(db: AnyDb | undefined, ctx: MdContext) {
-  const source = database(db);
-  const rows =
-    source === null
-      ? toMpRows(
-          sampleData.mps.filter((mp) => mp.active),
-          sampleData.mpPositions,
-        )
-      : await mpsWithLatestPosition(source);
-  return mpsMd(rows, ctx);
-}
+export const mpsPage = (rows: MpRow[], ctx: MdContext) => mpsMd(rows, ctx);
 
-function about(ctx: MdContext) {
+export function about(ctx: MdContext) {
   const { contactEmail, repositoryUrl } = serverEnv();
   return aboutMd({ contactEmail: contactEmail ?? null, repositoryUrl: repositoryUrl ?? null }, ctx);
 }
 
-const STATIC: Record<string, (ctx: MdContext) => string> = {
+export const STATIC: Record<string, (ctx: MdContext) => string> = {
   "/presmetaj": (ctx) => calculatorMd(undefined, ctx),
   "/recept": (ctx) => recipeIndexMd(undefined, ctx),
   "/prasanja": (ctx) => faqMd(undefined, ctx),
@@ -171,14 +167,21 @@ export async function renderMarkdown(
   }
 
   switch (page) {
-    case "/":
-      return home(db, ctx);
-    case "/patot":
-      return path(db, ctx);
+    case "/": {
+      // Two statements, as the home page's own (less its housekeeping).
+      const source = database(db);
+      const [counts, roadmap] = await Promise.all([loadCounts(source), loadRoadmap(source)]);
+      return homePage(counts, roadmap.demands, ctx);
+    }
+    case "/patot": {
+      const source = database(db);
+      const [counts, roadmap] = await Promise.all([loadCounts(source), loadRoadmap(source)]);
+      return pathPage(counts, roadmap, ctx);
+    }
     case "/sojuznici":
-      return allies(db, ctx);
+      return alliesPage(await loadAllies(database(db)), ctx);
     case "/pratenici":
-      return mps(db, ctx);
+      return mpsPage(await loadMps(database(db)), ctx);
   }
   return STATIC[page]?.(ctx) ?? null;
 }
