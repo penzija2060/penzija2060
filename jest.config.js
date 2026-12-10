@@ -6,7 +6,11 @@ module.exports = {
       displayName: "app",
       preset: "jest-expo",
       setupFiles: ["<rootDir>/jest.setup.ts"],
-      moduleNameMapper,
+      moduleNameMapper: {
+        ...moduleNameMapper,
+        "^(css-select)$": "<rootDir>/jest-esm-shims/$1.cjs",
+        "^cssomnom/parse$": "<rootDir>/jest-esm-shims/cssomnom-parse.cjs",
+      },
       testPathIgnorePatterns: ["/node_modules/", "\\.db\\.test\\.ts$", "/src/test/__tests__/"],
     },
     {
