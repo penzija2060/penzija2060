@@ -8,22 +8,15 @@
 // quiet site answers fast and the database is read about once an hour per page. The private pages
 // (`/pregled`, `/potvrdi`, `/dobredojde`, `/odjavi` and their `/en` twins) arrive here already
 // marked `no-store` by `pageHeaders` in `app.config.ts`, and a header that is already set is left
-// alone; API routes set their own and never pass through `beforeHTMLResponse`.
+// alone; API routes set their own and never pass through `beforeHTMLResponse`. Every HTML response
+// also carries `Vary: Accept` (see `./htmlResponse.ts`).
 import path from "node:path";
 
 import { createRequestHandler } from "expo-server/adapter/vercel";
 
-const PUBLIC_PAGE_CACHE = "public, max-age=0, s-maxage=3600, stale-while-revalidate=600";
+import { htmlResponseInit } from "./htmlResponse";
 
 export default createRequestHandler(
   { build: path.join(__dirname, "../dist/server") },
-  {
-    beforeHTMLResponse(responseInit) {
-      const status = responseInit.status ?? 200;
-      if (status === 200 && !responseInit.headers.has("cache-control")) {
-        responseInit.headers.set("cache-control", PUBLIC_PAGE_CACHE);
-      }
-      return responseInit;
-    },
-  },
+  { beforeHTMLResponse: htmlResponseInit },
 );

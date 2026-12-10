@@ -13,7 +13,7 @@ import { toPublicEndorsement } from "./utils/public";
 // approved endorsements as `PublicEndorsement`s and nothing from a pending or rejected row, and
 // never an address or a reviewer's note: the type has no place for them. Sample mode (development
 // without a database, never production) serves the fake endorsements of `sampleData` and says so.
-const sampleOf = (kind: EndorsementKind): PublicEndorsement[] =>
+export const sampleEndorsements = (kind: EndorsementKind): PublicEndorsement[] =>
   sampleData.endorsements
     .filter((row) => row.kind === kind && row.status === "approved")
     .sort((a, b) => a.signedAt.getTime() - b.signedAt.getTime() || a.id - b.id)
@@ -25,8 +25,8 @@ export const alliesLoader = createServerLoader(async (request): Promise<AlliesDa
   if (serverEnv().sampleMode) {
     return {
       language,
-      organisations: sampleOf("organisation"),
-      experts: sampleOf("person"),
+      organisations: sampleEndorsements("organisation"),
+      experts: sampleEndorsements("person"),
       isSample: true,
     };
   }

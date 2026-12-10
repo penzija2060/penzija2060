@@ -5,6 +5,7 @@ import type { PropsWithChildren } from "react";
 import { getServerUnistyles, resetServerUnistyles } from "react-native-unistyles/server";
 
 import { routeLanguage } from "@/i18n/route";
+import { isPublicPage, markdownHref, pageOf } from "@/lib/markdown/negotiate";
 import { fontPreloads } from "@/theme/fontPreloads";
 import { keyframesCss } from "@/theme/keyframes";
 import { INITIAL_THEME, lightTheme } from "@/theme/theme";
@@ -46,6 +47,10 @@ export default function Root({
 }: PropsWithChildren<{ pathname?: string; params?: Record<string, string> }>) {
   const { htmlAttributes, bodyAttributes, headNodes, bodyNodes } = useServerDocumentContext();
   const language = routeLanguage(pathname ?? "/");
+  // The page's Markdown twin, for the tools that look for one; only a public page has one (a
+  // private page or an unknown address does not, and its link would lead to a 404).
+  const twin =
+    pathname !== undefined && isPublicPage(pageOf(pathname)) ? markdownHref(pathname) : null;
 
   return (
     <html
@@ -67,6 +72,7 @@ export default function Root({
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        {twin !== null && <link rel="alternate" type="text/markdown" href={twin} />}
         {fontPreloads[language].map((href) => (
           <link key={href} rel="preload" href={href} as="font" type="font/woff2" crossOrigin="" />
         ))}

@@ -1,5 +1,6 @@
 import type { ImmutableRequest } from "expo-server";
 
+import middleware from "@/app/+middleware";
 import { GET as health } from "@/app/api/health+api";
 import type { AnyDb } from "@/db/atomic.server";
 import { handleEndorse, type EndorseDeps } from "@/features/allies/api.server";
@@ -59,8 +60,16 @@ let consoleSpies: jest.SpyInstance[];
 const get = (path: string, cookie?: string) =>
   ({
     url: `${ORIGIN}${path}`,
+    method: "GET",
     headers: new Headers(cookie ? { cookie } : {}),
   }) as unknown as ImmutableRequest;
+
+// The Markdown twin through the middleware; it must answer, never pass through.
+async function twin(path: string) {
+  const response = await middleware(get(path));
+  if (!(response instanceof Response)) throw new Error(`${path} was not answered`);
+  expect(response.status).toBe(200);
+}
 
 const post = (path: string, body: unknown, cookie?: string) =>
   new Request(`${ORIGIN}${path}`, {
@@ -175,6 +184,10 @@ describe(`every request path sends at most ${SUBREQUEST_BUDGET} subrequests`, ()
     { path: "/patot", run: () => pathLoader(get("/patot"), {}) },
     { path: "/sojuznici", run: () => alliesLoader(get("/sojuznici"), {}) },
     { path: "/pratenici", run: () => mpsLoader(get("/pratenici"), {}) },
+    { path: "/index.md", run: () => twin("/index.md") },
+    { path: "/patot.md", run: () => twin("/patot.md") },
+    { path: "/sojuznici.md", run: () => twin("/sojuznici.md") },
+    { path: "/pratenici.md", run: () => twin("/en/pratenici.md") },
     {
       path: "/api/csv/pratenici",
       run: () => handleMpsCsv(new Request(`${ORIGIN}/api/csv/pratenici`)),
@@ -408,6 +421,10 @@ describe(`every request path sends at most ${SUBREQUEST_BUDGET} subrequests`, ()
       "/patot": 2,
       "/sojuznici": 2,
       "/pratenici": 1,
+      "/index.md": 2,
+      "/patot.md": 2,
+      "/sojuznici.md": 2,
+      "/pratenici.md": 1,
       "/api/csv/pratenici": 1,
       "/potvrdi": 1,
       "/dobredojde": 1,
