@@ -1,0 +1,1 @@
+ALTER TABLE "mps" ADD COLUMN "email" text;

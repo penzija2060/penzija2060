@@ -76,11 +76,19 @@ const mps: MpRow[] = [
     name: "Прв Пратеник",
     party: "Б група",
     constituency: "Прва",
+    email: null,
     position: "for",
     date: "2026-12-10",
     sourceUrl: "https://example.test/izjava",
   },
-  { id: "2", name: "Втор Пратеник", party: "А група", constituency: "Втора", position: "no_reply" },
+  {
+    id: "2",
+    name: "Втор Пратеник",
+    party: "А група",
+    constituency: "Втора",
+    email: null,
+    position: "no_reply",
+  },
 ];
 
 const pages = (language: Language): Record<string, string> => {

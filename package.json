@@ -30,6 +30,7 @@
     "db:studio": "drizzle-kit studio",
     "roadmap:seed": "tsx --env-file-if-exists=.env.local scripts/roadmap-seed.ts",
     "mps:import": "tsx --env-file-if-exists=.env.local scripts/mps-import.ts data/mps.csv",
+    "mps:fetch": "tsx scripts/mps-fetch.ts",
     "reviewers": "tsx --env-file-if-exists=.env.local scripts/reviewers.ts",
     "neon:check": "tsx scripts/neon-check.ts",
     "neon:check:local": "DATABASE_URL=postgres://cls:cls@cls-mock.invalid/cls node --import tsx --import ./scripts/cls-db.ts scripts/neon-check.ts"

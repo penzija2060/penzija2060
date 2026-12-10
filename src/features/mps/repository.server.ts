@@ -99,6 +99,7 @@ export async function upsertMps(
           name: proposed(mps.name),
           party: proposed(mps.party),
           constituency: proposed(mps.constituency),
+          email: proposed(mps.email),
           active: sql`true`,
         },
       }),
@@ -125,6 +126,7 @@ export async function mpsWithLatestPosition(db: AnyDb): Promise<MpRow[]> {
       name: mps.name,
       party: mps.party,
       constituency: mps.constituency,
+      email: mps.email,
       positionId: mpPositions.id,
       position: mpPositions.position,
       date: mpPositions.date,
@@ -135,7 +137,7 @@ export async function mpsWithLatestPosition(db: AnyDb): Promise<MpRow[]> {
     .leftJoin(mpPositions, eq(mpPositions.mpId, mps.id))
     .where(eq(mps.active, true));
 
-  const members = new Map<string, Pick<Mp, "id" | "name" | "party" | "constituency">>();
+  const members = new Map<string, Pick<Mp, "id" | "name" | "party" | "constituency" | "email">>();
   const positions: PositionRow[] = [];
   for (const row of rows) {
     if (!members.has(row.id)) {
@@ -144,6 +146,7 @@ export async function mpsWithLatestPosition(db: AnyDb): Promise<MpRow[]> {
         name: row.name,
         party: row.party,
         constituency: row.constituency,
+        email: row.email,
       });
     }
     if (row.positionId !== null && row.position !== null) {

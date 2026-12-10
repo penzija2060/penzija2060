@@ -17,12 +17,12 @@ describe("GET /api/csv/pratenici without a database", () => {
 
     const text = await textOf(await get());
 
-    expect(text.startsWith("﻿name,group,constituency,position,date,source\r\n")).toBe(true);
+    expect(text.startsWith("﻿name,group,constituency,email,position,date,source\r\n")).toBe(true);
     expect(text).toContain(
-      "Име Презиме 1,Партија А,ИЕ 1,за,2026-01-20,https://primer.example/izjava-1",
+      "Име Презиме 1,Партија А,ИЕ 1,,за,2026-01-20,https://primer.example/izjava-1",
     );
     // The one who has not answered has no date and no source.
-    expect(text).toContain("Име Презиме 4,Партија Б,ИЕ 4,без одговор,,\r\n");
+    expect(text).toContain("Име Презиме 4,Партија Б,ИЕ 4,,без одговор,,\r\n");
   });
 
   it("filters the sample rows by party, too", async () => {

@@ -44,6 +44,14 @@ const MTSP_SYSTEM =
 const REGISTRY: Source[] = [
   // Statutes, regulators, statistics.
   primary(
+    "sobranie-opendata-mps",
+    "Собрание",
+    "Пратеници 2024-2028 (отворени податоци, JSON)",
+    "Members of Parliament 2024-2028 (open data, JSON)",
+    "https://opendata.sobranie.mk/mk/dataset/pratenici-2024-2028",
+    "2026-12-11",
+  ),
+  primary(
     "zpio-art-120",
     "Министерство за социјална политика, демографија и млади (поранешно МТСП)",
     "Закон за пензиското и инвалидското осигурување, член 120: 6% од бруто-платата во вториот столб (преку страницата на Министерството за системот)",
@@ -429,4 +437,4 @@ export const SOURCES: Source[] = REGISTRY.map((source) => {
 
 export const sourceById = (id: string): Source | undefined => SOURCES.find((s) => s.id === id);
 
-export const UPDATED = "2026-12-10";
+export const UPDATED = "2026-12-11";

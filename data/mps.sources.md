@@ -6,15 +6,26 @@ file before it is imported, and again whenever a seat changes hands.
 
 ## What the file holds
 
-Four columns, and nothing else about a person (no date of birth, no email address, no photo, no
-phone: the sources have some of them, and they are not taken).
+Five columns, and nothing else about a person (no date of birth, no photo, no phone: the sources
+have some of them, and they are not taken). The one field taken beyond the roster is the address.
 
-| Column         | Value                                                                                                                                                            |
-| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `id`           | The member's `UserId` in the Assembly's open data: the id in the profile address on sobranie.mk (`user-details.nspx?param=<id>`) and the `uuid` on pratenici.mk. |
-| `name`         | `FullName` exactly as the Assembly lists it.                                                                                                                     |
-| `party`        | The **parliamentary group** the member belongs to, as sobranie.mk lists it (below). A member of no group: `Без пратеничка група`.                                |
-| `constituency` | `ИЕ 1` … `ИЕ 6`: the electoral unit (изборна единица) of the Assembly's roster.                                                                                  |
+| Column         | Value                                                                                                                                                                                                       |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `id`           | The member's `UserId` in the Assembly's open data: the id in the profile address on sobranie.mk (`user-details.nspx?param=<id>`) and the `uuid` on pratenici.mk.                                            |
+| `name`         | `FullName` exactly as the Assembly lists it.                                                                                                                                                                |
+| `party`        | The **parliamentary group** the member belongs to, as sobranie.mk lists it (below). A member of no group: `Без пратеничка група`.                                                                           |
+| `constituency` | `ИЕ 1` … `ИЕ 6`: the electoral unit (изборна единица) of the Assembly's roster.                                                                                                                             |
+| `email`        | The member's official address from the same dataset (`Email`), unchanged: always `<name>@sobranie.mk`, three of them with a digit or a hyphen (`V.Adili-Emini`, `B.Stojanoski2`, `D.Jovanoska-Stojanoska`). |
+
+`email` is the only extra field taken: an institutional contact of a public office holder, published
+by the Assembly on its portal for the public to use, reproduced unchanged with source and date. The
+dataset states no licence (`license_id` null, "Лиценца не е обезбедена", checked 2026-12-10); the
+portal's contact is open.data@sobranie.mk; the maintainer decided on 2026-12-10 that no enquiry is
+needed: public office holders, public data published by the Assembly itself. Checked on 2026-12-11,
+120 of 120 with an address. Refresh: `pnpm mps:fetch`, review the diff, `pnpm mps:import`
+(`pnpm mps:fetch` keeps `party` and `constituency` as they are in the file, takes only `Email` by
+`UserId`, and writes nothing unless the file has 120 members, every id matches and every address is
+a plain `name@sobranie.mk`).
 
 The file is sorted by `party`, then `name`, in Macedonian collation. The page and the CSV
 download sort the same way, from the database.

@@ -36,6 +36,7 @@ const row = (position: Position, overrides: Partial<MpRow> = {}): MpRow => {
     name: `Име Презиме ${counter}`,
     party: "ВЛЕН",
     constituency: "ИЕ 2",
+    email: null,
     position,
     ...overrides,
   };

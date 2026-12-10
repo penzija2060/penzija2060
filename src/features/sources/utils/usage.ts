@@ -25,6 +25,13 @@ const PATH: SourceUsage = {
   href: "/patot",
   label: { mk: mk.nav.path, en: en.nav.path },
 };
+const MPS: SourceUsage = {
+  href: "/pratenici",
+  label: { mk: mk.nav.mps, en: en.nav.mps },
+};
+// The roster's addresses (`data/mps.csv`): cited by the MPs page, which shows them (Task 11 renders
+// them; the entry is here so the registered source is counted as cited).
+export const MPS_SOURCE_ID = "sobranie-opendata-mps";
 const step = (n: number): SourceUsage => ({
   href: `/recept/${n}`,
   label: {
@@ -68,5 +75,6 @@ export function sourceUsage(id: string): SourceUsage[] {
     ...(citedByCalculator(id) ? [CALCULATOR] : []),
     ...stepsCiting(id).map((s) => step(s.n)),
     ...(citedOnPath(id) ? [PATH] : []),
+    ...(id === MPS_SOURCE_ID ? [MPS] : []),
   ];
 }

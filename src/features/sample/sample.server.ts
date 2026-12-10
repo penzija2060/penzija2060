@@ -59,6 +59,8 @@ const sampleMp = (n: number, party: string): Mp => ({
   name: `Име Презиме ${n}`,
   party,
   constituency: `ИЕ ${n}`,
+  // Sample data never carries an address that could be real.
+  email: null,
   active: true,
 });
 

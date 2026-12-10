@@ -136,7 +136,7 @@ Every number the calculator rests on, with its source. The return assumptions ar
 exports[`markdown pages (en) renders faq as a stable document 1`] = `
 "# Questions and answers
 
-> Пензија 2060 · /en/prasanja · Updated 10 December 2026 · HTML: https://example.test/en/prasanja
+> Пензија 2060 · /en/prasanja · Updated 11 December 2026 · HTML: https://example.test/en/prasanja
 > Македонски: https://example.test/prasanja.md
 
 The questions we are asked about the second pillar, the draft law and this initiative, answered briefly. Every number has a date and a source, listed under the answer.
@@ -611,12 +611,12 @@ None of them was ill-intentioned. Each looked reasonable at the time. Each can b
 exports[`markdown pages (en) renders sources as a stable document 1`] = `
 "# Sources
 
-> Пензија 2060 · /en/izvori · Updated 10 December 2026 · HTML: https://example.test/en/izvori
+> Пензија 2060 · /en/izvori · Updated 11 December 2026 · HTML: https://example.test/en/izvori
 > Македонски: https://example.test/izvori.md
 
 Every source used anywhere on the site: title, publisher, link, the date it was checked and the pages that cite it.
 
-46 sources
+47 sources
 
 ## The Finance Minister: we are analysing every option for the second pillar, 30.10.2026
 
@@ -807,6 +807,13 @@ Every source used anywhere on the site: title, publisher, link, the date it was 
 - Checked 27 November 2026
 - Used on: [Step 1](https://example.test/en/recept/1.md)
 
+## Members of Parliament 2024-2028 (open data, JSON)
+
+- Publisher: Собрание
+- Address: https://opendata.sobranie.mk/mk/dataset/pratenici-2024-2028
+- Checked 11 December 2026
+- Used on: [MPs](https://example.test/en/pratenici.md)
+
 ## PIOM: pensions rise 3% by the formula, 24.09.2026
 
 - Publisher: Телма
@@ -945,7 +952,7 @@ Every source used anywhere on the site: title, publisher, link, the date it was 
 exports[`markdown pages (en) renders step3 as a stable document 1`] = `
 "# Take a cut of every contribution before it starts to grow
 
-> Пензија 2060 · /en/recept/3 · Updated 10 December 2026 · HTML: https://example.test/en/recept/3
+> Пензија 2060 · /en/recept/3 · Updated 11 December 2026 · HTML: https://example.test/en/recept/3
 > Македонски: https://example.test/recept/3.md
 
 Entry fee: the percentage a pension company keeps from every monthly contribution before the money is invested. A little each month, a lot over 40 years.
@@ -1135,7 +1142,7 @@ exports[`markdown pages (mk) renders calculator as a stable document 1`] = `
 exports[`markdown pages (mk) renders faq as a stable document 1`] = `
 "# Прашања и одговори
 
-> Пензија 2060 · /prasanja · Ажурирано 10.12.2026 · HTML: https://example.test/prasanja
+> Пензија 2060 · /prasanja · Ажурирано 11.12.2026 · HTML: https://example.test/prasanja
 > English: https://example.test/en/prasanja.md
 
 Прашањата што ги добиваме за вториот столб, за нацрт-законот и за оваа иницијатива, со кратки одговори. Секоја бројка има датум и извор, наведени под одговорот.
@@ -1610,12 +1617,12 @@ exports[`markdown pages (mk) renders recipe as a stable document 1`] = `
 exports[`markdown pages (mk) renders sources as a stable document 1`] = `
 "# Извори
 
-> Пензија 2060 · /izvori · Ажурирано 10.12.2026 · HTML: https://example.test/izvori
+> Пензија 2060 · /izvori · Ажурирано 11.12.2026 · HTML: https://example.test/izvori
 > English: https://example.test/en/izvori.md
 
 Секој извор користен каде било на страницата: наслов, издавач, линк, датум на проверка и страниците што го цитираат.
 
-46 извори
+47 извори
 
 ## Министерката за финансии: ги анализираме сите опции за вториот столб, 30.10.2026
 
@@ -1806,6 +1813,13 @@ exports[`markdown pages (mk) renders sources as a stable document 1`] = `
 - Проверено 27.11.2026
 - Користен на: [Чекор 1](https://example.test/recept/1.md)
 
+## Пратеници 2024-2028 (отворени податоци, JSON)
+
+- Издавач: Собрание
+- Адреса: https://opendata.sobranie.mk/mk/dataset/pratenici-2024-2028
+- Проверено 11.12.2026
+- Користен на: [Пратеници](https://example.test/pratenici.md)
+
 ## Пензиските пари на помладите ќе може да се вложуваат поризично, 16.10.2026
 
 - Издавач: Телма
@@ -1944,7 +1958,7 @@ exports[`markdown pages (mk) renders sources as a stable document 1`] = `
 exports[`markdown pages (mk) renders step3 as a stable document 1`] = `
 "# Земи дел од секоја уплата пред да почне да расте
 
-> Пензија 2060 · /recept/3 · Ажурирано 10.12.2026 · HTML: https://example.test/recept/3
+> Пензија 2060 · /recept/3 · Ажурирано 11.12.2026 · HTML: https://example.test/recept/3
 > English: https://example.test/en/recept/3.md
 
 Влезна провизија: процент што пензиското друштво го задржува од секоја месечна уплата, пред парите да бидат инвестирани. Малку на месец, многу за 40 години.

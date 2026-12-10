@@ -52,15 +52,20 @@ describe("GET /api/csv/pratenici", () => {
     ]);
   });
 
-  it("has the six columns, and only a header while the table is empty", async () => {
+  it("has the seven columns, and only a header while the table is empty", async () => {
     expect(await textOf(await get())).toBe(
-      `${BOM}name,group,constituency,position,date,source\r\n`,
+      `${BOM}name,group,constituency,email,position,date,source\r\n`,
     );
   });
 
   it("lists the members as the page does: ordered, with the Macedonian label, date and source", async () => {
     const a = await seedMp(db(), { name: "Ана Аноска", party: "Б", constituency: "ИЕ 2" });
-    await seedMp(db(), { name: "Борис Борисов", party: "А", constituency: "ИЕ 1" });
+    await seedMp(db(), {
+      name: "Борис Борисов",
+      party: "А",
+      constituency: "ИЕ 1",
+      email: "Boris.B@sobranie.mk",
+    });
     await setPosition(db(), {
       mpId: a.id,
       position: "partial",
@@ -71,9 +76,9 @@ describe("GET /api/csv/pratenici", () => {
 
     expect(await textOf(await get())).toBe(
       [
-        `${BOM}name,group,constituency,position,date,source`,
-        "Борис Борисов,А,ИЕ 1,без одговор,,",
-        "Ана Аноска,Б,ИЕ 2,делумно,2026-12-05,https://example.test/izjava",
+        `${BOM}name,group,constituency,email,position,date,source`,
+        "Борис Борисов,А,ИЕ 1,Boris.B@sobranie.mk,без одговор,,",
+        "Ана Аноска,Б,ИЕ 2,,делумно,2026-12-05,https://example.test/izjava",
         "",
       ].join("\r\n"),
     );
@@ -99,7 +104,7 @@ describe("GET /api/csv/pratenici", () => {
 
     // A party that is not there is an empty list, not everybody.
     expect(await textOf(await get("?partija=ВЛ"))).toBe(
-      `${BOM}name,group,constituency,position,date,source\r\n`,
+      `${BOM}name,group,constituency,email,position,date,source\r\n`,
     );
   });
 
@@ -107,7 +112,7 @@ describe("GET /api/csv/pratenici", () => {
     const mp = await seedMp(db(), { name: "Име Три", party: "Група", constituency: "ИЕ 1" });
     await recordLetter(db(), [mp.id], "2026-12-03", "Рецензент");
 
-    expect(await textOf(await get("?partija=Група"))).toContain("Име Три,Група,ИЕ 1");
+    expect(await textOf(await get("?partija=Група"))).toContain("Име Три,Група,ИЕ 1,");
   });
 });
 

@@ -2,7 +2,11 @@ import { BOM } from "@/lib/csv";
 
 import type { MpInput } from "../types";
 
-const HEADER = ["id", "name", "party", "constituency"];
+const HEADER = ["id", "name", "party", "constituency", "email"];
+
+// The Assembly's published shape (`scripts/mps-fetch.ts` checks the same). Nothing looser: another
+// address is a conversation with the maintainer, not a wider pattern.
+const EMAIL = /^[A-Za-z0-9.-]+@sobranie\.mk$/;
 
 // RFC 4180: quoted cells may hold commas, line breaks and doubled quotes. Returns the cells of each
 // non-blank line with the number of the line it started on.
@@ -50,11 +54,12 @@ function cells(text: string): { line: number; cells: string[] }[] {
 }
 
 /**
- * The rows of `data/mps.csv`: the columns `id,name,party,constituency`, a byte-order mark and CRLF
- * tolerated, every field trimmed, blank lines skipped, no comment lines (where the list came from
+ * The rows of `data/mps.csv`: the columns `id,name,party,constituency,email`, a byte-order mark and
+ * CRLF tolerated, every field trimmed except `email` (machine-written, never trimmed: a space is an
+ * error), blank lines skipped, no comment lines (where the list came from
  * is in `data/mps.sources.md`). An empty constituency is null: the source did not give it. Throws,
  * naming the line, on another header, a row with the wrong number of cells, a row with no id, name
- * or party, and a repeated id (an upsert could not tell which of two rows wins).
+ * or party, an `email` that is not an address at sobranie.mk, and a repeated id (an upsert could not tell which of two rows wins).
  */
 export function parseMpsCsv(text: string): MpInput[] {
   const [head, ...body] = cells(text.startsWith(BOM) ? text.slice(BOM.length) : text);
@@ -71,6 +76,7 @@ export function parseMpsCsv(text: string): MpInput[] {
       throw new Error(`mps csv: line ${line} has ${row.length} cells, expected ${HEADER.length}`);
     }
     const [id = "", name = "", party = "", constituency = ""] = row.map((value) => value.trim());
+    const email = row[4] ?? "";
     for (const [field, value] of [
       ["id", id],
       ["name", name],
@@ -79,7 +85,12 @@ export function parseMpsCsv(text: string): MpInput[] {
       if (value === "") throw new Error(`mps csv: line ${line} has no ${field}`);
     }
     if (seen.has(id)) throw new Error(`mps csv: line ${line} repeats the id ${id}`);
+    if (!EMAIL.test(email)) {
+      throw new Error(
+        `mps csv: line ${line}: email must be an address at sobranie.mk, found "${email}"`,
+      );
+    }
     seen.add(id);
-    return { id, name, party, constituency: constituency === "" ? null : constituency };
+    return { id, name, party, constituency: constituency === "" ? null : constituency, email };
   });
 }

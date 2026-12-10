@@ -18,6 +18,9 @@ export type MpRow = {
   // The parliamentary group, as the Assembly's site lists it (`data/mps.sources.md`).
   party: string;
   constituency: string;
+  // The member's official address at the Assembly (`data/mps.sources.md`). Null only while the
+  // migration has not been followed by the import.
+  email: string | null;
   position: Position;
   date?: string;
   sourceUrl?: string;
@@ -33,8 +36,14 @@ export type MpsData = {
   isSample: boolean;
 };
 
-// A row of `data/mps.csv`: the four columns, nothing else about a person.
-export type MpInput = { id: string; name: string; party: string; constituency: string | null };
+// A row of `data/mps.csv`: the five columns, nothing else about a person.
+export type MpInput = {
+  id: string;
+  name: string;
+  party: string;
+  constituency: string | null;
+  email: string;
+};
 
 export type PositionInput = {
   mpId: string;

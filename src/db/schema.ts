@@ -76,6 +76,8 @@ export const mps = pgTable("mps", {
   name: text("name").notNull(),
   party: text("party").notNull(),
   constituency: text("constituency"),
+  // The official address at the Assembly; nullable for the migration window only.
+  email: text("email"),
   active: boolean("active").notNull().default(true),
 });
 

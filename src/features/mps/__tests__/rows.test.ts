@@ -7,6 +7,7 @@ const mp = (id: string, party = "Партија А", name = `Име ${id}`) => (
   name,
   party,
   constituency: "ИЕ 1",
+  email: `${id}@sobranie.mk` as string | null,
 });
 
 describe("toMpRows", () => {
@@ -36,6 +37,13 @@ describe("toMpRows", () => {
     expect(rows).toMatchObject([{ id: "a", position: "for", date: "2026-12-09" }]);
   });
 
+  it("carries the address, and a member without one stays null", () => {
+    const rows = toMpRows([mp("a"), { ...mp("b"), email: null }], []);
+
+    expect(rows.find((row) => row.id === "a")?.email).toBe("a@sobranie.mk");
+    expect(rows.find((row) => row.id === "b")?.email).toBeNull();
+  });
+
   it("ignores rows of members it was not given", () => {
     expect(
       toMpRows(
@@ -52,7 +60,14 @@ describe("toMpRows", () => {
         ],
       ),
     ).toEqual([
-      { id: "a", name: "Име a", party: "Партија А", constituency: "ИЕ 1", position: "no_reply" },
+      {
+        id: "a",
+        name: "Име a",
+        party: "Партија А",
+        constituency: "ИЕ 1",
+        email: "a@sobranie.mk",
+        position: "no_reply",
+      },
     ]);
   });
 

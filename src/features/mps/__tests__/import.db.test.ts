@@ -61,13 +61,21 @@ describe("data/mps.csv", () => {
     expect(Object.fromEntries(counts)).toEqual(Object.fromEntries(documented));
   });
 
-  it("has no cell a spreadsheet would run as a formula, and nothing but the four columns", () => {
+  it("has no cell a spreadsheet would run as a formula, and nothing but the five columns", () => {
     const text = read("mps.csv");
 
-    expect(text.split("\n")[0]).toBe("id,name,party,constituency");
+    expect(text.split("\n")[0]).toBe("id,name,party,constituency,email");
     for (const row of parseMpsCsv(text)) {
       expect(`${row.name}${row.party}`).not.toMatch(/^[=+\-@]/);
     }
+  });
+
+  it("carries an official address at sobranie.mk for every member, into the table", async () => {
+    await upsertMps(db, parseMpsCsv(read("mps.csv")));
+    const rows = await db.select().from(mps);
+
+    expect(rows).toHaveLength(120);
+    for (const row of rows) expect(row.email).toMatch(/^[A-Za-z0-9.-]+@sobranie\.mk$/);
   });
 
   it("imports into an empty table as 120 rows, and again as the same 120", async () => {

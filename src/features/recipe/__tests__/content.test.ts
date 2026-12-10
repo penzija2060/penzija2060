@@ -11,6 +11,7 @@ import { MP_LETTER } from "@/features/mps/data/letter";
 import { LAW_NOTE, LAW_STEPS } from "@/features/roadmap/data/law";
 import { ROADMAP_SEED } from "@/features/roadmap/data/seed";
 import { SOURCES, sourceById } from "@/features/sources/data/sources";
+import { MPS_SOURCE_ID } from "@/features/sources/utils/usage";
 import { en } from "@/i18n/en";
 import { mk } from "@/i18n/mk";
 
@@ -102,6 +103,7 @@ test("every registered source is cited at least once", () => {
     ...PRESETS.flatMap((p) => p.sourceIds),
     ...LAW_STEPS.flatMap((l) => l.sourceIds),
     ...ROADMAP_SEED.flatMap((i) => i.sourceIds),
+    MPS_SOURCE_ID,
   ]);
   expect(SOURCES.filter((s) => !cited.has(s.id)).map((s) => s.id)).toEqual([]);
 });

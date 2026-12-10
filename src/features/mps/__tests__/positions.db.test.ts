@@ -143,7 +143,12 @@ describe("setPosition", () => {
 
 describe("mpsWithLatestPosition", () => {
   it("is every active member, 'no reply' with no date or source while there is no row", async () => {
-    const mp = await seedMp(db, { name: "Име Едно", party: "Партија А", constituency: "ИЕ 4" });
+    const mp = await seedMp(db, {
+      name: "Име Едно",
+      party: "Партија А",
+      constituency: "ИЕ 4",
+      email: "I.Edno@sobranie.mk",
+    });
 
     expect(await mpsWithLatestPosition(db)).toEqual([
       {
@@ -151,6 +156,7 @@ describe("mpsWithLatestPosition", () => {
         name: "Име Едно",
         party: "Партија А",
         constituency: "ИЕ 4",
+        email: "I.Edno@sobranie.mk",
         position: "no_reply",
       },
     ]);
@@ -237,7 +243,7 @@ describe("mpsWithLatestPosition", () => {
     expect(JSON.parse(JSON.stringify(row))).toEqual(row);
     // The note and the reviewer are not a visitor's business.
     expect(Object.keys(must(row)).sort()).toEqual(
-      ["constituency", "date", "id", "name", "party", "position", "sourceUrl"].sort(),
+      ["constituency", "date", "email", "id", "name", "party", "position", "sourceUrl"].sort(),
     );
   });
 

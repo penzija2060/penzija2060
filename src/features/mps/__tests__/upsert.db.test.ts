@@ -29,6 +29,7 @@ const mp = (n: number, overrides: Partial<MpInput> = {}): MpInput => ({
   name: `Име ${n}`,
   party: "Партија А",
   constituency: "ИЕ 1",
+  email: `M.${n}@sobranie.mk`,
   ...overrides,
 });
 const stored = () => db.select().from(mps);
@@ -46,6 +47,14 @@ describe("upsertMps", () => {
     expect(must(rows.find((row) => row.id === "m3")).constituency).toBeNull();
   });
 
+  it("writes the address on insert and takes the file's address on update", async () => {
+    await upsertMps(db, [mp(1)]);
+    expect(must((await stored())[0]).email).toBe("M.1@sobranie.mk");
+
+    await upsertMps(db, [mp(1, { email: "New.Address@sobranie.mk" })]);
+    expect(must((await stored())[0]).email).toBe("New.Address@sobranie.mk");
+  });
+
   it("updates name, party and constituency of a member already there, and brings them back", async () => {
     await upsertMps(db, [mp(1), mp(2)]);
     await db.update(mps).set({ active: false }).where(eq(mps.id, "m1"));
@@ -58,7 +67,14 @@ describe("upsertMps", () => {
     expect(result).toEqual({ upserted: 2, deactivated: 0 });
     expect(await stored()).toEqual(
       expect.arrayContaining([
-        { id: "m1", name: "Исправено име", party: "Партија Б", constituency: "ИЕ 5", active: true },
+        {
+          id: "m1",
+          name: "Исправено име",
+          party: "Партија Б",
+          constituency: "ИЕ 5",
+          email: "M.1@sobranie.mk",
+          active: true,
+        },
       ]),
     );
   });

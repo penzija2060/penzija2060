@@ -208,6 +208,7 @@ const review = (overrides: Partial<Extract<ReviewData, { state: "review" }>> = {
         name: "Име Едно",
         party: "Група А",
         constituency: "ИЕ 1",
+        email: null,
         position: "no_reply",
       },
       {
@@ -215,6 +216,7 @@ const review = (overrides: Partial<Extract<ReviewData, { state: "review" }>> = {
         name: "Име Две",
         party: "Група Б",
         constituency: "ИЕ 2",
+        email: null,
         position: "for",
         date: "2026-12-02",
         sourceUrl: "https://primer.example/izjava",
@@ -224,6 +226,7 @@ const review = (overrides: Partial<Extract<ReviewData, { state: "review" }>> = {
         name: "Друго Лице",
         party: "Група А",
         constituency: "ИЕ 3",
+        email: null,
         position: "no_reply",
       },
     ],

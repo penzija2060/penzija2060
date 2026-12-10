@@ -18,7 +18,7 @@ export type PositionRow = Pick<MpPosition, "id" | "mpId" | "position" | "date" |
  * key.
  */
 export function toMpRows(
-  members: Pick<Mp, "id" | "name" | "party" | "constituency">[],
+  members: Pick<Mp, "id" | "name" | "party" | "constituency" | "email">[],
   positions: PositionRow[],
 ): MpRow[] {
   const latest = new Map<string, PositionRow>();
@@ -40,6 +40,7 @@ export function toMpRows(
         name: member.name,
         party: member.party,
         constituency: member.constituency ?? "",
+        email: member.email,
         position: position?.position ?? "no_reply",
         ...(position?.date ? { date: position.date } : {}),
         ...(position?.sourceUrl ? { sourceUrl: position.sourceUrl } : {}),
