@@ -1,6 +1,6 @@
 # Пензија 2060: machine-readable pages and writing to an MP — design
 
-Date: 2026-12-10. Status: approved by the maintainer on 2026-12-10 after a builder check; the two open questions it raised are decided in section 8. The maintainer reviews
+Date: 2026-12-10. Status: approved by the maintainer on 2026-12-10 after a builder check; the two open questions it raised are decided in section 8; amended on 2026-12-10 after two external reviews (section 9, which overrides the earlier sections where they differ). The maintainer reviews
 this document externally (ChatGPT, DeepSeek), then a final review (Claude Fable), then the
 implementation plan is written and executed. Supersedes nothing; it extends the launch design
 (`2026-11-28-penzija-2060-design.md`, whose rules stay in force) and `CLAUDE.md`.
@@ -220,7 +220,9 @@ hydration, so nothing in it can shift.
   HTML);
 - `Content-Type: text/markdown; charset=utf-8` and `Cache-Control: public, s-maxage=3600` set by
   the middleware itself (a `Response` a middleware returns bypasses `beforeHTMLResponse` and
-  `pageHeaders`, so the HTML pages' mechanism does not reach it), `Vary: Accept` on every twin.
+  `pageHeaders`, so the HTML pages' mechanism does not reach it), `Vary: Accept` on every twin
+  and, because the same address answers two representations, on every HTML page too (set in
+  `beforeHTMLResponse` in the Vercel entry; see 9.2).
   The HTML page's `<head>` gets `<link rel="alternate" type="text/markdown" href="/recept/3.md">`.
   No HTTP `Link` header: there is no per-request place to set one in this stack without wrapping
   the Vercel entry, and the `<head>` link is what the tools that look for a Markdown alternate
@@ -288,8 +290,8 @@ own `# ` heading and address line, so a person pastes one link and asks anything
 the same renderers and the same loader calls as the twins; its budget is the sum of the pages
 that need the database, so it is produced from one loader pass per domain (counts, roadmap,
 positions, endorsements: four or five statements), not one per page, and stays inside the
-budget; the test proves it (`siteCounts` once, `roadmapSnapshot`, `mpsWithLatestPosition`, the
-approved endorsements: four statements). Both answer `text/plain; charset=utf-8` (as the convention expects),
+budget; the test proves it (`siteCounts` once, `demands`, `roadmapSnapshot`, `mpsWithLatestPosition`,
+`approvedEndorsements` once per kind: six statements, inside the budget of seven; see 9.3). Both answer `text/plain; charset=utf-8` (as the convention expects),
 cached an hour at the edge.
 
 **Behaviour the twins must share with the pages:** the language is the URL; `/en/...md` is English
@@ -361,9 +363,16 @@ Rows in `docs/launch-checklist.md`, maintainer's actions, with their proof:
 - Google Search Console: verify `penzija2060.com` (DNS TXT at Cloudflare, or the HTML file in
   `public/`), submit `https://penzija2060.com/sitemap.xml`. Proof: the sitemap shows "Success" and
   pages appear under Indexing within days.
-- Bing Webmaster Tools (ChatGPT's search uses Bing's index): import from Search Console or verify
-  the same way, submit the sitemap. Proof: the same.
-- Google Rich Results test on `/`, `/prasanja`, `/recept/3`: no errors.
+- Bing Webmaster Tools (one more index that answer engines draw on; not a prerequisite for
+  ChatGPT): import from Search Console or verify the same way, submit the sitemap. Proof: the same.
+- OpenAI's crawlers: `robots.txt` allows `OAI-SearchBot` and `ChatGPT-User` (the `User-agent: *`
+  rule does, as long as no rule is added against them), and a `curl -A OAI-SearchBot` of three
+  public pages on the deployment answers 200 (no bot protection in the way). Proof: the three
+  status lines.
+- Google Rich Results test on `/`, `/prasanja`, `/recept/3`: the structured data is found and
+  parses without errors. A FAQ rich result in Google's results is **not** a goal: since 2023 Google
+  shows FAQ rich results only for well-known government and health sites; the FAQ JSON-LD stays
+  because it is valid structured data that the fetchers and other indexes read.
 - A manual check, once, after deploy: paste `https://penzija2060.com/recept/3` into ChatGPT and
   into Claude, ask "what does this page say the entry fee was in 2006 and what is its source?", and
   read the answer against the page. Paste `/llms-full.txt` and ask three FAQ questions. Record the
@@ -397,7 +406,8 @@ Rows in `docs/launch-checklist.md`, maintainer's actions, with their proof:
   every sitemap path twice, `llms-full.txt` contains every twin, JSON-LD parses and has the
   required fields, FAQ entries all have sources that exist and ids that are unique, worked examples
   equal `compare()` for their inputs, `parseMpsCsv` refuses a bad address, the mail link encodes
-  the letter and decodes back to it, the CSV has the column.
+  the address and subject (read back with `URLSearchParams.get`, which decodes once), the CSV has
+  the column.
 - **`subrequests.db.test.ts`** gains every twin and both `llms` routes.
 - **`pnpm cls <origin>`** 0.00 on every route, including `/prasanja` and `/en/prasanja`, which join
   the route list in `scripts/cls.ts`.
@@ -449,3 +459,85 @@ Rows in `docs/launch-checklist.md`, maintainer's actions, with their proof:
    latest of the modules it renders, and a Lefthook pre-commit check fails a commit that changes a
    file under `src/features/*/data/` without setting its module's `updated` to today. JSON-LD's
    `dateModified` uses the same value.
+
+## 9. Amended after the external reviews (2026-12-10)
+
+Two external reviewers read sections 1 to 8 and the implementation plan. What they found that
+holds against the code is recorded here; where it conflicts with an earlier section, this section
+wins. (Points checked and not taken: none of substance. Readability's role filter does not list
+`banner` or `main`, as one reviewer noted; React Native Web renders those roles as real `<header>`
+and `<main>` elements, which is what the design relies on, and the `pnpm readable` gate decides.)
+
+1. **Release order (5.7, Task 14).** The new `mpsWithLatestPosition` selects the `email` column, so
+   the application must never run against a database that lacks it. The order is: migrate the
+   preview database, deploy the preview, check it with every address `NULL`, import the CSV into
+   the preview, check the addresses and links, then migrate production, import into production,
+   deploy production. Adding a nullable column is harmless to the code that is live meanwhile.
+2. **`Vary: Accept` on both representations (5.4).** The HTML page at `/recept/3` and the Markdown
+   at the same address are two representations of one URL; a shared cache that stored the HTML
+   without `Vary: Accept` could serve it to a request that asked for Markdown. So every HTML
+   response carries `Vary: Accept` as well, set in `beforeHTMLResponse` in `api/index.ts` next to
+   the cache header. Cost: the edge keeps one HTML copy per distinct browser `Accept` string (a
+   handful), accepted.
+3. **Middleware matcher versus 404s (5.4).** Expo runs the middleware only for paths its matcher
+   lists; a narrow matcher would let `/pregled.md` or `/api/health.md` fall through to the router,
+   whose 404 is HTML, not the plain-text 404 the design promises. So the matcher lists the public
+   page patterns **and** a pattern for every `.md` address (any path ending in `.md`, including
+   private and API paths), and the function distinguishes three cases: a public path with `.md`
+   or with an `Accept` that prefers Markdown is a twin; any other `.md` address is a plain-text 404
+   with `Vary: Accept`; everything else passes through. The tests go through the exported matcher
+   and the function together, not the function alone.
+4. **The `UPDATED` rule applies to every module under `src/features/*/data/`**, including the two
+   this design adds (`calculator/data/examples.ts`, `about/data/organisation.ts`), and
+   `about/data/privacy.ts` keeps one date only: `PRIVACY_UPDATED` is replaced by `UPDATED`.
+5. **Text extraction in the gate (5.9).** Readability returns `null` for a document under its
+   default 500-character threshold, and plain `textContent` runs adjacent table cells together
+   (`LabelValue`). `extractText` therefore: lowers nothing, but when Readability returns `null`
+   falls back to the `<main>` element's text (never the whole body); puts one space between
+   adjacent cells (`th`, `td`) and one line break after block elements (`p`, `li`, `tr`, `h1`–`h6`,
+   `div`, `section`, `article`); collapses horizontal whitespace only; trims each line. Its unit
+   fixture is the markup React Native Web emits (`<header>`, `<nav>`, `<main>`, `<footer>`,
+   `div[role]`), long enough to clear the threshold, and a second fixture is short so the fallback
+   is tested. The gate also checks the calculator's worked examples (each row's age, salary,
+   today's figure, blueprint figure and difference on one line) and `/pratenici` (each member's
+   name and address on one line), not only the step pages' fact rows.
+6. **One FAQ answer in three places (5.2, 5.5).** The `kolku-gubam` answer quotes a computed
+   example; HTML, Markdown and JSON-LD must quote the same text. A shared resolver,
+   `faqAnswer(entry, language): string`, composes the static answer with the computed values, and
+   all three renderers call it. A test asserts the three outputs contain the identical figure.
+7. **Snapshot coverage (5.9).** Every Markdown renderer has a snapshot in both languages with
+   deterministic fixture data, and assertions on numbers, source URLs, the updated date and the
+   internal links, so a renderer that drops half its content or the wrong language fails a test.
+8. **The English audit (5.9)** covers every `/en/...md` twin, the English description and page
+   list of `llms.txt`, and the English half of `llms-full.txt`, with the existing allow-list.
+9. **Legal basis of the addresses (5.6).** The dataset page states no licence ("Лиценца не е
+   обезбедена"; `license_id` is null in the CKAN record, checked 2026-12-10). The design does not
+   call the data "licensed"; `data/mps.sources.md` records the basis as it is: the addresses are
+   the institutional contacts of public office holders, published by the Assembly on its own portal
+   for the public to use, and are reproduced unchanged with the source and date; the portal's
+   contact for questions is `open.data@sobranie.mk`. Whether to write to the portal and ask before
+   release is the maintainer's decision, recorded in the checklist row before Task 14 step 3.
+   `scripts/mps-fetch.ts` writes nothing unless the whole dataset passes: 120 members, unique
+   `UserId`s, every one of our ids matched, every `Email` present and at `sobranie.mk`, no
+   unknown resource format; a non-conforming address (`_`, `+`, another domain) is a maintainer
+   conversation, not a loosened pattern.
+10. **The privacy page (5.6).** It gains one sentence, in both languages, for the maintainer's
+    review: the members' addresses on `/pratenici` are their official addresses from the Assembly's
+    open data; the site records nothing about which member a visitor writes to, and the message is
+    written and sent in the visitor's own mail program. `UPDATED` of the privacy module moves to the
+    release date.
+11. **Indexing by ChatGPT (5.7).** Bing is one more index, not the mechanism; the checklist checks
+    OpenAI's own crawlers can fetch the pages (`robots.txt`, a `curl` with their user agent).
+12. **Rich results (5.5, 5.7).** The FAQ JSON-LD must be present, parse and carry the required
+    fields; a FAQ rich result in Google is not expected and not a release criterion.
+13. **Smaller corrections to the plan**, folded in: the mail-link test reads the subject back with
+    `URLSearchParams.get` (already decoded; a second decode throws on `%`); the `.md` negotiation
+    tests include `text/markdown;q=0` (explicit rejection serves HTML, also with `*/*`), equal
+    q-values, a malformed `q`, `/recept/abc.md` and `/recept/0.md` (404) and `/recept/3.md/`
+    (404; no trailing-slash normalisation); the readability baseline is taken with the server in a
+    second terminal, not backgrounded with `&`; the new API routes follow `robots.txt+api.ts`
+    (plain modules, no React, no bootstrap import; `routes.test.ts` covers page routes only);
+    `llms-full.txt` has a test for the 503 without a database in production; the CSV parser's tests
+    include an address with surrounding spaces (rejected before any trimming) and the fetch script's
+    invariants; `foundingDate` 2026-12-06 describes the campaign, which began with the site, and
+    the about page says so.
