@@ -8,6 +8,7 @@ import { sampleData } from "@/features/sample/sample.server";
 import { joinFormOptions } from "@/features/supporters/joinData.server";
 import { languageFromRequest } from "@/i18n/route";
 import { requireDb, serverEnv } from "@/lib/env.server";
+import { publicSiteOrigin } from "@/lib/origin.server";
 import { touchRetention } from "@/lib/retention.server";
 import { siteCounts } from "@/lib/siteCounts.server";
 
@@ -27,6 +28,8 @@ export const homeLoader = createServerLoader(async (request): Promise<HomeData> 
   const inputs = inputsFromSearchParams(new URL(request.url).searchParams);
   const page = {
     language: languageFromRequest(request),
+    origin: publicSiteOrigin(request),
+    contactEmail: env.contactEmail ?? null,
     inputs,
     fromUrl: inputs !== null,
     isSample: env.sampleMode,

@@ -20,6 +20,7 @@ describe("stepLoader", () => {
   it("returns the step number and the language of the address", async () => {
     expect(await stepLoader(request("/recept/3"), { n: "3" })).toEqual({
       language: "mk",
+      origin: "http://localhost:8081",
       n: 3,
       inputs: null,
       fromUrl: false,

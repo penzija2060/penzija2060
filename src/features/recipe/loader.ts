@@ -2,6 +2,7 @@ import { createServerLoader, StatusError } from "expo-server";
 
 import { inputsFromSearchParams } from "@/features/calculator/utils/params";
 import { languageFromRequest } from "@/i18n/route";
+import { publicSiteOrigin } from "@/lib/origin.server";
 
 import { stepByNumber } from "./data/steps";
 import { parseStepNumber } from "./utils/stepPath";
@@ -21,5 +22,11 @@ export const stepLoader = createServerLoader((request, params) => {
   const n = parseStepNumber(params.n);
   if (n === null || stepByNumber(n) === undefined) throw new StatusError(404);
   const inputs = inputsFromSearchParams(new URL(request.url).searchParams);
-  return { language: languageFromRequest(request), n, inputs, fromUrl: inputs !== null };
+  return {
+    language: languageFromRequest(request),
+    origin: publicSiteOrigin(request),
+    n,
+    inputs,
+    fromUrl: inputs !== null,
+  };
 });

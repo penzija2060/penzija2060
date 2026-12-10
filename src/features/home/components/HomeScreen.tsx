@@ -1,8 +1,10 @@
 import { useTranslation } from "react-i18next";
 
+import JsonLd from "@/components/layout/JsonLd";
 import Page from "@/components/layout/Page";
 import TextLink from "@/components/ui/TextLink";
 import UpdatedLine from "@/components/ui/UpdatedLine";
+import { organization, webSite } from "@/lib/jsonld";
 import { UPDATED as HOME_UPDATED } from "@/features/home/data/home";
 import { UPDATED as STEPS_UPDATED } from "@/features/recipe/data/steps";
 import { UPDATED as SEED_UPDATED } from "@/features/roadmap/data/seed";
@@ -38,6 +40,9 @@ export default function HomeScreen({ data }: { data: HomeData }) {
           that keeps only the content (Readability), and the date with it. */}
       <TextLink href="/prasanja" label={t("faq.homeLink")} />
       <UpdatedLine dates={[HOME_UPDATED, STEPS_UPDATED, SEED_UPDATED]} />
+      <JsonLd
+        data={[organization(data.origin, data.contactEmail ?? undefined), webSite(data.origin)]}
+      />
     </Page>
   );
 }

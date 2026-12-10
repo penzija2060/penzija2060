@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 import { StyleSheet } from "react-native-unistyles";
 
+import JsonLd from "@/components/layout/JsonLd";
 import Page from "@/components/layout/Page";
 import UpdatedLine from "@/components/ui/UpdatedLine";
 import { UPDATED as STEPS_UPDATED } from "../data/steps";
@@ -11,6 +12,8 @@ import Text from "@/components/ui/Text";
 import TextLink from "@/components/ui/TextLink";
 import type { Inputs } from "@/features/calculator/model";
 import { useLanguage } from "@/i18n/provider";
+import { article, breadcrumbs } from "@/lib/jsonld";
+import { latestUpdated } from "@/lib/updated";
 
 import type { Step } from "../data/types";
 import FactsTable from "./FactsTable";
@@ -24,15 +27,18 @@ type Props = {
   // The calculation a shared link carries, if any (see `stepLoader`).
   inputs: Inputs | null;
   fromUrl: boolean;
+  // The site's origin, for the structured data.
+  origin: string;
 };
 
 // One step of the recipe, in the order of the mock: where you are, the step and what it means, then
 // two columns from `lg`: the facts and why this is a step towards ruin, beside what it costs you
 // and the rule that would replace it. The share card closes the page. The cards are of one rank:
 // every title is an h2 in the outline, set at the h3 size so none competes with the page's title.
-export default function StepScreen({ step, inputs, fromUrl }: Props) {
+export default function StepScreen({ step, inputs, fromUrl, origin }: Props) {
   const { t } = useTranslation();
   const language = useLanguage();
+  const updated = latestUpdated(STEPS_UPDATED, SOURCES_UPDATED);
 
   return (
     <Page>
@@ -64,6 +70,19 @@ export default function StepScreen({ step, inputs, fromUrl }: Props) {
         <ShareRow step={step} />
       </View>
       <UpdatedLine dates={[STEPS_UPDATED, SOURCES_UPDATED]} />
+      <JsonLd
+        data={[
+          article(step, language, origin, updated),
+          breadcrumbs(
+            [
+              { name: t("recipe.title"), path: "/recept" },
+              { name: step.title[language], path: `/recept/${step.n}` },
+            ],
+            origin,
+            language,
+          ),
+        ]}
+      />
     </Page>
   );
 }

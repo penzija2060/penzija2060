@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 import { StyleSheet } from "react-native-unistyles";
 
+import JsonLd from "@/components/layout/JsonLd";
 import Page from "@/components/layout/Page";
 import Heading from "@/components/ui/Heading";
 import Text from "@/components/ui/Text";
@@ -12,6 +13,7 @@ import { UPDATED as EXAMPLES_UPDATED } from "@/features/calculator/data/examples
 import SourceList from "@/features/recipe/components/SourceList";
 import { UPDATED as SOURCES_UPDATED } from "@/features/sources/data/sources";
 import { useLanguage } from "@/i18n/provider";
+import { faqPage } from "@/lib/jsonld";
 
 import { FAQ, faqAnswer, UPDATED } from "../data/faq";
 
@@ -47,6 +49,7 @@ export default function FaqScreen() {
         ))}
       </View>
       <UpdatedLine dates={[UPDATED, SOURCES_UPDATED, EXAMPLES_UPDATED]} />
+      <JsonLd data={faqPage(FAQ, language)} />
     </Page>
   );
 }

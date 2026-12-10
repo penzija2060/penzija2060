@@ -17,6 +17,10 @@ export type HomeCounts = {
 // The home loader's data: plain JSON, in the server HTML and handed to the client as it is.
 export type HomeData = {
   language: Language;
+  // For the structured data (JSON-LD): the site's origin and the public contact address
+  // (`CONTACT_EMAIL`, null until set).
+  origin: string;
+  contactEmail: string | null;
   counts: HomeCounts;
   demands: RoadmapItem[];
   // The calculator inputs of a shared link (`?vozrast=…&plata=…`), or null when none was shared.

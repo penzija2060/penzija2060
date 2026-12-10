@@ -23,6 +23,8 @@ const demands = sampleData.roadmap.filter((row) => row.kind === "demand").map(to
 
 const data = (overrides: Partial<HomeData> = {}): HomeData => ({
   language: "mk",
+  origin: "https://site.test",
+  contactEmail: null,
   counts: { supporters: 0, lastNumber: 0, organisations: 0, mpsFor: 0, mpsTotal: 120 },
   demands,
   inputs: null,

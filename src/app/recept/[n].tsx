@@ -34,7 +34,7 @@ export const generateMetadata: GenerateMetadataFunction = (request, params) => {
 export const loader = stepLoader;
 
 export default function Step() {
-  const { n, inputs, fromUrl } = useLoaderData<typeof loader>();
+  const { n, inputs, fromUrl, origin } = useLoaderData<typeof loader>();
   const language = useLanguage();
   const step = stepByNumber(n);
   // The loader answers any other number with a 404, so this is not rendered.
@@ -43,7 +43,7 @@ export default function Step() {
   return (
     <>
       <DocumentTitle title={siteTitle(step.title[language], language)} />
-      <StepScreen step={step} inputs={inputs} fromUrl={fromUrl} />
+      <StepScreen step={step} inputs={inputs} fromUrl={fromUrl} origin={origin} />
     </>
   );
 }

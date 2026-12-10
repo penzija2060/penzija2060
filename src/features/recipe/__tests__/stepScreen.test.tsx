@@ -61,6 +61,7 @@ async function renderStep(
         step={must(stepByNumber(n), `step ${n}`)}
         inputs={props.inputs ?? null}
         fromUrl={props.fromUrl ?? false}
+        origin="https://site.test"
       />
     </LanguageProvider>,
   );
