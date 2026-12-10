@@ -40,8 +40,9 @@ const links = () =>
     .filter((href): href is string => typeof href === "string");
 
 describe("FOOTER", () => {
-  it("is the five links, in order, with the translation key of each label", () => {
+  it("is the six links, in order, with the translation key of each label", () => {
     expect(FOOTER).toEqual([
+      { label: "footer.faq", href: "/prasanja" },
       { label: "footer.assumptions", href: "/presmetaj#pretpostavki" },
       { label: "footer.sources", href: "/izvori" },
       { label: "footer.funding", href: "/za-nas#finansii" },
@@ -52,11 +53,12 @@ describe("FOOTER", () => {
 });
 
 describe("SiteFooter", () => {
-  it("shows the caption, the five links with their anchors, and the licence line", async () => {
+  it("shows the caption, the six links with their anchors, and the licence line", async () => {
     await renderFooter("/");
 
     expect(screen.getByText(/^Пензија 2060 е граѓанска иницијатива/)).toBeTruthy();
     expect(links()).toEqual([
+      "/prasanja",
       "/presmetaj#pretpostavki",
       "/izvori",
       "/za-nas#finansii",
@@ -64,6 +66,7 @@ describe("SiteFooter", () => {
       "/privatnost",
     ]);
     for (const label of [
+      "Прашања и одговори",
       "Претпоставки",
       "Извори",
       "Како сме финансирани",
@@ -79,6 +82,7 @@ describe("SiteFooter", () => {
     await renderFooter("/en/recept");
 
     expect(links()).toEqual([
+      "/en/prasanja",
       "/en/presmetaj#pretpostavki",
       "/en/izvori",
       "/en/za-nas#finansii",

@@ -59,6 +59,7 @@ export const en = {
     and: "and",
   },
   footer: {
+    faq: "Questions and answers",
     about:
       "Пензија 2060 is a civic initiative. Every number has a source and a date. The content is free to reuse (CC BY).",
     assumptions: "Assumptions",
@@ -67,6 +68,13 @@ export const en = {
     changelog: "Mistakes and changes",
     privacy: "Privacy",
     licence: "The content is CC BY 4.0, the code MIT.",
+  },
+  faq: {
+    title: "Questions and answers",
+    lead: "The questions we are asked about the second pillar, the draft law and this initiative, answered briefly. Every number has a date and a source, listed under the answer.",
+    description:
+      "Short answers on Macedonia's second pension pillar, the deletion of Article 120, the entry fee and the five demands, each with its sources and dates.",
+    homeLink: "Questions people ask",
   },
   notFound: {
     title: "Page not found",

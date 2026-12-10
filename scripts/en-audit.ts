@@ -47,6 +47,7 @@ const PAGES: Page[] = [
   { route: "/en/recept" },
   ...steps,
   { route: "/en/patot" },
+  { route: "/en/prasanja" },
   { route: "/en/sojuznici" },
   { route: "/en/pratenici" },
   { route: "/en/za-nas" },

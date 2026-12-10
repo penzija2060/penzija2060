@@ -4,12 +4,13 @@
 //                                                   only those pages, --show=600 to print the
 //                                                   first 600 characters of each page's text)
 // Per page: R1 the <h1> is in the first 400 characters; R2 (a step) each fact label is followed
-// by its value on one line; R3 (a step) every cited source's address is in the page or in
-// /izvori; R4 the "updated" line is there; R5 (/presmetaj) each worked example is one line, in
+// by its value on one line; R3 (a step, /prasanja) every cited source's address is in the page or
+// in /izvori; R4 the "updated" line is there; R5 (/presmetaj) each worked example is one line, in
 // order; R6 (/pratenici) each address is on one line with the name before it. Exits 1 on any FAIL.
 import { parseHTML } from "linkedom";
 
 import { workedExamples } from "@/features/calculator/data/examples";
+import { FAQ } from "@/features/faq/data/faq";
 import { STEPS } from "@/features/recipe/data/steps";
 import { sourceById } from "@/features/sources/data/sources";
 import { languageCodes, type Language } from "@/i18n/languages";
@@ -83,21 +84,25 @@ async function main() {
         fail(href, "R1", `h1 not first: ${norm(h1.textContent ?? "")}`);
 
       const step = STEPS.find((s) => path === `/recept/${s.n}`);
+      const cited = step
+        ? [
+            ...step.summarySourceIds,
+            ...step.instead.sourceIds,
+            ...step.facts.flatMap((f) => f.sourceIds),
+          ]
+        : path === "/prasanja"
+          ? FAQ.flatMap((entry) => entry.sourceIds)
+          : [];
+      for (const id of new Set(cited)) {
+        const url = sourceById(id)?.url;
+        if (!url) fail(href, "R3", `unknown source ${id}`);
+        else if (!text.includes(url) && !(await izvoriText(language)).includes(url))
+          fail(href, "R3", `${id} ${url}`);
+      }
       if (step) {
         for (const fact of step.facts) {
           if (!hasOnLine(text, fact.label[language], fact.value[language]))
             fail(href, "R2", fact.label[language]);
-        }
-        const ids = new Set([
-          ...step.summarySourceIds,
-          ...step.instead.sourceIds,
-          ...step.facts.flatMap((f) => f.sourceIds),
-        ]);
-        for (const id of ids) {
-          const url = sourceById(id)?.url;
-          if (!url) fail(href, "R3", `unknown source ${id}`);
-          else if (!text.includes(url) && !(await izvoriText(language)).includes(url))
-            fail(href, "R3", `${id} ${url}`);
         }
       }
 

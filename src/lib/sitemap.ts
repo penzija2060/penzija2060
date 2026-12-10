@@ -10,6 +10,7 @@ export const SITEMAP_PATHS: string[] = [
   "/recept",
   ...STEPS.map((step) => `/recept/${step.n}`),
   "/patot",
+  "/prasanja",
   "/sojuznici",
   "/pratenici",
   "/za-nas",
@@ -27,7 +28,7 @@ const escapeXml = (text: string) =>
 // An origin has no trailing slash (`new URL(…).origin`), but PUBLIC_ORIGIN is typed by hand.
 const trimSlash = (origin: string) => origin.replace(/\/+$/, "");
 
-// sitemap.xml: one `<url>` per path and language (38), each pointing at both versions and, as
+// sitemap.xml: one `<url>` per path and language (40), each pointing at both versions and, as
 // `x-default`, at the Macedonian one, so a search engine pairs them instead of guessing.
 export function sitemapXml(origin: string): string {
   const base = trimSlash(origin);

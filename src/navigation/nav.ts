@@ -18,6 +18,7 @@ export const NAV: {
 // caption and `footer.licence` the licence line, not links. `href` is the Macedonian path, with the
 // anchor it lands on: render it with `localizedHref`, which keeps the hash.
 export const FOOTER: { label: ParseKeys; href: string }[] = [
+  { label: "footer.faq", href: "/prasanja" },
   { label: "footer.assumptions", href: "/presmetaj#pretpostavki" },
   { label: "footer.sources", href: "/izvori" },
   { label: "footer.funding", href: "/za-nas#finansii" },

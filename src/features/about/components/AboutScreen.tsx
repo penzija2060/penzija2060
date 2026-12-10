@@ -7,6 +7,7 @@ import UpdatedLine from "@/components/ui/UpdatedLine";
 import { UPDATED as CHANGELOG_UPDATED } from "../data/changelog";
 import Heading from "@/components/ui/Heading";
 import Text from "@/components/ui/Text";
+import TextLink from "@/components/ui/TextLink";
 
 import type { AboutData } from "../loader";
 import Changelog from "./Changelog";
@@ -28,6 +29,7 @@ export default function AboutScreen({ data }: { data: AboutData }) {
       <View style={styles.head}>
         <Heading level="h1">{t("about.title")}</Heading>
         <Text style={styles.lead}>{t("about.lead")}</Text>
+        <TextLink href="/prasanja" label={t("faq.homeLink")} />
       </View>
       <View style={styles.columns}>
         <View style={styles.main}>

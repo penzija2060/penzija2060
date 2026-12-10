@@ -12,10 +12,15 @@ describe("sitemapXml", () => {
     expect(xml).toContain("<loc>https://penzija2060.expo.app/en/recept/3</loc>");
   });
 
-  it("has one entry per path and language, 38 in all", () => {
-    expect(SITEMAP_PATHS).toHaveLength(19);
-    expect(count(xml, "<url>")).toBe(38);
-    expect(count(xml, "</url>")).toBe(38);
+  it("has one entry per path and language, 40 in all", () => {
+    expect(SITEMAP_PATHS).toHaveLength(20);
+    expect(count(xml, "<url>")).toBe(40);
+    expect(count(xml, "</url>")).toBe(40);
+  });
+
+  it("lists the questions page in both languages", () => {
+    expect(xml).toContain("<loc>https://penzija2060.expo.app/prasanja</loc>");
+    expect(xml).toContain("<loc>https://penzija2060.expo.app/en/prasanja</loc>");
   });
 
   it("lists the home page of each language", () => {
@@ -24,11 +29,11 @@ describe("sitemapXml", () => {
   });
 
   it("points every entry at both language versions and at the Macedonian one by default", () => {
-    // Three alternates in each of the 38 entries.
-    expect(count(xml, '<xhtml:link rel="alternate"')).toBe(38 * 3);
-    expect(count(xml, 'hreflang="mk"')).toBe(38);
-    expect(count(xml, 'hreflang="en"')).toBe(38);
-    expect(count(xml, 'hreflang="x-default"')).toBe(38);
+    // Three alternates in each of the 40 entries.
+    expect(count(xml, '<xhtml:link rel="alternate"')).toBe(40 * 3);
+    expect(count(xml, 'hreflang="mk"')).toBe(40);
+    expect(count(xml, 'hreflang="en"')).toBe(40);
+    expect(count(xml, 'hreflang="x-default"')).toBe(40);
     expect(xml).toContain(
       '<xhtml:link rel="alternate" hreflang="en" href="https://penzija2060.expo.app/en/recept/3"/>',
     );
