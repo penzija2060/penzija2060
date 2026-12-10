@@ -75,3 +75,18 @@ export function extractText(html: string, url: string): { title: string; text: s
   const root = document.querySelector("main") ?? document.body;
   return { title, text: linesOf(root as unknown as Node) };
 }
+
+// Each part, in order, on one line of `text`. Whitespace (the no-break space included) is
+// collapsed on both sides, since the walk collapses it in the text.
+export function hasOnLine(text: string, ...parts: string[]): boolean {
+  const needles = parts.map((part) => part.replace(/\s+/g, " ").trim());
+  return text.split("\n").some((line) => {
+    let from = 0;
+    for (const part of needles) {
+      const at = line.indexOf(part, from);
+      if (at === -1) return false;
+      from = at + part.length;
+    }
+    return true;
+  });
+}

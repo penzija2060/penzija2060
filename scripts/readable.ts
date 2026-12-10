@@ -16,7 +16,7 @@ import { formatNumberIn } from "@/i18n/format";
 import { localizedHref } from "@/i18n/route";
 import { SITEMAP_PATHS } from "@/lib/sitemap";
 
-import { extractText } from "./readable/extract";
+import { extractText, hasOnLine } from "./readable/extract";
 
 const UPDATED_PREFIX: Record<Language, string> = { mk: "Ажурирано", en: "Updated" };
 const norm = (value: string) => value.replace(/\s+/g, " ").trim();
@@ -50,16 +50,15 @@ async function fetchPage(href: string) {
   return { status: response.status, html, ...extractText(html, `${base}${href}`) };
 }
 
-const hasOnLine = (text: string, ...parts: string[]) =>
-  text.split("\n").some((line) => {
-    let from = 0;
-    for (const part of parts) {
-      const at = line.indexOf(part, from);
-      if (at === -1) return false;
-      from = at + part.length;
-    }
-    return true;
-  });
+// The member's name: the first heading (or strong) of the anchor's row, else the row's first text.
+function memberName(anchor: Element): string {
+  const row = anchor.closest('[role="row"], [role="listitem"], li, tr');
+  if (!row) return "";
+  const heading = row.querySelector('[role="heading"], h1, h2, h3, h4, h5, h6, strong');
+  if (heading?.textContent?.trim()) return norm(heading.textContent);
+  const first = extractText(`<main>${row.outerHTML}</main>`, "").text.split("\n")[0];
+  return norm(first ?? "");
+}
 
 async function workedExamples(): Promise<WorkedExample[] | undefined> {
   try {
@@ -67,8 +66,10 @@ async function workedExamples(): Promise<WorkedExample[] | undefined> {
     const path = "@/features/calculator/data/examples";
     const module = (await import(path)) as { workedExamples: () => WorkedExample[] };
     return module.workedExamples();
-  } catch {
-    return undefined;
+  } catch (error) {
+    const code = (error as { code?: string }).code;
+    if (code === "ERR_MODULE_NOT_FOUND" || code === "MODULE_NOT_FOUND") return undefined;
+    throw error;
   }
 }
 
@@ -147,10 +148,9 @@ async function main() {
           const address = decodeURIComponent(
             (a.getAttribute("href") ?? "").slice(7).split("?")[0] ?? "",
           );
-          const line = text.split("\n").find((l) => l.includes(address));
-          if (!line) fail(href, "R6", `${address} not in the text`);
-          else if (line.slice(0, line.indexOf(address)).trim().length < 2)
-            fail(href, "R6", `no name before ${address}`);
+          const name = memberName(a);
+          if (!name) fail(href, "R6", `no name in the row of ${address}`);
+          else if (!hasOnLine(text, name, address)) fail(href, "R6", `${name} / ${address}`);
         }
       }
     }

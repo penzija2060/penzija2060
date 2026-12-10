@@ -1,4 +1,4 @@
-import { extractText } from "../extract";
+import { extractText, hasOnLine } from "../extract";
 
 const LONG = "Ова е долг пасус од текст за да ја помине прагот на Readability. ".repeat(12);
 
@@ -35,5 +35,15 @@ describe("extractText", () => {
   it("collapses whitespace inside a paragraph (fixture C)", () => {
     const { text } = extractText(page(`<p>a\n  b</p><p>${LONG}</p>`), "http://x/");
     expect(lines(text)).toContain("a b");
+  });
+
+  it("finds a value with a no-break space (R2 needles)", () => {
+    const value = "54,4\u00a0милијарди";
+    const { text } = extractText(
+      page(`<p>${LONG}</p><div>Износ</div><table><tr><th>Износ</th><td>${value}</td></tr></table>`),
+      "http://x/",
+    );
+    expect(hasOnLine(text, "Износ", value)).toBe(true);
+    expect(hasOnLine(text, value, "Износ")).toBe(false);
   });
 });
