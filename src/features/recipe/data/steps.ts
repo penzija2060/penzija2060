@@ -1002,3 +1002,5 @@ export const STEPS: Step[] = [
 ];
 
 export const stepByNumber = (n: number): Step | undefined => STEPS.find((s) => s.n === n);
+
+export const UPDATED = "2026-12-10";

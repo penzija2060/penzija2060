@@ -10,3 +10,5 @@ export const LIVE_PROGRESS: Record<string, LiveSource> = {
   "milestone-4": "organisations",
   "milestone-5": "mps",
 };
+
+export const UPDATED = "2026-12-10";

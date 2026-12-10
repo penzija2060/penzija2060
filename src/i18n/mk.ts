@@ -419,7 +419,6 @@ export const mk: Translation = {
     mpsLink: "Страницата „Пратеници“",
     contactTitle: "Прашања",
     contactText: "Пиши на адресата за контакт на страницата „За нас“.",
-    updated: "Последно ажурирано {{date}}",
   },
   sources: {
     title: "Извори",

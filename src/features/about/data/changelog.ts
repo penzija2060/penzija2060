@@ -48,3 +48,5 @@ export const CHANGELOG: ChangelogEntry[] = [
     },
   },
 ];
+
+export const UPDATED = "2026-12-10";

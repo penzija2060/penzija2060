@@ -410,7 +410,6 @@ export const en = {
     mpsLink: "The MPs page",
     contactTitle: "Questions",
     contactText: "Write to the contact address on the About page.",
-    updated: "Last updated {{date}}",
   },
   sources: {
     title: "Sources",

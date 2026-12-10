@@ -40,3 +40,5 @@ export const AGREEMENT_CONSENT: LocalizedText = t(
   "Се согласувам името, титулата или секторот, веб-страницата и цитатот што ги внесов да бидат објавени на оваа страница откако потписот ќе биде проверен. Е-поштата за контакт не се објавува.",
   "I agree that the name, title or sector, website and quote I entered may be published on this site once the signature is verified. The contact email is not published.",
 );
+
+export const UPDATED = "2026-12-10";

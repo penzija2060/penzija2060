@@ -8,6 +8,8 @@ pre-commit:
       run: zsh -c 'mise exec -- pnpm lint'
     typecheck:
       run: zsh -c 'mise exec -- pnpm typecheck'
+    updated:
+      run: zsh -c 'mise exec -- pnpm check:updated'
 
 pre-push:
   commands:

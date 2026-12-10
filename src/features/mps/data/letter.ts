@@ -53,3 +53,5 @@ export const MP_LETTER: Letter = {
     ].join("\n"),
   },
 };
+
+export const UPDATED = "2026-12-10";

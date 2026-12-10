@@ -18,6 +18,10 @@ export function formatNumber(value: number, { group, decimal }: Separators, frac
   return fraction ? `${sign}${grouped}${decimal}${fraction}` : `${sign}${grouped}`;
 }
 
+// The same, by language: for code that has a language and no hook (a server render, a script).
+export const formatNumberIn = (value: number, language: Language, fractionDigits = 0) =>
+  formatNumber(value, languages[language].separators, fractionDigits);
+
 // ISO date (yyyy-mm-dd) → "22.11.2026" in Macedonian (the format of Macedonian documents) and
 // "22 November 2026" in English: a numeric "06.12.2026" reads as June 12 to an American, and the
 // written month is unambiguous for every English reader (launch checklist, C12).

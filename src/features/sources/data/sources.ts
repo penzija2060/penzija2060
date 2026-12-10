@@ -428,3 +428,5 @@ export const SOURCES: Source[] = REGISTRY.map((source) => {
 });
 
 export const sourceById = (id: string): Source | undefined => SOURCES.find((s) => s.id === id);
+
+export const UPDATED = "2026-12-10";

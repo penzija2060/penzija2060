@@ -15,6 +15,7 @@
     "share:render": "tsx scripts/share/render.ts",
     "favicon": "tsx scripts/favicon.tsx",
     "cls": "tsx scripts/cls.ts",
+    "check:updated": "tsx scripts/check-updated.ts",
     "en:audit": "tsx scripts/en-audit.ts",
     "cls:serve": "tsx scripts/cls-serve.ts",
     "test": "NODE_OPTIONS=--experimental-vm-modules jest --passWithNoTests",

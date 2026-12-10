@@ -1,4 +1,4 @@
-import { formatDate, formatNumber, years, yearsWord } from "../format";
+import { formatDate, formatNumber, formatNumberIn, years, yearsWord } from "../format";
 import { languages } from "../languages";
 
 const mk = languages.mk.separators;
@@ -60,4 +60,9 @@ describe("yearsWord", () => {
     expect(yearsWord(1, "en")).toBe("year");
     expect(yearsWord(45, "en")).toBe("years");
   });
+});
+
+test("formatNumberIn groups by the language's separators", () => {
+  expect(formatNumberIn(1247, "mk")).toBe("1.247");
+  expect(formatNumberIn(1247, "en")).toBe("1,247");
 });

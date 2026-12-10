@@ -155,3 +155,5 @@ export const ASSUMPTIONS: Assumption[] = [
     sourceIds: [],
   },
 ];
+
+export const UPDATED = "2026-12-10";

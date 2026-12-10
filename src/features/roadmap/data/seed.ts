@@ -334,3 +334,5 @@ export const ROADMAP_SEED: RoadmapSeedItem[] = [
     ),
   ),
 ];
+
+export const UPDATED = "2026-12-10";

@@ -27,3 +27,5 @@ export const PRESETS: Preset[] = [
   },
   { key: "high", salary: 120000, label: label("пример", "example", 120000), sourceIds: [] },
 ];
+
+export const UPDATED = "2026-12-10";

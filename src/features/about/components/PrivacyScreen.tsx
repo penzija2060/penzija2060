@@ -6,9 +6,9 @@ import Page from "@/components/layout/Page";
 import Heading from "@/components/ui/Heading";
 import Text from "@/components/ui/Text";
 import TextLink from "@/components/ui/TextLink";
-import { useFormat } from "@/i18n/format";
+import UpdatedLine from "@/components/ui/UpdatedLine";
 
-import { PRIVACY_UPDATED } from "../data/privacy";
+import { UPDATED } from "../data/privacy";
 import BulletList from "./BulletList";
 import InfoCard from "./InfoCard";
 
@@ -43,7 +43,6 @@ const RETENTION = ["pending", "confirmed", "deleted", "rateLimit", "review"] as 
 // checked against the code.
 export default function PrivacyScreen() {
   const { t } = useTranslation();
-  const { date } = useFormat();
 
   return (
     <Page>
@@ -88,7 +87,7 @@ export default function PrivacyScreen() {
           <Text style={styles.body}>{t("privacy.contactText")}</Text>
           <TextLink href="/za-nas" label={t("nav.about")} />
         </InfoCard>
-        <Text variant="small">{t("privacy.updated", { date: date(PRIVACY_UPDATED) })}</Text>
+        <UpdatedLine dates={[UPDATED]} />
       </View>
     </Page>
   );

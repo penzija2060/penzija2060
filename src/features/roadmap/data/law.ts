@@ -61,3 +61,5 @@ export const LAW_NOTE: LocalizedText = t(
   "Устав, чл. 71 (10.000 избирачи можат да предложат закон). Закон за референдум и други облици на непосредно изјаснување на граѓаните, Сл. весник 81/2005, чл. 66–73. Дали законот е менуван потоа и кој орган денес го води избирачкиот список се проверува пред објава.",
   "Constitution, Art. 71 (10,000 voters may propose a law). Law on Referendum and Other Forms of Direct Expression of Citizens, Official Gazette 81/2005, Art. 66–73. Whether the law was amended since, and which body keeps the voter register today, is checked before publication.",
 );
+
+export const UPDATED = "2026-12-10";

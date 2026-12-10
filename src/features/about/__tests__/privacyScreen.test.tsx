@@ -5,12 +5,13 @@ import { usePathname } from "expo-router";
 
 import "@/bootstrap";
 import { en } from "@/i18n/en";
+import { formatDate } from "@/i18n/format";
 import { mk } from "@/i18n/mk";
 import LanguageProvider from "@/i18n/provider";
 import { must } from "@/test/must";
 
 import PrivacyScreen from "../components/PrivacyScreen";
-import { PRIVACY_UPDATED } from "../data/privacy";
+import { UPDATED } from "../data/privacy";
 
 // A link that keeps its address, so the tests can read where the page leads.
 jest.mock("expo-router", () => {
@@ -324,14 +325,18 @@ describe("the MPs table", () => {
 
 describe("the last-updated line", () => {
   it.each([
-    ["mk", "/privatnost", "Последно ажурирано 30.11.2026"],
-    ["en", "/en/privatnost", "Last updated 30 November 2026"],
+    ["mk", "/privatnost"],
+    ["en", "/en/privatnost"],
   ] as const)(
     "shows the date from the constant, in the language's date format (%s)",
-    async (_language, pathname, line) => {
+    async (language, pathname) => {
       await renderPrivacy(pathname);
 
-      expect(PRIVACY_UPDATED).toBe("2026-11-30");
+      expect(UPDATED).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      const line = trees[language].common.updated.replace(
+        "{{date}}",
+        formatDate(UPDATED, language),
+      );
       expect(screen.getByText(line)).toBeTruthy();
     },
   );

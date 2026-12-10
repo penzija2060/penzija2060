@@ -21,3 +21,5 @@ export const DATA_AGENCIES: { prefix: string; name: LocalizedText }[] = [
   { prefix: "piom-", name: { mk: "ПИОМ", en: "PIOM" } },
   { prefix: "dzr-", name: { mk: "ДЗР", en: "Audit Office" } },
 ];
+
+export const UPDATED = "2026-12-10";
