@@ -105,7 +105,7 @@ describe("the page as a reader's tool sees it", () => {
     await renderStep(3);
     // A plain View is not an accessibility element to RNTL, so the nav is found by its label.
     expect(screen.getByLabelText("Чекори").props.role).toBe("navigation");
-    const note = screen.getByRole("note");
+    const note = screen.getByRole("paragraph");
     expect(String(note.props.children)).toMatch(/^Ажурирано/);
   });
 });

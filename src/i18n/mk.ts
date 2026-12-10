@@ -5,7 +5,7 @@ import type { Translation } from "./types";
 export const mk: Translation = {
   app: {
     brand: "Пензија 2060",
-    documentTitle: "Пензија 2060 — твојата пензија се одлучува оваа зима",
+    documentTitle: "Пензија 2060 — твојата пензија се одлучува оваа зима. Не во 2060.",
     description:
       "Граѓанска иницијатива за реформа на пензискиот систем во Македонија. Секоја бројка има извор и датум.",
     language: "Јазик / Language",
@@ -28,7 +28,7 @@ export const mk: Translation = {
     source: "Извор",
     sources: "Извори",
     checkedOn: "Проверено {{date}}",
-    updated: "Ажурирано {{date}}",
+    updated: "Ажурирано {{date}}.",
     // Не се користат: македонските датуми се бројчени (22.11.2026). Клучот постои заради типот.
     months: [
       "јануари",

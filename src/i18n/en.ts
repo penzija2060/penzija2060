@@ -5,7 +5,7 @@
 export const en = {
   app: {
     brand: "Пензија 2060",
-    documentTitle: "Пензија 2060 — your pension is being decided this winter",
+    documentTitle: "Пензија 2060 — your pension is being decided this winter. Not in 2060.",
     description:
       "A civic initiative to reform the pension system in Macedonia. Every number has a source and a date.",
     language: "Language / Јазик",
@@ -29,7 +29,7 @@ export const en = {
     source: "Source",
     sources: "Sources",
     checkedOn: "Checked {{date}}",
-    updated: "Updated {{date}}",
+    updated: "Updated {{date}}.",
     // English dates are written out ("22 November 2026"); Macedonian ones stay numeric.
     months: [
       "January",

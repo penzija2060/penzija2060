@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { View } from "react-native";
+import { StyleSheet } from "react-native-unistyles";
 
 import Page from "@/components/layout/Page";
 import UpdatedLine from "@/components/ui/UpdatedLine";
@@ -17,8 +18,16 @@ export default function RecipeScreen() {
       <View>
         <SectionHead level="h1" title={t("recipe.title")} />
         <StepsGrid />
+        <UpdatedLine dates={[STEPS_UPDATED]} style={styles.updated} />
       </View>
-      <UpdatedLine dates={[STEPS_UPDATED]} />
     </Page>
   );
 }
+
+// The updated line sits in the same block as the cards (every card is a link, so a reader that
+// keeps the best block of the page keeps only that block).
+const styles = StyleSheet.create((theme) => ({
+  updated: {
+    marginTop: theme.space.s5,
+  },
+}));

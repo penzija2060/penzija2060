@@ -67,14 +67,14 @@ describe("the page", () => {
     expect(title.props.role).toBe("heading");
     expect(title.props["aria-level"]).toBe(1);
     expect(texts(/^Секој чекор има статус и датум/)).toHaveLength(1);
-    expect(texts("Ажурирано 10.12.2026")).toHaveLength(1);
+    expect(texts("Ажурирано 10.12.2026.")).toHaveLength(1);
   });
 
   it("says the same in English, with the English words for the lanes and the date", async () => {
     await renderPath("/en/patot", data({ language: "en" }));
 
     expect(texts("The path. What we do, in order, and where we are.")).toHaveLength(1);
-    expect(texts("Updated 10 December 2026")).toHaveLength(1);
+    expect(texts("Updated 10 December 2026.")).toHaveLength(1);
     expect(texts("Now").length).toBeGreaterThanOrEqual(1);
     expect(texts("Later").length).toBeGreaterThanOrEqual(1);
   });

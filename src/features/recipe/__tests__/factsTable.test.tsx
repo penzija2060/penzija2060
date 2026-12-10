@@ -16,11 +16,16 @@ jest.mock("expo-router", () => ({
 describe("FactsTable", () => {
   it("keeps every row's label and value on one line of the extracted text", () => {
     const step = must(stepByNumber(3));
+    // Under jest-expo the host views are named View/Text, which React warns about when rendered to
+    // markup; the text and its order are what this test reads (the built pages are read by
+    // `pnpm readable`).
+    const warn = jest.spyOn(console, "error").mockImplementation(() => undefined);
     const html = renderToStaticMarkup(
       <LanguageProvider>
         <FactsTable step={step} />
       </LanguageProvider>,
     );
+    warn.mockRestore();
     const { text } = extractText(`<html><body><main>${html}</main></body></html>`, "http://x/");
     expect(step.facts.length).toBeGreaterThan(0);
     for (const fact of step.facts) {

@@ -26,9 +26,15 @@ export default function Page({ children, banner }: Props) {
       <View role="banner">
         <SiteHeader />
       </View>
-      <View role="main" style={styles.main}>
-        {banner}
-        <View style={styles.content(banner !== undefined)}>{children}</View>
+      <View role="main" nativeID="page" style={styles.main}>
+        {/* Two levers for a reader that keeps only the best block of the page (Readability): an id
+            it weighs as content ("page", +25) on <main>, and a <section> around the whole page,
+            whose score (all its text) goes to its parent. Together <main> wins, and the heading,
+            the cards and the updated line are kept, not just the best-scoring block. */}
+        <View role="region" style={styles.main}>
+          {banner}
+          <View style={styles.content(banner !== undefined)}>{children}</View>
+        </View>
       </View>
       <View role="contentinfo">
         <SiteFooter />

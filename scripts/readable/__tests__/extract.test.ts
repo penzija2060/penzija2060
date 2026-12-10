@@ -1,4 +1,4 @@
-import { extractText, hasOnLine } from "../extract";
+import { extractText, h1Reached, hasOnLine } from "../extract";
 
 const LONG = "Ова е долг пасус од текст за да ја помине прагот на Readability. ".repeat(12);
 
@@ -45,5 +45,30 @@ describe("extractText", () => {
     );
     expect(hasOnLine(text, "Износ", value)).toBe(true);
     expect(hasOnLine(text, value, "Износ")).toBe(false);
+  });
+
+  it("lets Readability drop chrome-like link lists that are inside <main> (fixture D)", () => {
+    const chrome = `<div role="navigation"><ul>${'<li><a href="/x">Врска</a></li>'.repeat(30)}</ul></div>`;
+    const html = `<!doctype html><html><head><title>T</title></head><body><main>${chrome}<h1>Наслов</h1><p>${LONG}</p><p>${LONG}</p></main></body></html>`;
+    const { text } = extractText(html, "http://x/");
+    // The <main> alone would start with thirty links; Readability's result does not.
+    expect(text).not.toContain("Врска");
+    expect(text).toContain("Ова е долг пасус");
+  });
+
+  it("reaches an h1 that repeats the title through the title (fixture E)", () => {
+    const html = `<!doctype html><html><head><title>The recipe — Penzija 2060</title></head><body><main><h1>The recipe</h1><p>${LONG}</p><p>${LONG}</p></main></body></html>`;
+    const { title, text } = extractText(html, "http://x/");
+    // Readability removes the h1 that duplicates the title and reports the title separately.
+    expect(text).not.toMatch(/^The recipe$/m);
+    expect(h1Reached("<h1>The recipe</h1>", title, text)).toBe(true);
+    expect(h1Reached("<h1>Something else</h1>", title, text)).toBe(false);
+  });
+
+  it("needs every block of a multi-block h1 (fixture F)", () => {
+    const h1 = "<h1><div>Твојата пензија.</div><div>Не во 2060.</div></h1>";
+    expect(h1Reached(h1, "Пензија 2060 — твојата пензија. Не во 2060.", "x")).toBe(true);
+    expect(h1Reached(h1, "Пензија 2060 — твојата пензија.", "x")).toBe(false);
+    expect(h1Reached(h1, "Пензија", "Твојата пензија.\nНе во 2060.\nпасус")).toBe(true);
   });
 });

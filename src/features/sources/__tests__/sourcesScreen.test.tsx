@@ -44,7 +44,8 @@ const nodes = (node: Node | string | null): Node[] =>
 const anchors = () =>
   nodes(screen.toJSON() as unknown as Node)
     .map((node) => node.props?.nativeID)
-    .filter((id): id is string => typeof id === "string");
+    // "page" is the id of <main> (see Page), not a card.
+    .filter((id): id is string => typeof id === "string" && id !== "page");
 const cardOf = (id: string) => {
   const found = nodes(screen.toJSON() as unknown as Node).find(
     (node) => node.props?.nativeID === id,

@@ -58,27 +58,19 @@ function linesOf(root: Node): string {
 
 export function extractText(html: string, url: string): { title: string; text: string } {
   const { document } = parseHTML(html);
-  const title = document.title || "";
-  // A page with a <main> landmark is read from it, as landmark-aware extractors do: Readability
-  // alone keeps whichever block of the page scores best (on a page of cards, the cards) and drops
-  // the heading, the facts and the updated line around it.
-  const main = document.querySelector("main");
-  if (main && (main.textContent ?? "").length >= MIN_ARTICLE) {
-    return { title, text: linesOf(main as unknown as Node) };
-  }
   // Readability mutates the document it is given, so it gets a second parse.
   const copy = parseHTML(html).document;
   // linkedom documents carry no URL of their own, and Readability reads it for relative links.
   Object.defineProperty(copy, "baseURI", { value: url, configurable: true });
   const article = new Readability(copy as unknown as Document).parse();
 
-  const readTitle = article?.title || title;
+  const title = article?.title || document.title || "";
   // Under its 500-character threshold Readability does not return null, it returns its best
   // attempt, which on a short page is the whole body with the navigation; so a short result is
   // treated as no result.
   if (article?.content && (article.length ?? 0) >= MIN_ARTICLE) {
     const root = parseHTML(`<!doctype html><html><body>${article.content}</body></html>`).document;
-    return { title: readTitle, text: linesOf(root.body as unknown as Node) };
+    return { title, text: linesOf(root.body as unknown as Node) };
   }
   const root = document.querySelector("main") ?? document.body;
   return { title, text: linesOf(root as unknown as Node) };
@@ -97,4 +89,20 @@ export function hasOnLine(text: string, ...parts: string[]): boolean {
     }
     return true;
   });
+}
+
+// Letters and digits only, lower case: the title writes the heading in its own case and punctuation.
+const squeeze = (value: string) => value.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
+
+// R1: the page's h1 is reached. Readability removes an h1 that repeats the page title on purpose
+// and reports the title separately, so a block of the h1 counts when it is in the title or in
+// the first 400 characters of the text; a heading of several blocks (the home page's sentence and
+// its big line) needs every block, ignoring whitespace.
+export function h1Reached(h1Html: string, title: string, text: string): boolean {
+  const blocks = extractText(`<main>${h1Html}</main>`, "").text.split("\n").filter(Boolean);
+  const where = [squeeze(title), squeeze(text.slice(0, 400))];
+  return (
+    blocks.length > 0 &&
+    blocks.every((block) => where.some((place) => place.includes(squeeze(block))))
+  );
 }

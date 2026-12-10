@@ -16,11 +16,10 @@ import { formatNumberIn } from "@/i18n/format";
 import { localizedHref } from "@/i18n/route";
 import { SITEMAP_PATHS } from "@/lib/sitemap";
 
-import { extractText, hasOnLine } from "./readable/extract";
+import { extractText, h1Reached, hasOnLine } from "./readable/extract";
 
 const UPDATED_PREFIX: Record<Language, string> = { mk: "Ажурирано", en: "Updated" };
 const norm = (value: string) => value.replace(/\s+/g, " ").trim();
-const squeeze = (value: string) => value.replace(/\s+/g, "");
 
 // The shape Task 4's `workedExamples()` returns: one row of the calculator's worked-example table.
 type WorkedExample = {
@@ -100,12 +99,10 @@ async function main() {
       }
       const { text, html } = page;
 
-      const h1 = norm(parseHTML(html).document.querySelector("h1")?.textContent ?? "");
+      const h1 = parseHTML(html).document.querySelector("h1");
       if (!h1) fail(href, "R1", "no <h1>");
-      // A heading of several blocks (the home page's sentence and its big line) has no space where
-      // its textContent joins them and a line break in the text, so the comparison ignores space.
-      else if (!squeeze(text.slice(0, 400)).includes(squeeze(h1)))
-        fail(href, "R1", `h1 not first: ${h1}`);
+      else if (!h1Reached(h1.outerHTML, page.title, text))
+        fail(href, "R1", `h1 not first: ${norm(h1.textContent ?? "")}`);
 
       const step = STEPS.find((s) => path === `/recept/${s.n}`);
       if (step) {

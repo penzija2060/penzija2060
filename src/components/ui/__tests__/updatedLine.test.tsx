@@ -9,8 +9,8 @@ import UpdatedLine from "../UpdatedLine";
 jest.mock("expo-router", () => ({ usePathname: jest.fn() }));
 
 test.each([
-  ["/", "Ажурирано 10.12.2026"],
-  ["/en", "Updated 10 December 2026"],
+  ["/", "Ажурирано 10.12.2026."],
+  ["/en", "Updated 10 December 2026."],
 ] as const)("shows the latest date in the language of the page (%s)", async (pathname, line) => {
   jest.mocked(usePathname).mockReturnValue(pathname);
   await render(
@@ -19,5 +19,5 @@ test.each([
     </LanguageProvider>,
   );
   expect(screen.getByText(line)).toBeTruthy();
-  expect(screen.getByRole("note")).toBeTruthy();
+  expect(screen.getByRole("paragraph")).toBeTruthy();
 });
