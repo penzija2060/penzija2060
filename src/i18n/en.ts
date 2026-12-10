@@ -147,7 +147,7 @@ export const en = {
     assumptionsIntro:
       "Every number the calculator rests on, with its source. The return assumptions are the model's own, documented here; changing one is an entry in the mistakes log.",
     examples: {
-      title: "Three worked cases",
+      title: "Four worked cases",
       caseLabel: "Age {{age}}, {{salary}} MKD a month ({{preset}})",
       row: "today's rules {{today}} MKD, Пензија 2060 {{blueprint}} MKD, difference {{difference}} MKD a month",
       note: "Computed with the assumptions below, as of {{date}}.",
