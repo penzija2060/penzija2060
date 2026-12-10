@@ -314,6 +314,7 @@ export const en = {
       constituency: "Constituency",
       position: "Position",
       dateSource: "Date and source",
+      date: "Date",
     },
     letterSource: "letter {{date}}",
     more: "… {{count}} more",

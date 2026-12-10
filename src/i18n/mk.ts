@@ -321,6 +321,7 @@ export const mk: Translation = {
       constituency: "Изборна единица",
       position: "Став",
       dateSource: "Датум и извор",
+      date: "Датум",
     },
     letterSource: "писмо {{date}}",
     more: "… уште {{count}}",

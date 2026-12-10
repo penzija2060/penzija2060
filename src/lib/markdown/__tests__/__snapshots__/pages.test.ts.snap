@@ -1,0 +1,1999 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`markdown pages (en) renders about as a stable document 1`] = `
+"# About us. For now, about me.
+
+> Пензија 2060 · /en/za-nas · Updated 10 December 2026 · HTML: https://example.test/en/za-nas
+> Македонски: https://example.test/za-nas.md
+
+Пензија 2060 was started by Mihajlo Simevski, a programmer who works in Skopje, in November 2026, after he calculated his own second-pillar pension and did not like the number. It is not a party, not a pension company, and takes no money from either.
+
+[Questions people ask](https://example.test/en/prasanja.md)
+
+## How we are funded
+
+**0 denars**. So far: 0 denars. Hosting is free, the work is voluntary. If we ever receive a donation, we will publish it here, with amount and date, before we spend it.
+
+## What we do with your email
+
+We keep it to write to you when something matters: a new step on the path, an answer from an MP, an action. We give it to nobody. No third-party analytics, no tracking. You can delete yourself with one click.
+
+## Mistakes and changes
+
+Every factual correction, dated. Corrections after launch land here first.
+
+- **6 December 2026**: The draft law's date: the ENER entry opened on 02.11.2026 and the draft text was uploaded on 10.11.2026, not 22.11.2026 (the day the press reported it). Comments close on 10.12.2026. The new article in the Law on Contributions, per the minister, is 25-a, not 52-a.
+- **28 November 2026**: The calculator figures in the first mocks (20,700 and ≈ 89,000) were placeholders: under Пензија 2060 the model gives about 17,900 MKD a month (instead of 20,700), and the entry fee alone costs about 41,700 MKD (instead of 89,000), for the default inputs (age 30, 72,500 MKD).
+- **28 November 2026**: Step 1 reworded: ‘but not the promises’ instead of ‘when times are good’. The 2009–10 contribution cut happened during the crisis, not in good years.
+- **27 November 2026**: The second pillar is about 20% of GDP (17.16% at the end of 2024 per MAPAS, about 20% today), not 13.5% as in the first version of the blueprint.
+- **27 November 2026**: The 19.9% rate applies only from July to December 2026 and is a reallocation from unemployment insurance, not an increase in total contributions.
+- **27 November 2026**: The average gross wage in 2006 was 23,037 MKD (State Statistical Office), not 24,000 as in the first version of the blueprint.
+
+## Founding group
+
+We are looking for five to seven people: an economist, a lawyer, a designer, someone from a pensioners' association, someone from a youth organisation, someone who has organised something before.
+
+## Licence and data
+
+Texts and graphics are CC BY 4.0: take them, with attribution. The calculator model is open source. The sources are on the Sources page, with the date they were checked. The file data/mps.csv is not under CC BY 4.0: it reproduces facts about elected officials from the Assembly's open-data portal, which states no licence, and is published as public information.
+
+## Found a mistake?
+
+Write to the address below. If you are right, it goes into the log above, with your name if you want.
+"
+`;
+
+exports[`markdown pages (en) renders allies as a stable document 1`] = `
+"# Allies
+
+> Пензија 2060 · /en/sojuznici · Updated 10 December 2026 · HTML: https://example.test/en/sojuznici
+> Македонски: https://example.test/sojuznici.md
+
+Organisations that signed the agreement, and people who stand behind the demands by name. Every entry is verified and dated.
+
+## The agreement. Five sentences.
+
+1. A worker's contributions are the worker's property and are kept outside the state budget.
+2. The rules on contributions, indexation and the retirement age change by formula, not by a decision before an election.
+3. Fees are capped near the cost of an index fund, with no entry fee.
+4. Young people's money is invested for the long term, globally, not in their own state's bonds.
+5. Every number we claim has a source. When we are wrong, we write it down.
+
+The agreement does not ask for agreement with the whole ‘Пензија 2060’ blueprint. It asks for agreement with these five principles.
+
+[Sign as an organisation](https://example.test/en/sojuznici) · Sign as an expert, by name. We verify through an official email or a public statement before publishing. Political parties are not shown on the wall; MPs have their own table.
+
+## Organisations
+
+10 places for the first
+
+- **Пример Организација**. https://example.test
+
+## Experts and public figures
+
+- **Пример Личност**, Економист · signed 10 December 2026. “Точно.”
+"
+`;
+
+exports[`markdown pages (en) renders calculator as a stable document 1`] = `
+"# My pension in 2060
+
+> Пензија 2060 · /en/presmetaj · Updated 10 December 2026 · HTML: https://example.test/en/presmetaj
+> Македонски: https://example.test/presmetaj.md
+
+- Your age: 20 to 63
+- Gross monthly salary: 0 to 300,000 MKD
+
+[Full calculator](https://example.test/en/presmetaj)
+
+## Four worked cases
+
+- **Age 25, 72,500 MKD a month (average)**: today's rules 15,066 MKD, Пензија 2060 23,520 MKD, difference 8,454 MKD a month
+- **Age 35, 72,500 MKD a month (average)**: today's rules 10,138 MKD, Пензија 2060 13,462 MKD, difference 3,325 MKD a month
+- **Age 45, 72,500 MKD a month (average)**: today's rules 6,027 MKD, Пензија 2060 7,035 MKD, difference 1,009 MKD a month
+- **Age 30, 34,570 MKD a month (minimum)**: today's rules 5,956 MKD, Пензија 2060 8,549 MKD, difference 2,593 MKD a month
+
+Computed with the assumptions below, as of 10 December 2026.
+
+## Assumptions and sources
+
+Every number the calculator rests on, with its source. The return assumptions are the model's own, documented here; changing one is an entry in the mistakes log.
+
+- Second-pillar contribution: 6% of gross pay (Article 120 of the Law on Pension and Disability Insurance). [^1]
+- The calculation runs to age 64, the statutory retirement age for men; women retire at 62. The model uses 64 for everyone. [^2]
+- Pay-out: the balance is spread over 193 months, about 16 years of pooled pay-out at a 1% real return. The model's assumption (design document, section 8), not a forecast; no life table stands behind it. [^3]
+- Transfer delay: every contribution waits 1.75 months before it is invested. State Audit Office: 2,592,918,000 MKD undistributed on 27.02.2026, about two months late on average; the model takes a little less. [^4]
+- Real returns above inflation, per year: domestic government bonds 1.0%, global equities 5.0%, global bonds 1.5%, deposits 0.5%. The model's assumptions, not facts. For comparison: the mandatory funds earned about 2.3% a year in real terms from 2006 to 31.12.2025 (MAPAS); the model gives today's mix about 1.8% net, on the conservative side. [^5][^6]
+- Today: 65% domestic government bonds, 30% foreign funds and equities, 5% deposits. Rounded from MAPAS's structure: end of 2024, 64.93% domestic government securities, 25.70% foreign investment funds, 3.29% foreign equities, 2.02% domestic equities, 1.68% deposits; end of 2025, domestic bonds 63–64% per fund. [^7][^5]
+- Today's asset fee: 0.030% a month, 0.36% a year (the statutory cap since 2019, which the companies charge in full). [^7]
+- Today's entry fee: 1.70% of every contribution (2025). [^5]
+- Пензија 2060: an asset fee of 0.15% a year, the midpoint of the 0.05–0.25% range the blueprint sets for a low-cost passive fund. [^3][^8]
+- Пензија 2060: no entry fee (0%). [^3]
+- Пензија 2060: 90% equities to age 40, then −2.2 percentage points a year to 35% at 65 (the blueprint's glide path, section 5.2). [^3][^8]
+- The salary stays constant in real terms until retirement (conservative: no real wage growth). The calculation is in today's denars with monthly compounding; the first pillar (PIOM) is the same in both cases and is not included. (The model's assumption)
+
+### Presets
+
+- minimum 34,570 MKD [^9]
+- average 72,500 MKD [^10]
+- example 120,000 MKD
+
+## Sources
+
+[^1]: Law on Pension and Disability Insurance, Article 120: 6% of gross pay to the second pillar (via the Ministry's page on the system), Министерство за социјална политика, демографија и млади (поранешно МТСП), Checked 27 November 2026 · https://www.mtsp.gov.mk/mk-MK/penzisko-i-invalidsko-osiguruvanje/sistem-na-penziskoto-i-invalidskoto-osiguruvanje-na-rsm
+[^2]: The pension and disability insurance system: retirement age 64/62, at least 15 years of service, second-pillar membership (the rates on the page are outdated), Министерство за социјална политика, демографија и млади (поранешно МТСП), Checked 27 November 2026 · https://www.mtsp.gov.mk/mk-MK/penzisko-i-invalidsko-osiguruvanje/sistem-na-penziskoto-i-invalidskoto-osiguruvanje-na-rsm
+[^3]: Site design document, 28.11.2026, section 8: the calculator's assumptions (equity glide path, fees, pay-out, returns), Пензија 2060, Checked 28 November 2026 · docs/superpowers/specs/2026-11-28-penzija-2060-design.md
+[^4]: Audit of the Pension and Disability Insurance Fund for 2024: adverse opinion; 2,592,918,000 MKD undistributed on 27.02.2026 (press release, 23.06.2026), Државен завод за ревизија, Checked 27 November 2026 · https://dzr.mk/sites/default/files/2026-06/Soopstenie_PIOM_FINAL_ang_pdf.pdf
+[^5]: Quarterly statistical report No. 80, as at 31.12.2025 (Albanian edition; the Macedonian file was unavailable), МАПАС, Checked 27 November 2026 · https://mapas.mk/wp-content/uploads/2026/02/kvartalen-statistichki-izvestaj-80_31122025_web_alb.pdf
+[^6]: The pension companies published return figures (MAPAS data), 27.11.2026, 360 степени, Checked 27 November 2026 · https://360stepeni.mk/penziskite-drushtva-izlegoa-so-podatotsi-za-prinosite-po-kritikite-od-premierot-za-upravuvaneto-so-parite-vo-vtoriot-stolb/
+[^7]: Report on the state of fully funded pension insurance 2024 (fee tables 5.9–5.11, allocation, returns), МАПАС, Checked 27 November 2026 · https://mapas.mk/wp-content/uploads/2025/09/izveshtaj-kfpo_2024_web.pdf
+[^8]: Ideal pension system blueprint, 27.11.2026: section 2 (eight countries and their mechanisms), 4.1 (the existing system), 5.2 (the glide path), Пензија 2060, Checked 28 November 2026 · docs/research/2026-11-27-ideal-pension-system-spec.md
+[^9]: Lowest and highest contribution bases for 2026 (22.01.2026), Управа за јавни приходи, Checked 27 November 2026 · https://ujp.gov.mk/;133305/javnost/soopstenija/pogledni/1187
+[^10]: MakStat: average monthly gross wage per employee, by month, Државен завод за статистика, Checked 27 November 2026 · https://makstat.stat.gov.mk/PXWeb/pxweb/mk/MakStat/MakStat__PazarNaTrud__Plati__MesecnaBrutoNeto/125_PazTrud_Mk_bruto_ml.px/
+"
+`;
+
+exports[`markdown pages (en) renders faq as a stable document 1`] = `
+"# Questions and answers
+
+> Пензија 2060 · /en/prasanja · Updated 10 December 2026 · HTML: https://example.test/en/prasanja
+> Македонски: https://example.test/prasanja.md
+
+The questions we are asked about the second pillar, the draft law and this initiative, answered briefly. Every number has a date and a source, listed under the answer.
+
+## What is the second pension pillar, and how much of my pay goes into it?
+
+The second pillar is a personal account in a mandatory pension fund, where part of the pension contribution is saved. Today, under Article 120 of the Law on Pension and Disability Insurance, 6% of gross pay goes there. On 26 November 2026 the mandatory funds had 647,541 members and about 217.1 billion MKD. The first pillar, PIOM, pays today's pensions from today's contributions and from the budget.
+
+Sources: [^1][^2][^3]
+
+## What does deleting Article 120 of the pension law mean?
+
+Article 120 is the provision under which 6% of gross pay goes to the second pillar. The draft law on ENER (text of 10 November 2026) deletes it; according to the minister, the rate moves to a new Article 25-a of the Law on Contributions (as reported by TRN, 22 November 2026). That is why the initiative's first demand is that the percentage stay fixed in law, not in a government decision.
+
+Sources: [^1][^4][^5]
+
+## When does the new law take effect, and until when could comments be made?
+
+The text of the draft law was published on ENER on 10 November 2026, and the deadline for comments is 10 December 2026, thirty days later. The law takes effect only once the Assembly passes it and it is published in the Official Gazette. On 10 December 2026 no such date is known; we track the status on the page ‘The path’.
+
+Sources: [^4][^5]
+
+## How much would I lose if the 6% stopped being paid into my account?
+
+It depends on your age, your pay and how long the payments stay away from the account. An example from the calculator, with the assumptions of 10 December 2026: at 25, on the average gross wage of 72,500 MKD, the second pillar under today's rules pays about 15,066 MKD a month at 64, in today's denars. That is the amount that rests on the six percent, and every year without a payment reduces it. Under the rules of Пензија 2060 the same payments would bring 23,520 MKD, 8,454 MKD more every month. The calculator works out your own figure too.
+
+### Four worked cases
+
+- **Age 25, 72,500 MKD a month (average)**: today's rules 15,066 MKD, Пензија 2060 23,520 MKD, difference 8,454 MKD a month
+- **Age 35, 72,500 MKD a month (average)**: today's rules 10,138 MKD, Пензија 2060 13,462 MKD, difference 3,325 MKD a month
+- **Age 45, 72,500 MKD a month (average)**: today's rules 6,027 MKD, Пензија 2060 7,035 MKD, difference 1,009 MKD a month
+- **Age 30, 34,570 MKD a month (minimum)**: today's rules 5,956 MKD, Пензија 2060 8,549 MKD, difference 2,593 MKD a month
+
+Computed with the assumptions below, as of 10 December 2026.
+
+Sources: [^6][^1][^7]
+
+## What are the initiative's five demands?
+
+The five demands are for the laws that are open this winter, 2026/27. They are: the 6% for the second pillar fixed in law, not in a government decision; the contribution paid on payday, straight to the personal account; a hard cap on fees and an entry fee of zero; funds by generation, with more equities for the young; a public pension calculator with open assumptions. The status of each demand, with a date and a source, is on the page ‘The path’.
+
+Sources: [^1][^4][^8][^9][^10]
+
+## Who is behind Пензија 2060, and who funds it?
+
+Пензија 2060 was started by Mihajlo Simevski, a programmer who works in Skopje, in November 2026. It is not a party, not a pension company, and takes no money from either. Its funding so far is 0 denars (as of 10 December 2026): the hosting is free and the work is voluntary. If there is ever a donation, it will be published with its amount and date before it is spent.
+
+Sources: [^11]
+
+## What can I do?
+
+Three things, in order. Join with your email and get your own supporter number; the number of confirmed supporters is public. Write to your MP about the five demands: the page ‘MPs’ has a ready letter, and the answers are published with a date and a source. If the laws do not take the demands in, a citizens' initiative under Article 71 of the Constitution is in reserve: 10,000 signatures, given in person, within 3 months.
+
+Sources: [^12][^13]
+
+## Which fund am I in, and how do I check?
+
+The check is on the site of MAPAS, the agency that supervises the pension funds (mapas.mk), with your personal identification number. It shows which pension company manages your second-pillar account. On 26 November 2026 the mandatory funds had 647,541 members. Пензија 2060 neither asks for nor keeps your identification number, or the fund you are in.
+
+Sources: [^3]
+
+## What is the entry fee, and how high is it today?
+
+The entry fee is the percentage a pension company keeps from every monthly contribution before the money is invested. At the start, in 2006, it was 8.5%; on 31 December 2025 it is 1.7%, and the statutory cap in 2024 was 2%. It is charged before the first denar of return, so a denar taken today is a denar less together with everything it would have earned by retirement. The initiative asks for an entry fee of zero and a hard cap on the annual fee.
+
+Sources: [^14][^15]
+
+## Is the initiative for or against the second pillar?
+
+For the second pillar, with its rules fixed in law. The account is the worker's property, and the blueprint for 2060 proposes lower fees, global diversification instead of about 65% in domestic government bonds (end of 2024) and a lifelong pay-out through a collective longevity pool. A pause, redirection or reduction of the payments, the options the Government named on 30 October 2026, is the step the initiative wants to prevent.
+
+Sources: [^11][^14][^16][^17]
+
+## Will I lose the money I already have in the second pillar?
+
+Vistinomer (11.2026) found untrue the claim that 650,000 citizens will lose their second-pillar savings. The risk lies in the rules from here on: the ENER draft (10 November 2026) deletes Article 120, and on 30 October 2026 the Government named a pause, redirection, reduction, making it voluntary and nationalisation as options, the last as the least preferred. No draft contains a ban on reaching for the accounts, which is why the initiative asks for one.
+
+Sources: [^18][^4][^16][^17]
+
+## Why does the pension system run a deficit?
+
+The pension system has spent more than it collects for years. In 2025 the budget transferred 53.86 billion MKD to PIOM, 40.36% of the Fund's revenue, while contributions covered 58% (final account, as reported by Faktor, 23 November 2026). One cause is the contribution rate: 21.2% until 2008, 18% from 2010 to 2018, while the promised pensions stayed the same. According to Finance Think (5 October 2026), the structural deficit in 2025 is 5.2% of GDP.
+
+Sources: [^19][^20][^21]
+
+## How will the second-pillar pension be paid out?
+
+The law allows programmed withdrawals or a lifetime annuity, but no insurer offers an annuity, and the Insurance Supervision Agency expects none before 2029 (11.2026). So whatever was saved is divided into months by formula, with no insurance for those who live longer than average. According to the minister (15 September 2026, as reported by Vecer), the first 147 second-pillar pensioners have an average pension of 9,878 MKD, and 113 of them are topped up to the minimum. The blueprint for 2060 proposes a collective longevity pool that pays a monthly pension for life.
+
+Sources: [^22][^23][^24][^11]
+
+## Why 2060?
+
+It is the year those who are 30 in 2026 turn 64, the retirement age for men; for women it is 62. Their pension will depend on rules decided now, while the laws are open, hence: your pension is decided this winter, not in 2060.
+
+Sources: [^2]
+
+## Sources
+
+[^1]: Law on Pension and Disability Insurance, Article 120: 6% of gross pay to the second pillar (via the Ministry's page on the system), Министерство за социјална политика, демографија и млади (поранешно МТСП), Checked 27 November 2026 · https://www.mtsp.gov.mk/mk-MK/penzisko-i-invalidsko-osiguruvanje/sistem-na-penziskoto-i-invalidskoto-osiguruvanje-na-rsm
+[^2]: The pension and disability insurance system: retirement age 64/62, at least 15 years of service, second-pillar membership (the rates on the page are outdated), Министерство за социјална политика, демографија и млади (поранешно МТСП), Checked 27 November 2026 · https://www.mtsp.gov.mk/mk-MK/penzisko-i-invalidsko-osiguruvanje/sistem-na-penziskoto-i-invalidskoto-osiguruvanje-na-rsm
+[^3]: Home page: members and net assets of the mandatory and voluntary pension funds, 26.11.2026, МАПАС, Checked 27 November 2026 · https://mapas.mk/pochetna/
+[^4]: Draft law amending the Law on Pension and Disability Insurance (entry of 02.11.2026, text of 10.11.2026), ЕНЕР — Единствен национален електронски регистар на прописи, Checked 27 November 2026 · https://ener.gov.mk/Default.aspx?item=pub_regulation&subitem=view_reg_detail&itemid=124648
+[^5]: The pension law is changing: who will guarantee that the money goes to the second pillar, 22.11.2026, ТРН, Checked 27 November 2026 · https://trn.mk/se-menuva-zakonot-za-penziite-koj-kje-garantira-deka-parite-kje-odat-vo-vtoriot-stolb/
+[^6]: MakStat: average monthly gross wage per employee, by month, Државен завод за статистика, Checked 27 November 2026 · https://makstat.stat.gov.mk/PXWeb/pxweb/mk/MakStat/MakStat__PazarNaTrud__Plati__MesecnaBrutoNeto/125_PazTrud_Mk_bruto_ml.px/
+[^7]: Site design document, 28.11.2026, section 8: the calculator's assumptions (equity glide path, fees, pay-out, returns), Пензија 2060, Checked 28 November 2026 · docs/superpowers/specs/2026-11-28-penzija-2060-design.md
+[^8]: Audit of the Pension and Disability Insurance Fund for 2024: adverse opinion; 2,592,918,000 MKD undistributed on 27.02.2026 (press release, 23.06.2026), Државен завод за ревизија, Checked 27 November 2026 · https://dzr.mk/sites/default/files/2026-06/Soopstenie_PIOM_FINAL_ang_pdf.pdf
+[^9]: Draft laws in the Assembly: lower fees, equities abroad, 20.10.2026, Фактор, Checked 27 November 2026 · https://faktor.mk/vlasta-podgotvuva-pomali-provizii-za-privatnite-penziskite-drushtva-i-kje-gi-tera-da-kupuvaat-akcii-vo-stranstvo
+[^10]: Public Finance Review, 13.12.2024, World Bank, Checked 27 November 2026 · https://www.worldbank.org/en/country/northmacedonia/publication/north-macedonia-public-finance-review
+[^11]: Ideal pension system blueprint, 27.11.2026: section 2 (eight countries and their mechanisms), 4.1 (the existing system), 5.2 (the glide path), Пензија 2060, Checked 28 November 2026 · docs/research/2026-11-27-ideal-pension-system-spec.md
+[^12]: Constitution of the Republic of Macedonia, Articles 71 and 73 (text on WIPO Lex), WIPO Lex, Checked 27 November 2026 · https://www.wipo.int/wipolex/en/text/437774
+[^13]: Law on Referendum and Other Forms of Direct Expression of Citizens, Official Gazette 81/2005, Articles 66–73, Службен весник 81/2005 (копија објавена од Општина Гази Баба), Checked 27 November 2026 · https://business.gazibaba.gov.mk/media/pdf/zakonska_regulativa/pravni_raboti/neposredno_izjasnuvanje_na_gragjanite/1-referendum-i-drugi-oblici-na-neposredno-izjasnuvanje-na-graganjite.pdf
+[^14]: Report on the state of fully funded pension insurance 2024 (fee tables 5.9–5.11, allocation, returns), МАПАС, Checked 27 November 2026 · https://mapas.mk/wp-content/uploads/2025/09/izveshtaj-kfpo_2024_web.pdf
+[^15]: Quarterly statistical report No. 80, as at 31.12.2025 (Albanian edition; the Macedonian file was unavailable), МАПАС, Checked 27 November 2026 · https://mapas.mk/wp-content/uploads/2026/02/kvartalen-statistichki-izvestaj-80_31122025_web_alb.pdf
+[^16]: The Prime Minister and the Finance Minister on the options for the second pillar, 30.10.2026, А1он, Checked 27 November 2026 · https://a1on.mk/economy/makedonija-edinstvena-so-nepromenet-vtor-penziski-stolb-vladata-gi-razgleduva-site-opcii/
+[^17]: The Finance Minister: we are analysing every option for the second pillar, 30.10.2026, 360 степени, Checked 27 November 2026 · https://360stepeni.mk/gi-analizirame-site-optsii-za-vtoriot-stolb-mladite-da-napravat-presmetki-dali-ke-im-gi-ispolni-penziskite-ochekuvana-veli-dimitrieska-kochoska/
+[^18]: Fact-check: it is not true that 650,000 citizens will lose their second-pillar savings, 11.2026, Вистиномер, Checked 27 November 2026 · https://vistinomer.mk/ne-e-tochno-deka-650-000-gragjani-kje-ostanat-bez-zashtedite-vo-vtoriot-penziski-stolb/
+[^19]: PIOM's final account for 2025: over 40% of revenue from the budget, 23.11.2026, Фактор, Checked 27 November 2026 · https://faktor.mk/penziskiot-fond-se-povekje-zavisi-od-drzavnata-kasa-namesto-da-se-osamostojuva-nad-40-otsto-od-prihodite-doagjaat-od-budzetot
+[^20]: Notice on contribution rates from 1 January 2020, with the history of the rates (31.12.2019), Управа за јавни приходи, Checked 27 November 2026 · https://www.ujp.gov.mk/mk/javnost/soopstenija/pogledni/731
+[^21]: Policy Study No. 61 ‘Pension sustainability’: the pension system to 2070, 05.10.2026, Finance Think, Checked 27 November 2026 · https://www.financethink.mk/wp-content/uploads/2026/10/Policy-Study-Pension-sustainability.pdf
+[^22]: Frequently asked questions (brochure): the pay-out options from the second pillar, МАПАС, Checked 27 November 2026 · https://mapas.mk/wp-content/uploads/2023/02/brosura-najcesto-postavuvani-prasanja_mkd-final.pdf
+[^23]: ASO paper on annuities and the second-pillar pay-out, 11.2026, Агенција за супервизија на осигурување, Checked 27 November 2026 · https://aso.mk/wp-content/uploads/2026/11/filip-filipovski-trud.pdf
+[^24]: The minister for social policy, demography and youth: multi-funds and buying service, the second pillar is not abolished, 15.09.2026, Вечер, Checked 27 November 2026 · https://vecer.mk/makedonija/postabilni-penzii-i-poveke-optsii-za-osigurenitsite-vtoriot-stolb-ne-se-ukinuva-se-podgotvuvaat-multifondovi-i-dokupuvanje-stazh
+"
+`;
+
+exports[`markdown pages (en) renders home as a stable document 1`] = `
+"# Your pension is being decided this winter. Not in 2060.
+
+> Пензија 2060 · /en · Updated 10 December 2026 · HTML: https://example.test/en
+> Македонски: https://example.test/index.md
+
+Draft law on ENER, 10 November 2026 — comments until 10 December 2026
+
+A pension system does not collapse all at once. It collapses through ten reasonable decisions. Macedonia has taken nine. Here is what they cost you, and what you would have if we fixed them.
+
+[Calculator](https://example.test/en/presmetaj.md): Your monthly pension from the second pillar, at 64.
+
+Data: MAPAS, PIOM and Audit Office, checked 27 November 2026. [^1][^2][^3][^4][^5][^6][^7]
+
+- 1,247 supporters
+- 3 organisations
+- 2 of 120 MPs on record in favour of the five demands
+
+## Ten ways to ruin a pension system. Macedonia has taken nine.
+
+None of them was ill-intentioned. Each looked reasonable at the time. Each can be fixed. The number speaks for itself; the source is under it.
+
+9/10 steps taken. One remains.
+
+1. [Cut the contributions, but not the promises](https://example.test/en/recept/1.md) (Done). 21.2% in 2008, 18% in 2010. The pensions that were promised stayed the same. [^8][^9]
+2. [Raise pensions by decision, not by formula](https://example.test/en/recept/2.md) (Done). Four linear increases in 2024–26, outside Article 37. Criticised by the EU and the IMF. [^10][^11][^12]
+3. [Take a cut of every contribution before it starts to grow](https://example.test/en/recept/3.md) (Done). An 8.5% entry fee in 2006. 1.7% today. Charged before the first denar of return. [^3][^2]
+4. [Invest the savings in your own state's bonds](https://example.test/en/recept/4.md) (Done). 65% of the second pillar in the state's bonds. The state borrows from our savings; we pay the fees. [^3]
+5. [Invest a 25-year-old's money like a 60-year-old's](https://example.test/en/recept/5.md) (Done). One portfolio for all 647,541 members. [^1]
+6. [Transfer the money late](https://example.test/en/recept/6.md) (Done). About two months late. 2.6 billion MKD undistributed on 27.02.2026. [^6]
+7. [Change who is in the system when it suits you](https://example.test/en/recept/7.md) (Done). 2019: whole generations moved back to PIOM. 2026: Article 120 is being deleted. [^13][^14]
+8. [Let politicians set the retirement age](https://example.test/en/recept/8.md) (Done). 64/62, unchanged. The lowest in the EU and the Western Balkans. Denmark indexes it automatically. [^15][^16][^17]
+9. [Build no pay-out phase](https://example.test/en/recept/9.md) (Done). Not one annuity on the market, none before 2029. 147 second-pillar pensioners, all on programmed withdrawal. [^18][^19]
+10. [Reach for the accounts in a crisis](https://example.test/en/recept/10.md) (Not yet). Not yet. But it is on the table: ‘pause’, ‘redirection’, ‘nationalisation’. This is the step we are here to prevent. [^20][^21]
+
+## The path. Now and later.
+
+First we keep and fix what exists, while the law is open. Then we build the system that lasts to 2060 and beyond. Every status is updated with a date.
+
+### Now
+
+Winter 2026/27, while the public consultation is open
+
+- Demand a (none)
+
+### Later
+
+The blueprint for 2030–2060
+
+- Demand b (proposal)
+
+## Who stands behind this, and who will.
+
+Every organisation that signs the short agreement gets a place on the wall. Every MP who goes on record gets a place in the table. Public, with a date.
+
+- 1,247 supporters with a number. You would be supporter #1,251. No spam, no party, no pension company. https://example.test/en
+- 3 organisations, with a signed agreement. [Read the agreement](https://example.test/en/sojuznici.md)
+- 2 of 120 MPs on record in favour of the five demands. Ask yours. [Table by party](https://example.test/en/pratenici.md)
+
+## One person started this. It needs a few more.
+
+Пензија 2060 was started by Mihajlo Simevski, a programmer who works in Skopje, when he calculated his own pension. We are looking for a founding group: economists, lawyers, designers, people who know how to organise. No party, no pension company.
+
+[Join the founding group](https://example.test/en/za-nas.md#osnovachka)
+
+[Questions people ask](https://example.test/en/prasanja.md)
+
+## Sources
+
+[^1]: Home page: members and net assets of the mandatory and voluntary pension funds, 26.11.2026, МАПАС, Checked 27 November 2026 · https://mapas.mk/pochetna/
+[^2]: Quarterly statistical report No. 80, as at 31.12.2025 (Albanian edition; the Macedonian file was unavailable), МАПАС, Checked 27 November 2026 · https://mapas.mk/wp-content/uploads/2026/02/kvartalen-statistichki-izvestaj-80_31122025_web_alb.pdf
+[^3]: Report on the state of fully funded pension insurance 2024 (fee tables 5.9–5.11, allocation, returns), МАПАС, Checked 27 November 2026 · https://mapas.mk/wp-content/uploads/2025/09/izveshtaj-kfpo_2024_web.pdf
+[^4]: Frequently asked questions (brochure): the pay-out options from the second pillar, МАПАС, Checked 27 November 2026 · https://mapas.mk/wp-content/uploads/2023/02/brosura-najcesto-postavuvani-prasanja_mkd-final.pdf
+[^5]: Data on the number of pension beneficiaries and the average pension, September 2026, Фонд на пензиското и инвалидското осигурување, Checked 27 November 2026 · https://www.piom.com.mk/wp-content/uploads/2026/11/09-2026-%D0%9F%D0%BE%D0%B4%D0%B0%D1%82%D0%BE%D1%86%D0%B8-%D0%B7%D0%B0-%D0%B1%D1%80%D0%BE%D1%98%D0%BE%D1%82-%D0%BD%D0%B0-%D0%BA%D0%BE%D1%80%D0%B8%D1%81%D0%BD%D0%B8%D1%86%D0%B8%D1%82%D0%B5-%D0%BD%D0%B0-%D0%BF%D0%B5%D0%BD%D0%B7%D0%B8%D1%98%D0%B0-%D0%B8-%D0%BF%D1%80%D0%BE%D1%81%D0%B5%D1%87%D0%BD%D0%B0-%D0%BF%D0%B5%D0%BD%D0%B7%D0%B8%D1%98%D0%B0-Copy.pdf
+[^6]: Audit of the Pension and Disability Insurance Fund for 2024: adverse opinion; 2,592,918,000 MKD undistributed on 27.02.2026 (press release, 23.06.2026), Државен завод за ревизија, Checked 27 November 2026 · https://dzr.mk/sites/default/files/2026-06/Soopstenie_PIOM_FINAL_ang_pdf.pdf
+[^7]: Performance audit ‘Ageing of the population’, 03.2026, Државен завод за ревизија, Checked 27 November 2026 · https://dzr.mk/sites/default/files/2026-06/KRI_RUS_Stareenje_naselenie_FINAL.pdf
+[^8]: Notice on contribution rates from 1 January 2020, with the history of the rates (31.12.2019), Управа за јавни приходи, Checked 27 November 2026 · https://www.ujp.gov.mk/mk/javnost/soopstenija/pogledni/731
+[^9]: Policy Study No. 61 ‘Pension sustainability’: the pension system to 2070, 05.10.2026, Finance Think, Checked 27 November 2026 · https://www.financethink.mk/wp-content/uploads/2026/10/Policy-Study-Pension-sustainability.pdf
+[^10]: PIOM's two-year report: pensions raised linearly by 7,000 MKD, 15.11.2026, Нова Македонија, Checked 27 November 2026 · https://novamakedonija.com.mk/ekonomija/memov-prezentirashe-dvegodishen-otchet-za-fondot-za-piom-penziite-linearno-zgolemeni-za-7-000-denari-vo-septemvri-i-za-tri-procenti/
+[^11]: Macedonia 2025 Report (enlargement package), 04.11.2025, European Commission, Checked 27 November 2026 · https://enlargement.ec.europa.eu/document/download/267b368e-6b55-4a42-bb72-6395593de4da_en?filename=north-macedonia-report-2025.pdf
+[^12]: Staff concluding statement of the 2025 Article IV mission, 26.02.2025, International Monetary Fund, Checked 27 November 2026 · https://www.imf.org/en/news/articles/2025/02/26/cs-northmacedonia-2025
+[^13]: Amendments to the Law on Pension and Disability Insurance, Official Gazette 245/2018, as published by the company on 08.01.2019, КБ Прво пензиско друштво, Checked 27 November 2026 · https://kbprvo.com.mk/2019/01/08/%D1%81%D0%BE%D0%B3%D0%BB%D0%B0%D1%81%D0%BD%D0%BE-%D0%B8%D0%B7%D0%BC%D0%B5%D0%BD%D0%B8%D1%82%D0%B5-%D0%B8-%D0%B4%D0%BE%D0%BF%D0%BE%D0%BB%D0%BD%D1%83%D0%B2%D0%B0%D1%9A%D0%B0%D1%82%D0%B0-%D0%BD%D0%B0/
+[^14]: Draft law amending the Law on Pension and Disability Insurance (entry of 02.11.2026, text of 10.11.2026), ЕНЕР — Единствен национален електронски регистар на прописи, Checked 27 November 2026 · https://ener.gov.mk/Default.aspx?item=pub_regulation&subitem=view_reg_detail&itemid=124648
+[^15]: The pension and disability insurance system: retirement age 64/62, at least 15 years of service, second-pillar membership (the rates on the page are outdated), Министерство за социјална политика, демографија и млади (поранешно МТСП), Checked 27 November 2026 · https://www.mtsp.gov.mk/mk-MK/penzisko-i-invalidsko-osiguruvanje/sistem-na-penziskoto-i-invalidskoto-osiguruvanje-na-rsm
+[^16]: Public Finance Review, 13.12.2024, World Bank, Checked 27 November 2026 · https://www.worldbank.org/en/country/northmacedonia/publication/north-macedonia-public-finance-review
+[^17]: Ideal pension system blueprint, 27.11.2026: section 2 (eight countries and their mechanisms), 4.1 (the existing system), 5.2 (the glide path), Пензија 2060, Checked 28 November 2026 · docs/research/2026-11-27-ideal-pension-system-spec.md
+[^18]: ASO paper on annuities and the second-pillar pay-out, 11.2026, Агенција за супервизија на осигурување, Checked 27 November 2026 · https://aso.mk/wp-content/uploads/2026/11/filip-filipovski-trud.pdf
+[^19]: The minister for social policy, demography and youth: multi-funds and buying service, the second pillar is not abolished, 15.09.2026, Вечер, Checked 27 November 2026 · https://vecer.mk/makedonija/postabilni-penzii-i-poveke-optsii-za-osigurenitsite-vtoriot-stolb-ne-se-ukinuva-se-podgotvuvaat-multifondovi-i-dokupuvanje-stazh
+[^20]: The Prime Minister and the Finance Minister on the options for the second pillar, 30.10.2026, А1он, Checked 27 November 2026 · https://a1on.mk/economy/makedonija-edinstvena-so-nepromenet-vtor-penziski-stolb-vladata-gi-razgleduva-site-opcii/
+[^21]: The Finance Minister: we are analysing every option for the second pillar, 30.10.2026, 360 степени, Checked 27 November 2026 · https://360stepeni.mk/gi-analizirame-site-optsii-za-vtoriot-stolb-mladite-da-napravat-presmetki-dali-ke-im-gi-ispolni-penziskite-ochekuvana-veli-dimitrieska-kochoska/
+"
+`;
+
+exports[`markdown pages (en) renders mps as a stable document 1`] = `
+"# MPs
+
+> Пензија 2060 · /en/pratenici · Updated 10 December 2026 · HTML: https://example.test/en/pratenici
+> Македонски: https://example.test/pratenici.md
+
+We sent each of the 120 MPs the same question: do you support the five demands? The answers, with dates, are here. No reply is also an answer.
+
+- 1 for the five demands
+- 0 against
+- 0 for some of them
+- 1 no reply
+
+1 of 120 on record
+
+letter not sent yet
+
+## А група
+
+1 MP
+
+| MP | Constituency | Position | Date | Source |
+|---|---|---|---|---|
+| Втор Пратеник | Втора | no reply |  |  |
+
+## Б група
+
+1 MP
+
+| MP | Constituency | Position | Date | Source |
+|---|---|---|---|---|
+| Прв Пратеник | Прва | for | 10 December 2026 | https://example.test/izjava |
+
+[Download CSV](https://example.test/api/csv/pratenici)
+
+## Ask your MP
+
+A template letter and the addresses of the contact offices for citizens. 46 MPs have an office, not all 120. Data from pratenici.mk, 8 January 2026.
+
+[Find your MP](https://pratenici.mk/en/offices/)
+
+### The letter
+
+\`\`\`text
+A question from a voter: the five demands on the pension system
+
+Dear Member of Parliament,
+
+I am a voter from [town]. I am writing about the draft laws on the pension system that are on the table this winter, in particular the second pillar, where 6% of every wage is saved.
+
+As my representative, would you state publicly whether you support these five demands:
+1. The 6% for the second pillar fixed in law, not in a government decision.
+2. The contribution paid on payday, straight to the personal account.
+3. A hard cap on fees and an entry fee of zero.
+4. Funds by generation: more equities for the young, fewer for the old, automatically.
+5. A public pension calculator with open assumptions.
+
+The answers of all MPs, with a date and a source, are published at penzija2060.com/pratenici. Where there is no answer, the table says ‘no reply’.
+
+Every number we claim has a source and a date, on the same site. If one is wrong, we will correct it publicly.
+
+Yours sincerely,
+[Full name]
+[town], [date]
+\`\`\`
+"
+`;
+
+exports[`markdown pages (en) renders path as a stable document 1`] = `
+"# The path. What we do, in order, and where we are.
+
+> Пензија 2060 · /en/patot · Updated 10 December 2026 · HTML: https://example.test/en/patot
+> Македонски: https://example.test/patot.md
+
+Every step has a status and a date. When something changes, we write it here, not only on social media.
+
+## Now
+
+Winter 2026/27 · while the laws are in the Assembly
+
+- **Milestone m1** (in progress). description. 1,247 of 1,000. since 9 December 2026. example.test: https://example.test/doc
+
+## Later
+
+2027–2035 · the window for reform closes around 2035
+
+- **Milestone m2** (later). description. 1,247 of 1,000. since 9 December 2026. example.test: https://example.test/doc
+
+## The demands, and where each one stands
+
+### Now
+
+Winter 2026/27, while the public consultation is open
+
+- Demand a (none)
+
+### Later
+
+The blueprint for 2030–2060
+
+- Demand b (proposal)
+
+## How citizens propose a law
+
+1. Art. 66: **100 citizens submit the initiative**, to the Speaker of the Assembly [^1][^2]
+2. Art. 67–68: **A check within 3 days, then 20 days of preparation**, the body that keeps the voter register prepares the lists [^1][^2]
+3. Art. 69–71: **10,000 signatures, in person, within 3 months**, before an official, with the personal ID number, on the prescribed form [^1][^2]
+4. Art. 72: **Handed in within 3 days**, after the collection ends [^1][^2]
+5. Art. 73: **The Assembly decides within 30 days**, and informs the citizens [^1][^2]
+
+Constitution, Art. 71 (10,000 voters may propose a law). Law on Referendum and Other Forms of Direct Expression of Citizens, Official Gazette 81/2005, Art. 66–73. Whether the law was amended since, and which body keeps the voter register today, is checked before publication.
+
+## What you can do now
+
+- [Join, with a number](https://example.test/en/patot)
+- [Ask your MP](https://example.test/en/pratenici.md)
+- [Share one step](https://example.test/en/recept.md)
+- [Comment on the ENER draft](https://ener.gov.mk/Default.aspx?item=pub_regulation&subitem=view_reg_detail&itemid=124648)
+
+## Sources
+
+[^1]: Law on Referendum and Other Forms of Direct Expression of Citizens, Official Gazette 81/2005, Articles 66–73, Службен весник 81/2005 (копија објавена од Општина Гази Баба), Checked 27 November 2026 · https://business.gazibaba.gov.mk/media/pdf/zakonska_regulativa/pravni_raboti/neposredno_izjasnuvanje_na_gragjanite/1-referendum-i-drugi-oblici-na-neposredno-izjasnuvanje-na-graganjite.pdf
+[^2]: Constitution of the Republic of Macedonia, Articles 71 and 73 (text on WIPO Lex), WIPO Lex, Checked 27 November 2026 · https://www.wipo.int/wipolex/en/text/437774
+"
+`;
+
+exports[`markdown pages (en) renders privacy as a stable document 1`] = `
+"# Privacy
+
+> Пензија 2060 · /en/privatnost · Updated 10 December 2026 · HTML: https://example.test/en/privatnost
+> Македонски: https://example.test/privatnost.md
+
+This page makes promises the code keeps. The repository is public, so they can be checked.
+
+## What we store about a supporter
+
+Only what the pledge needs:
+
+- your email address
+- a keyed hash (HMAC) of the address, so that one address is one row
+- the version of the consent text you agreed to
+- the language you joined in
+- the page you joined from
+- when you joined, confirmed and, if so, deleted
+- your supporter number
+- hashes of the confirmation and manage tokens, never the tokens themselves
+
+Never a personal ID number, never a phone number, never which fund you are in.
+
+## Organisations and experts who sign
+
+When an organisation or an expert signs the agreement on the Allies page, we store:
+
+- the name of the organisation or the person
+- the title or role, if given
+- the website, if given
+- the quote, if given
+- the contact email, used only so that a reviewer can verify the signature and never published
+- the version of the consent text you agreed to, which covers publishing the entry
+- how, and by whom, the signature was verified
+- when it was signed and when it was decided
+
+Once a reviewer approves it, the entry shows the name, the role, the website and the quote, whichever were given; an expert's entry also shows the date it was signed. Never the email.
+
+- A submission that is not decided within 30 days is deleted.
+- If we reject an entry, we remove the contact email, the title, the website and the quote. What stays in the reviewers' log is the name, the kind, the reason, who decided and when, the consent version and the dates.
+- An approved entry stays published until the signer asks for its removal by email (the address is on the About page).
+
+## Where it lives
+
+In our database at Neon, in Frankfurt. The email provider, Resend, receives your address to deliver the two emails we send: the confirmation and, if you delete your pledge, the deletion notice. Nothing else is called from our server.
+
+## Rate limiting
+
+To stop abuse of the two forms, joining and signing the agreement, we keep for up to a day a keyed hash (HMAC) of the sender's IP address together with the date and, on the join form, a keyed hash of the email address. They cannot be turned back into the address.
+
+## How long
+
+- A pledge that is not confirmed is deleted after 7 days.
+- A confirmed pledge stays until you delete it.
+- After deletion the address and its hash are gone. What stays is the retired number, so it is never given to anyone else, with the language, the page you joined from, the consent version, the dates and a hash of the confirmation link; none of it says who you were.
+- Rate-limit rows live up to a day.
+- Review-page sessions last 30 days.
+
+## Deletion
+
+The link in your confirmation email stays valid. It opens the confirmation page, and the button there takes you to the page that shows your number. The “Delete my pledge” link at the foot of that page opens a page with one button, “Delete”, that deletes your email and its hash. You receive one email confirming the deletion.
+
+## No tracking
+
+No analytics, no third-party scripts, no cookies except the review page's session cookie for the maintainers. The fonts are hosted on our domain, so no request leaves it. The calculator remembers your numbers in your browser's local storage, on your device; that copy is never sent to us.
+
+## Members of the Assembly
+
+The MPs table holds public information about elected officials, taken from the Assembly's open-data portal: name, parliamentary group and constituency, and the public positions we record, each with its source.
+
+[The MPs page](https://example.test/en/pratenici.md)
+
+## Questions
+
+Write to the contact address on the About page.
+
+[About](https://example.test/en/za-nas.md)
+"
+`;
+
+exports[`markdown pages (en) renders recipe as a stable document 1`] = `
+"# The recipe
+
+> Пензија 2060 · /en/recept · Updated 10 December 2026 · HTML: https://example.test/en/recept
+> Македонски: https://example.test/recept.md
+
+## Ten ways to ruin a pension system. Macedonia has taken nine.
+
+None of them was ill-intentioned. Each looked reasonable at the time. Each can be fixed. The number speaks for itself; the source is under it.
+
+9/10 steps taken. One remains.
+
+1. [Cut the contributions, but not the promises](https://example.test/en/recept/1.md) (Done). 21.2% in 2008, 18% in 2010. The pensions that were promised stayed the same. [^1][^2]
+2. [Raise pensions by decision, not by formula](https://example.test/en/recept/2.md) (Done). Four linear increases in 2024–26, outside Article 37. Criticised by the EU and the IMF. [^3][^4][^5]
+3. [Take a cut of every contribution before it starts to grow](https://example.test/en/recept/3.md) (Done). An 8.5% entry fee in 2006. 1.7% today. Charged before the first denar of return. [^6][^7]
+4. [Invest the savings in your own state's bonds](https://example.test/en/recept/4.md) (Done). 65% of the second pillar in the state's bonds. The state borrows from our savings; we pay the fees. [^6]
+5. [Invest a 25-year-old's money like a 60-year-old's](https://example.test/en/recept/5.md) (Done). One portfolio for all 647,541 members. [^8]
+6. [Transfer the money late](https://example.test/en/recept/6.md) (Done). About two months late. 2.6 billion MKD undistributed on 27.02.2026. [^9]
+7. [Change who is in the system when it suits you](https://example.test/en/recept/7.md) (Done). 2019: whole generations moved back to PIOM. 2026: Article 120 is being deleted. [^10][^11]
+8. [Let politicians set the retirement age](https://example.test/en/recept/8.md) (Done). 64/62, unchanged. The lowest in the EU and the Western Balkans. Denmark indexes it automatically. [^12][^13][^14]
+9. [Build no pay-out phase](https://example.test/en/recept/9.md) (Done). Not one annuity on the market, none before 2029. 147 second-pillar pensioners, all on programmed withdrawal. [^15][^16]
+10. [Reach for the accounts in a crisis](https://example.test/en/recept/10.md) (Not yet). Not yet. But it is on the table: ‘pause’, ‘redirection’, ‘nationalisation’. This is the step we are here to prevent. [^17][^18]
+
+## Sources
+
+[^1]: Notice on contribution rates from 1 January 2020, with the history of the rates (31.12.2019), Управа за јавни приходи, Checked 27 November 2026 · https://www.ujp.gov.mk/mk/javnost/soopstenija/pogledni/731
+[^2]: Policy Study No. 61 ‘Pension sustainability’: the pension system to 2070, 05.10.2026, Finance Think, Checked 27 November 2026 · https://www.financethink.mk/wp-content/uploads/2026/10/Policy-Study-Pension-sustainability.pdf
+[^3]: PIOM's two-year report: pensions raised linearly by 7,000 MKD, 15.11.2026, Нова Македонија, Checked 27 November 2026 · https://novamakedonija.com.mk/ekonomija/memov-prezentirashe-dvegodishen-otchet-za-fondot-za-piom-penziite-linearno-zgolemeni-za-7-000-denari-vo-septemvri-i-za-tri-procenti/
+[^4]: Macedonia 2025 Report (enlargement package), 04.11.2025, European Commission, Checked 27 November 2026 · https://enlargement.ec.europa.eu/document/download/267b368e-6b55-4a42-bb72-6395593de4da_en?filename=north-macedonia-report-2025.pdf
+[^5]: Staff concluding statement of the 2025 Article IV mission, 26.02.2025, International Monetary Fund, Checked 27 November 2026 · https://www.imf.org/en/news/articles/2025/02/26/cs-northmacedonia-2025
+[^6]: Report on the state of fully funded pension insurance 2024 (fee tables 5.9–5.11, allocation, returns), МАПАС, Checked 27 November 2026 · https://mapas.mk/wp-content/uploads/2025/09/izveshtaj-kfpo_2024_web.pdf
+[^7]: Quarterly statistical report No. 80, as at 31.12.2025 (Albanian edition; the Macedonian file was unavailable), МАПАС, Checked 27 November 2026 · https://mapas.mk/wp-content/uploads/2026/02/kvartalen-statistichki-izvestaj-80_31122025_web_alb.pdf
+[^8]: Home page: members and net assets of the mandatory and voluntary pension funds, 26.11.2026, МАПАС, Checked 27 November 2026 · https://mapas.mk/pochetna/
+[^9]: Audit of the Pension and Disability Insurance Fund for 2024: adverse opinion; 2,592,918,000 MKD undistributed on 27.02.2026 (press release, 23.06.2026), Државен завод за ревизија, Checked 27 November 2026 · https://dzr.mk/sites/default/files/2026-06/Soopstenie_PIOM_FINAL_ang_pdf.pdf
+[^10]: Amendments to the Law on Pension and Disability Insurance, Official Gazette 245/2018, as published by the company on 08.01.2019, КБ Прво пензиско друштво, Checked 27 November 2026 · https://kbprvo.com.mk/2019/01/08/%D1%81%D0%BE%D0%B3%D0%BB%D0%B0%D1%81%D0%BD%D0%BE-%D0%B8%D0%B7%D0%BC%D0%B5%D0%BD%D0%B8%D1%82%D0%B5-%D0%B8-%D0%B4%D0%BE%D0%BF%D0%BE%D0%BB%D0%BD%D1%83%D0%B2%D0%B0%D1%9A%D0%B0%D1%82%D0%B0-%D0%BD%D0%B0/
+[^11]: Draft law amending the Law on Pension and Disability Insurance (entry of 02.11.2026, text of 10.11.2026), ЕНЕР — Единствен национален електронски регистар на прописи, Checked 27 November 2026 · https://ener.gov.mk/Default.aspx?item=pub_regulation&subitem=view_reg_detail&itemid=124648
+[^12]: The pension and disability insurance system: retirement age 64/62, at least 15 years of service, second-pillar membership (the rates on the page are outdated), Министерство за социјална политика, демографија и млади (поранешно МТСП), Checked 27 November 2026 · https://www.mtsp.gov.mk/mk-MK/penzisko-i-invalidsko-osiguruvanje/sistem-na-penziskoto-i-invalidskoto-osiguruvanje-na-rsm
+[^13]: Public Finance Review, 13.12.2024, World Bank, Checked 27 November 2026 · https://www.worldbank.org/en/country/northmacedonia/publication/north-macedonia-public-finance-review
+[^14]: Ideal pension system blueprint, 27.11.2026: section 2 (eight countries and their mechanisms), 4.1 (the existing system), 5.2 (the glide path), Пензија 2060, Checked 28 November 2026 · docs/research/2026-11-27-ideal-pension-system-spec.md
+[^15]: ASO paper on annuities and the second-pillar pay-out, 11.2026, Агенција за супервизија на осигурување, Checked 27 November 2026 · https://aso.mk/wp-content/uploads/2026/11/filip-filipovski-trud.pdf
+[^16]: The minister for social policy, demography and youth: multi-funds and buying service, the second pillar is not abolished, 15.09.2026, Вечер, Checked 27 November 2026 · https://vecer.mk/makedonija/postabilni-penzii-i-poveke-optsii-za-osigurenitsite-vtoriot-stolb-ne-se-ukinuva-se-podgotvuvaat-multifondovi-i-dokupuvanje-stazh
+[^17]: The Prime Minister and the Finance Minister on the options for the second pillar, 30.10.2026, А1он, Checked 27 November 2026 · https://a1on.mk/economy/makedonija-edinstvena-so-nepromenet-vtor-penziski-stolb-vladata-gi-razgleduva-site-opcii/
+[^18]: The Finance Minister: we are analysing every option for the second pillar, 30.10.2026, 360 степени, Checked 27 November 2026 · https://360stepeni.mk/gi-analizirame-site-optsii-za-vtoriot-stolb-mladite-da-napravat-presmetki-dali-ke-im-gi-ispolni-penziskite-ochekuvana-veli-dimitrieska-kochoska/
+"
+`;
+
+exports[`markdown pages (en) renders sources as a stable document 1`] = `
+"# Sources
+
+> Пензија 2060 · /en/izvori · Updated 10 December 2026 · HTML: https://example.test/en/izvori
+> Македонски: https://example.test/izvori.md
+
+Every source used anywhere on the site: title, publisher, link, the date it was checked and the pages that cite it.
+
+46 sources
+
+## The Finance Minister: we are analysing every option for the second pillar, 30.10.2026
+
+- Publisher: 360 степени
+- Address: https://360stepeni.mk/gi-analizirame-site-optsii-za-vtoriot-stolb-mladite-da-napravat-presmetki-dali-ke-im-gi-ispolni-penziskite-ochekuvana-veli-dimitrieska-kochoska/
+- Checked 27 November 2026
+- Used on: [Home](https://example.test/en/index.md), [Step 10](https://example.test/en/recept/10.md)
+
+## The pension companies published return figures (MAPAS data), 27.11.2026
+
+- Publisher: 360 степени
+- Address: https://360stepeni.mk/penziskite-drushtva-izlegoa-so-podatotsi-za-prinosite-po-kritikite-od-premierot-za-upravuvaneto-so-parite-vo-vtoriot-stolb/
+- Checked 27 November 2026
+- Used on: [Calculator](https://example.test/en/presmetaj.md#pretpostavki), [Step 4](https://example.test/en/recept/4.md)
+
+## The Prime Minister and the Finance Minister on the options for the second pillar, 30.10.2026
+
+- Publisher: А1он
+- Address: https://a1on.mk/economy/makedonija-edinstvena-so-nepromenet-vtor-penziski-stolb-vladata-gi-razgleduva-site-opcii/
+- Checked 27 November 2026
+- Used on: [Home](https://example.test/en/index.md), [Step 10](https://example.test/en/recept/10.md)
+
+## ASO paper on annuities and the second-pillar pay-out, 11.2026
+
+- Publisher: Агенција за супервизија на осигурување
+- Address: https://aso.mk/wp-content/uploads/2026/11/filip-filipovski-trud.pdf
+- Checked 27 November 2026
+- Used on: [Home](https://example.test/en/index.md), [Step 9](https://example.test/en/recept/9.md)
+
+## Minimum and average pension, a ten-year view, 05.10.2026
+
+- Publisher: Вечер
+- Address: https://vecer.mk/makedonija/9e96a44a-9b18-41ac-97f2-0182d23584b3-1
+- Checked 27 November 2026
+- Used on: [Step 2](https://example.test/en/recept/2.md)
+
+## The minister for social policy, demography and youth: multi-funds and buying service, the second pillar is not abolished, 15.09.2026
+
+- Publisher: Вечер
+- Address: https://vecer.mk/makedonija/postabilni-penzii-i-poveke-optsii-za-osigurenitsite-vtoriot-stolb-ne-se-ukinuva-se-podgotvuvaat-multifondovi-i-dokupuvanje-stazh
+- Checked 27 November 2026
+- Used on: [Home](https://example.test/en/index.md), [Step 5](https://example.test/en/recept/5.md), [Step 9](https://example.test/en/recept/9.md), [The path](https://example.test/en/patot.md)
+
+## Fact-check: it is not true that 650,000 citizens will lose their second-pillar savings, 11.2026
+
+- Publisher: Вистиномер
+- Address: https://vistinomer.mk/ne-e-tochno-deka-650-000-gragjani-kje-ostanat-bez-zashtedite-vo-vtoriot-penziski-stolb/
+- Checked 27 November 2026
+- Used on: [Step 7](https://example.test/en/recept/7.md)
+
+## Audit of the Pension and Disability Insurance Fund for 2024: adverse opinion; 2,592,918,000 MKD undistributed on 27.02.2026 (press release, 23.06.2026)
+
+- Publisher: Државен завод за ревизија
+- Address: https://dzr.mk/sites/default/files/2026-06/Soopstenie_PIOM_FINAL_ang_pdf.pdf
+- Checked 27 November 2026
+- Used on: [Home](https://example.test/en/index.md), [Calculator](https://example.test/en/presmetaj.md#pretpostavki), [Step 6](https://example.test/en/recept/6.md), [The path](https://example.test/en/patot.md)
+
+## Performance audit ‘Ageing of the population’, 03.2026
+
+- Publisher: Државен завод за ревизија
+- Address: https://dzr.mk/sites/default/files/2026-06/KRI_RUS_Stareenje_naselenie_FINAL.pdf
+- Checked 27 November 2026
+- Used on: [Home](https://example.test/en/index.md), [Step 8](https://example.test/en/recept/8.md)
+
+## MakStat: average monthly gross wage per employee, by month
+
+- Publisher: Државен завод за статистика
+- Address: https://makstat.stat.gov.mk/PXWeb/pxweb/mk/MakStat/MakStat__PazarNaTrud__Plati__MesecnaBrutoNeto/125_PazTrud_Mk_bruto_ml.px/
+- Checked 27 November 2026
+- Used on: [Calculator](https://example.test/en/presmetaj.md#pretpostavki)
+
+## Draft law amending the Law on Pension and Disability Insurance (entry of 02.11.2026, text of 10.11.2026)
+
+- Publisher: ЕНЕР — Единствен национален електронски регистар на прописи
+- Address: https://ener.gov.mk/Default.aspx?item=pub_regulation&subitem=view_reg_detail&itemid=124648
+- Checked 27 November 2026
+- Used on: [Home](https://example.test/en/index.md), [Step 6](https://example.test/en/recept/6.md), [Step 7](https://example.test/en/recept/7.md), [Step 10](https://example.test/en/recept/10.md), [The path](https://example.test/en/patot.md)
+
+## Amendments to the Law on Pension and Disability Insurance, Official Gazette 245/2018, as published by the company on 08.01.2019
+
+- Publisher: КБ Прво пензиско друштво
+- Address: https://kbprvo.com.mk/2019/01/08/%D1%81%D0%BE%D0%B3%D0%BB%D0%B0%D1%81%D0%BD%D0%BE-%D0%B8%D0%B7%D0%BC%D0%B5%D0%BD%D0%B8%D1%82%D0%B5-%D0%B8-%D0%B4%D0%BE%D0%BF%D0%BE%D0%BB%D0%BD%D1%83%D0%B2%D0%B0%D1%9A%D0%B0%D1%82%D0%B0-%D0%BD%D0%B0/
+- Checked 27 November 2026
+- Used on: [Home](https://example.test/en/index.md), [Step 7](https://example.test/en/recept/7.md)
+
+## Frequently asked questions (brochure): the pay-out options from the second pillar
+
+- Publisher: МАПАС
+- Address: https://mapas.mk/wp-content/uploads/2023/02/brosura-najcesto-postavuvani-prasanja_mkd-final.pdf
+- Checked 27 November 2026
+- Used on: [Home](https://example.test/en/index.md), [Step 9](https://example.test/en/recept/9.md)
+
+## Home page: members and net assets of the mandatory and voluntary pension funds, 26.11.2026
+
+- Publisher: МАПАС
+- Address: https://mapas.mk/pochetna/
+- Checked 27 November 2026
+- Used on: [Home](https://example.test/en/index.md), [Step 5](https://example.test/en/recept/5.md), [Step 7](https://example.test/en/recept/7.md), [Step 10](https://example.test/en/recept/10.md)
+
+## Quarterly statistical report No. 80, as at 31.12.2025 (Albanian edition; the Macedonian file was unavailable)
+
+- Publisher: МАПАС
+- Address: https://mapas.mk/wp-content/uploads/2026/02/kvartalen-statistichki-izvestaj-80_31122025_web_alb.pdf
+- Checked 27 November 2026
+- Used on: [Home](https://example.test/en/index.md), [Calculator](https://example.test/en/presmetaj.md#pretpostavki), [Step 3](https://example.test/en/recept/3.md), [Step 4](https://example.test/en/recept/4.md), [Step 5](https://example.test/en/recept/5.md)
+
+## Report on the state of fully funded pension insurance 2024 (fee tables 5.9–5.11, allocation, returns)
+
+- Publisher: МАПАС
+- Address: https://mapas.mk/wp-content/uploads/2025/09/izveshtaj-kfpo_2024_web.pdf
+- Checked 27 November 2026
+- Used on: [Home](https://example.test/en/index.md), [Calculator](https://example.test/en/presmetaj.md#pretpostavki), [Step 3](https://example.test/en/recept/3.md), [Step 4](https://example.test/en/recept/4.md), [Step 5](https://example.test/en/recept/5.md), [Step 7](https://example.test/en/recept/7.md)
+
+## Law on Pension and Disability Insurance, Article 120: 6% of gross pay to the second pillar (via the Ministry's page on the system)
+
+- Publisher: Министерство за социјална политика, демографија и млади (поранешно МТСП)
+- Address: https://www.mtsp.gov.mk/mk-MK/penzisko-i-invalidsko-osiguruvanje/sistem-na-penziskoto-i-invalidskoto-osiguruvanje-na-rsm
+- Checked 27 November 2026
+- Used on: [Calculator](https://example.test/en/presmetaj.md#pretpostavki), [Step 7](https://example.test/en/recept/7.md), [The path](https://example.test/en/patot.md)
+
+## The pension and disability insurance system: retirement age 64/62, at least 15 years of service, second-pillar membership (the rates on the page are outdated)
+
+- Publisher: Министерство за социјална политика, демографија и млади (поранешно МТСП)
+- Address: https://www.mtsp.gov.mk/mk-MK/penzisko-i-invalidsko-osiguruvanje/sistem-na-penziskoto-i-invalidskoto-osiguruvanje-na-rsm
+- Checked 27 November 2026
+- Used on: [Home](https://example.test/en/index.md), [Calculator](https://example.test/en/presmetaj.md#pretpostavki), [Step 8](https://example.test/en/recept/8.md)
+
+## PIOM's two-year report: pensions raised linearly by 7,000 MKD, 15.11.2026
+
+- Publisher: Нова Македонија
+- Address: https://novamakedonija.com.mk/ekonomija/memov-prezentirashe-dvegodishen-otchet-za-fondot-za-piom-penziite-linearno-zgolemeni-za-7-000-denari-vo-septemvri-i-za-tri-procenti/
+- Checked 27 November 2026
+- Used on: [Home](https://example.test/en/index.md), [Step 2](https://example.test/en/recept/2.md)
+
+## Ideal pension system blueprint, 27.11.2026: section 2 (eight countries and their mechanisms), 4.1 (the existing system), 5.2 (the glide path)
+
+- Publisher: Пензија 2060
+- Address: docs/research/2026-11-27-ideal-pension-system-spec.md
+- Checked 28 November 2026
+- Used on: [Home](https://example.test/en/index.md), [Calculator](https://example.test/en/presmetaj.md#pretpostavki), [Step 3](https://example.test/en/recept/3.md), [Step 5](https://example.test/en/recept/5.md)
+
+## Site design document, 28.11.2026, section 8: the calculator's assumptions (equity glide path, fees, pay-out, returns)
+
+- Publisher: Пензија 2060
+- Address: docs/superpowers/specs/2026-11-28-penzija-2060-design.md
+- Checked 28 November 2026
+- Used on: [Calculator](https://example.test/en/presmetaj.md#pretpostavki), [Step 5](https://example.test/en/recept/5.md)
+
+## Twelve foreign experts call for a second-pillar reform on the Polish model, 21.09.2026
+
+- Publisher: Плусинфо
+- Address: https://plusinfo.mk/dvanaeset-stranski-eksperti-baraat-reforma-na-vtoriot-penziski-stolb-po-primerot-na-polska-pomal-bu-etski-tovar-i-aven-dolg-bez-da-se-chepnat-zashtedite-na-osigurenicite/
+- Checked 27 November 2026
+- Used on: [Step 4](https://example.test/en/recept/4.md)
+
+## A wave of second-pillar pensioners, 2026
+
+- Publisher: Публикум
+- Address: https://www.publikum.mk/bran-na-penzioneri-od-vtoriot-penziski-stolb/
+- Checked 27 November 2026
+- Used on: [Step 9](https://example.test/en/recept/9.md), [The path](https://example.test/en/patot.md)
+
+## The Constitutional Court closed the review of the linear increases, 03.2026
+
+- Publisher: Рацин
+- Address: https://racin.mk/vesti/linearno-zgolemuvane-penzionerite-bez-zasluzhenite-penzii-rokovite-techat/
+- Checked 27 November 2026
+- Used on: [Step 2](https://example.test/en/recept/2.md)
+
+## The IMF will review the second pension pillar in November, 15.10.2026
+
+- Publisher: Рацин
+- Address: https://racin.mk/ekonomija/mmf-ke-go-proveruva-vtoriot-penziski-stolb-vo-noemvri/
+- Checked 27 November 2026
+- Used on: [Step 10](https://example.test/en/recept/10.md)
+
+## Law on Referendum and Other Forms of Direct Expression of Citizens, Official Gazette 81/2005, Articles 66–73
+
+- Publisher: Службен весник 81/2005 (копија објавена од Општина Гази Баба)
+- Address: https://business.gazibaba.gov.mk/media/pdf/zakonska_regulativa/pravni_raboti/neposredno_izjasnuvanje_na_gragjanite/1-referendum-i-drugi-oblici-na-neposredno-izjasnuvanje-na-graganjite.pdf
+- Checked 27 November 2026
+- Used on: [The path](https://example.test/en/patot.md)
+
+## Official Gazette 148/2026 of 06.07.2026: the 19.9% rate for July–December 2026, a summary with the text of the decision (08.07.2026)
+
+- Publisher: Сметководство и даноци (блог)
+- Address: https://smetkovodstvoidanoci.wordpress.com/2026/07/08/%D0%B2%D0%BE-%D1%81%D0%BB%D1%83%D0%B6%D0%B1%D0%B5%D0%BD-%D0%B2%D0%B5%D1%81%D0%BD%D0%B8%D0%BA-%D0%B1%D1%80%D0%BE%D1%98-148-2026-%D0%BE%D0%B4-06-07-2026-%D0%B3%D0%BE%D0%B4%D0%B8%D0%BD%D0%B0-%D0%B5/
+- Checked 27 November 2026
+- Used on: [Step 1](https://example.test/en/recept/1.md)
+
+## PIOM: pensions rise 3% by the formula, 24.09.2026
+
+- Publisher: Телма
+- Address: https://telma.com.mk/2026/09/24/piom-penzionerite-ke-dobijat-3-otsto-pokachuvane/
+- Checked 27 November 2026
+- Used on: [Step 2](https://example.test/en/recept/2.md)
+
+## Younger members' pension money may be invested with more risk, 16.10.2026
+
+- Publisher: Телма
+- Address: https://telma.com.mk/2026/10/16/penziskite-pari-na-pomladite-vraboteni-ke-mozhe-da-se-investiraat-porizichno-zaradi-zgolemuvane-na-prinosite/
+- Checked 27 November 2026
+- Used on: [Step 3](https://example.test/en/recept/3.md), [Step 4](https://example.test/en/recept/4.md), [Step 5](https://example.test/en/recept/5.md), [The path](https://example.test/en/patot.md)
+
+## The pension law is changing: who will guarantee that the money goes to the second pillar, 22.11.2026
+
+- Publisher: ТРН
+- Address: https://trn.mk/se-menuva-zakonot-za-penziite-koj-kje-garantira-deka-parite-kje-odat-vo-vtoriot-stolb/
+- Checked 27 November 2026
+- Used on: [Step 6](https://example.test/en/recept/6.md), [Step 7](https://example.test/en/recept/7.md), [Step 10](https://example.test/en/recept/10.md), [The path](https://example.test/en/patot.md)
+
+## Lowest and highest contribution bases for 2026 (22.01.2026)
+
+- Publisher: Управа за јавни приходи
+- Address: https://ujp.gov.mk/;133305/javnost/soopstenija/pogledni/1187
+- Checked 27 November 2026
+- Used on: [Calculator](https://example.test/en/presmetaj.md#pretpostavki)
+
+## Notice on contribution rates from 1 January 2020, with the history of the rates (31.12.2019)
+
+- Publisher: Управа за јавни приходи
+- Address: https://www.ujp.gov.mk/mk/javnost/soopstenija/pogledni/731
+- Checked 27 November 2026
+- Used on: [Home](https://example.test/en/index.md), [Step 1](https://example.test/en/recept/1.md)
+
+## Decision U.br.97/2019 on the 2019 amendments, 09.12.2020
+
+- Publisher: Уставен суд
+- Address: https://ustavensud.mk/2020/12/%d1%83-%d0%b1%d1%80-972019/
+- Checked 27 November 2026
+- Used on: [Step 7](https://example.test/en/recept/7.md)
+
+## Draft laws in the Assembly: lower fees, equities abroad, 20.10.2026
+
+- Publisher: Фактор
+- Address: https://faktor.mk/vlasta-podgotvuva-pomali-provizii-za-privatnite-penziskite-drushtva-i-kje-gi-tera-da-kupuvaat-akcii-vo-stranstvo
+- Checked 27 November 2026
+- Used on: [Step 3](https://example.test/en/recept/3.md), [Step 4](https://example.test/en/recept/4.md), [Step 5](https://example.test/en/recept/5.md), [The path](https://example.test/en/patot.md)
+
+## PIOM's final account for 2025: over 40% of revenue from the budget, 23.11.2026
+
+- Publisher: Фактор
+- Address: https://faktor.mk/penziskiot-fond-se-povekje-zavisi-od-drzavnata-kasa-namesto-da-se-osamostojuva-nad-40-otsto-od-prihodite-doagjaat-od-budzetot
+- Checked 27 November 2026
+- Used on: [Step 1](https://example.test/en/recept/1.md)
+
+## Evaluation of the performance of the second pension pillar, 10.2026
+
+- Publisher: Фискален совет / Универзитет на Југоисточна Европа
+- Address: https://www.fsovet.mk/wp-content/uploads/2026/10/%D0%9E%D1%86%D0%B5%D0%BD%D1%83%D0%B2%D0%B0%D1%9A%D0%B5-%D0%BD%D0%B0-%D0%9F%D0%B5%D1%80%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D0%BD%D1%81%D0%B8%D1%82%D0%B5-%D0%BD%D0%B0-%D0%92%D1%82%D0%BE%D1%80%D0%B8%D0%BE%D1%82-%D0%9F%D0%B5%D0%BD%D0%B7%D0%B8%D1%81%D0%BA%D0%B8-%D0%A1%D1%82%D0%BE%D0%BB%D0%B1-%D0%B2%D0%BE.pdf
+- Checked 27 November 2026
+- Used on: [Step 1](https://example.test/en/recept/1.md), [Step 3](https://example.test/en/recept/3.md), [Step 10](https://example.test/en/recept/10.md)
+
+## Data on the number of pension beneficiaries and the average pension, September 2026
+
+- Publisher: Фонд на пензиското и инвалидското осигурување
+- Address: https://www.piom.com.mk/wp-content/uploads/2026/11/09-2026-%D0%9F%D0%BE%D0%B4%D0%B0%D1%82%D0%BE%D1%86%D0%B8-%D0%B7%D0%B0-%D0%B1%D1%80%D0%BE%D1%98%D0%BE%D1%82-%D0%BD%D0%B0-%D0%BA%D0%BE%D1%80%D0%B8%D1%81%D0%BD%D0%B8%D1%86%D0%B8%D1%82%D0%B5-%D0%BD%D0%B0-%D0%BF%D0%B5%D0%BD%D0%B7%D0%B8%D1%98%D0%B0-%D0%B8-%D0%BF%D1%80%D0%BE%D1%81%D0%B5%D1%87%D0%BD%D0%B0-%D0%BF%D0%B5%D0%BD%D0%B7%D0%B8%D1%98%D0%B0-Copy.pdf
+- Checked 27 November 2026
+- Used on: [Home](https://example.test/en/index.md), [Step 2](https://example.test/en/recept/2.md)
+
+## Pension reform: are future Macedonian pensions secure, 26.11.2026
+
+- Publisher: Bloomberg Adria
+- Address: https://mk.bloombergadria.com/ekonomija/makedonija/117915/penziska-reforma-sigurni-li-se-idnite-makedonski-penzii/news
+- Checked 27 November 2026
+- Used on: [Step 4](https://example.test/en/recept/4.md)
+
+## Macedonia 2025 Report (enlargement package), 04.11.2025
+
+- Publisher: European Commission
+- Address: https://enlargement.ec.europa.eu/document/download/267b368e-6b55-4a42-bb72-6395593de4da_en?filename=north-macedonia-report-2025.pdf
+- Checked 27 November 2026
+- Used on: [Home](https://example.test/en/index.md), [Step 2](https://example.test/en/recept/2.md)
+
+## Policy Study No. 61 ‘Pension sustainability’: the pension system to 2070, 05.10.2026
+
+- Publisher: Finance Think
+- Address: https://www.financethink.mk/wp-content/uploads/2026/10/Policy-Study-Pension-sustainability.pdf
+- Checked 27 November 2026
+- Used on: [Home](https://example.test/en/index.md), [Step 1](https://example.test/en/recept/1.md), [Step 2](https://example.test/en/recept/2.md), [Step 8](https://example.test/en/recept/8.md), [Step 10](https://example.test/en/recept/10.md)
+
+## Country Report No. 26/124, Selected Issues, 12.05.2026
+
+- Publisher: International Monetary Fund
+- Address: https://www.imf.org/-/media/files/publications/cr/2026/english/1mkdea2026002.pdf
+- Checked 27 November 2026
+- Used on: [Step 8](https://example.test/en/recept/8.md)
+
+## Staff concluding statement of the 2025 Article IV mission, 26.02.2025
+
+- Publisher: International Monetary Fund
+- Address: https://www.imf.org/en/news/articles/2025/02/26/cs-northmacedonia-2025
+- Checked 27 November 2026
+- Used on: [Home](https://example.test/en/index.md), [Step 2](https://example.test/en/recept/2.md), [Step 6](https://example.test/en/recept/6.md), [Step 8](https://example.test/en/recept/8.md)
+
+## Staff concluding statement of the 2026 Article IV mission, 01.04.2026
+
+- Publisher: International Monetary Fund
+- Address: https://www.imf.org/en/news/articles/2026/03/31/mcs-04012026-north-macedonia-staff-concluding-statement-of-the-2026-article-iv-mission
+- Checked 27 November 2026
+- Used on: [Step 8](https://example.test/en/recept/8.md), [Step 10](https://example.test/en/recept/10.md)
+
+## Trusti, Kosovo: fees, assets and members as published on its site (a comparator)
+
+- Publisher: Kosovo Pension Savings Trust (Trusti)
+- Address: https://trusti.org/en/
+- Checked 27 November 2026
+- Used on: [Step 3](https://example.test/en/recept/3.md)
+
+## Constitution of the Republic of Macedonia, Articles 71 and 73 (text on WIPO Lex)
+
+- Publisher: WIPO Lex
+- Address: https://www.wipo.int/wipolex/en/text/437774
+- Checked 27 November 2026
+- Used on: [The path](https://example.test/en/patot.md)
+
+## Public Finance Review, 13.12.2024
+
+- Publisher: World Bank
+- Address: https://www.worldbank.org/en/country/northmacedonia/publication/north-macedonia-public-finance-review
+- Checked 27 November 2026
+- Used on: [Home](https://example.test/en/index.md), [Step 5](https://example.test/en/recept/5.md), [Step 8](https://example.test/en/recept/8.md), [Step 9](https://example.test/en/recept/9.md), [The path](https://example.test/en/patot.md)
+"
+`;
+
+exports[`markdown pages (en) renders step3 as a stable document 1`] = `
+"# Take a cut of every contribution before it starts to grow
+
+> Пензија 2060 · /en/recept/3 · Updated 10 December 2026 · HTML: https://example.test/en/recept/3
+> Македонски: https://example.test/recept/3.md
+
+Entry fee: the percentage a pension company keeps from every monthly contribution before the money is invested. A little each month, a lot over 40 years.
+
+Step 3 of 10 · **Done** · since 2006, still in force
+
+## Macedonia today
+
+|  |  |
+|---|---|
+| Entry fee on every contribution | 8.50% at the start (2006); 1.70% today (2025) [^1][^2] |
+| Statutory cap on the entry fee, 2024 | 2.00% [^1] |
+| Monthly asset fee, the statutory cap since 2019 | 0.030% a month, 0.36% a year [^1] |
+| Fee income of the three companies, 2024 | 816 million MKD, two thirds from the asset fee [^1] |
+| For comparison: Kosovo's public fund Trusti | Fees 0.30% + 0.047%; about 3.6 billion euros for 909,000 members [^3] |
+
+## Why this is a step towards ruin
+
+The fee is charged before compound interest begins. A denar taken from a contribution in 2026 is not one denar less in 2060 but whatever that denar would have grown to in 34 years. It is the cost of the second pillar nobody sees on a statement: the statement shows what was paid in, not what could have been. The fee fell over the years, from 8.5% to 1.7%, yet it is still charged before the first denar of return.
+
+## What it costs you, with your numbers from the calculator
+
+≈ 41,690 MKD less saved by 64, from the entry fee alone
+
+Calculated for age 30 and a gross salary of 72,500 MKD a month.
+
+Derived from the open model by holding everything else constant; not a forecast.
+
+[Change the numbers](https://example.test/en/presmetaj)
+
+## Instead
+
+Zero entry fee. The annual fee capped near the cost of an index fund, 0.05–0.25%, with an auction for new members every two years and a public passive fund as the benchmark. [^4][^5][^6][^7]
+
+- **Chile**: New workers are automatically assigned to the fund that offered the lowest fee at a blind auction, every two years.
+- **Sweden**: The public AP7 Såfa fund is a low-cost passive default that competes directly with the private funds.
+
+In the government's drafts: **partly**. The drafts in the Assembly (10.2026, as reported by Faktor and Telma) provide for lower fee caps, with no figure; the entry fee stays. The Fiscal Council and SEEU evaluation (10.2026) models a gradual glide to 0.70% of contributions and 0.18% of assets by 2075.
+
+[All ten steps](https://example.test/en/recept.md)
+
+## Sources
+
+[^1]: Report on the state of fully funded pension insurance 2024 (fee tables 5.9–5.11, allocation, returns), МАПАС, Checked 27 November 2026 · https://mapas.mk/wp-content/uploads/2025/09/izveshtaj-kfpo_2024_web.pdf
+[^2]: Quarterly statistical report No. 80, as at 31.12.2025 (Albanian edition; the Macedonian file was unavailable), МАПАС, Checked 27 November 2026 · https://mapas.mk/wp-content/uploads/2026/02/kvartalen-statistichki-izvestaj-80_31122025_web_alb.pdf
+[^3]: Trusti, Kosovo: fees, assets and members as published on its site (a comparator), Kosovo Pension Savings Trust (Trusti), Checked 27 November 2026 · https://trusti.org/en/
+[^4]: Ideal pension system blueprint, 27.11.2026: section 2 (eight countries and their mechanisms), 4.1 (the existing system), 5.2 (the glide path), Пензија 2060, Checked 28 November 2026 · docs/research/2026-11-27-ideal-pension-system-spec.md
+[^5]: Draft laws in the Assembly: lower fees, equities abroad, 20.10.2026, Фактор, Checked 27 November 2026 · https://faktor.mk/vlasta-podgotvuva-pomali-provizii-za-privatnite-penziskite-drushtva-i-kje-gi-tera-da-kupuvaat-akcii-vo-stranstvo
+[^6]: Younger members' pension money may be invested with more risk, 16.10.2026, Телма, Checked 27 November 2026 · https://telma.com.mk/2026/10/16/penziskite-pari-na-pomladite-vraboteni-ke-mozhe-da-se-investiraat-porizichno-zaradi-zgolemuvane-na-prinosite/
+[^7]: Evaluation of the performance of the second pension pillar, 10.2026, Фискален совет / Универзитет на Југоисточна Европа, Checked 27 November 2026 · https://www.fsovet.mk/wp-content/uploads/2026/10/%D0%9E%D1%86%D0%B5%D0%BD%D1%83%D0%B2%D0%B0%D1%9A%D0%B5-%D0%BD%D0%B0-%D0%9F%D0%B5%D1%80%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D0%BD%D1%81%D0%B8%D1%82%D0%B5-%D0%BD%D0%B0-%D0%92%D1%82%D0%BE%D1%80%D0%B8%D0%BE%D1%82-%D0%9F%D0%B5%D0%BD%D0%B7%D0%B8%D1%81%D0%BA%D0%B8-%D0%A1%D1%82%D0%BE%D0%BB%D0%B1-%D0%B2%D0%BE.pdf
+"
+`;
+
+exports[`markdown pages (mk) renders about as a stable document 1`] = `
+"# За нас. Засега, за мене.
+
+> Пензија 2060 · /za-nas · Ажурирано 10.12.2026 · HTML: https://example.test/za-nas
+> English: https://example.test/en/za-nas.md
+
+Пензија 2060 ја започна Михајло Симевски, програмер што работи во Скопје, во ноември 2026, откако ја пресмета сопствената пензија од вториот столб и не му се допадна бројката. Не е партија, не е пензиско друштво, не прима пари од ниту едно од двете.
+
+[Прашања што ги добиваме](https://example.test/prasanja.md)
+
+## Како сме финансирани
+
+**0 денари**. Досега: 0 денари. Хостингот е бесплатен, работата е волонтерска. Ако некогаш примиме донација, ќе ја објавиме овде со износ и датум пред да ја потрошиме.
+
+## Што правиме со твојата е-пошта
+
+Ја чуваме за да ти пишеме кога има нешто важно: нов чекор на патот, одговор од пратеник, акција. Не ја даваме никому. Без аналитика од трети страни, без следење. Можеш да се избришеш со еден клик.
+
+## Грешки и промени
+
+Секоја фактичка поправка, со датум. Поправките по објавата прво се запишуваат тука.
+
+- **06.12.2026**: Датумот на нацрт-законот: записот на ЕНЕР е отворен на 02.11.2026, а текстот на нацртот е качен на 10.11.2026, не на 22.11.2026 (тоа е денот кога медиумите пишуваа за него). Рокот за коментари истекува на 10.12.2026. Новиот член во Законот за придонеси, според министерот, е 25-а, не 52-а.
+- **28.11.2026**: Бројките на калкулаторот во првите скици (20.700 и ≈ 89.000) беа привремени: по Пензија 2060 моделот дава околу 17.900 ден. месечно (наместо 20.700), а само влезната провизија чини околу 41.700 ден. (наместо 89.000), за почетните вредности (30 години, 72.500 ден.).
+- **28.11.2026**: Чекор 1 преформулиран: „но не и ветувањата“ наместо „кога е добро“. Намалувањето на придонесите од 2009–10 беше во криза, не во добри години.
+- **27.11.2026**: Вториот столб е околу 20% од БДП (17,16% на крајот на 2024 според МАПАС, околу 20% денес), не 13,5% како во првата верзија на нацртот.
+- **27.11.2026**: Стапката 19,9% важи само јули–декември 2026 и е прераспределба од осигурувањето за невработеност, не зголемување на вкупните придонеси.
+- **27.11.2026**: Просечната бруто-плата во 2006 била 23.037 ден. (Државен завод за статистика), не 24.000 како во првата верзија на нацртот.
+
+## Основачка група
+
+Бараме пет до седум луѓе: економист, правник, дизајнер, некој од пензионерско здружение, некој од младинска организација, некој што организирал нешто досега.
+
+## Лиценца и податоци
+
+Текстовите и графиките се CC BY 4.0: земи ги, со наведување. Моделот на калкулаторот е отворен код. Изворите се на страницата „Извори“, со датум кога се проверени. Датотеката data/mps.csv не е под CC BY 4.0: ги повторува податоците за избраните функционери од порталот за отворени податоци на Собранието, кој не наведува лиценца, и се објавува како јавна информација.
+
+## Најде грешка?
+
+Пиши на адресата долу. Ако си прав, влегува во дневникот погоре, со твое име ако сакаш.
+"
+`;
+
+exports[`markdown pages (mk) renders allies as a stable document 1`] = `
+"# Сојузници
+
+> Пензија 2060 · /sojuznici · Ажурирано 10.12.2026 · HTML: https://example.test/sojuznici
+> English: https://example.test/en/sojuznici.md
+
+Организации што го потпишале договорот, и луѓе што со свое име стојат зад барањата. Секој запис е проверен и датиран.
+
+## Договорот. Пет реченици.
+
+1. Придонесите на работникот се негова сопственост и се чуваат надвор од државниот буџет.
+2. Правилата за придонеси, усогласување и старосна граница се менуваат по формула, не по одлука пред избори.
+3. Провизиите се ограничени близу цената на индексен фонд, без влезна провизија.
+4. Парите на младите се инвестираат за долг рок, глобално, не во обврзници на сопствената држава.
+5. Секоја бројка што ја тврдиме има извор. Кога грешиме, го запишуваме.
+
+Договорот не бара согласност со целиот нацрт „Пензија 2060“. Бара согласност со овие пет принципи.
+
+[Потпиши како организација](https://example.test/sojuznici) · Потпиши како експерт, со свое име. Потврдуваме преку официјална е-пошта или јавна изјава пред да објавиме. Политички партии не се прикажуваат на ѕидот; пратениците имаат своја табела.
+
+## Организации
+
+10 места за првите
+
+- **Пример Организација**. https://example.test
+
+## Експерти и јавни личности
+
+- **Пример Личност**, Економист · потпишано 10.12.2026. „Точно.“
+"
+`;
+
+exports[`markdown pages (mk) renders calculator as a stable document 1`] = `
+"# Мојата пензија во 2060
+
+> Пензија 2060 · /presmetaj · Ажурирано 10.12.2026 · HTML: https://example.test/presmetaj
+> English: https://example.test/en/presmetaj.md
+
+- Твоја возраст: од 20 до 63
+- Бруто месечна плата: од 0 до 300.000 ден.
+
+[Целосен калкулатор](https://example.test/presmetaj)
+
+## Четири пресметани примери
+
+- **25 години, 72.500 ден. месечно (просечна)**: денешни правила 15.066 ден., Пензија 2060 23.520 ден., разлика 8.454 ден. месечно
+- **35 години, 72.500 ден. месечно (просечна)**: денешни правила 10.138 ден., Пензија 2060 13.462 ден., разлика 3.325 ден. месечно
+- **45 години, 72.500 ден. месечно (просечна)**: денешни правила 6.027 ден., Пензија 2060 7.035 ден., разлика 1.009 ден. месечно
+- **30 години, 34.570 ден. месечно (минимална)**: денешни правила 5.956 ден., Пензија 2060 8.549 ден., разлика 2.593 ден. месечно
+
+Пресметано со претпоставките подолу, состојба 10.12.2026.
+
+## Претпоставки и извори
+
+Секоја бројка на која се потпира калкулаторот, со нејзиниот извор. Претпоставките за приносите се на моделот и се документирани тука; промена на некоја од нив е запис во дневникот на грешки.
+
+- Придонес за вториот столб: 6% од бруто-платата (член 120 од Законот за пензиското и инвалидското осигурување). [^1]
+- Пресметката трае до 64 години, законската старосна граница за мажи; жените се пензионираат на 62. Моделот користи 64 за сите. [^2]
+- Исплата: заштедата се дели на 193 месеци, околу 16 години заеднички фонд за долговечност при 1% реален принос. Претпоставка на моделот (дизајн, дел 8), не прогноза; зад неа не стои таблица на смртност. [^3]
+- Задоцнување на уплатите: секоја уплата чека 1,75 месеци пред да биде инвестирана. ДЗР: 2.592.918.000 ден. нераспределени на 27.02.2026, во просек околу два месеца доцнење; моделот зема нешто помалку. [^4]
+- Реални приноси над инфлација, годишно: домашни државни обврзници 1,0%, глобални акции 5,0%, глобални обврзници 1,5%, депозити 0,5%. Претпоставки на моделот, не факти. За споредба: задолжителните фондови остварија околу 2,3% реално годишно од 2006 до 31.12.2025 (МАПАС); моделот за денешната структура дава околу 1,8% нето, конзервативно. [^5][^6]
+- Денес: 65% домашни државни обврзници, 30% странски фондови и акции, 5% депозити. Заокружено од структурата на МАПАС: крај на 2024 — 64,93% домашни државни хартии, 25,70% странски инвестициски фондови, 3,29% странски акции, 2,02% домашни акции, 1,68% депозити; крај на 2025 — домашни обврзници 63–64% по фонд. [^7][^5]
+- Денешна провизија на средствата: 0,030% месечно, 0,36% годишно (законскиот максимум од 2019, кој друштвата го наплаќаат во целост). [^7]
+- Денешна влезна провизија: 1,70% од секоја уплата (2025). [^5]
+- Пензија 2060: провизија на средствата 0,15% годишно, средината на опсегот 0,05–0,25% што нацртот го поставува за евтин пасивен фонд. [^3][^8]
+- Пензија 2060: без влезна провизија (0%). [^3]
+- Пензија 2060: 90% акции до 40 години, потоа −2,2 процентни поени годишно до 35% на 65 (крива по возраст од нацртот, дел 5.2). [^3][^8]
+- Платата е константна во реални денари до пензија (конзервативно: без реален раст на платата). Пресметката е во денешни денари, со месечно вкаматување; првиот столб (ПИОМ) е ист во двата случаи и не е вклучен. (Претпоставка на моделот)
+
+### Примери
+
+- минимална 34.570 ден. [^9]
+- просечна 72.500 ден. [^10]
+- пример 120.000 ден.
+
+## Извори
+
+[^1]: Закон за пензиското и инвалидското осигурување, член 120: 6% од бруто-платата во вториот столб (преку страницата на Министерството за системот), Министерство за социјална политика, демографија и млади (поранешно МТСП), Проверено 27.11.2026 · https://www.mtsp.gov.mk/mk-MK/penzisko-i-invalidsko-osiguruvanje/sistem-na-penziskoto-i-invalidskoto-osiguruvanje-na-rsm
+[^2]: Системот на пензиското и инвалидското осигурување: старосна граница 64/62, најмалку 15 години стаж, членство во вториот столб (стапките на страницата се застарени), Министерство за социјална политика, демографија и млади (поранешно МТСП), Проверено 27.11.2026 · https://www.mtsp.gov.mk/mk-MK/penzisko-i-invalidsko-osiguruvanje/sistem-na-penziskoto-i-invalidskoto-osiguruvanje-na-rsm
+[^3]: Дизајн на страницата, 28.11.2026, дел 8: претпоставките на калкулаторот (крива на акции по возраст, провизии, исплата, приноси), Пензија 2060, Проверено 28.11.2026 · docs/superpowers/specs/2026-11-28-penzija-2060-design.md
+[^4]: Ревизија на Фондот на ПИОМ за 2024: негативно мислење; 2.592.918.000 ден. нераспределени на 27.02.2026 (соопштение, 23.06.2026), Државен завод за ревизија, Проверено 27.11.2026 · https://dzr.mk/sites/default/files/2026-06/Soopstenie_PIOM_FINAL_ang_pdf.pdf
+[^5]: Квартален статистички извештај бр. 80, состојба на 31.12.2025 (албанско издание; македонскиот фајл не беше достапен), МАПАС, Проверено 27.11.2026 · https://mapas.mk/wp-content/uploads/2026/02/kvartalen-statistichki-izvestaj-80_31122025_web_alb.pdf
+[^6]: Пензиските друштва излегоа со податоци за приносите (МАПАС), 27.11.2026, 360 степени, Проверено 27.11.2026 · https://360stepeni.mk/penziskite-drushtva-izlegoa-so-podatotsi-za-prinosite-po-kritikite-od-premierot-za-upravuvaneto-so-parite-vo-vtoriot-stolb/
+[^7]: Извештај за состојбите во капитално финансираното пензиско осигурување 2024 (табели за провизии 5.9–5.11, структура на вложувањата, приноси), МАПАС, Проверено 27.11.2026 · https://mapas.mk/wp-content/uploads/2025/09/izveshtaj-kfpo_2024_web.pdf
+[^8]: Нацрт за идеален пензиски систем, 27.11.2026: дел 2 (осум земји и нивните механизми), дел 4.1 (постоечкиот систем), дел 5.2 (крива по возраст), Пензија 2060, Проверено 28.11.2026 · docs/research/2026-11-27-ideal-pension-system-spec.md
+[^9]: Најниска и највисока основица за пресметка на придонеси за 2026 (22.01.2026), Управа за јавни приходи, Проверено 27.11.2026 · https://ujp.gov.mk/;133305/javnost/soopstenija/pogledni/1187
+[^10]: МакСтат: просечна месечна бруто-плата по вработен, по месеци, Државен завод за статистика, Проверено 27.11.2026 · https://makstat.stat.gov.mk/PXWeb/pxweb/mk/MakStat/MakStat__PazarNaTrud__Plati__MesecnaBrutoNeto/125_PazTrud_Mk_bruto_ml.px/
+"
+`;
+
+exports[`markdown pages (mk) renders faq as a stable document 1`] = `
+"# Прашања и одговори
+
+> Пензија 2060 · /prasanja · Ажурирано 10.12.2026 · HTML: https://example.test/prasanja
+> English: https://example.test/en/prasanja.md
+
+Прашањата што ги добиваме за вториот столб, за нацрт-законот и за оваа иницијатива, со кратки одговори. Секоја бројка има датум и извор, наведени под одговорот.
+
+## Што е вториот пензиски столб и колку од платата оди таму?
+
+Вториот столб е лична сметка во задолжителен пензиски фонд, во која се штеди дел од придонесот за пензија. Денес, според член 120 од Законот за пензиското и инвалидското осигурување, таму одат 6% од бруто-платата. На 26.11.2026 задолжителните фондови имаа 647.541 членови и околу 217,1 милијарди денари. Првиот столб, ПИОМ, ги плаќа денешните пензии од денешните придонеси и од буџетот.
+
+Извори: [^1][^2][^3]
+
+## Што значи бришењето на член 120 од Законот за ПИО?
+
+Членот 120 е одредбата според која 6% од бруто-платата оди во вториот столб. Нацрт-законот на ЕНЕР (текст од 10.11.2026) го брише овој член; според министерот, стапката се пренесува во нов член 25-а од Законот за придонеси (пренесено од ТРН, 22.11.2026). Затоа првото барање на иницијативата е процентот да остане фиксиран во закон, не во одлука на Влада.
+
+Извори: [^1][^4][^5]
+
+## Кога стапува во сила новиот закон и до кога можеа да се даваат коментари?
+
+Текстот на нацрт-законот е објавен на ЕНЕР на 10.11.2026, а рокот за коментари е 10.12.2026, триесет дена подоцна. Законот стапува во сила дури откако Собранието ќе го донесе и ќе биде објавен во Службен весник. На 10.12.2026 таков датум не е познат; статусот го следиме на страницата „Патот“.
+
+Извори: [^4][^5]
+
+## Колку ќе изгубам ако 6% престанат да се уплатуваат на мојата сметка?
+
+Зависи од возраста, платата и од тоа колку долго уплатите нема да одат на сметката. Пример од калкулаторот, со претпоставките од 10.12.2026: на 25 години и просечна бруто-плата од 72.500 денари, вториот столб со денешните правила носи околу 15.066 денари месечно на 64 години, во денешни денари. Тоа е износот што зависи од шесте проценти, и секоја година без уплата го намалува. Со правилата на Пензија 2060 истите уплати би носеле 23.520 денари, 8.454 денари повеќе секој месец. Калкулаторот ја пресметува и твојата бројка.
+
+### Четири пресметани примери
+
+- **25 години, 72.500 ден. месечно (просечна)**: денешни правила 15.066 ден., Пензија 2060 23.520 ден., разлика 8.454 ден. месечно
+- **35 години, 72.500 ден. месечно (просечна)**: денешни правила 10.138 ден., Пензија 2060 13.462 ден., разлика 3.325 ден. месечно
+- **45 години, 72.500 ден. месечно (просечна)**: денешни правила 6.027 ден., Пензија 2060 7.035 ден., разлика 1.009 ден. месечно
+- **30 години, 34.570 ден. месечно (минимална)**: денешни правила 5.956 ден., Пензија 2060 8.549 ден., разлика 2.593 ден. месечно
+
+Пресметано со претпоставките подолу, состојба 10.12.2026.
+
+Извори: [^6][^1][^7]
+
+## Кои се петте барања на иницијативата?
+
+Петте барања се за законите што се отворени оваа зима, 2026/27. Тие се: 6% за вториот столб фиксирани во закон, не во одлука на Влада; уплата на придонесот на денот на платата, директно на личната сметка; тврд лимит на провизиите и влезна провизија нула; фондови по генерација, со повеќе акции за младите; јавен пензиски калкулатор со отворени претпоставки. Статусот на секое барање, со датум и извор, е на страницата „Патот“.
+
+Извори: [^1][^4][^8][^9][^10]
+
+## Кој стои зад Пензија 2060 и кој ја финансира?
+
+Пензија 2060 ја започна Михајло Симевски, програмер што работи во Скопје, во ноември 2026. Не е партија, не е пензиско друштво и не прима пари од ниту едно од двете. Досега е финансирана со 0 денари (состојба 10.12.2026): хостингот е бесплатен, а работата волонтерска. Ако некогаш има донација, ќе биде објавена со износ и датум пред да се потроши.
+
+Извори: [^11]
+
+## Што можам да направам јас?
+
+Три работи, по ред. Приклучи се со е-пошта и добиј свој број на поддржувач; бројот на потврдени поддржувачи е јавен. Пиши му на својот пратеник за петте барања: на страницата „Пратеници“ има готово писмо, а одговорите се објавуваат со датум и извор. Ако законите не ги прифатат барањата, во резерва е граѓанска иницијатива по член 71 од Уставот: 10.000 потписи, дадени лично, во рок од 3 месеци.
+
+Извори: [^12][^13]
+
+## Во кој фонд сум и како да проверам?
+
+Проверката е на страницата на МАПАС, агенцијата што ги надгледува пензиските фондови (mapas.mk), со твојот ЕМБГ. Таму пишува кое пензиско друштво ја води твојата сметка во вториот столб. На 26.11.2026 во задолжителните фондови имаше 647.541 членови. Пензија 2060 не го бара и не го чува твојот ЕМБГ, ниту фондот во кој си.
+
+Извори: [^3]
+
+## Што е влезна провизија и колку е денес?
+
+Влезната провизија е процентот што пензиското друштво го задржува од секоја месечна уплата, пред парите да бидат инвестирани. При стартот во 2006 беше 8,5%, на 31.12.2025 е 1,7%, а законскиот максимум во 2024 беше 2%. Се наплаќа пред првиот денар принос, па денар земен денес е денар помалку заедно со сè што би заработил до пензија. Иницијативата бара влезна провизија нула и тврд лимит на годишната провизија.
+
+Извори: [^14][^15]
+
+## Дали иницијативата е за или против вториот столб?
+
+За вториот столб, со правилата фиксирани во закон. Сметката е сопственост на работникот, а нацртот за 2060 предлага пониски провизии, глобална диверзификација наместо околу 65% во домашни државни обврзници (крај на 2024) и доживотна исплата преку заеднички фонд за долговечност. Паузата, пренасочувањето или намалувањето на уплатите, опциите што Владата ги наведе на 30.10.2026, се чекорот што иницијативата сака да го спречи.
+
+Извори: [^11][^14][^16][^17]
+
+## Дали ќе ги изгубам парите што веќе ги имам во вториот столб?
+
+Вистиномер (11.2026) оцени дека не е точно тврдењето оти 650.000 граѓани ќе останат без заштедите во вториот столб. Ризикот е во правилата за натаму: нацртот на ЕНЕР (10.11.2026) го брише членот 120, а Владата на 30.10.2026 ги наведе паузата, пренасочувањето, намалувањето, доброволноста и национализацијата како опции, последната како најмалку посакувана. Ниту еден нацрт не содржи забрана за посегање по сметките, и затоа иницијативата ја бара.
+
+Извори: [^18][^4][^16][^17]
+
+## Зошто пензискиот систем има дефицит?
+
+Пензискиот систем со години троши повеќе отколку што собира. Во 2025 буџетот префрлил 53,86 милијарди денари во ПИОМ, 40,36% од приходите на Фондот, а придонесите покриле 58% (завршна сметка, пренесено од Фактор, 23.11.2026). Една причина е стапката на придонес: 21,2% до 2008, 18% од 2010 до 2018, а ветените пензии останаа исти. Според Finance Think (05.10.2026), структурниот дефицит во 2025 е 5,2% од БДП.
+
+Извори: [^19][^20][^21]
+
+## Како ќе се исплаќа пензијата од вториот столб?
+
+Законот дозволува програмирани повлекувања или доживотен ануитет, но ниту еден осигурител не нуди ануитет, а Агенцијата за супервизија на осигурување не очекува ануитет пред 2029 (11.2026). Затоа заштеденото се дели на месеци по формула, без осигурување за оние што ќе живеат подолго од просекот. Според министерот (15.09.2026, пренесено од Вечер), првите 147 пензионери од вториот столб имаат просечна пензија од 9.878 денари, а 113 од нив се дополнети до минималната. Нацртот за 2060 предлага заеднички фонд за долговечност што плаќа доживотна месечна пензија.
+
+Извори: [^22][^23][^24][^11]
+
+## Зошто токму 2060?
+
+Тоа е годината кога оние што во 2026 имаат 30 години ќе наполнат 64, старосната граница за мажите; за жените таа е 62. Нивната пензија ќе зависи од правилата што се одлучуваат сега, додека законите се отворени, затоа: твојата пензија се одлучува оваа зима, не во 2060.
+
+Извори: [^2]
+
+## Извори
+
+[^1]: Закон за пензиското и инвалидското осигурување, член 120: 6% од бруто-платата во вториот столб (преку страницата на Министерството за системот), Министерство за социјална политика, демографија и млади (поранешно МТСП), Проверено 27.11.2026 · https://www.mtsp.gov.mk/mk-MK/penzisko-i-invalidsko-osiguruvanje/sistem-na-penziskoto-i-invalidskoto-osiguruvanje-na-rsm
+[^2]: Системот на пензиското и инвалидското осигурување: старосна граница 64/62, најмалку 15 години стаж, членство во вториот столб (стапките на страницата се застарени), Министерство за социјална политика, демографија и млади (поранешно МТСП), Проверено 27.11.2026 · https://www.mtsp.gov.mk/mk-MK/penzisko-i-invalidsko-osiguruvanje/sistem-na-penziskoto-i-invalidskoto-osiguruvanje-na-rsm
+[^3]: Почетна страница: членови и нето средства на задолжителните и доброволните пензиски фондови, 26.11.2026, МАПАС, Проверено 27.11.2026 · https://mapas.mk/pochetna/
+[^4]: Предлог-закон за изменување и дополнување на Законот за пензиското и инвалидското осигурување (запис од 02.11.2026, текст од 10.11.2026), ЕНЕР — Единствен национален електронски регистар на прописи, Проверено 27.11.2026 · https://ener.gov.mk/Default.aspx?item=pub_regulation&subitem=view_reg_detail&itemid=124648
+[^5]: Се менува законот за пензиите: кој ќе гарантира дека парите ќе одат во вториот столб, 22.11.2026, ТРН, Проверено 27.11.2026 · https://trn.mk/se-menuva-zakonot-za-penziite-koj-kje-garantira-deka-parite-kje-odat-vo-vtoriot-stolb/
+[^6]: МакСтат: просечна месечна бруто-плата по вработен, по месеци, Државен завод за статистика, Проверено 27.11.2026 · https://makstat.stat.gov.mk/PXWeb/pxweb/mk/MakStat/MakStat__PazarNaTrud__Plati__MesecnaBrutoNeto/125_PazTrud_Mk_bruto_ml.px/
+[^7]: Дизајн на страницата, 28.11.2026, дел 8: претпоставките на калкулаторот (крива на акции по возраст, провизии, исплата, приноси), Пензија 2060, Проверено 28.11.2026 · docs/superpowers/specs/2026-11-28-penzija-2060-design.md
+[^8]: Ревизија на Фондот на ПИОМ за 2024: негативно мислење; 2.592.918.000 ден. нераспределени на 27.02.2026 (соопштение, 23.06.2026), Државен завод за ревизија, Проверено 27.11.2026 · https://dzr.mk/sites/default/files/2026-06/Soopstenie_PIOM_FINAL_ang_pdf.pdf
+[^9]: Нацрт-закони во Собранието: пониски провизии, акции во странство, 20.10.2026, Фактор, Проверено 27.11.2026 · https://faktor.mk/vlasta-podgotvuva-pomali-provizii-za-privatnite-penziskite-drushtva-i-kje-gi-tera-da-kupuvaat-akcii-vo-stranstvo
+[^10]: Public Finance Review (преглед на јавните финансии), 13.12.2024, World Bank, Проверено 27.11.2026 · https://www.worldbank.org/en/country/northmacedonia/publication/north-macedonia-public-finance-review
+[^11]: Нацрт за идеален пензиски систем, 27.11.2026: дел 2 (осум земји и нивните механизми), дел 4.1 (постоечкиот систем), дел 5.2 (крива по возраст), Пензија 2060, Проверено 28.11.2026 · docs/research/2026-11-27-ideal-pension-system-spec.md
+[^12]: Устав на Република Македонија, членови 71 и 73 (текст на WIPO Lex), WIPO Lex, Проверено 27.11.2026 · https://www.wipo.int/wipolex/en/text/437774
+[^13]: Закон за референдум и други облици на непосредно изјаснување на граѓаните, Службен весник 81/2005, членови 66–73, Службен весник 81/2005 (копија објавена од Општина Гази Баба), Проверено 27.11.2026 · https://business.gazibaba.gov.mk/media/pdf/zakonska_regulativa/pravni_raboti/neposredno_izjasnuvanje_na_gragjanite/1-referendum-i-drugi-oblici-na-neposredno-izjasnuvanje-na-graganjite.pdf
+[^14]: Извештај за состојбите во капитално финансираното пензиско осигурување 2024 (табели за провизии 5.9–5.11, структура на вложувањата, приноси), МАПАС, Проверено 27.11.2026 · https://mapas.mk/wp-content/uploads/2025/09/izveshtaj-kfpo_2024_web.pdf
+[^15]: Квартален статистички извештај бр. 80, состојба на 31.12.2025 (албанско издание; македонскиот фајл не беше достапен), МАПАС, Проверено 27.11.2026 · https://mapas.mk/wp-content/uploads/2026/02/kvartalen-statistichki-izvestaj-80_31122025_web_alb.pdf
+[^16]: Премиерот и министерката за финансии за опциите за вториот столб, 30.10.2026, А1он, Проверено 27.11.2026 · https://a1on.mk/economy/makedonija-edinstvena-so-nepromenet-vtor-penziski-stolb-vladata-gi-razgleduva-site-opcii/
+[^17]: Министерката за финансии: ги анализираме сите опции за вториот столб, 30.10.2026, 360 степени, Проверено 27.11.2026 · https://360stepeni.mk/gi-analizirame-site-optsii-za-vtoriot-stolb-mladite-da-napravat-presmetki-dali-ke-im-gi-ispolni-penziskite-ochekuvana-veli-dimitrieska-kochoska/
+[^18]: Проверка: не е точно дека 650.000 граѓани ќе останат без заштедите во вториот столб, 11.2026, Вистиномер, Проверено 27.11.2026 · https://vistinomer.mk/ne-e-tochno-deka-650-000-gragjani-kje-ostanat-bez-zashtedite-vo-vtoriot-penziski-stolb/
+[^19]: Завршна сметка на ПИОМ за 2025: над 40% од приходите од буџетот, 23.11.2026, Фактор, Проверено 27.11.2026 · https://faktor.mk/penziskiot-fond-se-povekje-zavisi-od-drzavnata-kasa-namesto-da-se-osamostojuva-nad-40-otsto-od-prihodite-doagjaat-od-budzetot
+[^20]: Соопштение за стапките на придонесите од 1 јануари 2020, со историјата на стапките (31.12.2019), Управа за јавни приходи, Проверено 27.11.2026 · https://www.ujp.gov.mk/mk/javnost/soopstenija/pogledni/731
+[^21]: Policy Study бр. 61 „Pension sustainability“: пензискиот систем до 2070, 05.10.2026, Finance Think, Проверено 27.11.2026 · https://www.financethink.mk/wp-content/uploads/2026/10/Policy-Study-Pension-sustainability.pdf
+[^22]: Најчесто поставувани прашања (брошура): опциите за исплата од вториот столб, МАПАС, Проверено 27.11.2026 · https://mapas.mk/wp-content/uploads/2023/02/brosura-najcesto-postavuvani-prasanja_mkd-final.pdf
+[^23]: Труд на АСО за ануитетите и исплатата од вториот столб, 11.2026, Агенција за супервизија на осигурување, Проверено 27.11.2026 · https://aso.mk/wp-content/uploads/2026/11/filip-filipovski-trud.pdf
+[^24]: Министерот за социјална политика, демографија и млади: повеќе фондови и докупување стаж, вториот столб не се укинува, 15.09.2026, Вечер, Проверено 27.11.2026 · https://vecer.mk/makedonija/postabilni-penzii-i-poveke-optsii-za-osigurenitsite-vtoriot-stolb-ne-se-ukinuva-se-podgotvuvaat-multifondovi-i-dokupuvanje-stazh
+"
+`;
+
+exports[`markdown pages (mk) renders home as a stable document 1`] = `
+"# Твојата пензија се одлучува оваа зима. Не во 2060.
+
+> Пензија 2060 · / · Ажурирано 10.12.2026 · HTML: https://example.test/
+> English: https://example.test/en/index.md
+
+Нацрт-закон на ЕНЕР, 10.11.2026 — коментари до 10.12.2026
+
+Пензискиот систем не се руши одеднаш. Се руши со десет разумни одлуки. Македонија донесе девет. Еве колку те чинат, и што би имал ако ги поправиме.
+
+[Пресметај](https://example.test/presmetaj.md): Твојата месечна пензија од вториот столб, на 64 години.
+
+Податоци: МАПАС, ПИОМ и ДЗР, проверени 27.11.2026. [^1][^2][^3][^4][^5][^6][^7]
+
+- 1.247 поддржувачи
+- 3 организации
+- 2 од 120 пратеници се изјасниле за петте барања
+
+## Десет начини да се уништи пензиски систем. Македонија ги направи девет.
+
+Ниту еден не бил злонамерен. Секој изгледал разумно во моментот. Секој може да се поправи. Бројката зборува сама, изворот е под неа.
+
+9/10 чекори направени. Остана еден.
+
+1. [Намали ги придонесите, но не и ветувањата](https://example.test/recept/1.md) (Направено). 21,2% во 2008, 18% во 2010. Пензиите што се ветуваа останаа исти. [^8][^9]
+2. [Зголемувај пензии со одлука, не со формула](https://example.test/recept/2.md) (Направено). Четири линеарни зголемувања 2024–26, надвор од член 37. Критика од ЕУ и ММФ. [^10][^11][^12]
+3. [Земи дел од секоја уплата пред да почне да расте](https://example.test/recept/3.md) (Направено). 8,5% влезна провизија во 2006. Денес 1,7%. Се наплаќа пред првиот денар принос. [^3][^2]
+4. [Вложи ги заштедите во обврзници на сопствената држава](https://example.test/recept/4.md) (Направено). 65% од вториот столб во обврзници на државата. Државата позајмува од нашите заштеди; провизиите ги плаќаме ние. [^3]
+5. [Инвестирај ги парите на 25-годишник како на 60-годишник](https://example.test/recept/5.md) (Направено). Едно портфолио за сите 647.541 членови. [^1]
+6. [Префрлај ги парите со задоцнување](https://example.test/recept/6.md) (Направено). Околу два месеца доцнење. 2,6 милијарди денари нераспределени на 27.02.2026. [^6]
+7. [Менувај кој е во системот кога ти одговара](https://example.test/recept/7.md) (Направено). 2019: цели генерации вратени во ПИОМ. 2026: членот 120 се брише. [^13][^14]
+8. [Остави политичарите да ја одредуваат старосната граница](https://example.test/recept/8.md) (Направено). 64/62 непроменето. Најниска граница во ЕУ и Западен Балкан. Данска ја индексира автоматски. [^15][^16][^17]
+9. [Не изгради фаза на исплата](https://example.test/recept/9.md) (Направено). Ниту еден ануитет на пазарот, ниту еден пред 2029. 147 пензионери од вториот столб, сите на програмирана исплата. [^18][^19]
+10. [Посегни по сметките во криза](https://example.test/recept/10.md) (Уште не). Уште не. Но е на маса: „пауза“, „пренасочување“, „национализација“. Ова е чекорот што го спречуваме. [^20][^21]
+
+## Патот. Сега и потоа.
+
+Прво го чуваме и поправаме она што постои, додека законот е отворен. Потоа го градиме системот што ќе издржи до 2060 и понатаму. Секој статус се ажурира со датум.
+
+### Сега
+
+Зима 2026/27, додека трае јавната расправа
+
+- Барање a (нема)
+
+### Потоа
+
+Нацрт за 2030–2060
+
+- Барање b (предлог)
+
+## Кој стои зад ова, и кој ќе застане.
+
+Секоја организација што ќе го потпише краткиот договор добива место на ѕидот. Секој пратеник што ќе се изјасни добива место во табелата. Јавно, со датум.
+
+- 1.247 поддржувачи со број. Ти би бил поддржувач #1.251. Без спам, без партија, без пензиско друштво. https://example.test/
+- 3 организации, со потпишан договор. [Прочитај го договорот](https://example.test/sojuznici.md)
+- 2 од 120 пратеници се изјасниле за петте барања. Прашај го твојот. [Табела по партија](https://example.test/pratenici.md)
+
+## Ова го започна еден човек. Треба уште неколку.
+
+Пензија 2060 ја започна Михајло Симевски, програмер што работи во Скопје, кога ја пресмета сопствената пензија. Бараме основачка група: економисти, правници, дизајнери, луѓе што знаат да организираат. Без партија, без пензиско друштво.
+
+[Приклучи се на основачката група](https://example.test/za-nas.md#osnovachka)
+
+[Прашања што ги добиваме](https://example.test/prasanja.md)
+
+## Извори
+
+[^1]: Почетна страница: членови и нето средства на задолжителните и доброволните пензиски фондови, 26.11.2026, МАПАС, Проверено 27.11.2026 · https://mapas.mk/pochetna/
+[^2]: Квартален статистички извештај бр. 80, состојба на 31.12.2025 (албанско издание; македонскиот фајл не беше достапен), МАПАС, Проверено 27.11.2026 · https://mapas.mk/wp-content/uploads/2026/02/kvartalen-statistichki-izvestaj-80_31122025_web_alb.pdf
+[^3]: Извештај за состојбите во капитално финансираното пензиско осигурување 2024 (табели за провизии 5.9–5.11, структура на вложувањата, приноси), МАПАС, Проверено 27.11.2026 · https://mapas.mk/wp-content/uploads/2025/09/izveshtaj-kfpo_2024_web.pdf
+[^4]: Најчесто поставувани прашања (брошура): опциите за исплата од вториот столб, МАПАС, Проверено 27.11.2026 · https://mapas.mk/wp-content/uploads/2023/02/brosura-najcesto-postavuvani-prasanja_mkd-final.pdf
+[^5]: Податоци за бројот на корисници на пензија и просечна пензија, септември 2026, Фонд на пензиското и инвалидското осигурување, Проверено 27.11.2026 · https://www.piom.com.mk/wp-content/uploads/2026/11/09-2026-%D0%9F%D0%BE%D0%B4%D0%B0%D1%82%D0%BE%D1%86%D0%B8-%D0%B7%D0%B0-%D0%B1%D1%80%D0%BE%D1%98%D0%BE%D1%82-%D0%BD%D0%B0-%D0%BA%D0%BE%D1%80%D0%B8%D1%81%D0%BD%D0%B8%D1%86%D0%B8%D1%82%D0%B5-%D0%BD%D0%B0-%D0%BF%D0%B5%D0%BD%D0%B7%D0%B8%D1%98%D0%B0-%D0%B8-%D0%BF%D1%80%D0%BE%D1%81%D0%B5%D1%87%D0%BD%D0%B0-%D0%BF%D0%B5%D0%BD%D0%B7%D0%B8%D1%98%D0%B0-Copy.pdf
+[^6]: Ревизија на Фондот на ПИОМ за 2024: негативно мислење; 2.592.918.000 ден. нераспределени на 27.02.2026 (соопштение, 23.06.2026), Државен завод за ревизија, Проверено 27.11.2026 · https://dzr.mk/sites/default/files/2026-06/Soopstenie_PIOM_FINAL_ang_pdf.pdf
+[^7]: Ревизија на успешност „Стареење на населението“, 03.2026, Државен завод за ревизија, Проверено 27.11.2026 · https://dzr.mk/sites/default/files/2026-06/KRI_RUS_Stareenje_naselenie_FINAL.pdf
+[^8]: Соопштение за стапките на придонесите од 1 јануари 2020, со историјата на стапките (31.12.2019), Управа за јавни приходи, Проверено 27.11.2026 · https://www.ujp.gov.mk/mk/javnost/soopstenija/pogledni/731
+[^9]: Policy Study бр. 61 „Pension sustainability“: пензискиот систем до 2070, 05.10.2026, Finance Think, Проверено 27.11.2026 · https://www.financethink.mk/wp-content/uploads/2026/10/Policy-Study-Pension-sustainability.pdf
+[^10]: Двегодишен отчет на ПИОМ: пензиите линеарно зголемени за 7.000 денари, 15.11.2026, Нова Македонија, Проверено 27.11.2026 · https://novamakedonija.com.mk/ekonomija/memov-prezentirashe-dvegodishen-otchet-za-fondot-za-piom-penziite-linearno-zgolemeni-za-7-000-denari-vo-septemvri-i-za-tri-procenti/
+[^11]: Извештај за Македонија 2025 (пакет за проширување), 04.11.2025, European Commission, Проверено 27.11.2026 · https://enlargement.ec.europa.eu/document/download/267b368e-6b55-4a42-bb72-6395593de4da_en?filename=north-macedonia-report-2025.pdf
+[^12]: Заклучна изјава на мисијата по член IV 2025, 26.02.2025, International Monetary Fund, Проверено 27.11.2026 · https://www.imf.org/en/news/articles/2025/02/26/cs-northmacedonia-2025
+[^13]: Измени и дополнувања на Законот за пензиското и инвалидското осигурување, Службен весник 245/2018, објавени од друштвото на 08.01.2019, КБ Прво пензиско друштво, Проверено 27.11.2026 · https://kbprvo.com.mk/2019/01/08/%D1%81%D0%BE%D0%B3%D0%BB%D0%B0%D1%81%D0%BD%D0%BE-%D0%B8%D0%B7%D0%BC%D0%B5%D0%BD%D0%B8%D1%82%D0%B5-%D0%B8-%D0%B4%D0%BE%D0%BF%D0%BE%D0%BB%D0%BD%D1%83%D0%B2%D0%B0%D1%9A%D0%B0%D1%82%D0%B0-%D0%BD%D0%B0/
+[^14]: Предлог-закон за изменување и дополнување на Законот за пензиското и инвалидското осигурување (запис од 02.11.2026, текст од 10.11.2026), ЕНЕР — Единствен национален електронски регистар на прописи, Проверено 27.11.2026 · https://ener.gov.mk/Default.aspx?item=pub_regulation&subitem=view_reg_detail&itemid=124648
+[^15]: Системот на пензиското и инвалидското осигурување: старосна граница 64/62, најмалку 15 години стаж, членство во вториот столб (стапките на страницата се застарени), Министерство за социјална политика, демографија и млади (поранешно МТСП), Проверено 27.11.2026 · https://www.mtsp.gov.mk/mk-MK/penzisko-i-invalidsko-osiguruvanje/sistem-na-penziskoto-i-invalidskoto-osiguruvanje-na-rsm
+[^16]: Public Finance Review (преглед на јавните финансии), 13.12.2024, World Bank, Проверено 27.11.2026 · https://www.worldbank.org/en/country/northmacedonia/publication/north-macedonia-public-finance-review
+[^17]: Нацрт за идеален пензиски систем, 27.11.2026: дел 2 (осум земји и нивните механизми), дел 4.1 (постоечкиот систем), дел 5.2 (крива по возраст), Пензија 2060, Проверено 28.11.2026 · docs/research/2026-11-27-ideal-pension-system-spec.md
+[^18]: Труд на АСО за ануитетите и исплатата од вториот столб, 11.2026, Агенција за супервизија на осигурување, Проверено 27.11.2026 · https://aso.mk/wp-content/uploads/2026/11/filip-filipovski-trud.pdf
+[^19]: Министерот за социјална политика, демографија и млади: повеќе фондови и докупување стаж, вториот столб не се укинува, 15.09.2026, Вечер, Проверено 27.11.2026 · https://vecer.mk/makedonija/postabilni-penzii-i-poveke-optsii-za-osigurenitsite-vtoriot-stolb-ne-se-ukinuva-se-podgotvuvaat-multifondovi-i-dokupuvanje-stazh
+[^20]: Премиерот и министерката за финансии за опциите за вториот столб, 30.10.2026, А1он, Проверено 27.11.2026 · https://a1on.mk/economy/makedonija-edinstvena-so-nepromenet-vtor-penziski-stolb-vladata-gi-razgleduva-site-opcii/
+[^21]: Министерката за финансии: ги анализираме сите опции за вториот столб, 30.10.2026, 360 степени, Проверено 27.11.2026 · https://360stepeni.mk/gi-analizirame-site-optsii-za-vtoriot-stolb-mladite-da-napravat-presmetki-dali-ke-im-gi-ispolni-penziskite-ochekuvana-veli-dimitrieska-kochoska/
+"
+`;
+
+exports[`markdown pages (mk) renders mps as a stable document 1`] = `
+"# Пратеници
+
+> Пензија 2060 · /pratenici · Ажурирано 10.12.2026 · HTML: https://example.test/pratenici
+> English: https://example.test/en/pratenici.md
+
+На секој од 120 пратеници му го испративме истото прашање: дали ги поддржувате петте барања? Одговорите, со датум, се овде. Без одговор е исто така одговор.
+
+- 1 за петте барања
+- 0 против
+- 0 за дел од нив
+- 1 без одговор
+
+1 од 120 се изјасниле
+
+писмото уште не е испратено
+
+## А група
+
+1 пратеник
+
+| Пратеник | Изборна единица | Став | Датум | Извор |
+|---|---|---|---|---|
+| Втор Пратеник | Втора | без одговор |  |  |
+
+## Б група
+
+1 пратеник
+
+| Пратеник | Изборна единица | Став | Датум | Извор |
+|---|---|---|---|---|
+| Прв Пратеник | Прва | за | 10.12.2026 | https://example.test/izjava |
+
+[Преземи CSV](https://example.test/api/csv/pratenici)
+
+## Прашај го твојот пратеник
+
+Шаблон на писмо и адреси на канцелариите за контакт со граѓаните. Канцеларија имаат 46 пратеници, не сите 120. Податоци од pratenici.mk, 08.01.2026.
+
+[Најди го твојот пратеник](https://pratenici.mk/offices/)
+
+### Писмото
+
+\`\`\`text
+Прашање од избирач: петте барања за пензискиот систем
+
+Почитувани,
+
+Јас сум Ваш избирач од [град]. Ви пишувам за нацрт-законите за пензискиот систем што се на маса оваа зима, особено за вториот столб, во кој се штедат 6% од секоја плата.
+
+Ве молам, како мој претставник, јавно да се изјасните дали ги поддржувате овие пет барања:
+1. 6% за вториот столб фиксирани во закон, не во одлука на Влада.
+2. Уплата на придонесот на денот на платата, директно на личната сметка.
+3. Тврд лимит на провизиите и влезна провизија нула.
+4. Фондови по генерација: повеќе акции за младите, помалку за постарите, автоматски.
+5. Јавен пензиски калкулатор со отворени претпоставки.
+
+Одговорите на сите пратеници, со датум и извор, се објавуваат на penzija2060.com/pratenici. Ако нема одговор, во табелата стои „без одговор“.
+
+Секоја бројка што ја тврдиме има извор и датум, на истата страница. Ако некоја е грешна, ќе ја поправиме јавно.
+
+Со почит,
+[Име и презиме]
+[град], [датум]
+\`\`\`
+"
+`;
+
+exports[`markdown pages (mk) renders path as a stable document 1`] = `
+"# Патот. Што правиме, по ред, и каде сме.
+
+> Пензија 2060 · /patot · Ажурирано 10.12.2026 · HTML: https://example.test/patot
+> English: https://example.test/en/patot.md
+
+Секој чекор има статус и датум. Кога нешто ќе се промени, го запишуваме тука, не само на социјалните мрежи.
+
+## Сега
+
+Зима 2026/27 · додека законите се во Собрание
+
+- **Пресврт m1** (во тек). опис. 1.247 од 1.000. од 09.12.2026. example.test: https://example.test/doc
+
+## Потоа
+
+2027–2035 · прозорецот за реформа се затвора околу 2035
+
+- **Пресврт m2** (подоцна). опис. 1.247 од 1.000. од 09.12.2026. example.test: https://example.test/doc
+
+## Барањата и каде е секое од нив
+
+### Сега
+
+Зима 2026/27, додека трае јавната расправа
+
+- Барање a (нема)
+
+### Потоа
+
+Нацрт за 2030–2060
+
+- Барање b (предлог)
+
+## Како се предлага закон од граѓани
+
+1. чл. 66: **100 граѓани ја поднесуваат иницијативата**, до претседателот на Собранието [^1][^2]
+2. чл. 67–68: **Проверка во 3 дена, потоа 20 дена подготовка**, органот што го води избирачкиот список ги подготвува списоците [^1][^2]
+3. чл. 69–71: **10.000 потписи, лично, во 3 месеци**, пред службено лице, со ЕМБГ, на пропишан образец [^1][^2]
+4. чл. 72: **Предавање во 3 дена**, по крајот на собирањето [^1][^2]
+5. чл. 73: **Собранието одлучува во 30 дена**, и ги известува граѓаните [^1][^2]
+
+Устав, чл. 71 (10.000 избирачи можат да предложат закон). Закон за референдум и други облици на непосредно изјаснување на граѓаните, Сл. весник 81/2005, чл. 66–73. Дали законот е менуван потоа и кој орган денес го води избирачкиот список се проверува пред објава.
+
+## Што можеш да направиш сега
+
+- [Приклучи се, со број](https://example.test/patot)
+- [Прашај го твојот пратеник](https://example.test/pratenici.md)
+- [Подели еден чекор](https://example.test/recept.md)
+- [Коментирај го нацртот на ЕНЕР](https://ener.gov.mk/Default.aspx?item=pub_regulation&subitem=view_reg_detail&itemid=124648)
+
+## Извори
+
+[^1]: Закон за референдум и други облици на непосредно изјаснување на граѓаните, Службен весник 81/2005, членови 66–73, Службен весник 81/2005 (копија објавена од Општина Гази Баба), Проверено 27.11.2026 · https://business.gazibaba.gov.mk/media/pdf/zakonska_regulativa/pravni_raboti/neposredno_izjasnuvanje_na_gragjanite/1-referendum-i-drugi-oblici-na-neposredno-izjasnuvanje-na-graganjite.pdf
+[^2]: Устав на Република Македонија, членови 71 и 73 (текст на WIPO Lex), WIPO Lex, Проверено 27.11.2026 · https://www.wipo.int/wipolex/en/text/437774
+"
+`;
+
+exports[`markdown pages (mk) renders privacy as a stable document 1`] = `
+"# Приватност
+
+> Пензија 2060 · /privatnost · Ажурирано 10.12.2026 · HTML: https://example.test/privatnost
+> English: https://example.test/en/privatnost.md
+
+Оваа страница дава ветувања што кодот ги исполнува. Репозиториумот е јавен, па може да се проверат.
+
+## Што чуваме за еден поддржувач
+
+Само она што му треба на приклучувањето:
+
+- твојата е-пошта
+- хеш со клуч (HMAC) од адресата, за една адреса да биде еден запис
+- верзијата на текстот за согласност што ја прифати
+- јазикот на кој се приклучи
+- страницата од која се приклучи
+- кога се приклучи, кога потврди и, ако е така, кога се избриша
+- твојот број на поддржувач
+- хешови од токените за потврда и управување, никогаш самите токени
+
+Никогаш ЕМБГ, никогаш телефонски број, никогаш во кој фонд си.
+
+## Организации и експерти што потпишуваат
+
+Кога организација или експерт го потпишува договорот на страницата „Сојузници“, чуваме:
+
+- името на организацијата или на лицето
+- насловот или улогата, ако е наведена
+- веб-страницата, ако е наведена
+- цитатот, ако е наведен
+- е-поштата за контакт, што служи само уредник да го потврди потписот и никогаш не се објавува
+- верзијата на текстот за согласност што ја прифати, која важи и за објавувањето на записот
+- како и од кого е потврден потписот
+- кога е потпишано и кога е одлучено
+
+Откако уредник ќе го одобри, записот ги прикажува името, улогата, веб-страницата и цитатот, што е наведено; записот на експерт го прикажува и датумот на потпишување. Никогаш е-поштата.
+
+- Пријава што не е одлучена во рок од 30 дена се брише.
+- Ако одбиеме запис, ги отстрануваме е-поштата за контакт, насловот, веб-страницата и цитатот. Во дневникот на уредниците остануваат името, видот, причината, кој одлучил и кога, верзијата на согласноста и датумите.
+- Одобрен запис останува објавен додека потписникот не побара отстранување преку е-пошта (адресата е на страницата „За нас“).
+
+## Каде се чува
+
+Во нашата база на Neon, во Франкфурт. Давателот на е-пошта, Resend, ја добива адресата за да ги испрати двете пораки што ги праќаме: потврдата и, ако го избришеш приклучувањето, известувањето за бришење. Ништо друго не се повикува од нашиот сервер.
+
+## Ограничување на обиди
+
+За да спречиме злоупотреба на двата формулара, приклучувањето и потпишувањето на договорот, до еден ден чуваме хеш со клуч (HMAC) од IP-адресата на испраќачот заедно со датумот и, кај приклучувањето, хеш со клуч од е-поштата. Од нив адресата не може да се врати.
+
+## Колку долго
+
+- Непотврдено приклучување се брише по 7 дена.
+- Потврденото останува додека не го избришеш.
+- По бришењето адресата и нејзиниот хеш ги нема. Останува повлечениот број, за никогаш да не му се даде на друг, заедно со јазикот, страницата од која се приклучи, верзијата на согласноста, датумите и хешот од линкот за потврда; ништо од тоа не кажува кој си бил.
+- Записите за ограничување на обиди траат до еден ден.
+- Сесиите на страницата за преглед траат 30 дена.
+
+## Бришење
+
+Линкот во е-поштата за потврда останува валиден. Отвора страница за потврда, а копчето таму те води до страницата што го покажува твојот број. Линкот „Избриши го моето приклучување“ на дното од таа страница отвора страница со едно копче, „Избриши“, што ги брише твојата е-пошта и нејзиниот хеш. Добиваш една порака што го потврдува бришењето.
+
+## Без следење
+
+Без аналитика, без скрипти од трети страни, без колачиња освен колачето за сесија на страницата за преглед, за уредниците. Фонтовите се на нашиот домен, па ниту едно барање не го напушта. Калкулаторот ги памети твоите бројки во локалната меморија на прелистувачот, на твојот уред; таа копија никогаш не ни се испраќа.
+
+## Пратениците
+
+Табелата со пратеници содржи јавни информации за избрани функционери, преземени од порталот за отворени податоци на Собранието: име, пратеничка група и изборна единица, како и јавните ставови што ги бележиме, секој со својот извор.
+
+[Страницата „Пратеници“](https://example.test/pratenici.md)
+
+## Прашања
+
+Пиши на адресата за контакт на страницата „За нас“.
+
+[За нас](https://example.test/za-nas.md)
+"
+`;
+
+exports[`markdown pages (mk) renders recipe as a stable document 1`] = `
+"# Рецептот
+
+> Пензија 2060 · /recept · Ажурирано 10.12.2026 · HTML: https://example.test/recept
+> English: https://example.test/en/recept.md
+
+## Десет начини да се уништи пензиски систем. Македонија ги направи девет.
+
+Ниту еден не бил злонамерен. Секој изгледал разумно во моментот. Секој може да се поправи. Бројката зборува сама, изворот е под неа.
+
+9/10 чекори направени. Остана еден.
+
+1. [Намали ги придонесите, но не и ветувањата](https://example.test/recept/1.md) (Направено). 21,2% во 2008, 18% во 2010. Пензиите што се ветуваа останаа исти. [^1][^2]
+2. [Зголемувај пензии со одлука, не со формула](https://example.test/recept/2.md) (Направено). Четири линеарни зголемувања 2024–26, надвор од член 37. Критика од ЕУ и ММФ. [^3][^4][^5]
+3. [Земи дел од секоја уплата пред да почне да расте](https://example.test/recept/3.md) (Направено). 8,5% влезна провизија во 2006. Денес 1,7%. Се наплаќа пред првиот денар принос. [^6][^7]
+4. [Вложи ги заштедите во обврзници на сопствената држава](https://example.test/recept/4.md) (Направено). 65% од вториот столб во обврзници на државата. Државата позајмува од нашите заштеди; провизиите ги плаќаме ние. [^6]
+5. [Инвестирај ги парите на 25-годишник како на 60-годишник](https://example.test/recept/5.md) (Направено). Едно портфолио за сите 647.541 членови. [^8]
+6. [Префрлај ги парите со задоцнување](https://example.test/recept/6.md) (Направено). Околу два месеца доцнење. 2,6 милијарди денари нераспределени на 27.02.2026. [^9]
+7. [Менувај кој е во системот кога ти одговара](https://example.test/recept/7.md) (Направено). 2019: цели генерации вратени во ПИОМ. 2026: членот 120 се брише. [^10][^11]
+8. [Остави политичарите да ја одредуваат старосната граница](https://example.test/recept/8.md) (Направено). 64/62 непроменето. Најниска граница во ЕУ и Западен Балкан. Данска ја индексира автоматски. [^12][^13][^14]
+9. [Не изгради фаза на исплата](https://example.test/recept/9.md) (Направено). Ниту еден ануитет на пазарот, ниту еден пред 2029. 147 пензионери од вториот столб, сите на програмирана исплата. [^15][^16]
+10. [Посегни по сметките во криза](https://example.test/recept/10.md) (Уште не). Уште не. Но е на маса: „пауза“, „пренасочување“, „национализација“. Ова е чекорот што го спречуваме. [^17][^18]
+
+## Извори
+
+[^1]: Соопштение за стапките на придонесите од 1 јануари 2020, со историјата на стапките (31.12.2019), Управа за јавни приходи, Проверено 27.11.2026 · https://www.ujp.gov.mk/mk/javnost/soopstenija/pogledni/731
+[^2]: Policy Study бр. 61 „Pension sustainability“: пензискиот систем до 2070, 05.10.2026, Finance Think, Проверено 27.11.2026 · https://www.financethink.mk/wp-content/uploads/2026/10/Policy-Study-Pension-sustainability.pdf
+[^3]: Двегодишен отчет на ПИОМ: пензиите линеарно зголемени за 7.000 денари, 15.11.2026, Нова Македонија, Проверено 27.11.2026 · https://novamakedonija.com.mk/ekonomija/memov-prezentirashe-dvegodishen-otchet-za-fondot-za-piom-penziite-linearno-zgolemeni-za-7-000-denari-vo-septemvri-i-za-tri-procenti/
+[^4]: Извештај за Македонија 2025 (пакет за проширување), 04.11.2025, European Commission, Проверено 27.11.2026 · https://enlargement.ec.europa.eu/document/download/267b368e-6b55-4a42-bb72-6395593de4da_en?filename=north-macedonia-report-2025.pdf
+[^5]: Заклучна изјава на мисијата по член IV 2025, 26.02.2025, International Monetary Fund, Проверено 27.11.2026 · https://www.imf.org/en/news/articles/2025/02/26/cs-northmacedonia-2025
+[^6]: Извештај за состојбите во капитално финансираното пензиско осигурување 2024 (табели за провизии 5.9–5.11, структура на вложувањата, приноси), МАПАС, Проверено 27.11.2026 · https://mapas.mk/wp-content/uploads/2025/09/izveshtaj-kfpo_2024_web.pdf
+[^7]: Квартален статистички извештај бр. 80, состојба на 31.12.2025 (албанско издание; македонскиот фајл не беше достапен), МАПАС, Проверено 27.11.2026 · https://mapas.mk/wp-content/uploads/2026/02/kvartalen-statistichki-izvestaj-80_31122025_web_alb.pdf
+[^8]: Почетна страница: членови и нето средства на задолжителните и доброволните пензиски фондови, 26.11.2026, МАПАС, Проверено 27.11.2026 · https://mapas.mk/pochetna/
+[^9]: Ревизија на Фондот на ПИОМ за 2024: негативно мислење; 2.592.918.000 ден. нераспределени на 27.02.2026 (соопштение, 23.06.2026), Државен завод за ревизија, Проверено 27.11.2026 · https://dzr.mk/sites/default/files/2026-06/Soopstenie_PIOM_FINAL_ang_pdf.pdf
+[^10]: Измени и дополнувања на Законот за пензиското и инвалидското осигурување, Службен весник 245/2018, објавени од друштвото на 08.01.2019, КБ Прво пензиско друштво, Проверено 27.11.2026 · https://kbprvo.com.mk/2019/01/08/%D1%81%D0%BE%D0%B3%D0%BB%D0%B0%D1%81%D0%BD%D0%BE-%D0%B8%D0%B7%D0%BC%D0%B5%D0%BD%D0%B8%D1%82%D0%B5-%D0%B8-%D0%B4%D0%BE%D0%BF%D0%BE%D0%BB%D0%BD%D1%83%D0%B2%D0%B0%D1%9A%D0%B0%D1%82%D0%B0-%D0%BD%D0%B0/
+[^11]: Предлог-закон за изменување и дополнување на Законот за пензиското и инвалидското осигурување (запис од 02.11.2026, текст од 10.11.2026), ЕНЕР — Единствен национален електронски регистар на прописи, Проверено 27.11.2026 · https://ener.gov.mk/Default.aspx?item=pub_regulation&subitem=view_reg_detail&itemid=124648
+[^12]: Системот на пензиското и инвалидското осигурување: старосна граница 64/62, најмалку 15 години стаж, членство во вториот столб (стапките на страницата се застарени), Министерство за социјална политика, демографија и млади (поранешно МТСП), Проверено 27.11.2026 · https://www.mtsp.gov.mk/mk-MK/penzisko-i-invalidsko-osiguruvanje/sistem-na-penziskoto-i-invalidskoto-osiguruvanje-na-rsm
+[^13]: Public Finance Review (преглед на јавните финансии), 13.12.2024, World Bank, Проверено 27.11.2026 · https://www.worldbank.org/en/country/northmacedonia/publication/north-macedonia-public-finance-review
+[^14]: Нацрт за идеален пензиски систем, 27.11.2026: дел 2 (осум земји и нивните механизми), дел 4.1 (постоечкиот систем), дел 5.2 (крива по возраст), Пензија 2060, Проверено 28.11.2026 · docs/research/2026-11-27-ideal-pension-system-spec.md
+[^15]: Труд на АСО за ануитетите и исплатата од вториот столб, 11.2026, Агенција за супервизија на осигурување, Проверено 27.11.2026 · https://aso.mk/wp-content/uploads/2026/11/filip-filipovski-trud.pdf
+[^16]: Министерот за социјална политика, демографија и млади: повеќе фондови и докупување стаж, вториот столб не се укинува, 15.09.2026, Вечер, Проверено 27.11.2026 · https://vecer.mk/makedonija/postabilni-penzii-i-poveke-optsii-za-osigurenitsite-vtoriot-stolb-ne-se-ukinuva-se-podgotvuvaat-multifondovi-i-dokupuvanje-stazh
+[^17]: Премиерот и министерката за финансии за опциите за вториот столб, 30.10.2026, А1он, Проверено 27.11.2026 · https://a1on.mk/economy/makedonija-edinstvena-so-nepromenet-vtor-penziski-stolb-vladata-gi-razgleduva-site-opcii/
+[^18]: Министерката за финансии: ги анализираме сите опции за вториот столб, 30.10.2026, 360 степени, Проверено 27.11.2026 · https://360stepeni.mk/gi-analizirame-site-optsii-za-vtoriot-stolb-mladite-da-napravat-presmetki-dali-ke-im-gi-ispolni-penziskite-ochekuvana-veli-dimitrieska-kochoska/
+"
+`;
+
+exports[`markdown pages (mk) renders sources as a stable document 1`] = `
+"# Извори
+
+> Пензија 2060 · /izvori · Ажурирано 10.12.2026 · HTML: https://example.test/izvori
+> English: https://example.test/en/izvori.md
+
+Секој извор користен каде било на страницата: наслов, издавач, линк, датум на проверка и страниците што го цитираат.
+
+46 извори
+
+## Министерката за финансии: ги анализираме сите опции за вториот столб, 30.10.2026
+
+- Издавач: 360 степени
+- Адреса: https://360stepeni.mk/gi-analizirame-site-optsii-za-vtoriot-stolb-mladite-da-napravat-presmetki-dali-ke-im-gi-ispolni-penziskite-ochekuvana-veli-dimitrieska-kochoska/
+- Проверено 27.11.2026
+- Користен на: [Почетна](https://example.test/index.md), [Чекор 10](https://example.test/recept/10.md)
+
+## Пензиските друштва излегоа со податоци за приносите (МАПАС), 27.11.2026
+
+- Издавач: 360 степени
+- Адреса: https://360stepeni.mk/penziskite-drushtva-izlegoa-so-podatotsi-za-prinosite-po-kritikite-od-premierot-za-upravuvaneto-so-parite-vo-vtoriot-stolb/
+- Проверено 27.11.2026
+- Користен на: [Пресметај](https://example.test/presmetaj.md#pretpostavki), [Чекор 4](https://example.test/recept/4.md)
+
+## Премиерот и министерката за финансии за опциите за вториот столб, 30.10.2026
+
+- Издавач: А1он
+- Адреса: https://a1on.mk/economy/makedonija-edinstvena-so-nepromenet-vtor-penziski-stolb-vladata-gi-razgleduva-site-opcii/
+- Проверено 27.11.2026
+- Користен на: [Почетна](https://example.test/index.md), [Чекор 10](https://example.test/recept/10.md)
+
+## Труд на АСО за ануитетите и исплатата од вториот столб, 11.2026
+
+- Издавач: Агенција за супервизија на осигурување
+- Адреса: https://aso.mk/wp-content/uploads/2026/11/filip-filipovski-trud.pdf
+- Проверено 27.11.2026
+- Користен на: [Почетна](https://example.test/index.md), [Чекор 9](https://example.test/recept/9.md)
+
+## Минимална и просечна пензија, десетгодишен преглед, 05.10.2026
+
+- Издавач: Вечер
+- Адреса: https://vecer.mk/makedonija/9e96a44a-9b18-41ac-97f2-0182d23584b3-1
+- Проверено 27.11.2026
+- Користен на: [Чекор 2](https://example.test/recept/2.md)
+
+## Министерот за социјална политика, демографија и млади: повеќе фондови и докупување стаж, вториот столб не се укинува, 15.09.2026
+
+- Издавач: Вечер
+- Адреса: https://vecer.mk/makedonija/postabilni-penzii-i-poveke-optsii-za-osigurenitsite-vtoriot-stolb-ne-se-ukinuva-se-podgotvuvaat-multifondovi-i-dokupuvanje-stazh
+- Проверено 27.11.2026
+- Користен на: [Почетна](https://example.test/index.md), [Чекор 5](https://example.test/recept/5.md), [Чекор 9](https://example.test/recept/9.md), [Патот](https://example.test/patot.md)
+
+## Проверка: не е точно дека 650.000 граѓани ќе останат без заштедите во вториот столб, 11.2026
+
+- Издавач: Вистиномер
+- Адреса: https://vistinomer.mk/ne-e-tochno-deka-650-000-gragjani-kje-ostanat-bez-zashtedite-vo-vtoriot-penziski-stolb/
+- Проверено 27.11.2026
+- Користен на: [Чекор 7](https://example.test/recept/7.md)
+
+## Ревизија на успешност „Стареење на населението“, 03.2026
+
+- Издавач: Државен завод за ревизија
+- Адреса: https://dzr.mk/sites/default/files/2026-06/KRI_RUS_Stareenje_naselenie_FINAL.pdf
+- Проверено 27.11.2026
+- Користен на: [Почетна](https://example.test/index.md), [Чекор 8](https://example.test/recept/8.md)
+
+## Ревизија на Фондот на ПИОМ за 2024: негативно мислење; 2.592.918.000 ден. нераспределени на 27.02.2026 (соопштение, 23.06.2026)
+
+- Издавач: Државен завод за ревизија
+- Адреса: https://dzr.mk/sites/default/files/2026-06/Soopstenie_PIOM_FINAL_ang_pdf.pdf
+- Проверено 27.11.2026
+- Користен на: [Почетна](https://example.test/index.md), [Пресметај](https://example.test/presmetaj.md#pretpostavki), [Чекор 6](https://example.test/recept/6.md), [Патот](https://example.test/patot.md)
+
+## МакСтат: просечна месечна бруто-плата по вработен, по месеци
+
+- Издавач: Државен завод за статистика
+- Адреса: https://makstat.stat.gov.mk/PXWeb/pxweb/mk/MakStat/MakStat__PazarNaTrud__Plati__MesecnaBrutoNeto/125_PazTrud_Mk_bruto_ml.px/
+- Проверено 27.11.2026
+- Користен на: [Пресметај](https://example.test/presmetaj.md#pretpostavki)
+
+## Предлог-закон за изменување и дополнување на Законот за пензиското и инвалидското осигурување (запис од 02.11.2026, текст од 10.11.2026)
+
+- Издавач: ЕНЕР — Единствен национален електронски регистар на прописи
+- Адреса: https://ener.gov.mk/Default.aspx?item=pub_regulation&subitem=view_reg_detail&itemid=124648
+- Проверено 27.11.2026
+- Користен на: [Почетна](https://example.test/index.md), [Чекор 6](https://example.test/recept/6.md), [Чекор 7](https://example.test/recept/7.md), [Чекор 10](https://example.test/recept/10.md), [Патот](https://example.test/patot.md)
+
+## Измени и дополнувања на Законот за пензиското и инвалидското осигурување, Службен весник 245/2018, објавени од друштвото на 08.01.2019
+
+- Издавач: КБ Прво пензиско друштво
+- Адреса: https://kbprvo.com.mk/2019/01/08/%D1%81%D0%BE%D0%B3%D0%BB%D0%B0%D1%81%D0%BD%D0%BE-%D0%B8%D0%B7%D0%BC%D0%B5%D0%BD%D0%B8%D1%82%D0%B5-%D0%B8-%D0%B4%D0%BE%D0%BF%D0%BE%D0%BB%D0%BD%D1%83%D0%B2%D0%B0%D1%9A%D0%B0%D1%82%D0%B0-%D0%BD%D0%B0/
+- Проверено 27.11.2026
+- Користен на: [Почетна](https://example.test/index.md), [Чекор 7](https://example.test/recept/7.md)
+
+## Извештај за состојбите во капитално финансираното пензиско осигурување 2024 (табели за провизии 5.9–5.11, структура на вложувањата, приноси)
+
+- Издавач: МАПАС
+- Адреса: https://mapas.mk/wp-content/uploads/2025/09/izveshtaj-kfpo_2024_web.pdf
+- Проверено 27.11.2026
+- Користен на: [Почетна](https://example.test/index.md), [Пресметај](https://example.test/presmetaj.md#pretpostavki), [Чекор 3](https://example.test/recept/3.md), [Чекор 4](https://example.test/recept/4.md), [Чекор 5](https://example.test/recept/5.md), [Чекор 7](https://example.test/recept/7.md)
+
+## Квартален статистички извештај бр. 80, состојба на 31.12.2025 (албанско издание; македонскиот фајл не беше достапен)
+
+- Издавач: МАПАС
+- Адреса: https://mapas.mk/wp-content/uploads/2026/02/kvartalen-statistichki-izvestaj-80_31122025_web_alb.pdf
+- Проверено 27.11.2026
+- Користен на: [Почетна](https://example.test/index.md), [Пресметај](https://example.test/presmetaj.md#pretpostavki), [Чекор 3](https://example.test/recept/3.md), [Чекор 4](https://example.test/recept/4.md), [Чекор 5](https://example.test/recept/5.md)
+
+## Најчесто поставувани прашања (брошура): опциите за исплата од вториот столб
+
+- Издавач: МАПАС
+- Адреса: https://mapas.mk/wp-content/uploads/2023/02/brosura-najcesto-postavuvani-prasanja_mkd-final.pdf
+- Проверено 27.11.2026
+- Користен на: [Почетна](https://example.test/index.md), [Чекор 9](https://example.test/recept/9.md)
+
+## Почетна страница: членови и нето средства на задолжителните и доброволните пензиски фондови, 26.11.2026
+
+- Издавач: МАПАС
+- Адреса: https://mapas.mk/pochetna/
+- Проверено 27.11.2026
+- Користен на: [Почетна](https://example.test/index.md), [Чекор 5](https://example.test/recept/5.md), [Чекор 7](https://example.test/recept/7.md), [Чекор 10](https://example.test/recept/10.md)
+
+## Закон за пензиското и инвалидското осигурување, член 120: 6% од бруто-платата во вториот столб (преку страницата на Министерството за системот)
+
+- Издавач: Министерство за социјална политика, демографија и млади (поранешно МТСП)
+- Адреса: https://www.mtsp.gov.mk/mk-MK/penzisko-i-invalidsko-osiguruvanje/sistem-na-penziskoto-i-invalidskoto-osiguruvanje-na-rsm
+- Проверено 27.11.2026
+- Користен на: [Пресметај](https://example.test/presmetaj.md#pretpostavki), [Чекор 7](https://example.test/recept/7.md), [Патот](https://example.test/patot.md)
+
+## Системот на пензиското и инвалидското осигурување: старосна граница 64/62, најмалку 15 години стаж, членство во вториот столб (стапките на страницата се застарени)
+
+- Издавач: Министерство за социјална политика, демографија и млади (поранешно МТСП)
+- Адреса: https://www.mtsp.gov.mk/mk-MK/penzisko-i-invalidsko-osiguruvanje/sistem-na-penziskoto-i-invalidskoto-osiguruvanje-na-rsm
+- Проверено 27.11.2026
+- Користен на: [Почетна](https://example.test/index.md), [Пресметај](https://example.test/presmetaj.md#pretpostavki), [Чекор 8](https://example.test/recept/8.md)
+
+## Двегодишен отчет на ПИОМ: пензиите линеарно зголемени за 7.000 денари, 15.11.2026
+
+- Издавач: Нова Македонија
+- Адреса: https://novamakedonija.com.mk/ekonomija/memov-prezentirashe-dvegodishen-otchet-za-fondot-za-piom-penziite-linearno-zgolemeni-za-7-000-denari-vo-septemvri-i-za-tri-procenti/
+- Проверено 27.11.2026
+- Користен на: [Почетна](https://example.test/index.md), [Чекор 2](https://example.test/recept/2.md)
+
+## Дизајн на страницата, 28.11.2026, дел 8: претпоставките на калкулаторот (крива на акции по возраст, провизии, исплата, приноси)
+
+- Издавач: Пензија 2060
+- Адреса: docs/superpowers/specs/2026-11-28-penzija-2060-design.md
+- Проверено 28.11.2026
+- Користен на: [Пресметај](https://example.test/presmetaj.md#pretpostavki), [Чекор 5](https://example.test/recept/5.md)
+
+## Нацрт за идеален пензиски систем, 27.11.2026: дел 2 (осум земји и нивните механизми), дел 4.1 (постоечкиот систем), дел 5.2 (крива по возраст)
+
+- Издавач: Пензија 2060
+- Адреса: docs/research/2026-11-27-ideal-pension-system-spec.md
+- Проверено 28.11.2026
+- Користен на: [Почетна](https://example.test/index.md), [Пресметај](https://example.test/presmetaj.md#pretpostavki), [Чекор 3](https://example.test/recept/3.md), [Чекор 5](https://example.test/recept/5.md)
+
+## Дванаесет странски експерти бараат реформа на вториот столб по примерот на Полска, 21.09.2026
+
+- Издавач: Плусинфо
+- Адреса: https://plusinfo.mk/dvanaeset-stranski-eksperti-baraat-reforma-na-vtoriot-penziski-stolb-po-primerot-na-polska-pomal-bu-etski-tovar-i-aven-dolg-bez-da-se-chepnat-zashtedite-na-osigurenicite/
+- Проверено 27.11.2026
+- Користен на: [Чекор 4](https://example.test/recept/4.md)
+
+## Бран на пензионери од вториот пензиски столб, 2026
+
+- Издавач: Публикум
+- Адреса: https://www.publikum.mk/bran-na-penzioneri-od-vtoriot-penziski-stolb/
+- Проверено 27.11.2026
+- Користен на: [Чекор 9](https://example.test/recept/9.md), [Патот](https://example.test/patot.md)
+
+## ММФ ќе го проверува вториот пензиски столб во ноември, 15.10.2026
+
+- Издавач: Рацин
+- Адреса: https://racin.mk/ekonomija/mmf-ke-go-proveruva-vtoriot-penziski-stolb-vo-noemvri/
+- Проверено 27.11.2026
+- Користен на: [Чекор 10](https://example.test/recept/10.md)
+
+## Уставниот суд ја затвори постапката за линеарните зголемувања, 03.2026
+
+- Издавач: Рацин
+- Адреса: https://racin.mk/vesti/linearno-zgolemuvane-penzionerite-bez-zasluzhenite-penzii-rokovite-techat/
+- Проверено 27.11.2026
+- Користен на: [Чекор 2](https://example.test/recept/2.md)
+
+## Закон за референдум и други облици на непосредно изјаснување на граѓаните, Службен весник 81/2005, членови 66–73
+
+- Издавач: Службен весник 81/2005 (копија објавена од Општина Гази Баба)
+- Адреса: https://business.gazibaba.gov.mk/media/pdf/zakonska_regulativa/pravni_raboti/neposredno_izjasnuvanje_na_gragjanite/1-referendum-i-drugi-oblici-na-neposredno-izjasnuvanje-na-graganjite.pdf
+- Проверено 27.11.2026
+- Користен на: [Патот](https://example.test/patot.md)
+
+## Службен весник 148/2026 од 06.07.2026: стапка од 19,9% за јули–декември 2026, резиме со текстот на одлуката (08.07.2026)
+
+- Издавач: Сметководство и даноци (блог)
+- Адреса: https://smetkovodstvoidanoci.wordpress.com/2026/07/08/%D0%B2%D0%BE-%D1%81%D0%BB%D1%83%D0%B6%D0%B1%D0%B5%D0%BD-%D0%B2%D0%B5%D1%81%D0%BD%D0%B8%D0%BA-%D0%B1%D1%80%D0%BE%D1%98-148-2026-%D0%BE%D0%B4-06-07-2026-%D0%B3%D0%BE%D0%B4%D0%B8%D0%BD%D0%B0-%D0%B5/
+- Проверено 27.11.2026
+- Користен на: [Чекор 1](https://example.test/recept/1.md)
+
+## Пензиските пари на помладите ќе може да се вложуваат поризично, 16.10.2026
+
+- Издавач: Телма
+- Адреса: https://telma.com.mk/2026/10/16/penziskite-pari-na-pomladite-vraboteni-ke-mozhe-da-se-investiraat-porizichno-zaradi-zgolemuvane-na-prinosite/
+- Проверено 27.11.2026
+- Користен на: [Чекор 3](https://example.test/recept/3.md), [Чекор 4](https://example.test/recept/4.md), [Чекор 5](https://example.test/recept/5.md), [Патот](https://example.test/patot.md)
+
+## ПИОМ: пензиите се зголемуваат 3% по формулата, 24.09.2026
+
+- Издавач: Телма
+- Адреса: https://telma.com.mk/2026/09/24/piom-penzionerite-ke-dobijat-3-otsto-pokachuvane/
+- Проверено 27.11.2026
+- Користен на: [Чекор 2](https://example.test/recept/2.md)
+
+## Се менува законот за пензиите: кој ќе гарантира дека парите ќе одат во вториот столб, 22.11.2026
+
+- Издавач: ТРН
+- Адреса: https://trn.mk/se-menuva-zakonot-za-penziite-koj-kje-garantira-deka-parite-kje-odat-vo-vtoriot-stolb/
+- Проверено 27.11.2026
+- Користен на: [Чекор 6](https://example.test/recept/6.md), [Чекор 7](https://example.test/recept/7.md), [Чекор 10](https://example.test/recept/10.md), [Патот](https://example.test/patot.md)
+
+## Најниска и највисока основица за пресметка на придонеси за 2026 (22.01.2026)
+
+- Издавач: Управа за јавни приходи
+- Адреса: https://ujp.gov.mk/;133305/javnost/soopstenija/pogledni/1187
+- Проверено 27.11.2026
+- Користен на: [Пресметај](https://example.test/presmetaj.md#pretpostavki)
+
+## Соопштение за стапките на придонесите од 1 јануари 2020, со историјата на стапките (31.12.2019)
+
+- Издавач: Управа за јавни приходи
+- Адреса: https://www.ujp.gov.mk/mk/javnost/soopstenija/pogledni/731
+- Проверено 27.11.2026
+- Користен на: [Почетна](https://example.test/index.md), [Чекор 1](https://example.test/recept/1.md)
+
+## Одлука У.бр.97/2019 за измените од 2019, 09.12.2020
+
+- Издавач: Уставен суд
+- Адреса: https://ustavensud.mk/2020/12/%d1%83-%d0%b1%d1%80-972019/
+- Проверено 27.11.2026
+- Користен на: [Чекор 7](https://example.test/recept/7.md)
+
+## Завршна сметка на ПИОМ за 2025: над 40% од приходите од буџетот, 23.11.2026
+
+- Издавач: Фактор
+- Адреса: https://faktor.mk/penziskiot-fond-se-povekje-zavisi-od-drzavnata-kasa-namesto-da-se-osamostojuva-nad-40-otsto-od-prihodite-doagjaat-od-budzetot
+- Проверено 27.11.2026
+- Користен на: [Чекор 1](https://example.test/recept/1.md)
+
+## Нацрт-закони во Собранието: пониски провизии, акции во странство, 20.10.2026
+
+- Издавач: Фактор
+- Адреса: https://faktor.mk/vlasta-podgotvuva-pomali-provizii-za-privatnite-penziskite-drushtva-i-kje-gi-tera-da-kupuvaat-akcii-vo-stranstvo
+- Проверено 27.11.2026
+- Користен на: [Чекор 3](https://example.test/recept/3.md), [Чекор 4](https://example.test/recept/4.md), [Чекор 5](https://example.test/recept/5.md), [Патот](https://example.test/patot.md)
+
+## Оценување на перформансите на вториот пензиски столб, 10.2026
+
+- Издавач: Фискален совет / Универзитет на Југоисточна Европа
+- Адреса: https://www.fsovet.mk/wp-content/uploads/2026/10/%D0%9E%D1%86%D0%B5%D0%BD%D1%83%D0%B2%D0%B0%D1%9A%D0%B5-%D0%BD%D0%B0-%D0%9F%D0%B5%D1%80%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D0%BD%D1%81%D0%B8%D1%82%D0%B5-%D0%BD%D0%B0-%D0%92%D1%82%D0%BE%D1%80%D0%B8%D0%BE%D1%82-%D0%9F%D0%B5%D0%BD%D0%B7%D0%B8%D1%81%D0%BA%D0%B8-%D0%A1%D1%82%D0%BE%D0%BB%D0%B1-%D0%B2%D0%BE.pdf
+- Проверено 27.11.2026
+- Користен на: [Чекор 1](https://example.test/recept/1.md), [Чекор 3](https://example.test/recept/3.md), [Чекор 10](https://example.test/recept/10.md)
+
+## Податоци за бројот на корисници на пензија и просечна пензија, септември 2026
+
+- Издавач: Фонд на пензиското и инвалидското осигурување
+- Адреса: https://www.piom.com.mk/wp-content/uploads/2026/11/09-2026-%D0%9F%D0%BE%D0%B4%D0%B0%D1%82%D0%BE%D1%86%D0%B8-%D0%B7%D0%B0-%D0%B1%D1%80%D0%BE%D1%98%D0%BE%D1%82-%D0%BD%D0%B0-%D0%BA%D0%BE%D1%80%D0%B8%D1%81%D0%BD%D0%B8%D1%86%D0%B8%D1%82%D0%B5-%D0%BD%D0%B0-%D0%BF%D0%B5%D0%BD%D0%B7%D0%B8%D1%98%D0%B0-%D0%B8-%D0%BF%D1%80%D0%BE%D1%81%D0%B5%D1%87%D0%BD%D0%B0-%D0%BF%D0%B5%D0%BD%D0%B7%D0%B8%D1%98%D0%B0-Copy.pdf
+- Проверено 27.11.2026
+- Користен на: [Почетна](https://example.test/index.md), [Чекор 2](https://example.test/recept/2.md)
+
+## Пензиска реформа: сигурни ли се идните македонски пензии, 26.11.2026
+
+- Издавач: Bloomberg Adria
+- Адреса: https://mk.bloombergadria.com/ekonomija/makedonija/117915/penziska-reforma-sigurni-li-se-idnite-makedonski-penzii/news
+- Проверено 27.11.2026
+- Користен на: [Чекор 4](https://example.test/recept/4.md)
+
+## Извештај за Македонија 2025 (пакет за проширување), 04.11.2025
+
+- Издавач: European Commission
+- Адреса: https://enlargement.ec.europa.eu/document/download/267b368e-6b55-4a42-bb72-6395593de4da_en?filename=north-macedonia-report-2025.pdf
+- Проверено 27.11.2026
+- Користен на: [Почетна](https://example.test/index.md), [Чекор 2](https://example.test/recept/2.md)
+
+## Policy Study бр. 61 „Pension sustainability“: пензискиот систем до 2070, 05.10.2026
+
+- Издавач: Finance Think
+- Адреса: https://www.financethink.mk/wp-content/uploads/2026/10/Policy-Study-Pension-sustainability.pdf
+- Проверено 27.11.2026
+- Користен на: [Почетна](https://example.test/index.md), [Чекор 1](https://example.test/recept/1.md), [Чекор 2](https://example.test/recept/2.md), [Чекор 8](https://example.test/recept/8.md), [Чекор 10](https://example.test/recept/10.md)
+
+## Заклучна изјава на мисијата по член IV 2025, 26.02.2025
+
+- Издавач: International Monetary Fund
+- Адреса: https://www.imf.org/en/news/articles/2025/02/26/cs-northmacedonia-2025
+- Проверено 27.11.2026
+- Користен на: [Почетна](https://example.test/index.md), [Чекор 2](https://example.test/recept/2.md), [Чекор 6](https://example.test/recept/6.md), [Чекор 8](https://example.test/recept/8.md)
+
+## Заклучна изјава на мисијата по член IV 2026, 01.04.2026
+
+- Издавач: International Monetary Fund
+- Адреса: https://www.imf.org/en/news/articles/2026/03/31/mcs-04012026-north-macedonia-staff-concluding-statement-of-the-2026-article-iv-mission
+- Проверено 27.11.2026
+- Користен на: [Чекор 8](https://example.test/recept/8.md), [Чекор 10](https://example.test/recept/10.md)
+
+## Country Report бр. 26/124, Selected Issues, 12.05.2026
+
+- Издавач: International Monetary Fund
+- Адреса: https://www.imf.org/-/media/files/publications/cr/2026/english/1mkdea2026002.pdf
+- Проверено 27.11.2026
+- Користен на: [Чекор 8](https://example.test/recept/8.md)
+
+## Трусти, Косово: провизии, средства и членови, објавени на страницата (споредба)
+
+- Издавач: Kosovo Pension Savings Trust (Trusti)
+- Адреса: https://trusti.org/en/
+- Проверено 27.11.2026
+- Користен на: [Чекор 3](https://example.test/recept/3.md)
+
+## Устав на Република Македонија, членови 71 и 73 (текст на WIPO Lex)
+
+- Издавач: WIPO Lex
+- Адреса: https://www.wipo.int/wipolex/en/text/437774
+- Проверено 27.11.2026
+- Користен на: [Патот](https://example.test/patot.md)
+
+## Public Finance Review (преглед на јавните финансии), 13.12.2024
+
+- Издавач: World Bank
+- Адреса: https://www.worldbank.org/en/country/northmacedonia/publication/north-macedonia-public-finance-review
+- Проверено 27.11.2026
+- Користен на: [Почетна](https://example.test/index.md), [Чекор 5](https://example.test/recept/5.md), [Чекор 8](https://example.test/recept/8.md), [Чекор 9](https://example.test/recept/9.md), [Патот](https://example.test/patot.md)
+"
+`;
+
+exports[`markdown pages (mk) renders step3 as a stable document 1`] = `
+"# Земи дел од секоја уплата пред да почне да расте
+
+> Пензија 2060 · /recept/3 · Ажурирано 10.12.2026 · HTML: https://example.test/recept/3
+> English: https://example.test/en/recept/3.md
+
+Влезна провизија: процент што пензиското друштво го задржува од секоја месечна уплата, пред парите да бидат инвестирани. Малку на месец, многу за 40 години.
+
+Чекор 3 од 10 · **Направено** · од 2006, уште трае
+
+## Македонија денес
+
+|  |  |
+|---|---|
+| Влезна провизија од секоја уплата | 8,50% при стартот (2006); 1,70% денес (2025) [^1][^2] |
+| Законски максимум за влезната провизија, 2024 | 2,00% [^1] |
+| Месечна провизија на средствата, законски максимум од 2019 | 0,030% месечно, 0,36% годишно [^1] |
+| Приход на трите друштва од провизии, 2024 | 816 милиони ден., две третини од провизијата на средствата [^1] |
+| За споредба: Косово, јавниот фонд Trusti | Провизии 0,30% + 0,047%; околу 3,6 милијарди евра за 909.000 членови [^3] |
+
+## Зошто е ова чекор кон уништување
+
+Провизијата се наплаќа пред да почне сложената камата. Денар земен од уплатата во 2026 не е еден денар помалку во 2060, туку колку што тој денар би пораснал за 34 години. Тоа е цената на вториот столб што никој не ја гледа на изводот: таму стои што е уплатено, не што можело да биде. Провизијата паѓаше со години, од 8,5% до 1,7%, но и денес се наплаќа пред првиот денар принос.
+
+## Колку те чини тебе, со твоите бројки од калкулаторот
+
+≈ 41.690 ден. помалку заштеда на 64 години, само од влезната провизија
+
+Пресметано за возраст од 30 и бруто-плата од 72.500 ден. месечно.
+
+Изведено од отворениот модел, со сè друго непроменето; не е прогноза.
+
+[Смени ги бројките](https://example.test/presmetaj)
+
+## Наместо тоа
+
+Нула влезна провизија. Годишната провизија ограничена блиску до цената на индексен фонд, 0,05–0,25%, со аукција за новите членови на секои две години и јавен пасивен фонд како репер. [^4][^5][^6][^7]
+
+- **Чиле**: Новите вработени автоматски одат во фондот што понудил најниска провизија на затворена аукција, на секои две години.
+- **Шведска**: Јавниот фонд AP7 Såfa е евтин пасивен избор по подразбирање и директно се натпреварува со приватните фондови.
+
+Во нацртите на владата: **делумно**. Нацртите во Собранието (10.2026, пренесено од Фактор и Телма) предвидуваат пониски лимити на провизиите, без бројка; влезната провизија останува. Евалуацијата на Фискалниот совет и ЈИЕУ (10.2026) моделира постепено намалување до 0,70% од уплатите и 0,18% од средствата до 2075.
+
+[Сите десет чекори](https://example.test/recept.md)
+
+## Извори
+
+[^1]: Извештај за состојбите во капитално финансираното пензиско осигурување 2024 (табели за провизии 5.9–5.11, структура на вложувањата, приноси), МАПАС, Проверено 27.11.2026 · https://mapas.mk/wp-content/uploads/2025/09/izveshtaj-kfpo_2024_web.pdf
+[^2]: Квартален статистички извештај бр. 80, состојба на 31.12.2025 (албанско издание; македонскиот фајл не беше достапен), МАПАС, Проверено 27.11.2026 · https://mapas.mk/wp-content/uploads/2026/02/kvartalen-statistichki-izvestaj-80_31122025_web_alb.pdf
+[^3]: Трусти, Косово: провизии, средства и членови, објавени на страницата (споредба), Kosovo Pension Savings Trust (Trusti), Проверено 27.11.2026 · https://trusti.org/en/
+[^4]: Нацрт за идеален пензиски систем, 27.11.2026: дел 2 (осум земји и нивните механизми), дел 4.1 (постоечкиот систем), дел 5.2 (крива по возраст), Пензија 2060, Проверено 28.11.2026 · docs/research/2026-11-27-ideal-pension-system-spec.md
+[^5]: Нацрт-закони во Собранието: пониски провизии, акции во странство, 20.10.2026, Фактор, Проверено 27.11.2026 · https://faktor.mk/vlasta-podgotvuva-pomali-provizii-za-privatnite-penziskite-drushtva-i-kje-gi-tera-da-kupuvaat-akcii-vo-stranstvo
+[^6]: Пензиските пари на помладите ќе може да се вложуваат поризично, 16.10.2026, Телма, Проверено 27.11.2026 · https://telma.com.mk/2026/10/16/penziskite-pari-na-pomladite-vraboteni-ke-mozhe-da-se-investiraat-porizichno-zaradi-zgolemuvane-na-prinosite/
+[^7]: Оценување на перформансите на вториот пензиски столб, 10.2026, Фискален совет / Универзитет на Југоисточна Европа, Проверено 27.11.2026 · https://www.fsovet.mk/wp-content/uploads/2026/10/%D0%9E%D1%86%D0%B5%D0%BD%D1%83%D0%B2%D0%B0%D1%9A%D0%B5-%D0%BD%D0%B0-%D0%9F%D0%B5%D1%80%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D0%BD%D1%81%D0%B8%D1%82%D0%B5-%D0%BD%D0%B0-%D0%92%D1%82%D0%BE%D1%80%D0%B8%D0%BE%D1%82-%D0%9F%D0%B5%D0%BD%D0%B7%D0%B8%D1%81%D0%BA%D0%B8-%D0%A1%D1%82%D0%BE%D0%BB%D0%B1-%D0%B2%D0%BE.pdf
+"
+`;
