@@ -291,7 +291,8 @@ the same renderers and the same loader calls as the twins; its budget is the sum
 that need the database, so it is produced from one loader pass per domain (counts, roadmap,
 positions, endorsements: four or five statements), not one per page, and stays inside the
 budget; the test proves it (`siteCounts` once, `demands`, `roadmapSnapshot`, `mpsWithLatestPosition`,
-`approvedEndorsements` once per kind: six statements, inside the budget of seven; see 9.3). Both answer `text/plain; charset=utf-8` (as the convention expects),
+`approvedEndorsements` once per kind: five statements, inside the budget of seven; the demands
+come out of `roadmapSnapshot`, which already returns them; see 9.3 and 9.14). Both answer `text/plain; charset=utf-8` (as the convention expects),
 cached an hour at the edge.
 
 **Behaviour the twins must share with the pages:** the language is the URL; `/en/...md` is English
@@ -477,13 +478,18 @@ and `<main>` elements, which is what the design relies on, and the `pnpm readabl
    at the same address are two representations of one URL; a shared cache that stored the HTML
    without `Vary: Accept` could serve it to a request that asked for Markdown. So every HTML
    response carries `Vary: Accept` as well, set in `beforeHTMLResponse` in `api/index.ts` next to
-   the cache header. Cost: the edge keeps one HTML copy per distinct browser `Accept` string (a
-   handful), accepted.
+   the cache header. Vercel's CDN already keys its cache on `Accept` by default, so on Vercel the
+   header changes nothing; it is there for every other cache between the site and a reader. The
+   local `pnpm cls:serve` runs `expo serve`, which has no hooks, so the proof is a unit test of the
+   exported hook plus a `curl` on the preview deployment, not a local `curl` (final review,
+   2026-12-10).
 3. **Middleware matcher versus 404s (5.4).** Expo runs the middleware only for paths its matcher
    lists; a narrow matcher would let `/pregled.md` or `/api/health.md` fall through to the router,
    whose 404 is HTML, not the plain-text 404 the design promises. So the matcher lists the public
-   page patterns **and** a pattern for every `.md` address (any path ending in `.md`, including
-   private and API paths), and the function distinguishes three cases: a public path with `.md`
+   page patterns **and** the regular expression `/\.md\/?$/` (Expo's matcher accepts `RegExp`
+   entries and tests them raw; a string catch-all such as `/[...rest].md` is never a match, final
+   review 2026-12-10), so every `.md` address reaches the function, and it distinguishes three
+   cases: a public path with `.md`
    or with an `Accept` that prefers Markdown is a twin; any other `.md` address is a plain-text 404
    with `Vary: Accept`; everything else passes through. The tests go through the exported matcher
    and the function together, not the function alone.
@@ -543,3 +549,22 @@ and `<main>` elements, which is what the design relies on, and the `pnpm readabl
     include an address with surrounding spaces (rejected before any trimming) and the fetch script's
     invariants; `foundingDate` 2026-12-06 describes the campaign, which began with the site, and
     the about page says so.
+14. **Final review (2026-12-10), folded in.** (a) JSON-LD cannot go through `expo-router/head`:
+    the server renderer creates the head context and never reads it, so the `<script>` is rendered
+    in the body by the screen (`dangerouslySetInnerHTML`; React 19 leaves a non-async script where
+    it is rendered; Google and the fetchers read body JSON-LD). (b) `llms-full.txt` is five
+    statements: `siteCounts`, `roadmapSnapshot` (which carries the demands), `approvedEndorsements`
+    twice, `mpsWithLatestPosition`. (c) React Native Web renders `role="table"`, `row`, `cell` and
+    `columnheader` as plain `div`s, and a fetcher's text of a `div` table runs the cells together
+    or splits them over lines; so every row whose parts must stay together is **one text block**:
+    a `Text` with nested `Text` spans (`label`, a visible `: ` or ` · `, `value`), for the fact
+    rows, the worked examples (a list, not a table) and the member's name with their address and
+    the "Пиши" link in one block of the MP table, at every width. The gate's `extractText` is as
+    strict as `textContent`: no space is invented between `div` cells. (d) The MP table therefore
+    gets no new column: the address and the link sit under the name, in the name's block. (e) The
+    `mps.email` column is nullable because of the migration window, when the column exists and no
+    import has run (9.1); an empty cell in the CSV is still an error. (f) The mail link is a
+    `Text` with `href` and `role="link"` (React Native Web renders an `<a>`), never `TextLink`,
+    which localises paths. (g) The privacy page's existing "Последно ажурирано" line becomes the
+    shared `UpdatedLine`; the `privacy.updated` key goes. (h) `StepNav` already carries
+    `role="navigation"` with the label "Чекори"; nothing new there.
