@@ -3,6 +3,8 @@ import { View } from "react-native";
 import { StyleSheet } from "react-native-unistyles";
 
 import Page from "@/components/layout/Page";
+import UpdatedLine from "@/components/ui/UpdatedLine";
+import { UPDATED as SOURCES_UPDATED } from "../data/sources";
 import CopyButton from "@/components/ui/CopyButton";
 import Heading from "@/components/ui/Heading";
 import SiteLink from "@/components/ui/SiteLink";
@@ -42,6 +44,7 @@ export default function SourcesScreen() {
           <SourceCard key={source.id} source={source} />
         ))}
       </View>
+      <UpdatedLine dates={[SOURCES_UPDATED]} />
     </Page>
   );
 }
@@ -75,6 +78,12 @@ function SourceCard({ source }: { source: Source }) {
             </>
           ) : null}
         </View>
+        <Text variant="mono" style={styles.host}>
+          <Text variant="mono" style={styles.host}>{`${t("sources.address")}: `}</Text>
+          <Text variant="mono" style={styles.host}>
+            {source.url}
+          </Text>
+        </Text>
         <Text variant="mono" style={styles.checked}>
           {t("sources.checkedOn", { date: date(source.checkedOn) })}
         </Text>

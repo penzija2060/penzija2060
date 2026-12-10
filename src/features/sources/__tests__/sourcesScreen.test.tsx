@@ -99,9 +99,9 @@ describe("the sources page", () => {
     expect(text).toContain(source.title.mk);
     expect(text).toContain(`Издавач: ${source.publisher}`);
     expect(text).toContain("Проверено 27.11.2026");
-    // The host is read; the full address is for the link and the clipboard.
+    // The host is read, and the full address is on the page as text for readers that strip links.
     expect(text).toContain(displayHost(source.url));
-    expect(text).not.toContain(source.url);
+    expect(text).toContain(source.url);
     expect(screen.getAllByRole("button", { name: "Копирај ја адресата" }).length).toBeGreaterThan(
       0,
     );
@@ -156,5 +156,13 @@ describe("the sources page", () => {
         String(node.props?.testID ?? "").match(/^(javascript|data|vbscript):/i),
       ),
     ).toEqual([]);
+  });
+});
+
+describe("the address of a source", () => {
+  it("is shown in full as text", async () => {
+    await renderSources();
+    const { url } = must(sourceById("mapas-ar-2024"));
+    expect(screen.getByText(url)).toBeTruthy();
   });
 });

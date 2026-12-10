@@ -1,4 +1,8 @@
 import Page from "@/components/layout/Page";
+import UpdatedLine from "@/components/ui/UpdatedLine";
+import { UPDATED as HOME_UPDATED } from "@/features/home/data/home";
+import { UPDATED as STEPS_UPDATED } from "@/features/recipe/data/steps";
+import { UPDATED as SEED_UPDATED } from "@/features/roadmap/data/seed";
 
 import type { HomeData } from "../types";
 import AlliesTiles from "./AlliesTiles";
@@ -24,6 +28,7 @@ export default function HomeScreen({ data }: { data: HomeData }) {
       <DemandLists demands={data.demands} />
       <AlliesTiles counts={data.counts} />
       <FounderBand />
+      <UpdatedLine dates={[HOME_UPDATED, STEPS_UPDATED, SEED_UPDATED]} />
     </Page>
   );
 }

@@ -3,6 +3,8 @@ import { View } from "react-native";
 import { StyleSheet } from "react-native-unistyles";
 
 import Page from "@/components/layout/Page";
+import UpdatedLine from "@/components/ui/UpdatedLine";
+import { UPDATED as LETTER_UPDATED } from "../data/letter";
 import Heading from "@/components/ui/Heading";
 import Text from "@/components/ui/Text";
 
@@ -49,6 +51,7 @@ export default function MpsScreen({ data }: { data: MpsData }) {
         </View>
       </View>
       <AskYourMp />
+      <UpdatedLine dates={[LETTER_UPDATED]} />
     </Page>
   );
 }

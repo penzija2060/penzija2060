@@ -20,6 +20,7 @@ import { extractText, hasOnLine } from "./readable/extract";
 
 const UPDATED_PREFIX: Record<Language, string> = { mk: "Ажурирано", en: "Updated" };
 const norm = (value: string) => value.replace(/\s+/g, " ").trim();
+const squeeze = (value: string) => value.replace(/\s+/g, "");
 
 // The shape Task 4's `workedExamples()` returns: one row of the calculator's worked-example table.
 type WorkedExample = {
@@ -101,7 +102,10 @@ async function main() {
 
       const h1 = norm(parseHTML(html).document.querySelector("h1")?.textContent ?? "");
       if (!h1) fail(href, "R1", "no <h1>");
-      else if (!norm(text.slice(0, 400)).includes(h1)) fail(href, "R1", `h1 not first: ${h1}`);
+      // A heading of several blocks (the home page's sentence and its big line) has no space where
+      // its textContent joins them and a line break in the text, so the comparison ignores space.
+      else if (!squeeze(text.slice(0, 400)).includes(squeeze(h1)))
+        fail(href, "R1", `h1 not first: ${h1}`);
 
       const step = STEPS.find((s) => path === `/recept/${s.n}`);
       if (step) {

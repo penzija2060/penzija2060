@@ -4,6 +4,8 @@ import { Platform, View } from "react-native";
 import { StyleSheet } from "react-native-unistyles";
 
 import Page from "@/components/layout/Page";
+import UpdatedLine from "@/components/ui/UpdatedLine";
+import { UPDATED as AGREEMENT_UPDATED } from "../data/agreement";
 import Heading from "@/components/ui/Heading";
 import Text from "@/components/ui/Text";
 import { useHydrated } from "@/hooks/useHydrated";
@@ -62,6 +64,7 @@ export default function AlliesScreen({ data }: { data: AlliesData }) {
       </View>
       <OrgWall organisations={data.organisations} />
       <ExpertList experts={data.experts} onSign={() => open("person")} enabled={hydrated} />
+      <UpdatedLine dates={[AGREEMENT_UPDATED]} />
     </Page>
   );
 }

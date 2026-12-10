@@ -33,9 +33,10 @@ export default function FactsTable({ step }: { step: Step }) {
       <View role="list">
         {step.facts.map((fact) => (
           <View role="listitem" key={fact.label.en} style={styles.row}>
-            <Text style={styles.label}>{fact.label[language]}</Text>
-            <Text variant="strong" style={styles.value}>
-              {fact.value[language]}
+            <Text>
+              <Text style={styles.label}>{fact.label[language]}</Text>
+              <Text style={styles.label}>: </Text>
+              <Text variant="strong">{fact.value[language]}</Text>
             </Text>
           </View>
         ))}
@@ -57,26 +58,13 @@ const styles = StyleSheet.create((theme) => ({
     alignItems: "center",
     gap: theme.space.s3,
   },
-  // A label and its value side by side from `md` (the value, which is the longer text, takes three
-  // fifths), one over the other on a phone.
+  // One line of "Label: value" that wraps, so the row stays together wherever the text is read.
   row: {
-    flexDirection: { xs: "column", md: "row" },
-    gap: { xs: theme.space.s1, md: theme.space.s4 },
     paddingVertical: theme.space.s3,
     borderTopWidth: 1,
     borderTopColor: theme.colors.soft,
   },
   label: {
-    flexGrow: { xs: 1, md: 2 },
-    flexShrink: 1,
-    flexBasis: { xs: "auto", md: 0 },
-    minWidth: 0,
     color: theme.colors.body,
-  },
-  value: {
-    flexGrow: { xs: 1, md: 3 },
-    flexShrink: 1,
-    flexBasis: { xs: "auto", md: 0 },
-    minWidth: 0,
   },
 }));

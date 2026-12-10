@@ -100,6 +100,16 @@ describe.each([
   });
 });
 
+describe("the page as a reader's tool sees it", () => {
+  it("has a named step navigation and an updated line", async () => {
+    await renderStep(3);
+    // A plain View is not an accessibility element to RNTL, so the nav is found by its label.
+    expect(screen.getByLabelText("Чекори").props.role).toBe("navigation");
+    const note = screen.getByRole("note");
+    expect(String(note.props.children)).toMatch(/^Ажурирано/);
+  });
+});
+
 describe("the personal cost", () => {
   it("is shown for the steps the model has a cost for, with the defaults when nothing is stored", async () => {
     await renderStep(3);

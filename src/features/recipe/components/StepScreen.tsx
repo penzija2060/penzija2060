@@ -3,6 +3,9 @@ import { View } from "react-native";
 import { StyleSheet } from "react-native-unistyles";
 
 import Page from "@/components/layout/Page";
+import UpdatedLine from "@/components/ui/UpdatedLine";
+import { UPDATED as STEPS_UPDATED } from "../data/steps";
+import { UPDATED as SOURCES_UPDATED } from "@/features/sources/data/sources";
 import Heading from "@/components/ui/Heading";
 import Text from "@/components/ui/Text";
 import TextLink from "@/components/ui/TextLink";
@@ -60,6 +63,7 @@ export default function StepScreen({ step, inputs, fromUrl }: Props) {
         </View>
         <ShareRow step={step} />
       </View>
+      <UpdatedLine dates={[STEPS_UPDATED, SOURCES_UPDATED]} />
     </Page>
   );
 }

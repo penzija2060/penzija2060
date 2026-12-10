@@ -3,10 +3,11 @@ import { View } from "react-native";
 import { StyleSheet } from "react-native-unistyles";
 
 import Page from "@/components/layout/Page";
+import UpdatedLine from "@/components/ui/UpdatedLine";
+import { UPDATED as SEED_UPDATED } from "../data/seed";
 import SectionHead from "@/components/layout/SectionHead";
 import Heading from "@/components/ui/Heading";
 import Text from "@/components/ui/Text";
-import { useFormat } from "@/i18n/format";
 
 import type { PathData } from "../types";
 import DemandCards from "./DemandCards";
@@ -20,7 +21,6 @@ import LawCards from "./LawCards";
 // the page's script, and it is built to take no room that is not already there.
 export default function PathScreen({ data }: { data: PathData }) {
   const { t } = useTranslation();
-  const { date } = useFormat();
 
   return (
     <Page>
@@ -28,11 +28,6 @@ export default function PathScreen({ data }: { data: PathData }) {
         <View style={styles.head}>
           <Heading level="h1">{t("path.title")}</Heading>
           <Text style={styles.lead}>{t("path.intro")}</Text>
-          {data.updatedAt ? (
-            <Text variant="mono" style={styles.updated}>
-              {t("path.updated", { date: date(data.updatedAt) })}
-            </Text>
-          ) : null}
           {data.isSample ? <Text variant="small">{t("home.sampleData")}</Text> : null}
         </View>
         <Lanes milestones={data.milestones} />
@@ -43,6 +38,9 @@ export default function PathScreen({ data }: { data: PathData }) {
       </View>
       <LawCards />
       <DoNow join={data.join} />
+      <UpdatedLine
+        dates={[SEED_UPDATED, ...(data.updatedAt ? [data.updatedAt.slice(0, 10)] : [])]}
+      />
     </Page>
   );
 }
@@ -59,8 +57,5 @@ const styles = StyleSheet.create((theme) => ({
   lead: {
     ...theme.typography.lead,
     color: theme.colors.body,
-  },
-  updated: {
-    color: theme.colors.muted,
   },
 }));

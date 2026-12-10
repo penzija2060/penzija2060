@@ -201,7 +201,6 @@ export const en = {
     title: "The path. What we do, in order, and where we are.",
     intro:
       "Every step has a status and a date. When something changes, we write it here, not only on social media.",
-    updated: "Updated {{date}}",
     nowTitle: "Now",
     nowSubtitle: "Winter 2026/27 · while the laws are in the Assembly",
     laterTitle: "Later",
@@ -416,6 +415,7 @@ export const en = {
     intro:
       "Every source used anywhere on the site: title, publisher, link, the date it was checked and the pages that cite it.",
     publisher: "Publisher",
+    address: "Address",
     checkedOn: "Checked {{date}}",
     usedOn: "Used on",
     open: "Open the source",

@@ -23,10 +23,16 @@ export default function Page({ children, banner }: Props) {
 
   return (
     <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
-      <SiteHeader />
-      {banner}
-      <View style={styles.content(banner !== undefined)}>{children}</View>
-      <SiteFooter />
+      <View role="banner">
+        <SiteHeader />
+      </View>
+      <View role="main" style={styles.main}>
+        {banner}
+        <View style={styles.content(banner !== undefined)}>{children}</View>
+      </View>
+      <View role="contentinfo">
+        <SiteFooter />
+      </View>
     </ScrollView>
   );
 }
@@ -39,6 +45,9 @@ const styles = StyleSheet.create((theme, runtime) => ({
   scrollContent: {
     minHeight: "100%",
     paddingTop: runtime.insets.top,
+  },
+  main: {
+    flexGrow: 1,
   },
   content: (hasBanner: boolean) => ({
     flexGrow: 1,
