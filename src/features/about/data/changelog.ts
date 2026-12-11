@@ -6,6 +6,13 @@ export type ChangelogEntry = { date: string; text: LocalizedText };
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: "2026-12-11",
+    text: {
+      mk: "Секоја јавна страница има Markdown близнак (`.md`) и `llms.txt`; страниците носат структурирани податоци и датум на ажурирање; нова страница „Прашања и одговори“ и три пресметани примери; на /pratenici стојат службените е-адреси на пратениците од отворените податоци на Собранието.",
+      en: "Every public page has a Markdown twin (`.md`) and there is an `llms.txt`; pages carry structured data and a date of update; there is a new page, ‘Questions and answers’, and three worked examples; /pratenici lists the members' official email addresses from the Assembly's open data.",
+    },
+  },
+  {
     date: "2026-12-06",
     text: {
       mk: "Датумот на нацрт-законот: записот на ЕНЕР е отворен на 02.11.2026, а текстот на нацртот е качен на 10.11.2026, не на 22.11.2026 (тоа е денот кога медиумите пишуваа за него). Рокот за коментари истекува на 10.12.2026. Новиот член во Законот за придонеси, според министерот, е 25-а, не 52-а.",
@@ -49,4 +56,4 @@ export const CHANGELOG: ChangelogEntry[] = [
   },
 ];
 
-export const UPDATED = "2026-12-10";
+export const UPDATED = "2026-12-11";

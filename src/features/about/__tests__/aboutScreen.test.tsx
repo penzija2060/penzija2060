@@ -131,6 +131,7 @@ describe("the mistakes log", () => {
 
     const days = screen.getAllByText(/^\d{2}\.\d{2}\.\d{4}$/).map((day) => day.props.children);
     expect(days).toEqual([
+      "11.12.2026",
       "06.12.2026",
       "28.11.2026",
       "28.11.2026",
@@ -138,7 +139,7 @@ describe("the mistakes log", () => {
       "27.11.2026",
       "27.11.2026",
     ]);
-    expect(CHANGELOG).toHaveLength(6);
+    expect(CHANGELOG).toHaveLength(7);
     for (const entry of CHANGELOG) expect(screen.getByText(entry.text.mk)).toBeTruthy();
 
     // The first line of the first entry comes before the first line of the last.

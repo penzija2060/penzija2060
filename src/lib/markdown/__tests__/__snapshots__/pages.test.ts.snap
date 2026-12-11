@@ -3,7 +3,7 @@
 exports[`markdown pages (en) renders about as a stable document 1`] = `
 "# About us. For now, about me.
 
-> Пензија 2060 · /en/za-nas · Updated 10 December 2026 · HTML: https://example.test/en/za-nas
+> Пензија 2060 · /en/za-nas · Updated 11 December 2026 · HTML: https://example.test/en/za-nas
 > Македонски: https://example.test/za-nas.md
 
 Пензија 2060 was started by Mihajlo Simevski, a programmer who works in Skopje, in November 2026, after he calculated his own second-pillar pension and did not like the number. It is not a party, not a pension company, and takes no money from either.
@@ -22,6 +22,7 @@ We keep it to write to you when something matters: a new step on the path, an an
 
 Every factual correction, dated. Corrections after launch land here first.
 
+- **11 December 2026**: Every public page has a Markdown twin (\`.md\`) and there is an \`llms.txt\`; pages carry structured data and a date of update; there is a new page, ‘Questions and answers’, and three worked examples; /pratenici lists the members' official email addresses from the Assembly's open data.
 - **6 December 2026**: The draft law's date: the ENER entry opened on 02.11.2026 and the draft text was uploaded on 10.11.2026, not 22.11.2026 (the day the press reported it). Comments close on 10.12.2026. The new article in the Law on Contributions, per the minister, is 25-a, not 52-a.
 - **28 November 2026**: The calculator figures in the first mocks (20,700 and ≈ 89,000) were placeholders: under Пензија 2060 the model gives about 17,900 MKD a month (instead of 20,700), and the entry fee alone costs about 41,700 MKD (instead of 89,000), for the default inputs (age 30, 72,500 MKD).
 - **28 November 2026**: Step 1 reworded: ‘but not the promises’ instead of ‘when times are good’. The 2009–10 contribution cut happened during the crisis, not in good years.
@@ -1013,7 +1014,7 @@ In the government's drafts: **partly**. The drafts in the Assembly (10.2026, as 
 exports[`markdown pages (mk) renders about as a stable document 1`] = `
 "# За нас. Засега, за мене.
 
-> Пензија 2060 · /za-nas · Ажурирано 10.12.2026 · HTML: https://example.test/za-nas
+> Пензија 2060 · /za-nas · Ажурирано 11.12.2026 · HTML: https://example.test/za-nas
 > English: https://example.test/en/za-nas.md
 
 Пензија 2060 ја започна Михајло Симевски, програмер што работи во Скопје, во ноември 2026, откако ја пресмета сопствената пензија од вториот столб и не му се допадна бројката. Не е партија, не е пензиско друштво, не прима пари од ниту едно од двете.
@@ -1032,6 +1033,7 @@ exports[`markdown pages (mk) renders about as a stable document 1`] = `
 
 Секоја фактичка поправка, со датум. Поправките по објавата прво се запишуваат тука.
 
+- **11.12.2026**: Секоја јавна страница има Markdown близнак (\`.md\`) и \`llms.txt\`; страниците носат структурирани податоци и датум на ажурирање; нова страница „Прашања и одговори“ и три пресметани примери; на /pratenici стојат службените е-адреси на пратениците од отворените податоци на Собранието.
 - **06.12.2026**: Датумот на нацрт-законот: записот на ЕНЕР е отворен на 02.11.2026, а текстот на нацртот е качен на 10.11.2026, не на 22.11.2026 (тоа е денот кога медиумите пишуваа за него). Рокот за коментари истекува на 10.12.2026. Новиот член во Законот за придонеси, според министерот, е 25-а, не 52-а.
 - **28.11.2026**: Бројките на калкулаторот во првите скици (20.700 и ≈ 89.000) беа привремени: по Пензија 2060 моделот дава околу 17.900 ден. месечно (наместо 20.700), а само влезната провизија чини околу 41.700 ден. (наместо 89.000), за почетните вредности (30 години, 72.500 ден.).
 - **28.11.2026**: Чекор 1 преформулиран: „но не и ветувањата“ наместо „кога е добро“. Намалувањето на придонесите од 2009–10 беше во криза, не во добри години.

@@ -279,3 +279,22 @@ If a production deploy misbehaves: `npx eas-cli deploy:alias --prod --id <the pr
 - Reviewers' passwords rotate with `pnpm reviewers reset <email>`; a lost one is not recoverable.
 - `RATE_LIMIT_SALT` may rotate; `EMAIL_HMAC_KEY` never.
 - The retention (pending pledges 7 days, rate-limit rows, review sessions 30 days) runs on requests that happen anyway; a probe on `/api/health` every few minutes keeps it running on a quiet site.
+
+### After launch: machine-readable pages and MP contact
+
+The release of branch `feat/machine-readable` (Markdown twins, `llms.txt`, JSON-LD, the questions page, worked examples, the MPs' official addresses). One row at a time, in this order; every step that touches Neon, Vercel or a search console is the maintainer's to approve. The rows after the first follow the database steps of section 4 and the deploy steps of 10b.
+
+| # | Step | Proof |
+| --- | --- | --- |
+| M1 | **Legal basis for the Assembly's addresses**: decided 2026-12-10 by the maintainer: the members are public office holders, the addresses are public data from the Assembly's open data portal, no enquiry to the Assembly (spec 9.9). The dataset was fetched and checked on 2026-12-11 | `data/mps.sources.md` records the decision, the date and the fetch |
+| M2 | **Migration on `preview`**: `DATABASE_URL="$NEON_PREVIEW" pnpm db:migrate` | the output lists the new migration and no error; the `mps` table has the address column |
+| M3 | **Preview deploy**: `pnpm deploy:web` | the deployment is `Ready`; `curl -sI -H 'Accept: text/html' <preview>/` shows `vary: Accept`; `curl -s <preview>/llms.txt` returns text; `curl -s <preview>/index.md` returns Markdown. `Vary: Accept` on HTML is proved only here: `pnpm cls:serve` has no hooks |
+| M4 | **Import on `preview`**: `DATABASE_URL="$NEON_PREVIEW" pnpm mps:import` | prints `120 rows`; running it again prints the same count; `/pratenici` on the preview shows an address beside each name |
+| M5 | **Migration on production**: `DATABASE_URL="$NEON_MAIN" pnpm db:migrate`, after M2 to M4 hold | the same output as M2 |
+| M6 | **Import on production**: `DATABASE_URL="$NEON_MAIN" pnpm mps:import` | prints `120 rows`; again prints the same |
+| M7 | **Production deploy**: `EXPO_NO_DOTENV=1 pnpm deploy:web:prod` (ask first) | `curl -sI https://penzija2060.com/` shows `vary: Accept`; `/llms-full.txt` returns the five statements; `/pratenici` shows the addresses |
+| M8 | **Search Console**: add the property for `penzija2060.com`, submit `/sitemap.xml` | the sitemap is read with no error; the home page and the questions page are inspectable |
+| M9 | **Bing Webmaster Tools**: add the site (import from Search Console), submit the sitemap | the sitemap shows as processed |
+| M10 | **OpenAI crawler check**: `robots.txt` allows `OAI-SearchBot` and `ChatGPT-User`; `curl -s -o /dev/null -w '%{http_code}\n' -A OAI-SearchBot https://penzija2060.com<path>` on three pages (`/`, `/prasanja`, `/pratenici`) | `robots.txt` shows both agents allowed; the three requests print `200` |
+| M11 | **Rich Results test** on `/` and `/prasanja` | the structured data is found and parses without errors; a FAQ rich result is not expected (Google limits it to a few sites) |
+| M12 | **The pasted-address check of spec 5.7**: paste an address from the page into a mail program and send nothing; compare it with the Assembly's portal for three members | the pasted text is exactly the address on the portal; none is empty or outside `@sobranie.mk` |

@@ -197,9 +197,9 @@ test("assumptions describe every constant of the model, once", () => {
 
 test("the agreement is five sentences and the changelog is dated, newest first", () => {
   expect(AGREEMENT).toHaveLength(5);
-  expect(CHANGELOG).toHaveLength(6);
+  expect(CHANGELOG).toHaveLength(7);
   const dates = CHANGELOG.map((c) => c.date);
-  expect(dates[0]).toBe("2026-12-06");
+  expect(dates[0]).toBe("2026-12-11");
   expect([...dates].sort().reverse()).toEqual(dates);
   expect(dates.filter((d) => d === "2026-11-27")).toHaveLength(3);
 });
