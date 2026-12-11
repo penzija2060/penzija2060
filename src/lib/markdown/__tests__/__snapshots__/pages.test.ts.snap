@@ -22,7 +22,7 @@ We keep it to write to you when something matters: a new step on the path, an an
 
 Every factual correction, dated. Corrections after launch land here first.
 
-- **11 December 2026**: Every public page has a Markdown twin (\`.md\`) and there is an \`llms.txt\`; pages carry structured data and a date of update; there is a new page, ‘Questions and answers’, and three worked examples; /pratenici lists the members' official email addresses from the Assembly's open data.
+- **11 December 2026**: Every public page has a Markdown twin (\`.md\`) and there is an \`llms.txt\`; pages carry structured data and a date of update; there is a new page, ‘Questions and answers’, and four worked examples; /pratenici lists the members' official email addresses from the Assembly's open data.
 - **6 December 2026**: The draft law's date: the ENER entry opened on 02.11.2026 and the draft text was uploaded on 10.11.2026, not 22.11.2026 (the day the press reported it). Comments close on 10.12.2026. The new article in the Law on Contributions, per the minister, is 25-a, not 52-a.
 - **28 November 2026**: The calculator figures in the first mocks (20,700 and ≈ 89,000) were placeholders: under Пензија 2060 the model gives about 17,900 MKD a month (instead of 20,700), and the entry fee alone costs about 41,700 MKD (instead of 89,000), for the default inputs (age 30, 72,500 MKD).
 - **28 November 2026**: Step 1 reworded: ‘but not the promises’ instead of ‘when times are good’. The 2009–10 contribution cut happened during the crisis, not in good years.
@@ -40,7 +40,7 @@ Texts and graphics are CC BY 4.0: take them, with attribution. The calculator mo
 
 ## Found a mistake?
 
-Write to the address below. If you are right, it goes into the log above, with your name if you want.
+Contact
 "
 `;
 
@@ -79,7 +79,7 @@ The agreement does not ask for agreement with the whole ‘Пензија 2060�
 exports[`markdown pages (en) renders calculator as a stable document 1`] = `
 "# My pension in 2060
 
-> Пензија 2060 · /en/presmetaj · Updated 10 December 2026 · HTML: https://example.test/en/presmetaj
+> Пензија 2060 · /en/presmetaj · Updated 11 December 2026 · HTML: https://example.test/en/presmetaj
 > Македонски: https://example.test/presmetaj.md
 
 - Your age: 20 to 63
@@ -89,12 +89,12 @@ exports[`markdown pages (en) renders calculator as a stable document 1`] = `
 
 ## Four worked cases
 
-- **Age 25, 72,500 MKD a month (average)**: today's rules 15,066 MKD, Пензија 2060 23,520 MKD, difference 8,454 MKD a month
-- **Age 35, 72,500 MKD a month (average)**: today's rules 10,138 MKD, Пензија 2060 13,462 MKD, difference 3,325 MKD a month
-- **Age 45, 72,500 MKD a month (average)**: today's rules 6,027 MKD, Пензија 2060 7,035 MKD, difference 1,009 MKD a month
-- **Age 30, 34,570 MKD a month (minimum)**: today's rules 5,956 MKD, Пензија 2060 8,549 MKD, difference 2,593 MKD a month
+- **Age 25, 72,500 MKD a month (average)**: today's rules 15,066 MKD, Пензија 2060 23,520 MKD, difference 8,454 MKD a month
+- **Age 35, 72,500 MKD a month (average)**: today's rules 10,138 MKD, Пензија 2060 13,462 MKD, difference 3,325 MKD a month
+- **Age 45, 72,500 MKD a month (average)**: today's rules 6,027 MKD, Пензија 2060 7,035 MKD, difference 1,009 MKD a month
+- **Age 30, 34,570 MKD a month (minimum)**: today's rules 5,956 MKD, Пензија 2060 8,549 MKD, difference 2,593 MKD a month
 
-Computed with the assumptions below, as of 10 December 2026.
+Computed with the calculator's assumptions, as of 11 December 2026. [Every assumption and its source](https://example.test/en/presmetaj.md#pretpostavki)
 
 ## Assumptions and sources
 
@@ -156,22 +156,22 @@ Sources: [^1][^4][^5]
 
 ## When does the new law take effect, and until when could comments be made?
 
-The text of the draft law was published on ENER on 10 November 2026, and the deadline for comments is 10 December 2026, thirty days later. The law takes effect only once the Assembly passes it and it is published in the Official Gazette. On 10 December 2026 no such date is known; we track the status on the page ‘The path’.
+The text of the draft law was published on ENER on 10 November 2026, and the deadline for comments was 10 December 2026, thirty days later. The law takes effect only once the Assembly passes it and it is published in the Official Gazette. On 10 December 2026 no such date is known; we track the status on the page ‘The path’.
 
 Sources: [^4][^5]
 
 ## How much would I lose if the 6% stopped being paid into my account?
 
-It depends on your age, your pay and how long the payments stay away from the account. An example from the calculator, with the assumptions of 10 December 2026: at 25, on the average gross wage of 72,500 MKD, the second pillar under today's rules pays about 15,066 MKD a month at 64, in today's denars. That is the amount that rests on the six percent, and every year without a payment reduces it. Under the rules of Пензија 2060 the same payments would bring 23,520 MKD, 8,454 MKD more every month. The calculator works out your own figure too.
+It depends on your age, your pay and how long the payments stay away from the account. An example from the calculator, with the assumptions of 11 December 2026: at 25, on the average gross wage of 72,500 MKD, the second pillar under today's rules pays about 15,066 MKD a month at 64, in today's denars. That is the amount that rests on the six percent, and every year without a payment reduces it. Under the rules of Пензија 2060 the same payments would bring 23,520 MKD, 8,454 MKD more every month. The calculator works out your own figure too.
 
 ### Four worked cases
 
-- **Age 25, 72,500 MKD a month (average)**: today's rules 15,066 MKD, Пензија 2060 23,520 MKD, difference 8,454 MKD a month
-- **Age 35, 72,500 MKD a month (average)**: today's rules 10,138 MKD, Пензија 2060 13,462 MKD, difference 3,325 MKD a month
-- **Age 45, 72,500 MKD a month (average)**: today's rules 6,027 MKD, Пензија 2060 7,035 MKD, difference 1,009 MKD a month
-- **Age 30, 34,570 MKD a month (minimum)**: today's rules 5,956 MKD, Пензија 2060 8,549 MKD, difference 2,593 MKD a month
+- **Age 25, 72,500 MKD a month (average)**: today's rules 15,066 MKD, Пензија 2060 23,520 MKD, difference 8,454 MKD a month
+- **Age 35, 72,500 MKD a month (average)**: today's rules 10,138 MKD, Пензија 2060 13,462 MKD, difference 3,325 MKD a month
+- **Age 45, 72,500 MKD a month (average)**: today's rules 6,027 MKD, Пензија 2060 7,035 MKD, difference 1,009 MKD a month
+- **Age 30, 34,570 MKD a month (minimum)**: today's rules 5,956 MKD, Пензија 2060 8,549 MKD, difference 2,593 MKD a month
 
-Computed with the assumptions below, as of 10 December 2026.
+Computed with the calculator's assumptions, as of 11 December 2026. [Every assumption and its source](https://example.test/en/presmetaj.md#pretpostavki)
 
 Sources: [^6][^1][^7]
 
@@ -390,7 +390,7 @@ letter not sent yet
 |---|---|---|---|---|---|
 | Прв Пратеник | Прва | prv@sobranie.mk | for | 10 December 2026 | https://example.test/izjava |
 
-Addresses from the Assembly's open data, checked 11 December 2026.
+Addresses from the Assembly's open data, checked 11 December 2026.[^1]
 
 [Download CSV](https://example.test/api/csv/pratenici)
 
@@ -424,6 +424,10 @@ Yours sincerely,
 [Full name]
 [town], [date]
 \`\`\`
+
+## Sources
+
+[^1]: Members of Parliament 2024-2028 (open data, JSON), Собрание, Checked 11 December 2026 · https://opendata.sobranie.mk/mk/dataset/pratenici-2024-2028
 "
 `;
 
@@ -1033,7 +1037,7 @@ exports[`markdown pages (mk) renders about as a stable document 1`] = `
 
 Секоја фактичка поправка, со датум. Поправките по објавата прво се запишуваат тука.
 
-- **11.12.2026**: Секоја јавна страница има Markdown близнак (\`.md\`) и \`llms.txt\`; страниците носат структурирани податоци и датум на ажурирање; нова страница „Прашања и одговори“ и три пресметани примери; на /pratenici стојат службените е-адреси на пратениците од отворените податоци на Собранието.
+- **11.12.2026**: Секоја јавна страница има Markdown близнак (\`.md\`) и \`llms.txt\`; страниците носат структурирани податоци и датум на ажурирање; нова страница „Прашања и одговори“ и четири пресметани примери; на /pratenici стојат службените е-адреси на пратениците од отворените податоци на Собранието.
 - **06.12.2026**: Датумот на нацрт-законот: записот на ЕНЕР е отворен на 02.11.2026, а текстот на нацртот е качен на 10.11.2026, не на 22.11.2026 (тоа е денот кога медиумите пишуваа за него). Рокот за коментари истекува на 10.12.2026. Новиот член во Законот за придонеси, според министерот, е 25-а, не 52-а.
 - **28.11.2026**: Бројките на калкулаторот во првите скици (20.700 и ≈ 89.000) беа привремени: по Пензија 2060 моделот дава околу 17.900 ден. месечно (наместо 20.700), а само влезната провизија чини околу 41.700 ден. (наместо 89.000), за почетните вредности (30 години, 72.500 ден.).
 - **28.11.2026**: Чекор 1 преформулиран: „но не и ветувањата“ наместо „кога е добро“. Намалувањето на придонесите од 2009–10 беше во криза, не во добри години.
@@ -1051,7 +1055,7 @@ exports[`markdown pages (mk) renders about as a stable document 1`] = `
 
 ## Најде грешка?
 
-Пиши на адресата долу. Ако си прав, влегува во дневникот погоре, со твое име ако сакаш.
+Контакт
 "
 `;
 
@@ -1090,7 +1094,7 @@ exports[`markdown pages (mk) renders allies as a stable document 1`] = `
 exports[`markdown pages (mk) renders calculator as a stable document 1`] = `
 "# Мојата пензија во 2060
 
-> Пензија 2060 · /presmetaj · Ажурирано 10.12.2026 · HTML: https://example.test/presmetaj
+> Пензија 2060 · /presmetaj · Ажурирано 11.12.2026 · HTML: https://example.test/presmetaj
 > English: https://example.test/en/presmetaj.md
 
 - Твоја возраст: од 20 до 63
@@ -1100,12 +1104,12 @@ exports[`markdown pages (mk) renders calculator as a stable document 1`] = `
 
 ## Четири пресметани примери
 
-- **25 години, 72.500 ден. месечно (просечна)**: денешни правила 15.066 ден., Пензија 2060 23.520 ден., разлика 8.454 ден. месечно
-- **35 години, 72.500 ден. месечно (просечна)**: денешни правила 10.138 ден., Пензија 2060 13.462 ден., разлика 3.325 ден. месечно
-- **45 години, 72.500 ден. месечно (просечна)**: денешни правила 6.027 ден., Пензија 2060 7.035 ден., разлика 1.009 ден. месечно
-- **30 години, 34.570 ден. месечно (минимална)**: денешни правила 5.956 ден., Пензија 2060 8.549 ден., разлика 2.593 ден. месечно
+- **25 години, 72.500 ден. месечно (просечна)**: денешни правила 15.066 ден., Пензија 2060 23.520 ден., разлика 8.454 ден. месечно
+- **35 години, 72.500 ден. месечно (просечна)**: денешни правила 10.138 ден., Пензија 2060 13.462 ден., разлика 3.325 ден. месечно
+- **45 години, 72.500 ден. месечно (просечна)**: денешни правила 6.027 ден., Пензија 2060 7.035 ден., разлика 1.009 ден. месечно
+- **30 години, 34.570 ден. месечно (минимална)**: денешни правила 5.956 ден., Пензија 2060 8.549 ден., разлика 2.593 ден. месечно
 
-Пресметано со претпоставките подолу, состојба 10.12.2026.
+Пресметано со претпоставките на калкулаторот, состојба 11.12.2026. [Сите претпоставки и извори](https://example.test/presmetaj.md#pretpostavki)
 
 ## Претпоставки и извори
 
@@ -1167,22 +1171,22 @@ exports[`markdown pages (mk) renders faq as a stable document 1`] = `
 
 ## Кога стапува во сила новиот закон и до кога можеа да се даваат коментари?
 
-Текстот на нацрт-законот е објавен на ЕНЕР на 10.11.2026, а рокот за коментари е 10.12.2026, триесет дена подоцна. Законот стапува во сила дури откако Собранието ќе го донесе и ќе биде објавен во Службен весник. На 10.12.2026 таков датум не е познат; статусот го следиме на страницата „Патот“.
+Текстот на нацрт-законот е објавен на ЕНЕР на 10.11.2026, а рокот за коментари беше 10.12.2026, триесет дена подоцна. Законот стапува во сила дури откако Собранието ќе го донесе и ќе биде објавен во Службен весник. На 10.12.2026 таков датум не е познат; статусот го следиме на страницата „Патот“.
 
 Извори: [^4][^5]
 
 ## Колку ќе изгубам ако 6% престанат да се уплатуваат на мојата сметка?
 
-Зависи од возраста, платата и од тоа колку долго уплатите нема да одат на сметката. Пример од калкулаторот, со претпоставките од 10.12.2026: на 25 години и просечна бруто-плата од 72.500 денари, вториот столб со денешните правила носи околу 15.066 денари месечно на 64 години, во денешни денари. Тоа е износот што зависи од шесте проценти, и секоја година без уплата го намалува. Со правилата на Пензија 2060 истите уплати би носеле 23.520 денари, 8.454 денари повеќе секој месец. Калкулаторот ја пресметува и твојата бројка.
+Зависи од возраста, платата и од тоа колку долго уплатите нема да одат на сметката. Пример од калкулаторот, со претпоставките од 11.12.2026: на 25 години и просечна бруто-плата од 72.500 денари, вториот столб со денешните правила носи околу 15.066 денари месечно на 64 години, во денешни денари. Тоа е износот што зависи од шесте проценти, и секоја година без уплата го намалува. Со правилата на Пензија 2060 истите уплати би носеле 23.520 денари, 8.454 денари повеќе секој месец. Калкулаторот ја пресметува и твојата бројка.
 
 ### Четири пресметани примери
 
-- **25 години, 72.500 ден. месечно (просечна)**: денешни правила 15.066 ден., Пензија 2060 23.520 ден., разлика 8.454 ден. месечно
-- **35 години, 72.500 ден. месечно (просечна)**: денешни правила 10.138 ден., Пензија 2060 13.462 ден., разлика 3.325 ден. месечно
-- **45 години, 72.500 ден. месечно (просечна)**: денешни правила 6.027 ден., Пензија 2060 7.035 ден., разлика 1.009 ден. месечно
-- **30 години, 34.570 ден. месечно (минимална)**: денешни правила 5.956 ден., Пензија 2060 8.549 ден., разлика 2.593 ден. месечно
+- **25 години, 72.500 ден. месечно (просечна)**: денешни правила 15.066 ден., Пензија 2060 23.520 ден., разлика 8.454 ден. месечно
+- **35 години, 72.500 ден. месечно (просечна)**: денешни правила 10.138 ден., Пензија 2060 13.462 ден., разлика 3.325 ден. месечно
+- **45 години, 72.500 ден. месечно (просечна)**: денешни правила 6.027 ден., Пензија 2060 7.035 ден., разлика 1.009 ден. месечно
+- **30 години, 34.570 ден. месечно (минимална)**: денешни правила 5.956 ден., Пензија 2060 8.549 ден., разлика 2.593 ден. месечно
 
-Пресметано со претпоставките подолу, состојба 10.12.2026.
+Пресметано со претпоставките на калкулаторот, состојба 11.12.2026. [Сите претпоставки и извори](https://example.test/presmetaj.md#pretpostavki)
 
 Извори: [^6][^1][^7]
 
@@ -1401,7 +1405,7 @@ exports[`markdown pages (mk) renders mps as a stable document 1`] = `
 |---|---|---|---|---|---|
 | Прв Пратеник | Прва | prv@sobranie.mk | за | 10.12.2026 | https://example.test/izjava |
 
-Адресите се од отворените податоци на Собранието, проверено 11.12.2026.
+Адресите се од отворените податоци на Собранието, проверено 11.12.2026.[^1]
 
 [Преземи CSV](https://example.test/api/csv/pratenici)
 
@@ -1435,6 +1439,10 @@ exports[`markdown pages (mk) renders mps as a stable document 1`] = `
 [Име и презиме]
 [град], [датум]
 \`\`\`
+
+## Извори
+
+[^1]: Пратеници 2024-2028 (отворени податоци, JSON), Собрание, Проверено 11.12.2026 · https://opendata.sobranie.mk/mk/dataset/pratenici-2024-2028
 "
 `;
 

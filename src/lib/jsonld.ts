@@ -26,8 +26,14 @@ export function organization(origin: string, email?: string): JsonLdObject {
   };
 }
 
-export function webSite(origin: string): JsonLdObject {
-  return { "@context": CONTEXT, "@type": "WebSite", name: mk.app.brand, url: origin };
+export function webSite(origin: string, language: Language): JsonLdObject {
+  return {
+    "@context": CONTEXT,
+    "@type": "WebSite",
+    name: mk.app.brand,
+    url: origin,
+    inLanguage: language,
+  };
 }
 
 export function faqPage(entries: FaqEntry[], language: Language): JsonLdObject {
@@ -61,7 +67,7 @@ export function article(
     isAccessibleForFree: true,
     license: LICENSE_URL,
     mainEntityOfPage: url,
-    author: { "@type": "Person", name: FOUNDER_NAME },
+    author: { "@type": "Organization", name: trees[language].app.brand, url: origin },
     publisher: { "@type": "Organization", name: trees[language].app.brand, url: origin },
   };
 }

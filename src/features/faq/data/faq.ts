@@ -1,4 +1,4 @@
-import { UPDATED as EXAMPLES_UPDATED, workedExamples } from "@/features/calculator/data/examples";
+import { examplesUpdated, workedExamples } from "@/features/calculator/data/examples";
 import { formatDate, formatNumberIn } from "@/i18n/format";
 import type { Language, LocalizedText } from "@/i18n/languages";
 
@@ -50,8 +50,8 @@ export const FAQ: FaqEntry[] = [
       "When does the new law take effect, and until when could comments be made?",
     ),
     answer: t(
-      "Текстот на нацрт-законот е објавен на ЕНЕР на 10.11.2026, а рокот за коментари е 10.12.2026, триесет дена подоцна. Законот стапува во сила дури откако Собранието ќе го донесе и ќе биде објавен во Службен весник. На 10.12.2026 таков датум не е познат; статусот го следиме на страницата „Патот“.",
-      "The text of the draft law was published on ENER on 10 November 2026, and the deadline for comments is 10 December 2026, thirty days later. The law takes effect only once the Assembly passes it and it is published in the Official Gazette. On 10 December 2026 no such date is known; we track the status on the page ‘The path’.",
+      "Текстот на нацрт-законот е објавен на ЕНЕР на 10.11.2026, а рокот за коментари беше 10.12.2026, триесет дена подоцна. Законот стапува во сила дури откако Собранието ќе го донесе и ќе биде објавен во Службен весник. На 10.12.2026 таков датум не е познат; статусот го следиме на страницата „Патот“.",
+      "The text of the draft law was published on ENER on 10 November 2026, and the deadline for comments was 10 December 2026, thirty days later. The law takes effect only once the Assembly passes it and it is published in the Official Gazette. On 10 December 2026 no such date is known; we track the status on the page ‘The path’.",
     ),
     sourceIds: ["ener-2026-11-10", "trn-2026-11-22"],
   },
@@ -203,7 +203,7 @@ export const FAQ: FaqEntry[] = [
 export function faqAnswer(entry: FaqEntry, language: Language): string {
   const text = entry.answer[language];
   if (!text.includes("{{")) return text;
-  const row = workedExamples()[0];
+  const row = workedExamples().find(({ preset }) => preset.key === "average");
   if (!row) return text;
   const f = (value: number) => formatNumberIn(value, language);
   const values: Record<string, string> = {
@@ -212,9 +212,9 @@ export function faqAnswer(entry: FaqEntry, language: Language): string {
     today: f(row.comparison.today),
     blueprint: f(row.comparison.blueprint),
     difference: f(row.comparison.difference),
-    date: formatDate(EXAMPLES_UPDATED, language),
+    date: formatDate(examplesUpdated(), language),
   };
   return text.replace(/\{\{(\w+)\}\}/g, (match, key: string) => values[key] ?? match);
 }
 
-export const UPDATED = "2026-12-10";
+export const UPDATED = "2026-12-11";

@@ -17,7 +17,9 @@ describe("jsonld", () => {
     expect((org.founder as { name: string }).name).toBe(FOUNDER_NAME);
     expect(org.email).toBe("zdravo@penzija2060.com");
     expect("email" in organization(origin)).toBe(false);
-    expect(webSite(origin)["@type"]).toBe("WebSite");
+    expect(webSite(origin, "en")["@type"]).toBe("WebSite");
+    expect(webSite(origin, "mk").inLanguage).toBe("mk");
+    expect(webSite(origin, "en").inLanguage).toBe("en");
   });
 
   it("states every question with its answer", () => {
@@ -35,9 +37,10 @@ describe("jsonld", () => {
     const a = article(step, "en", origin, "2026-12-10");
     expect(a["@type"]).toBe("Article");
     expect(a.headline).toBe(step.title.en);
-    expect(a.datePublished).toBe("2026-12-06");
+    expect(a.datePublished).toBe(FOUNDED);
     expect(a.dateModified).toBe("2026-12-10");
     expect(a.inLanguage).toBe("en");
+    expect((a.author as { "@type": string })["@type"]).toBe("Organization");
     expect(a.isAccessibleForFree).toBe(true);
     expect(a.license).toBe(LICENSE_URL);
     expect(String(a.mainEntityOfPage)).toMatch(/\/en\/recept\/3$/);

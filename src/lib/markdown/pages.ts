@@ -10,7 +10,11 @@ import {
   ASSUMPTIONS,
   UPDATED as ASSUMPTIONS_UPDATED,
 } from "@/features/calculator/data/assumptions";
-import { UPDATED as EXAMPLES_UPDATED, workedExamples } from "@/features/calculator/data/examples";
+import {
+  examplesUpdated,
+  UPDATED as EXAMPLES_UPDATED,
+  workedExamples,
+} from "@/features/calculator/data/examples";
 import { PRESETS, UPDATED as PRESETS_UPDATED } from "@/features/calculator/data/presets";
 import { compare, DEFAULT_INPUTS } from "@/features/calculator/model";
 import { FAQ, faqAnswer, UPDATED as FAQ_UPDATED } from "@/features/faq/data/faq";
@@ -115,7 +119,7 @@ function demandsBlock(demands: RoadmapItem[], language: Language, level: 2 | 3):
     .join("\n\n");
 }
 
-function examplesBlock(language: Language, level: 2 | 3): string {
+function examplesBlock(language: Language, level: 2 | 3, origin: string): string {
   const t = translator(language);
   const f = (value: number) => formatNumberIn(value, language);
   const cases = workedExamples().map(({ age, preset, comparison }) => {
@@ -134,7 +138,7 @@ function examplesBlock(language: Language, level: 2 | 3): string {
   return [
     heading(level, t("calculator.examples.title")),
     bullets(cases),
-    t("calculator.examples.note", { date: formatDate(EXAMPLES_UPDATED, language) }),
+    `${t("calculator.examples.note", { date: formatDate(examplesUpdated(), language) })} ${link(t("calculator.allAssumptions"), mdUrl("/presmetaj#pretpostavki", language, origin))}`,
   ].join("\n\n");
 }
 
@@ -242,7 +246,7 @@ export function calculatorMd(_input: undefined, ctx: MdContext): string {
       `${t("calculator.salaryLabel")}: ${t("calculator.salaryRange")}`,
     ]),
     link(t("calculator.fullCalculator"), htmlUrl("/presmetaj", language, ctx.origin)),
-    examplesBlock(language, 2),
+    examplesBlock(language, 2, ctx.origin),
     heading(2, t("calculator.assumptionsTitle")),
     t("calculator.assumptionsIntro"),
     bullets(assumptions),
@@ -413,7 +417,7 @@ export function faqMd(_input: undefined, ctx: MdContext): string {
     ...FAQ.flatMap((entry) => [
       heading(2, entry.question[language]),
       faqAnswer(entry, language),
-      entry.id === "kolku-gubam" ? examplesBlock(language, 3) : "",
+      entry.id === "kolku-gubam" ? examplesBlock(language, 3, ctx.origin) : "",
       entry.sourceIds.length > 0 ? `${t("common.sources")}: ${cite(entry.sourceIds)}` : "",
     ]),
     section(),
@@ -443,7 +447,7 @@ export function alliesMd(
 ): string {
   const { language, origin } = ctx;
   const t = translator(language);
-  const open = Math.max(0, 10 - data.organisations.length);
+  const open = Math.max(0, ORGANISATION_SLOTS - data.organisations.length);
   return document([
     opening("/sojuznici", t("allies.title"), AGREEMENT_UPDATED, ctx),
     t("allies.intro"),
@@ -498,6 +502,7 @@ export function mpsMd(rows: MpRow[], ctx: MdContext): string {
   const subject = MP_LETTER.subject[language];
   const body = MP_LETTER.body[language];
   const addresses = sourceById(MPS_SOURCE_ID);
+  const { cite, section } = citer(language);
 
   return document([
     opening("/pratenici", t("mps.title"), LETTER_UPDATED, ctx),
@@ -525,13 +530,16 @@ export function mpsMd(rows: MpRow[], ctx: MdContext): string {
         ]),
       ];
     }),
-    addresses ? t("mps.addressesFrom", { date: formatDate(addresses.checkedOn, language) }) : "",
+    addresses
+      ? `${t("mps.addressesFrom", { date: formatDate(addresses.checkedOn, language) })}${cite([MPS_SOURCE_ID])}`
+      : "",
     link(t("mps.download"), `${origin}${mpsCsvHref(null)}`),
     heading(2, t("mps.askTitle")),
     t("mps.askIntro", { date: formatDate(PRATENICI_OFFICES_DATE, language) }),
     link(t("mps.findYourMp"), PRATENICI_OFFICES[language]),
     heading(3, t("mps.letterTitle")),
     `\`\`\`text\n${subject}\n\n${body}\n\`\`\``,
+    section(),
   ]);
 }
 
@@ -569,8 +577,7 @@ export function aboutMd(
     t("about.licenceText"),
     repository ? link(t("about.repository"), repository) : "",
     heading(2, t("about.mistakeTitle")),
-    t("about.mistakeText"),
-    email ?? "",
+    email ? `${t("about.mistakeText")} ${email}` : t("about.contact"),
   ]);
 }
 

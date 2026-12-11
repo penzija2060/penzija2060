@@ -8,8 +8,8 @@ export const CHANGELOG: ChangelogEntry[] = [
   {
     date: "2026-12-11",
     text: {
-      mk: "Секоја јавна страница има Markdown близнак (`.md`) и `llms.txt`; страниците носат структурирани податоци и датум на ажурирање; нова страница „Прашања и одговори“ и три пресметани примери; на /pratenici стојат службените е-адреси на пратениците од отворените податоци на Собранието.",
-      en: "Every public page has a Markdown twin (`.md`) and there is an `llms.txt`; pages carry structured data and a date of update; there is a new page, ‘Questions and answers’, and three worked examples; /pratenici lists the members' official email addresses from the Assembly's open data.",
+      mk: "Секоја јавна страница има Markdown близнак (`.md`) и `llms.txt`; страниците носат структурирани податоци и датум на ажурирање; нова страница „Прашања и одговори“ и четири пресметани примери; на /pratenici стојат службените е-адреси на пратениците од отворените податоци на Собранието.",
+      en: "Every public page has a Markdown twin (`.md`) and there is an `llms.txt`; pages carry structured data and a date of update; there is a new page, ‘Questions and answers’, and four worked examples; /pratenici lists the members' official email addresses from the Assembly's open data.",
     },
   },
   {

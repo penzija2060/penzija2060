@@ -4,6 +4,7 @@ import JsonLd from "@/components/layout/JsonLd";
 import Page from "@/components/layout/Page";
 import TextLink from "@/components/ui/TextLink";
 import UpdatedLine from "@/components/ui/UpdatedLine";
+import { useLanguage } from "@/i18n/provider";
 import { organization, webSite } from "@/lib/jsonld";
 import { UPDATED as HOME_UPDATED } from "@/features/home/data/home";
 import { UPDATED as STEPS_UPDATED } from "@/features/recipe/data/steps";
@@ -23,6 +24,7 @@ import StepsGrid from "./StepsGrid";
 // edge); the rest is the column.
 export default function HomeScreen({ data }: { data: HomeData }) {
   const { t } = useTranslation();
+  const language = useLanguage();
 
   return (
     <Page
@@ -41,7 +43,10 @@ export default function HomeScreen({ data }: { data: HomeData }) {
       <TextLink href="/prasanja" label={t("faq.homeLink")} />
       <UpdatedLine dates={[HOME_UPDATED, STEPS_UPDATED, SEED_UPDATED]} />
       <JsonLd
-        data={[organization(data.origin, data.contactEmail ?? undefined), webSite(data.origin)]}
+        data={[
+          organization(data.origin, data.contactEmail ?? undefined),
+          webSite(data.origin, language),
+        ]}
       />
     </Page>
   );

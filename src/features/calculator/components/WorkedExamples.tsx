@@ -4,11 +4,12 @@ import { StyleSheet } from "react-native-unistyles";
 
 import SectionHead from "@/components/layout/SectionHead";
 import Text from "@/components/ui/Text";
+import TextLink from "@/components/ui/TextLink";
 import { formatDate, formatNumberIn } from "@/i18n/format";
 import { useLocalize } from "@/i18n/localize";
 import { useLanguage } from "@/i18n/provider";
 
-import { UPDATED, workedExamples } from "../data/examples";
+import { examplesUpdated, workedExamples } from "../data/examples";
 
 const ANCHOR = "primeri";
 
@@ -52,8 +53,9 @@ export default function WorkedExamples() {
         ))}
         <View style={[styles.entry, styles.divided]}>
           <Text variant="caption">
-            {t("calculator.examples.note", { date: formatDate(UPDATED, language) })}
+            {t("calculator.examples.note", { date: formatDate(examplesUpdated(), language) })}
           </Text>
+          <TextLink href="/presmetaj#pretpostavki" label={t("calculator.allAssumptions")} quiet />
         </View>
       </View>
     </View>
