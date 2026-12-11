@@ -60,6 +60,15 @@ describe("llmsTxt", () => {
     expect(text).toContain("## Full");
   });
 
+  it("marks the English half once, before its description and after the Macedonian pages", () => {
+    expect(occurrences(text, "<!-- en -->")).toBe(1);
+    const [before = "", after = ""] = text.split("<!-- en -->");
+    expect(before).toContain("## Страници");
+    expect(before).not.toContain("## Pages");
+    expect(after.trimStart().startsWith("> ")).toBe(true);
+    expect(after).toContain("## Pages");
+  });
+
   it("has no trailing-slash doubling when the origin has one", () => {
     expect(llmsTxt(`${ORIGIN}/`)).toBe(text);
   });

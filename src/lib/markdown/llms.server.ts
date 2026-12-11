@@ -26,6 +26,9 @@ import { stepMd } from "./pages";
 // Markdown file. `llms.txt` is static. `llms-full.txt` loads each dataset once (five statements,
 // not one set per page) and renders every page of both languages from it.
 
+// Written in front of the English half of llms.txt; scripts/markdown-split.ts splits on it.
+const EN_MARKER = "<!-- en -->";
+
 const trimSlash = (origin: string) => origin.replace(/\/+$/, "");
 
 // Each page's title key; the home page's is two keys and a step's is its own title.
@@ -75,17 +78,20 @@ function pageLine(path: string, language: Language, base: string): string {
 /** `/llms.txt`: the description in both languages and every public page's Markdown address. */
 export function llmsTxt(origin: string): string {
   const base = trimSlash(origin);
-  const sections = languageCodes.map((language) =>
+  const part = (language: Language) => [
+    `> ${translator(language)("llms.description")}`,
     [
       `## ${translator(language)("llms.pagesHeading")}`,
       "",
       ...SITEMAP_PATHS.map((path) => pageLine(path, language, base)),
     ].join("\n"),
-  );
+  ];
   return [
     `# ${translator("mk")("app.brand")}`,
-    ...languageCodes.map((language) => `> ${translator(language)("llms.description")}`),
-    ...sections,
+    ...part("mk"),
+    // The first byte of the English half: `pnpm en:audit` reads from here to `## Full`.
+    EN_MARKER,
+    ...part("en"),
     [
       "## Full",
       "",

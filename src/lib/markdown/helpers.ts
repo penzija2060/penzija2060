@@ -80,7 +80,7 @@ export function citer(language: Language) {
   };
 }
 
-const OTHER_LANGUAGE: Record<Language, { to: Language; label: string }> = {
+export const OTHER_LANGUAGE: Record<Language, { to: Language; label: string }> = {
   mk: { to: "en", label: "English" },
   en: { to: "mk", label: "Македонски" },
 };

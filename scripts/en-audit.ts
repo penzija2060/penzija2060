@@ -13,6 +13,11 @@
 //   grouping  a Macedonian thousands separator (`1.247`) where English writes `1,247`
 //   lang      `lang="mk"` anywhere on the page, or an <html> that does not say lang="en"
 //   status    a page that answers with another status than it should
+// The English Markdown twins (`/en/index.md`, `/en/recept/3.md`, ...), `/llms.txt` (its English
+// half: the description and `## Pages`, from the `<!-- en -->` marker to `## Full`) and
+// `/llms-full.txt` (the documents whose `HTML:` address is under /en) are read as text with the
+// Cyrillic and grouping checks and the same allowlist; their status and content type are checked
+// too. Fenced text is audited like the rest: the English twin fences the English letter.
 // The same Cyrillic scan runs over every string of `en` (src/i18n/en.ts), for the copy that only
 // shows after an action (form errors, a confirmed state) and so is not in the HTML of any page.
 // The allowlist is read from the data, never typed here: the brand, the publishers of the sources,
@@ -30,6 +35,12 @@ import { sampleData } from "@/features/sample/sample.server";
 import { SOURCES } from "@/features/sources/data/sources";
 import { en } from "@/i18n/en";
 import { languages } from "@/i18n/languages";
+import { localizedHref } from "@/i18n/route";
+import { OTHER_LANGUAGE } from "@/lib/markdown/helpers";
+import { markdownHref } from "@/lib/markdown/negotiate";
+import { SITEMAP_PATHS } from "@/lib/sitemap";
+
+import { englishDocumentsOfFull, englishPartOfLlms } from "./markdown-split";
 
 type Page = { route: string; status?: number };
 type Load = (url: URL) => Promise<{ status: number; html: string }>;
@@ -63,6 +74,19 @@ const PAGES: Page[] = [
   { route: "/en/nepoznato", status: 404 },
 ];
 
+// Every public page's English Markdown twin, then the two plain-text files, from the same lists
+// the sitemap and the twins' routes use.
+type Document = { route: string; type: string; part: (text: string) => string[] };
+const MARKDOWN: Document[] = [
+  ...SITEMAP_PATHS.map((path) => ({
+    route: markdownHref(localizedHref(path, "en")),
+    type: "text/markdown",
+    part: (text: string) => [text],
+  })),
+  { route: "/llms.txt", type: "text/plain", part: (text) => [englishPartOfLlms(text)] },
+  { route: "/llms-full.txt", type: "text/plain", part: englishDocumentsOfFull },
+];
+
 const CYRILLIC = /\p{Script=Cyrillic}/u;
 // Cyrillic words with the spaces, digits and punctuation between them: "ИЕ 2", "Партија А".
 const RUN = /\p{Script=Cyrillic}+(?:[\s\p{P}\d]+\p{Script=Cyrillic}+)*/gu;
@@ -92,6 +116,8 @@ function allowlist(): Map<string, string> {
     // visitor who landed on the wrong side can find it.
     [languages.mk.label, "the language toggle's name for Macedonian"],
     [en.app.language, "the language toggle's bilingual label"],
+    // The link to the other language in an English twin's front matter, named in that language.
+    [OTHER_LANGUAGE.en.label, "the Markdown twin's link to the Macedonian page"],
     ...SOURCES.map((source): [string, string] => [source.publisher, "a source's publisher"]),
     ...mps.flatMap((mp): [string, string][] => [
       [mp.name, "a member of the Assembly"],
@@ -237,6 +263,45 @@ async function auditPage(
   return { findings: [...findings, ...cyrillic.findings], allowed: cyrillic.allowed };
 }
 
+// An English twin or plain-text file: its status and type, then the English text of the body.
+async function auditDocument(
+  origin: string,
+  document: Document,
+  allowed: Map<string, string>,
+): Promise<Audit> {
+  const { route } = document;
+  const response = await fetch(new URL(route, origin));
+  const body = await response.text();
+  const findings: Finding[] = [];
+  if (response.status !== 200) {
+    findings.push({ route, kind: "status", detail: `${response.status}, expected 200` });
+  }
+  const type = response.headers.get("content-type") ?? "";
+  if (!type.startsWith(document.type)) {
+    findings.push({ route, kind: "type", detail: `${type || "none"}, expected ${document.type}` });
+  }
+  const parts = document.part(body);
+  if (parts.every((part) => part.trim() === "")) {
+    findings.push({ route, kind: "english", detail: "no English text found in the document" });
+  }
+  const seen = new Map<string, number>();
+  for (const part of parts) {
+    const text = part.replace(/[^\S\n]+/g, " ");
+    for (const match of text.matchAll(MK_GROUPING)) {
+      const at = match.index;
+      findings.push({
+        route,
+        kind: "grouping",
+        detail: `${match[0]}   …${text.slice(Math.max(0, at - CONTEXT), at + CONTEXT).replace(/\s+/g, " ")}…`,
+      });
+    }
+    const cyrillic = cyrillicIn(route, text, allowed);
+    findings.push(...cyrillic.findings);
+    for (const [item, count] of cyrillic.allowed) seen.set(item, (seen.get(item) ?? 0) + count);
+  }
+  return { findings, allowed: seen };
+}
+
 // A failure as one line: `localhost` is tried on both IPv4 and IPv6, and Node reports the two
 // refusals as an AggregateError with no message of its own.
 const describe = (reason: unknown): string => {
@@ -271,6 +336,7 @@ async function main() {
   }
   const allowed = allowlist();
   const pages = only.length > 0 ? only.map((route) => ({ route })) : PAGES;
+  const documents = only.length > 0 ? [] : MARKDOWN;
   const first = pages[0];
   if (first && !(await reachable(origin, first.route))) {
     process.exitCode = 2;
@@ -299,6 +365,18 @@ async function main() {
     await browser?.close();
   }
 
+  for (const document of documents) {
+    const audit = await auditDocument(origin, document, allowed).catch((error: unknown): Audit => {
+      const detail = error instanceof Error ? error.message : String(error);
+      return { findings: [{ route: document.route, kind: "fetch", detail }], allowed: new Map() };
+    });
+    findings.push(...audit.findings);
+    if (!showAllowed) continue;
+    for (const [item, count] of audit.allowed) {
+      console.log(`allowed  ${document.route}  «${item}» x${count}  (${allowed.get(item)})`);
+    }
+  }
+
   // The strings that only show after an action are not in any page's HTML: scan `en` itself.
   if (only.length === 0) {
     for (const [path, value] of strings(en)) {
@@ -313,7 +391,10 @@ async function main() {
 
   for (const { route, kind, detail } of findings)
     console.log(`${kind.padEnd(8)} ${route}  ${detail}`);
-  const checked = only.length > 0 ? pages.length : `${pages.length} pages and every string of en`;
+  const checked =
+    only.length > 0
+      ? pages.length
+      : `${pages.length} pages, ${documents.length} markdown documents and every string of en`;
   console.log(`en-audit: ${checked}, ${findings.length} findings`);
   if (findings.length > 0) process.exitCode = 1;
 }
