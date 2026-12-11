@@ -1,3 +1,3 @@
 // The day the privacy page's text was last changed. Move it whenever a promise on the page does
 // (the page shows it as "Last updated").
-export const UPDATED = "2026-12-10";
+export const UPDATED = "2026-12-11";

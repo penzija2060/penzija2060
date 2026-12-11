@@ -3,6 +3,7 @@ import "@testing-library/react-native/matchers";
 import { render, screen, within } from "@testing-library/react-native";
 import { usePathname } from "expo-router";
 import { I18nextProvider } from "react-i18next";
+import { renderToStaticMarkup } from "react-dom/server";
 import { Platform } from "react-native";
 
 import "@/bootstrap";
@@ -10,7 +11,13 @@ import i18n from "@/i18n";
 import LanguageProvider from "@/i18n/provider";
 import { must } from "@/test/must";
 
+import { sourceById } from "@/features/sources/data/sources";
+import { MPS_SOURCE_ID } from "@/features/sources/utils/usage";
+
+import { extractText } from "../../../../scripts/readable/extract";
+import MpTable from "../components/MpTable";
 import MpsScreen from "../components/MpsScreen";
+import { MP_LETTER } from "../data/letter";
 import type { MpRow, MpsData, Position } from "../types";
 
 // A link that keeps its address, so the tests can read where the page leads.
@@ -293,7 +300,7 @@ describe("the table", () => {
     );
 
     expect(screen.getByText("Ана Аноска")).toBeTruthy();
-    const line = must(screen.getByText("Ана Аноска").parent?.parent);
+    const line = must(screen.getByText("Ана Аноска").parent?.parent?.parent);
     // Once under the name (the phone layout) and once in its own column (from md): the two are
     // in the HTML and a media query shows one.
     expect(within(line).getAllByText("ИЕ 5")).toHaveLength(2);
@@ -462,5 +469,57 @@ describe("on the web", () => {
         .flatMap((node) => nodes(node))
         .some((node) => node.props?.role === "button"),
     ).toBe(false);
+  });
+});
+
+describe("writing to a member", () => {
+  it("shows the address and a mailto link with the letter's subject", async () => {
+    await renderMps(data([answer("for", { name: "Ана Аноска", email: "a@sobranie.mk" })]));
+
+    expect(screen.getByText("a@sobranie.mk")).toBeTruthy();
+    const link = screen.getByLabelText("Пиши на Ана Аноска");
+    expect(link.props.href).toBe(
+      `mailto:a@sobranie.mk?subject=${encodeURIComponent(MP_LETTER.subject.mk)}`,
+    );
+  });
+
+  it("shows a dash and no link for a member without an address", async () => {
+    await renderMps(data([answer("for", { name: "Ана Аноска", email: null })]));
+
+    expect(screen.queryByLabelText(/^Пиши на/)).toBeNull();
+    expect(screen.getByText(/—/)).toBeTruthy();
+  });
+
+  it("says where the addresses come from and when it was checked", async () => {
+    await renderMps(data(MIXED));
+
+    const source = must(sourceById(MPS_SOURCE_ID));
+    expect(screen.getByText(/отворените податоци на Собранието, проверено/)).toBeTruthy();
+    expect(
+      screen.getByText(new RegExp(source.checkedOn.split("-").reverse().join("\\."))),
+    ).toBeTruthy();
+  });
+
+  it("keeps each name and its own address on one line of the extracted text", () => {
+    const warn = jest.spyOn(console, "error").mockImplementation(() => undefined);
+    const html = renderToStaticMarkup(
+      <LanguageProvider>
+        <MpTable
+          rows={[
+            answer("for", { name: "A Прв", email: "a@sobranie.mk" }),
+            answer("for", { name: "B Втор", email: "b@sobranie.mk" }),
+          ]}
+        />
+      </LanguageProvider>,
+    );
+    warn.mockRestore();
+    const { text } = extractText(`<html><body><main>${html}</main></body></html>`, "http://x/");
+
+    // Under jest-expo the host views are not divs, so the extractor cannot split lines here (the
+    // built page is read by `pnpm readable`, rule R6); what is checked is the order and the
+    // pairing: each name is followed by its own address, nothing between them but the dot.
+    expect(text).toContain("A Прв · a@sobranie.mk");
+    expect(text).toContain("B Втор · b@sobranie.mk");
+    expect(text).not.toContain("A Прв · b@sobranie.mk");
   });
 });

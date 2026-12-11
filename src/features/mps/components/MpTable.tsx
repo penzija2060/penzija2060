@@ -8,6 +8,9 @@ import Text from "@/components/ui/Text";
 import { displayHost, isWebAddress } from "@/lib/webAddress";
 import { useFormat } from "@/i18n/format";
 import { compareText } from "@/lib/compareText";
+import { MP_LETTER } from "../data/letter";
+import { mailtoHref } from "../utils/mailto";
+import { useLocalize } from "@/i18n/localize";
 import type { Tone } from "@/theme/theme";
 
 import type { MpRow, Position } from "../types";
@@ -15,6 +18,11 @@ import type { MpRow, Position } from "../types";
 // React Native Web renders `href` as an anchor and reads `hrefAttrs` for its target and rel (see
 // ExternalButton). A source is somebody else's page: it opens in a new tab.
 const NEW_TAB: object = { hrefAttrs: { target: "_blank", rel: "noopener noreferrer" } };
+
+// React Native Web renders `Text` with `role="strong"` as <strong> and with `href` as <a>; the
+// React Native types know neither, so they are spread as plain objects (as NEW_TAB is).
+const STRONG: object = { role: "strong" };
+const hrefProps = (href: string): object => ({ href });
 
 // One tone per position, and a word in every chip: against is oxblood, partly is copper, for is
 // teal, and no reply is neutral (silence is not a verdict).
@@ -88,11 +96,35 @@ export default function MpTable({ rows }: { rows: MpRow[] }) {
 
 function Line({ row }: { row: MpRow }) {
   const { t } = useTranslation();
+  const subject = useLocalize()(MP_LETTER.subject);
 
   return (
     <View role="row" style={[styles.row, styles.divided]}>
       <View role="cell" style={styles.name}>
-        <Text style={styles.member}>{row.name}</Text>
+        {/* One block of text, so a fetcher reads the name and the address on one line. The name is
+            a <strong> (role "strong"): the first text of the row. The address is the member's
+            official one; the link opens the visitor's own mail program (never a TextLink: its
+            href would pass through localizedHref and expo-router's Link). */}
+        <Text style={styles.contact}>
+          <Text {...STRONG} style={styles.member}>
+            {row.name}
+          </Text>
+          {" · "}
+          {row.email ? <Text variant="mono">{row.email}</Text> : t("mps.noEmail")}
+          {row.email ? (
+            <>
+              {" · "}
+              <Text
+                role="link"
+                {...hrefProps(mailtoHref(row.email, subject))}
+                aria-label={t("mps.writeTo", { name: row.name })}
+                style={styles.link}
+              >
+                {t("mps.write")}
+              </Text>
+            </>
+          ) : null}
+        </Text>
         <Text variant="caption" style={styles.underName}>
           {row.constituency}
         </Text>
@@ -203,6 +235,9 @@ const styles = StyleSheet.create((theme) => ({
     flexShrink: 1,
     flexBasis: 0,
     gap: 2,
+  },
+  contact: {
+    _web: { overflowWrap: "anywhere" },
   },
   member: {
     fontWeight: "600",

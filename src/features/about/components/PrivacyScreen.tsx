@@ -55,6 +55,7 @@ export default function PrivacyScreen() {
           <Text style={styles.body}>{t("privacy.storedIntro")}</Text>
           <BulletList items={STORED.map((key) => t(`privacy.stored.${key}`))} />
           <Text style={styles.body}>{t("privacy.storedNever")}</Text>
+          <Text style={styles.body}>{t("privacy.mpAddresses")}</Text>
         </InfoCard>
         <InfoCard title={t("privacy.endorsementsTitle")} size="small">
           <Text style={styles.body}>{t("privacy.endorsementsIntro")}</Text>

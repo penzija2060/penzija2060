@@ -33,7 +33,7 @@ import type { RoadmapItem } from "@/features/roadmap/types";
 import { statusLabel } from "@/features/roadmap/utils/status";
 import { sourceById, SOURCES, UPDATED as SOURCES_UPDATED } from "@/features/sources/data/sources";
 import { sortSources } from "@/features/sources/utils/order";
-import { sourceUsage } from "@/features/sources/utils/usage";
+import { MPS_SOURCE_ID, sourceUsage } from "@/features/sources/utils/usage";
 import { MP_LETTER, UPDATED as LETTER_UPDATED } from "@/features/mps/data/letter";
 import type { MpRow } from "@/features/mps/types";
 import { mpsCsvHref } from "@/features/mps/utils/csvFile";
@@ -485,6 +485,7 @@ export function mpsMd(rows: MpRow[], ctx: MdContext): string {
   const line = (row: MpRow): string[] => [
     row.name,
     row.constituency,
+    row.email ?? t("mps.noEmail"),
     t(POSITION_LABEL[row.position]),
     row.position === "no_reply" ? "" : row.date ? formatDate(row.date, language) : "",
     row.position === "no_reply"
@@ -496,6 +497,7 @@ export function mpsMd(rows: MpRow[], ctx: MdContext): string {
 
   const subject = MP_LETTER.subject[language];
   const body = MP_LETTER.body[language];
+  const addresses = sourceById(MPS_SOURCE_ID);
 
   return document([
     opening("/pratenici", t("mps.title"), LETTER_UPDATED, ctx),
@@ -516,12 +518,14 @@ export function mpsMd(rows: MpRow[], ctx: MdContext): string {
         table(group.map(line), [
           t("mps.columns.name"),
           t("mps.columns.constituency"),
+          t("mps.columns.email"),
           t("mps.columns.position"),
           t("mps.columns.date"),
           t("common.source"),
         ]),
       ];
     }),
+    addresses ? t("mps.addressesFrom", { date: formatDate(addresses.checkedOn, language) }) : "",
     link(t("mps.download"), `${origin}${mpsCsvHref(null)}`),
     heading(2, t("mps.askTitle")),
     t("mps.askIntro", { date: formatDate(PRATENICI_OFFICES_DATE, language) }),
@@ -632,6 +636,7 @@ export function privacyMd(_input: undefined, ctx: MdContext): string {
     t("privacy.storedIntro"),
     bullets(STORED.map((key) => t(`privacy.stored.${key}`))),
     t("privacy.storedNever"),
+    t("privacy.mpAddresses"),
     heading(2, t("privacy.endorsementsTitle")),
     t("privacy.endorsementsIntro"),
     bullets(ENDORSEMENTS.map((key) => t(`privacy.endorsements.${key}`))),

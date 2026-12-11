@@ -29,8 +29,9 @@ const MPS: SourceUsage = {
   href: "/pratenici",
   label: { mk: mk.nav.mps, en: en.nav.mps },
 };
-// The roster's addresses (`data/mps.csv`): cited by the MPs page, which shows them (Task 11 renders
-// them; the entry is here so the registered source is counted as cited).
+// The roster's addresses (`data/mps.csv`): cited by the MPs page (`AskYourMp`), which shows them.
+// Kept as a hand-coded line: the page's rows come from the database, so there is no data module to
+// derive it from.
 export const MPS_SOURCE_ID = "sobranie-opendata-mps";
 const step = (n: number): SourceUsage => ({
   href: `/recept/${n}`,

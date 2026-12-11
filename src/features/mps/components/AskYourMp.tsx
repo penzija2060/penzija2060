@@ -8,10 +8,14 @@ import Button from "@/components/ui/Button";
 import CopyButton from "@/components/ui/CopyButton";
 import Heading from "@/components/ui/Heading";
 import Text from "@/components/ui/Text";
+import TextLink from "@/components/ui/TextLink";
 import { useFormat } from "@/i18n/format";
 import { useLocalize } from "@/i18n/localize";
 import { useLanguage } from "@/i18n/provider";
 import { PRATENICI_OFFICES, PRATENICI_OFFICES_DATE } from "@/lib/links";
+
+import { MPS_SOURCE_ID } from "@/features/sources/utils/usage";
+import { sourceById } from "@/features/sources/data/sources";
 
 import { MP_LETTER } from "../data/letter";
 
@@ -29,6 +33,7 @@ export default function AskYourMp() {
   const localize = useLocalize();
   const subject = localize(MP_LETTER.subject);
   const body = localize(MP_LETTER.body);
+  const addresses = sourceById(MPS_SOURCE_ID);
 
   return (
     <View style={styles.card}>
@@ -39,6 +44,14 @@ export default function AskYourMp() {
             {t("mps.askTitle")}
           </Heading>
           <Text variant="caption">{t("mps.askIntro", { date: date(PRATENICI_OFFICES_DATE) })}</Text>
+          {addresses ? (
+            <>
+              <Text variant="caption">
+                {t("mps.addressesFrom", { date: date(addresses.checkedOn) })}
+              </Text>
+              <TextLink href={`/izvori#${MPS_SOURCE_ID}`} label={localize(addresses.title)} quiet />
+            </>
+          ) : null}
         </View>
         <Link href={PRATENICI_OFFICES[language] as Href} asChild>
           <Button label={t("mps.findYourMp")} icon="external" {...NEW_TAB} />

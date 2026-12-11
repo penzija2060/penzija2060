@@ -76,7 +76,7 @@ const mps: MpRow[] = [
     name: "Прв Пратеник",
     party: "Б група",
     constituency: "Прва",
-    email: null,
+    email: "prv@sobranie.mk",
     position: "for",
     date: "2026-12-10",
     sourceUrl: "https://example.test/izjava",
@@ -110,6 +110,10 @@ const pages = (language: Language): Record<string, string> => {
 
 describe.each(LANGUAGES)("markdown pages (%s)", (language) => {
   const output = pages(language);
+
+  it("puts each member's address in the MPs table", () => {
+    expect(must(output.mps)).toContain("prv@sobranie.mk");
+  });
 
   it.each(Object.keys(output))("renders %s as a stable document", (name) => {
     const text = must(output[name]);

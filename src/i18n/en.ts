@@ -338,7 +338,12 @@ export const en = {
       position: "Position",
       dateSource: "Date and source",
       date: "Date",
+      email: "Email",
     },
+    write: "Write",
+    writeTo: "Write to {{name}}",
+    noEmail: "—",
+    addressesFrom: "Addresses from the Assembly's open data, checked {{date}}.",
     letterSource: "letter {{date}}",
     more: "… {{count}} more",
     askTitle: "Ask your MP",
@@ -397,6 +402,8 @@ export const en = {
       tokens: "hashes of the confirmation and manage tokens, never the tokens themselves",
     },
     storedNever: "Never a personal ID number, never a phone number, never which fund you are in.",
+    mpAddresses:
+      "The members' addresses on the MPs page are their official addresses from the Assembly's open data. The site records nothing about which member you write to; the message is written and sent in your own mail program.",
     endorsementsTitle: "Organisations and experts who sign",
     endorsementsIntro:
       "When an organisation or an expert signs the agreement on the Allies page, we store:",
